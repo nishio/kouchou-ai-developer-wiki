@@ -42,6 +42,11 @@ sources:
 
 2026-10-17 までの完了分は [[meeting-report-2026-10-18]] に退避済み。ここには rotate 以降に完了したもの（merge 済みと明記）と、進行中・判断待ちのものを置く。
 
+- **残りの PR 4 本を main に入れ、Dependabot の open alert を 0 件にした（2026-11-30、nishio の admin merge）**
+  - main 済み（squash、最終 `9887b7b4`）：[#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274)（Next.js 16.4.6・image-size 2.0.3）、[#1273](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1273)（散布図で選んだグループの意見をリストで開く）、[#1272](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1272)（既存レポートからプロンプトを読み込む）、[#1266](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1266)（ポンチ絵）。[#1262](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1262)・[#1207](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1207)・[#1203](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1203) は close
+  - 入れる前に、CI 全通過・CodeRabbit の指摘への対応済み・4 本の組み合わせで衝突なしを確かめた。merge 後の main も全チェック成功。Dependabot の 30 件は [#1274](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1274) で全部 fixed になった
+  - 次：[#1272](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1272) はプロンプトだけを読み込む。分析方法・モデル・クラスタ数も読み込むかは必要になったら別 PR。ドラフトの [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252)・[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) が残る
+
 - **open PR 4 本を main に入れ、ワークショップ由来の Issue 2 件を PR にした（2026-11-27）**
   - 11-27 に main 済み（CodeRabbit の指摘は直してから、nishio の admin merge）：[#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271)（散布図で輪郭が重なる部分を分割）、[#1270](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1270)（意見を直接検索して所属グループを開く）、[#1268](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1268)（PowerPoint 書き出し）、[#1267](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1267)（意見を対話的に切り直して共有）
   - 進行中：[#1266](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1266)（ポンチ絵。題名に `config.question` を使うよう修正済み）、[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252)（狭い画面の散布図）、[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis。CodeRabbit の再レビュー待ち）。CodeRabbit の無料枠に当たり、起動を時間をずらして回している
@@ -150,6 +155,7 @@ sources:
 ## 議題候補（次回定例向け）
 
 - **Dependabot の open alert が30件（2026-11-28 観測、判断待ち）**。11-08 に修正版の無い1件まで減らした後、11-17〜11-27 に30件が新しく出た（すべて npm。11-08 の1件はもう open ではない）。「Dependabot Updates」は11-27も失敗していて、自動の更新 PR は出ていない。どの順に誰が塞ぐかを決める。詳細は公開境界により書かない。[[security-maintenance]]・[[current-status-2026-11-28]]
+  - 11-30：30 件は `next` と、[#1268](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1268) で入った pptxgenjs 経由の `image-size` の 2 パッケージ分だった。[#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274) の merge で open は 0 件。「Dependabot Updates」の失敗も、image-size の修正版が pptxgenjs の宣言する範囲の外にあったためと分かった。議題から外してよい
 
 - **書籍の発売までに整えたい読者体験（2026-11-25、提案）**。公式ページから設定なしで事例を開き、論点と根拠の意見をたどれる状態を優先する。次は初見の人にスマホで試してもらい、ブラウザ版のCSV分析を実AIで通す。v5の公開は回帰確認を条件に進める。[[book-release-reader-readiness-2026-11-25]]
   書籍Web版はDD2030トップへリンクし、公式のブロードリスニング総合ページは書籍と広聴AIの両方を案内している。紙版の掲載先は公開資料で確認できていない。

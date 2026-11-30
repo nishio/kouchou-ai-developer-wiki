@@ -73,3 +73,7 @@ Dependabot の未対応アラートは30件。11月8日に対応を済ませた�
 - Dependabot の30件を、どの順に、誰が塞ぐか。11月8日に範囲指定に揃えた override の後も「Dependabot Updates」が失敗する理由は、まだ確かめていない
 - ブラウザ版の輪郭の既定表示を、本体の分割案に揃えるか（PR #14 を閉じて分割を移植するか）
 - #1272 で、プロンプト以外の AI 設定も読み込むか
+
+## Updates
+
+- 2026-11-30: 承認待ちだった [#1266](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1266)・[#1272](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1272)・[#1273](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1273) と、この観測の後に出た [#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274)（Next.js 16.4.6・image-size 2.0.3）を、CI 全通過・CodeRabbit の指摘への対応済み・相互に衝突なしを確かめてから nishio の admin merge で main に入れた（最終 `9887b7b4`、merge 後の CI は全部成功）。[#1262](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1262)・[#1207](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1207)・[#1203](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1203) は close。Dependabot の open alert は 0 件になり、「Dependabot Updates」の失敗理由も分かった（[[security-maintenance]]）。開いている本体 PR はドラフトの [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252)・[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) の 2 本。#1272 はプロンプトだけを読み込む形で入った

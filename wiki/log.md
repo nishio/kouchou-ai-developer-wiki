@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-11-30 19:35] filing-back | 残りの本体 PR 4 本を main に入れ、Dependabot を 0 件にした
+
+- `#1274`（Next.js・image-size）・`#1273`・`#1272`・`#1266` を、CI・CodeRabbit 対応・相互の衝突を確かめてから nishio の admin merge で main へ。merge 後の CI は全部成功
+- Dependabot の 30 件は `#1274` で全部 fixed。「Dependabot Updates」の失敗理由も分かった。[[security-maintenance]]・[[current-status-2026-11-28]]・[[meeting-report-draft]]
+
 ## [2026-11-28 03:57] filing-back | 定期メンテナンス（catchup）の初回：現在地を 11-28 時点で観測
 
 - `skills/catchup/SKILL.md` の手順で初めて回した。[[current-status-2026-11-28]] を作り、[[current-status-2026-11-26]] を superseded にした
