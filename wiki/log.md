@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-01 21:21] filing-back | ブラウザ版の輪郭分割の PR と Polis の参加者地図の試用版
+
+- ブラウザ版 PR #14（隠す案）を閉じ、本体の分割方式の移植をブラウザ版 PR #17 にした。[[scatter-cluster-contours-2026-11-25]]
+- Polis の参加者地図を、誰でも試せる 1 ファイル HTML として個人 repo に作った（未公開）。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]]
+
 ## [2026-12-01 21:10] filing-back | #1226 の決定と v5.0.0 の時期を記録
 
 - `#1226` を既定の案（会議に固有の見せ方は本体の外で試作）で決めて close。[[municipal-workshop-issues-triage-2026-11-24]]

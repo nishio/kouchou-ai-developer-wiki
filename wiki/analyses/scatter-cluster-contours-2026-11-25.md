@@ -119,3 +119,9 @@ sources:
 ### 2026-11-28 本体は分割案に一本化
 
 - 初期表示で隠す [PR #1260](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1260) は 11-26 に閉じられ、重なりを分割する [PR #1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) が 11-27 に main に入った。ブラウザ版の隠す案（[kouchou-ai-serverless #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14)）は開いたままで、[#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) で追う。モバイル実機での負荷は未確認のまま。[[current-status-2026-11-28]]
+
+### 2026-12-01 ブラウザ版も分割案に揃える
+
+- nishio の判断で、ブラウザ版も初期表示したまま重なりを分割する方式に揃える。隠す案の [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にした（未 merge、CI 通過）
+- 分割のアルゴリズム（`clipScatterOutlines.ts`・`clipScatterOutlinesWithVoronoi.ts`）は本体と同じ内容のファイルを置いた。Chromium で描いた輪郭の重なりを全組で検査し、同梱サンプルの第 1 階層は 5 組 → 0 組。本体の比較データでは本体 PR と同じく example 12 → 6 → 0 組、Polis 7 → 4 → 0 組になった
+- 本体との差：ブラウザ版は「濃い意見」でも輪郭を描くので分割もかかる。切り替えは既存の「凸包表示」チェックボックスのまま。差はブラウザ版の `docs/VIEWER-COMPATIBILITY.md` に書いた。モバイル実機での計算時間は未計測
