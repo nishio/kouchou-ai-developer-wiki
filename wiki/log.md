@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-01 10:53] filing-back | ドラフトだった #1252 を main に入れた
+
+- 狭い画面の散布図 `#1252` をドラフトから外し、main を取り込んで CI 通過を確かめてから admin merge。`#121` は close
+- 本体の open PR は Polis の `#1248` だけ（CLI での試用を先に行うため保留、`#1272` の merge で main と衝突）。[[meeting-report-draft]]・[[current-status-2026-11-28]]
+
 ## [2026-11-30 19:35] filing-back | 残りの本体 PR 4 本を main に入れ、Dependabot を 0 件にした
 
 - `#1274`（Next.js・image-size）・`#1273`・`#1272`・`#1266` を、CI・CodeRabbit 対応・相互の衝突を確かめてから nishio の admin merge で main へ。merge 後の CI は全部成功
