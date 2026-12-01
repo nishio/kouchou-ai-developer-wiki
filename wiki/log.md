@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-01 21:10] filing-back | #1226 の決定と v5.0.0 の時期を記録
+
+- `#1226` を既定の案（会議に固有の見せ方は本体の外で試作）で決めて close。[[municipal-workshop-issues-triage-2026-11-24]]
+- v5.0.0 は今は出さず、中身を綺麗にしてから書籍の発売に合わせる（nishio）。[[long-term-strategy-2026-11-02]]・[[book-release-reader-readiness-2026-11-25]]・[[meeting-report-draft]]
+
 ## [2026-12-01 10:53] filing-back | ドラフトだった #1252 を main に入れた
 
 - 狭い画面の散布図 `#1252` をドラフトから外し、main を取り込んで CI 通過を確かめてから admin merge。`#121` は close
@@ -676,92 +681,3 @@
 - org PR #2（`codex/serverless-correctness-and-public-output`）を作成。回答単位の意見保持・ward2・失敗結果のキャッシュ防止・元コメント既定OFFと公開JSON/HTMLを実装。未merge
 - テストは292成功・既知差10件、lint・build成功。ブラウザで既定OFF/明示ON・JSON/HTML出力・HTML単体表示・旧工程キャッシュ拒否を確認。実LLM品質は未検証
 - GitHub CIのlint・test・buildと本体からの期待値再生成も成功。更新: [[serverless-implementation-2026-11-24]]、[[meeting-report-draft]]。証跡は `raw/serverless-fixes-2026-11-24/`。次はPRの確認
-
-## [2026-11-24 21:03] filing-back | serverlessの実装を3経路で調べ、本体との差と失敗の扱いを整理した
-
-- org main `d15fb57e` と本体 main `a775d3d2` を取得。適合性テストPR #1のmerge済みを確認し、通常分析・対話的再クラスタリング・賛否スペクトラムの実装を整理
-- 同文の別回答の属性が初出に寄ること、元コメントの既定同梱、ラベル失敗のキャッシュ、賛否スペクトラムの抽出失敗を空結果として保存する経路を記録。固定重心7ケースは現行wardで5件、ward2で7件一致
-- 通常成功253件・既知不一致22件、lint・build成功。偽APIでラベル失敗と賛否スペクトラムの失敗回答が再実行でもキャッシュされることを再現。証跡は `raw/serverless-implementation-2026-11-24/`
-- 更新: [[serverless-implementation-2026-11-24]]、[[serverless-integration-options-2026-11-24]]、[[meeting-report-draft]]。graspの書込用journalがないため、既存のMarkdown運用で追記
-
-## [2026-11-24 20:00] filing-back | 研究会の作業で踏んだ落とし穴を gotchas に、利用者定義ラベルを pipeline に入れた
-
-- [[gotchas]]：管理画面の「再利用」は入力も引き継ぐ／`prompt_file` は検査を通るが読まれない／意見分類のラベル ID が属性名になり同名の入力属性を上書き／`git -C` の worktree パス／Next.js 16.4 の `next dev` の初回停止
-- [[pipeline]]：`opinion_classification` の利用者定義ラベル（PR #1232）
-
-## [2026-11-24 19:40] filing-back | 意見分類の利用者定義ラベル（#1232）を main に入れた
-
-- nishio が手元で admin merge（`a775d3d2`）。#1210・#1213 に設定例、#1225 に入ったものと残件（ビューアでのラベル名など）をコメント
-- 更新: [[municipal-workshop-issues-triage-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 19:19] filing-back | Lean の検証で見つかったものをすべて直す PR #1227〜#1230 を作った
-
-- 無効に戻したら集計を再実行（#1227）、依存の宣言の検査（#1228）、llm_grouping の id "0" の拒否（#1229）、入れ子でない階層クラスタで止める（#1230）。いずれも未 merge
-- どれも直す前のコードで追加テストが落ちることを確認、analysis-core 全体と ruff check は通過
-- 更新: [[lean-verification-trial-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 19:10] filing-back | 意見分類のラベルを利用者が定義できるようにする PR #1232 を出した（#1225）
-
-- `labels` に利用者定義のラベルを書け、プロンプトは定義から組み立て、誤りは実行前に止まる。社内の gemma-4-31B で 3 ラベルの分類を確認。未 merge
-- 残件：ビューアでラベル名を出す、入力の同名属性の上書き。別件で `prompt_file` が読まれていないことに気づいた
-- 更新: [[municipal-workshop-issues-triage-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 18:25] filing-back | ミューテーションテストを再実行の判定と集計に広げ、管理画面に響く穴を見つけた
-
-- `core/orchestration.py` と `steps/hierarchical_aggregation.py` で 2,832 変異、テストが気づいた割合 71.5%（本体は変更なし、main `2a924af6`）
-- 本番経路の生存 605 件を 3 領域に分けて仕分け、約 135 件が本番の穴。上位はラベル編集後の再集約（`--only`）、管理画面の config の検証、期限切れロック、結果 JSON のクラスタ ID・元コメント
-- 旧経路（`run_step` / `termination`）の 152 件は Python API を残すかの判断待ちで未仕分け
-- 更新: [[mutation-testing-orchestration-aggregation-2026-11-24]]、[[mutation-testing-trial-2026-11-24]]、[[testing]]、[[meeting-report-draft]]
-
-## [2026-11-24 18:10] filing-back | #1220 を main に入れた
-
-- nishio の指示で admin merge（squash、main `2a924af6`）。merge 前に CI 全件 pass・CodeRabbit の指摘なし、merge 後の main も全件 success
-- 更新: [[mutation-testing-trial-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 18:02] filing-back | analysis-core の判定ロジックを Lean で検証し、意見分類を無効に戻すと古い結果が残る不具合を見つけた
-
-- 依存解決・再実行の判定・クラスタの木の組み立てを Lean に写して証明し、本物の Python との差分テスト（各 1500 件）でモデルのずれが無いことを確かめた。検証一式は実験ブランチ（未 push）
-- 見つかったこと：意見分類などを無効に戻すと集計がスキップされ古い分類が残る（CLI のみ）、spec が依存順という前提が未検査、`validate_dependencies` が存在しない依存で例外を投げる
-- 更新: [[lean-verification-trial-2026-11-24]]、[[testing]]、[[meeting-report-draft]]
-
-## [2026-11-24 17:45] filing-back | #1220 の CI が全件通り、ミューテーションテストの知見をテスト体系のページに入れた
-
-- [#1220](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1220)（穴 3 つを塞ぐテスト）は CI 全件 pass、未 merge。merge 判断で見る点（名前の並びを固定する実装寄りのテスト 1 本）を分析ページに残した
-- [[testing]] に、mutmut を使う時の設定（forkserver 方式）と、生存した変異の選び方を追記。分析ページへの常設の入口にもした
-- 更新: [[testing]]、[[mutation-testing-trial-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 17:40] filing-back | #1222 を main に入れ、研究会の要望から出した 4 本の PR が揃った
-
-- rebase 後の CI 全件 pass を確認し、nishio が手元で admin merge（`3649fe41`）。#1205 は検索欄の置き場所が残件で open のまま
-- 更新: [[municipal-workshop-issues-triage-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 17:20] filing-back | #1221・#1223・#1224 を main に入れ、利用者定義のラベル（#1225）と会議の分析の線引き（#1226）を Issue にした
-
-- 3 本は nishio が手元で admin merge（`f6df8b53`・`d9920fc6`・`ef8a16c4`）、#1206 が閉じた。#1222 は #1221 と衝突したので rebase し、CI 全件 pass で merge 待ち
-- #1226 は既定の案（閲覧画面の改善と入力手順は本体、時系列・横断・評価は本体の外で試作）と期限案 12-08 つき
-- 更新: [[municipal-workshop-issues-triage-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 17:20] filing-back | ミューテーションテストで見つけた穴 3 つを塞ぐテストを PR #1220 にした
-
-- 429 の配線・`chat_http_client`・工程をまたぐトークン数の合計を確かめるテスト 4 本（未 merge、本体のコードは変更なし）
-- 生き残っていた変異 10 件を手で入れ、すべて新しいテストで落ちることを確認。analysis-core 全体は 876 passed
-- 更新: [[mutation-testing-trial-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 16:40] filing-back | analysis-core にミューテーションテストを試し、テストの穴 3 つを見つけた
-
-- mutmut 3.8.1 で 4 モジュール 770 変異、テストが気づいた割合 76%（本体は変更なし、main `600479b7`）
-- 穴は部品のつなぎ目: 429 の結果を同時実行数の制御へ渡す配線、`chat_http_client` のフック、工程をまたぐトークン数の合計
-- mutmut の既定（fork 方式）では 220 件が誤って timeout になる。forkserver 方式が要る
-- 更新: [[mutation-testing-trial-2026-11-24]]、[[meeting-report-draft]]
-
-## [2026-11-24 16:35] filing-back | 自治体の研究会で出た要望 14 件を振り分け、閲覧画面の 4 件を PR #1221〜#1224 にした
-
-- #1203〜#1216 を main と照らし合わせて全件にコメント・ラベル。PR は一括展開・検索で一致した枝を開く・件数の単位・散布図の見方（いずれも未 merge）
-- 見つかった穴：新しいデータに調整済みのプロンプトを当てる手段が無い／意見ごとのラベルを利用者が定義できない
-- 更新: [[municipal-workshop-issues-triage-2026-11-24]]、[[slack-municipal-workshop-issues-2026-11-18]]、[[meeting-report-draft]]
-
-## [2026-11-24 13:35] filing-back | #1201・#1202 を main に入れ、#471 が閉じた
-
-- どちらも CI 成功・指摘なし。AI からの admin merge は自動モードの安全チェックで止まり、nishio が手元で merge（main `ca485200`・`c56eddcf`）
-- #1202 の `Closes #471` で #471 が閉じた。根拠にした検証依頼の #1194・#1195 も、katsushi2441 へのお礼と反映先をコメントして閉じた
-- 更新: [[meeting-report-draft]]、[[team-mirai-local-llm-quality-2026-11-10]]、[[domestic-data-residency-options-2026-11-10]]
