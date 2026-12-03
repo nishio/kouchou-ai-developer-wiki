@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-03 17:05] filing-back | 公開ビューアの不具合 2 件を本体の Issue にした
+
+- 旧形式の出力で画面全体がエラーになる件を `#1275`、描画のエラーを「API接続エラー」と表示する件を `#1276` にした（nishio の指示）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
+
 ## [2026-12-03 16:42] filing-back | エージェント用ワークフロー集 pstack の試用
 
 - 起動時の自動ルーティングを切り、この clone の中だけで導入。merge まで進める手順と英語向けの文章系スキルは使わない。[[pstack-trial-2026-12-03]]

@@ -45,7 +45,10 @@ Cursor の Lauren Tan さんが作った、コーディングエージェント�
 
 ## Open Questions
 
-- 1 と 2 を本体の Issue にするか（観測の途中で Issue を作らない方針なので、ここでは報告に留めた）。2 は 1 と独立に直せる
 - 検証スキルを本体に入れるか。入れるなら置き場所（`skills/` か `.claude/skills/`）と、Docker を使う手順との関係を決める
 - レポート作成（管理画面からパイプラインを回す流れ）はまだ操作していない。社内のローカル LLM を使えば通せる見込み
 - pstack の残りの候補（`interrogate`・`why`・`architect`）は未試用。1〜2 週間使ってから、残すか外すかを決める
+
+## Updates
+
+- 2026-12-03: nishio の指示で、見つかったことの 1 を [#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275)、2 を [#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276) として本体の Issue にした（どちらも bug・Client）
