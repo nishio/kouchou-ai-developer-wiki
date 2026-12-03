@@ -161,6 +161,8 @@ sources:
 
 ## 議題候補（次回定例向け）
 
+- **旧形式のレポートで公開ビューアの画面全体が「API接続エラー」になる（2026-12-03 観測、Issue 化は判断待ち）**。repo 同梱の `example-hierarchical-polis` の出力（`comment_num` が無い）を開くと、描画の例外がエラー境界に捕まり、接続の問題として表示される。今のパイプラインの出力では起きない。描画のエラーを接続エラーとして見せる点は別に直せる。エージェント用ワークフロー集 pstack の試用で、実アプリを動かす検証スキルを作って見つけた。[[pstack-trial-2026-12-03]]
+
 - **Dependabot の open alert が30件（2026-11-28 観測、判断待ち）**。11-08 に修正版の無い1件まで減らした後、11-17〜11-27 に30件が新しく出た（すべて npm。11-08 の1件はもう open ではない）。「Dependabot Updates」は11-27も失敗していて、自動の更新 PR は出ていない。どの順に誰が塞ぐかを決める。詳細は公開境界により書かない。[[security-maintenance]]・[[current-status-2026-11-28]]
   - 11-30：30 件は `next` と、[#1268](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1268) で入った pptxgenjs 経由の `image-size` の 2 パッケージ分だった。[#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274) の merge で open は 0 件。「Dependabot Updates」の失敗も、image-size の修正版が pptxgenjs の宣言する範囲の外にあったためと分かった。議題から外してよい
 
