@@ -52,3 +52,4 @@ Cursor の Lauren Tan さんが作った、コーディングエージェント�
 ## Updates
 
 - 2026-12-03: nishio の指示で、見つかったことの 1 を [#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275)、2 を [#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276) として本体の Issue にした（どちらも bug・Client）
+- 2026-12-03: [#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275) を [#1277](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1277)（未 merge）で直した。生成した検証スキルをそのまま修正の確認に使い、旧形式のレポートを開く操作が失敗から成功に変わることを確かめた

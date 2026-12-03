@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-03 17:46] filing-back | 旧形式のレポートの表示エラー（`#1275`）を PR `#1277` で直した
+
+- `comment_num` が無いときはコメント数の欄を出さない形にし、テストと実アプリで確認（未 merge）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
+- push 時に Dependabot の open alert が 2 件あると表示された（12-01 に出たもの、詳細は公開境界により書かない）。[[security-maintenance]]
+
 ## [2026-12-03 17:05] filing-back | 公開ビューアの不具合 2 件を本体の Issue にした
 
 - 旧形式の出力で画面全体がエラーになる件を `#1275`、描画のエラーを「API接続エラー」と表示する件を `#1276` にした（nishio の指示）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]

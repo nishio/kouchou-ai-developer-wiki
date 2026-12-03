@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-03 17:46	filing-back	旧形式のレポートの表示エラー（`#1275`）を PR `#1277` で直した
 2026-12-03 17:05	filing-back	公開ビューアの不具合 2 件を本体の Issue にした
 2026-12-03 16:42	filing-back	エージェント用ワークフロー集 pstack の試用
 2026-12-01 21:21	filing-back	ブラウザ版の輪郭分割の PR と Polis の参加者地図の試用版
