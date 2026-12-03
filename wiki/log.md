@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-03 18:05] filing-back | `#1276` を PR `#1279` で直し、Dependabot の 2 件を PR `#1278` にした
+
+- 描画のエラーを「API接続エラー」と表示しない修正を `#1279` に（本番ビルドで確認、未 merge）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
+- Dependabot の 2 件は以前の範囲 override の固定先が原因で、固定先を修正版に上げる `#1278` を出した。[[security-maintenance]]
+- 3 本とも CI 成功・互いに衝突なし。`#1279` は CodeRabbit の無料枠切れでレビュー待ち
+
 ## [2026-12-03 17:46] filing-back | 旧形式のレポートの表示エラー（`#1275`）を PR `#1277` で直した
 
 - `comment_num` が無いときはコメント数の欄を出さない形にし、テストと実アプリで確認（未 merge）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
