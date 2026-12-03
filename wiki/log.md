@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 01:28] filing-back | `#1277` が main に入り、`#1275` が閉じた
+
+- nishio が `#1277` を merge。残る `#1278`・`#1279` は main と衝突しない（承認待ちのまま）。[[meeting-report-draft]]
+
 ## [2026-12-03 18:05] filing-back | `#1276` を PR `#1279` で直し、Dependabot の 2 件を PR `#1278` にした
 
 - 描画のエラーを「API接続エラー」と表示しない修正を `#1279` に（本番ビルドで確認、未 merge）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
@@ -79,8 +83,3 @@
 
 - civic.ai の Kami（既存モデル＋指示＋メモを人が確かめ・直し・止める単位）を wiki の保守に当てた。出典必須と書き戻しは重なる。公開境界が指示だけ、訂正が作業機の手元だけ、モデル更新後の確認なし、読者の異議の経路なし、が欠け。[[kami-pattern-for-this-wiki-2026-11-27]]
 - 次：公開境界の push 前検査（期限つきの禁止を含む）
-
-## [2026-11-26 18:40] filing-back | ブラウザ版の結果をサーバ版で読める約束に両版の互換を絞る方針案
-
-- 「experimental 以外はサーバ版で読める」という片方向の約束で両版を別々に発展させる西尾の方針案を [[serverless-read-compatibility-contract-2026-11-26]] に記録。
-- 読めるの定義、experimental の印の付け方、昇格の手順、公開範囲を、org 版 `ec0c88a` と本体 `efbd0f28` の実装に照らして整理。[[serverless-product-direction-2026-09-08]] と [[serverless-integration-options-2026-11-24]] から参照。
