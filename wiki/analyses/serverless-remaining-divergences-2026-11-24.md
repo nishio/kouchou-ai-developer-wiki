@@ -157,3 +157,4 @@ org main `870cb9c` から独立した6本を起こした。いずれもPR作成�
 
 - 2026-11-24: nishioの指示で、CIがすべて通過した [PR #5〜#10](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pulls?q=is%3Apr+is%3Amerged) を番号順にsquash mergeした。org main `7a9c921` と、事前にVitest 275件・Python/TS共通テスト・ビルド・Chromeで検証した統合版のファイル内容は一致した。
 - 2026-11-24: PythonとTSに対応する変異を各14件適用し、共通テストで各12件を検出。公開属性表の参照切れはブラウザ版の全単体テストでも生存した。詳細は [[serverless-shared-contract-mutations-2026-11-24]]。
+- 2026-12-04: ブラウザ版の `conformance/known-divergences.json`（既知の不一致の一覧と `it.fails`）は、org の [PR #3](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/3)（2026-11-24 merge）で期待値 JSON・再生成ジョブとあわせて廃止された。今の conformance は Python と TypeScript の共通契約テスト（公開 JSON・クラスタリング・出典）で、輪郭などの表示は対象外。表示の差はブラウザ版の `docs/VIEWER-COMPATIBILITY.md` に書く。このページの一覧への言及は当時の記録

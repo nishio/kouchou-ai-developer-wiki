@@ -325,6 +325,10 @@ Material for MkDocs の本文中アイコン `:fontawesome-...:` / `:material-..
 
 CodeRabbit の無料枠は 1 時間に 2 回ほどで、上限に達すると check は `skipping` になり、概要コメントに「Review limit reached」と出る。上限の前に付いたレビューが古い commit のものでも、check は `pass` のまま見えることがある。merge 前は、レビューの `commit_id` が PR の head と一致するか、概要コメントの `Reviewing files ... between <base> and <head>` が最新の commit を指すかを見る。上限なら、待ち時間の後に `@coderabbitai review` とコメントすれば頼み直せる。指摘のスレッドへの返信には上限中も答えるので、直した指摘の確認はスレッドで取れる。
 
+### main を取り込んだ直後の CodeRabbit は、main 側のファイルを PR の変更として数えることがある
+
+ドラフトを外して main を取り込んだ [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252) で、CodeRabbit の「Out of Scope Changes check」が落ちた。直前に main に入ったポンチ絵・PowerPoint のファイルを PR から外せ、という指摘だった。CodeRabbit は前回レビューした commit からの差分を見るので、間に入った merge commit が持ち込んだ main 側の変更まで、この PR の変更として数える。PR の差分（`git diff origin/main...<head>` か `gh pr view --json files`）に該当するファイルが無ければ誤検知で、このチェックは merge を止めない（2026-12-01）。
+
 ### AI エージェントの review comment は署名がないと後から由来を追いにくい
 
 Codex が GitHub 上で review / approval を行うと、PR タイムライン上では「nishio が書いたコメント」に見える。後から人間判断とエージェント判断を見分けやすくするには、`by Codex` のような短い署名を付ける運用が有効。[[pr-823-review-observation-2026-05-18]]より
@@ -365,3 +369,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-10-29: 構造化出力の parse が弾いた応答の usage（[#1128](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1128) / PR [#1154](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1154)）、override でメジャー版をまたぐときの確かめ方（PR [#1153](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1153)・[#1157](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1157)）、CodeRabbit の check がレビュー済みを意味しない場合を追記
 - 2026-10-29: PyPI の analysis-core が lock なしで入るため、上流のメジャー更新（polars 2・openai 3）を公開後に受けることを追記（[#1168](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1168)、PR [#1171](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1171)、0.3.0）
 - 2026-11-24: 研究会の Issue 振り分けと PR [#1221](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1221)〜[#1224](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1224)・[#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) の作業から、管理画面の「再利用」が入力も引き継ぐこと、`prompt_file` が読まれないこと、意見分類のラベル ID が属性名になり同名の入力属性を上書きすること、`git -C` の worktree パス、Next.js 16.4 の `next dev` の初回停止を追記
+- 2026-12-04: 「main を取り込んだ直後の CodeRabbit は、main 側のファイルを PR の変更として数えることがある」を追加（[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252) の範囲外チェックの誤検知）

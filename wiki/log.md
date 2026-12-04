@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 17:23] filing-back | 12-01 の作業で見つかった教訓を書き戻す
+
+- main を取り込んだ直後の CodeRabbit の範囲外チェックの誤検知を [[gotchas]] に
+- ブラウザ版の `known-divergences.json` が廃止済みであることを [[serverless-integration-options-2026-11-24]] ほか 2 ページに
+- 試作ブランチを別環境に置いたまま wiki に名前だけ書いた件（Polis の CLI 試作）から、push か再現手順を残すルールを AGENTS.md に
+
 ## [2026-12-04 17:22] filing-back | `#1279` が main に入り、`#1276` が閉じた
 
 - nishio が `#1279` を merge。残る `#1278`（Dependabot）は main と衝突しない（承認待ちのまま）。[[meeting-report-draft]]

@@ -136,3 +136,4 @@ flowchart TD
   - Node 24.22.3 / pnpm 10.24.0で通常成功292件・既知不一致10件（計302件）、lint・build成功。Chromiumで元コメントの既定OFF・明示ON、JSON/HTML書き出し、HTML単体表示、旧工程キャッシュ拒否を確認し、ページのJavaScriptエラーなし。実LLMの品質は未検証。証跡は `raw/serverless-fixes-2026-11-24/`。
   - 同日のCI確認: PR #2のlint・test・buildと、本体の記録済みcommitから期待値を再生成して一致させる検査は成功。PRはopen・merge可能で未merge。本体mainの期待値との週次比較は今回のCI対象外。
 - 2026-11-24: 初版。org mainと本体mainのコード・open PR・#921を観測し、Wardの固定7ケースを追加確認した。raw/workの元コメントや実行設定は公開Wikiへ転記していない。
+- 2026-12-04: ブラウザ版の `conformance/known-divergences.json`（既知の不一致の一覧と `it.fails`）は、org の [PR #3](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/3)（2026-11-24 merge）で期待値 JSON・再生成ジョブとあわせて廃止された。今の conformance は Python と TypeScript の共通契約テスト（公開 JSON・クラスタリング・出典）で、輪郭などの表示は対象外。表示の差はブラウザ版の `docs/VIEWER-COMPATIBILITY.md` に書く。このページの一覧への言及は当時の記録
