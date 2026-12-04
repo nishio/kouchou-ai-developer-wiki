@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 17:29] filing-back | ブラウザ版の輪郭分割（PR #17）を merge
+
+- 本体の分割方式の移植を org 版 main に入れた（`7ee94fc2`）。本体・ブラウザ版とも、輪郭を表示したまま重なりを分ける。[[scatter-cluster-contours-2026-11-25]]・[[meeting-report-draft]]
+- 本体の `#1259` は残件が無くなったが、close はまだしていない
+
 ## [2026-12-04 17:27] filing-back | Dependabot 対応の `#1278` が main に入った
 
 - 12-01 の 2 件は fixed。同日に新しい open alert が 5 件出た（詳細は公開境界により書かない）。うち 3 件は override の固定先が更新を止める、12-03 と同じ型。[[security-maintenance]]・[[meeting-report-draft]]
