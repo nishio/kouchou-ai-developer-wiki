@@ -126,3 +126,4 @@ sources:
 - 分割のアルゴリズム（`clipScatterOutlines.ts`・`clipScatterOutlinesWithVoronoi.ts`）は本体と同じ内容のファイルを置いた。Chromium で描いた輪郭の重なりを全組で検査し、同梱サンプルの第 1 階層は 5 組 → 0 組。本体の比較データでは本体 PR と同じく example 12 → 6 → 0 組、Polis 7 → 4 → 0 組になった
 - 本体との差：ブラウザ版は「濃い意見」でも輪郭を描くので分割もかかる。切り替えは既存の「凸包表示」チェックボックスのまま。差はブラウザ版の `docs/VIEWER-COMPATIBILITY.md` に書いた。モバイル実機での計算時間は未計測
 - 2026-12-04: [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) を nishio の指示で merge した（squash、org 版 main `7ee94fc2`）。本体・ブラウザ版とも、輪郭を表示したまま重なりを分割する方式になった。[#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) は残件が無くなったが、close は未実施
+- 2026-12-04: nishio の指示で [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) を close した。完了コメントに本体・ブラウザ版の PR、確かめた重なりの組数、本体との差（ブラウザ版の `docs/VIEWER-COMPATIBILITY.md`）、未確認のモバイル実機での計算時間を書いた

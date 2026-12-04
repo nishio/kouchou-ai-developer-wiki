@@ -47,7 +47,7 @@ sources:
 - **決まったこと（2026-12-01、nishio の判断）**
   - [#1226](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1226)（会議の分析の線引き）：既定の案で決定して close。会議に固有の見せ方は本体の外で試作する。運営者の意見（職員自身が使える形・発言の前後関係）は試作の側で扱う
   - v5.0.0：今は出さない。中身を綺麗にしてから書籍の発売に合わせる。「綺麗にする」の中身は未定
-  - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。[[scatter-cluster-contours-2026-11-25]]
+  - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作った（未公開）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。公開するかは nishio が決める。[[polis-participant-map-design-2026-11-25]]
 
 - **残りの PR 4 本を main に入れ、Dependabot の open alert を 0 件にした（2026-11-30、nishio の admin merge）**

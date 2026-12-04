@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 23:16] filing-back | 輪郭の重なりの Issue（#1259）を close
+
+- 本体・ブラウザ版とも分割方式が入り残件が無いので、nishio の指示で close。完了コメントに確かめた値と未確認事項（モバイル実機の計算時間）を残した。[[scatter-cluster-contours-2026-11-25]]・[[meeting-report-draft]]
+
 ## [2026-12-04 22:38] filing-back | 12-04 に出た Dependabot alert 5 件を PR `#1280` にした
 
 - 完全固定の override を範囲 override に、範囲 override の固定先を修正版に上げ、override の外のものは lockfile の行だけ上げた（未 merge）。[[security-maintenance]]・[[meeting-report-draft]]
