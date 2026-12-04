@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-04 17:27	filing-back	Dependabot 対応の `#1278` が main に入った
 2026-12-04 17:23	filing-back	12-01 の作業で見つかった教訓を書き戻す
 2026-12-04 17:22	filing-back	`#1279` が main に入り、`#1276` が閉じた
 2026-12-04 03:05	filing-back	lint で古くなった記述 2 か所に印

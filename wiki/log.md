@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 17:27] filing-back | Dependabot 対応の `#1278` が main に入った
+
+- 12-01 の 2 件は fixed。同日に新しい open alert が 5 件出た（詳細は公開境界により書かない）。うち 3 件は override の固定先が更新を止める、12-03 と同じ型。[[security-maintenance]]・[[meeting-report-draft]]
+
 ## [2026-12-04 17:23] filing-back | 12-01 の作業で見つかった教訓を書き戻す
 
 - main を取り込んだ直後の CodeRabbit の範囲外チェックの誤検知を [[gotchas]] に
