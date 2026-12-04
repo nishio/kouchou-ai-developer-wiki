@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 17:22] filing-back | `#1279` が main に入り、`#1276` が閉じた
+
+- nishio が `#1279` を merge。残る `#1278`（Dependabot）は main と衝突しない（承認待ちのまま）。[[meeting-report-draft]]
+
 ## [2026-12-04 03:05] filing-back | lint で古くなった記述 2 か所に印
 
 - 機械 lint は無検出。12-03〜12-04 の更新を見て、`#1277` を「未 merge」と書いたままの [[pstack-trial-2026-12-03]] の Updates に merge の記録を足した
