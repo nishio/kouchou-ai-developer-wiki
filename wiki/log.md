@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 23:28] filing-back | `#1280` が main に入り、Dependabot が transitive 依存を上げられない原因が分かった
+
+- 12-04 の 5 件は fixed（open 0 件）。Dependabot は版付きの `pnpm update <pkg>@<版>` を使い、pnpm は transitive 依存ではそれを無視するので、override の形を変えても自動の PR は出ない。[[security-maintenance]]
+
 ## [2026-12-04 23:16] filing-back | 輪郭の重なりの Issue（`#1259`）を close
 
 - 本体・ブラウザ版とも分割方式が入り残件が無いので、nishio の指示で close。完了コメントに確かめた値と未確認事項（モバイル実機の計算時間）を残した。[[scatter-cluster-contours-2026-11-25]]・[[meeting-report-draft]]

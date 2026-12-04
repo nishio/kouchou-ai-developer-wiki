@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-04 23:28	filing-back	`#1280` が main に入り、Dependabot が transitive 依存を上げられない原因が分かった
 2026-12-04 23:16	filing-back	輪郭の重なりの Issue（`#1259`）を close
 2026-12-04 22:38	filing-back	12-04 に出た Dependabot alert 5 件を PR `#1280` にした
 2026-12-04 17:29	filing-back	ブラウザ版の輪郭分割（PR #17）を merge
