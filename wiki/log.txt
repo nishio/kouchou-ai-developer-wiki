@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-04 22:38	filing-back	12-04 に出た Dependabot alert 5 件を PR `#1280` にした
 2026-12-04 17:29	filing-back	ブラウザ版の輪郭分割（PR #17）を merge
 2026-12-04 17:27	filing-back	Dependabot 対応の `#1278` が main に入った
 2026-12-04 17:23	filing-back	12-01 の作業で見つかった教訓を書き戻す

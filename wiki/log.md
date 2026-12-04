@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-04 22:38] filing-back | 12-04 に出た Dependabot alert 5 件を PR `#1280` にした
+
+- 完全固定の override を範囲 override に、範囲 override の固定先を修正版に上げ、override の外のものは lockfile の行だけ上げた（未 merge）。[[security-maintenance]]・[[meeting-report-draft]]
+
 ## [2026-12-04 17:29] filing-back | ブラウザ版の輪郭分割（PR #17）を merge
 
 - 本体の分割方式の移植を org 版 main に入れた（`7ee94fc2`）。本体・ブラウザ版とも、輪郭を表示したまま重なりを分ける。[[scatter-cluster-contours-2026-11-25]]・[[meeting-report-draft]]
@@ -77,33 +81,3 @@
 - `skills/catchup/SKILL.md` の手順で初めて回した。[[current-status-2026-11-28]] を作り、[[current-status-2026-11-26]] を superseded にした
 - 11-27 に本体 PR 4 本が main 済み、残る 5 本は競合なし・承認待ち。研究会の運営者の回答を [[municipal-workshop-issues-triage-2026-11-24]] に、Slack の続きを [[serverless-read-compatibility-contract-2026-11-26]] に、輪郭の一本化を [[scatter-cluster-contours-2026-11-25]] に追記
 - Dependabot の open alert が 30 件に増えていて対応 Issue・PR が無いことを [[security-maintenance]] と [[meeting-report-draft]] の議題候補に書いた
-
-## [2026-11-27 18:07] filing-back | open PR 4 本を main に入れ、#1203・#1207 を PR にした
-
-- `#1271`・`#1270`・`#1268`・`#1267` を 11-27 に main へ（CodeRabbit の指摘を直してから）。`#1266`・`#1252`・`#1248` は修正・競合解消済みで、レビューか CI 待ち
-- `#1203` は PR `#1272`、`#1207` は PR `#1273`。区画クリックの要否は `#1207` で起票者に確認中。[[meeting-report-draft]]
-
-## [2026-11-27 18:06] filing-back | 運用ルールを AGENTS.md に移し、現在地の観測を定期メンテナンスとして手順化
-
-- 運用ルールの正本を `AGENTS.md` にした（`CLAUDE.md` は `@AGENTS.md` の 1 行）。Codex など Claude Code 以外のエージェントも同じルールを読む
-- PR・Issue・CI・Dependabot・ブラウザ版・Slack・議事録を前回の current-status 以降の差分で読む手順を `skills/catchup/SKILL.md` に。開始は人が決める。[[wiki-driven-workflow]]、[[kami-pattern-for-this-wiki-2026-11-27]]
-
-## [2026-11-27 18:02] filing-back | 機能設計の方針を 1 ページにまとめた
-
-- 個別の Issue で示されてきた 4 つの方針（高度な機能は CLI から先に、plugin の依存を本体に入れない、Web 版と Windows 版を 1 つの実装で両立させない、指定カテゴリ分類に「その他」）を、理由・判断の例・当てはめ方つきで [[design-principles]] にまとめた
-- index.md の「設計判断」と CLAUDE.md から辿れるようにした
-
-## [2026-11-27 17:59] filing-back | AI への訂正を手元の記憶から CLAUDE.md と wiki に移した
-
-- どの環境のエージェントにも効く訂正（wiki の書き方、log.md のリンク、共有 clone での commit、subagent への委譲、merge の一括指示の範囲、検証のお願い Issue、実験の基準入力など）を CLAUDE.md に移した
-- テストの回し方と mock の注意は [[testing]]、脆弱性の告知の書き方は [[security-maintenance]] に追記。[[kami-pattern-for-this-wiki-2026-11-27]] の応用案 2
-
-## [2026-11-27 17:54] filing-back | 公開境界を push 前に機械で検査する
-
-- `scripts/check_public_boundary.py` と push 前の git hook を追加。鍵の形・Azure の host 名の形と、手元の一覧（期限つきで伏せる語を含む）で、push する commit の追加行とメッセージを止める。期限後も止めたまま知らせる
-- 有効化は `git config core.hooksPath scripts/hooks`（CLAUDE.md のオンボーディングに追記）。[[kami-pattern-for-this-wiki-2026-11-27]]
-
-## [2026-11-27 17:52] filing-back | Kami の骨組みでこの wiki の運用を点検
-
-- civic.ai の Kami（既存モデル＋指示＋メモを人が確かめ・直し・止める単位）を wiki の保守に当てた。出典必須と書き戻しは重なる。公開境界が指示だけ、訂正が作業機の手元だけ、モデル更新後の確認なし、読者の異議の経路なし、が欠け。[[kami-pattern-for-this-wiki-2026-11-27]]
-- 次：公開境界の push 前検査（期限つきの禁止を含む）

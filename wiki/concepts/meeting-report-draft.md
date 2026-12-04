@@ -171,6 +171,8 @@ sources:
 - **Dependabot の open alert が30件（2026-11-28 観測、判断待ち）**。11-08 に修正版の無い1件まで減らした後、11-17〜11-27 に30件が新しく出た（すべて npm。11-08 の1件はもう open ではない）。「Dependabot Updates」は11-27も失敗していて、自動の更新 PR は出ていない。どの順に誰が塞ぐかを決める。詳細は公開境界により書かない。[[security-maintenance]]・[[current-status-2026-11-28]]
   - 11-30：30 件は `next` と、[#1268](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1268) で入った pptxgenjs 経由の `image-size` の 2 パッケージ分だった。[#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274) の merge で open は 0 件。「Dependabot Updates」の失敗も、image-size の修正版が pptxgenjs の宣言する範囲の外にあったためと分かった。議題から外してよい
 
+- **Dependabot の alert が override の固定先から続けて出る（2026-12-04、進行中）**。12-01 の 2 件は [#1278](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1278)（12-04 main 入り）で塞いだが、同日に 5 件が新しく出た。うち 3 件は root の `pnpm.overrides` の固定先が修正版への更新を止める形で、override は「その時点の修正版」に固定するので、新しい alert のたびに手で上げ直すことになる。5 件は [#1280](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1280)（未 merge）でまとめて塞ぐ。詳細は公開境界により書かない。[[security-maintenance]]
+
 - **書籍の発売までに整えたい読者体験（2026-11-25、提案）**。公式ページから設定なしで事例を開き、論点と根拠の意見をたどれる状態を優先する。次は初見の人にスマホで試してもらい、ブラウザ版のCSV分析を実AIで通す。v5の公開は回帰確認を条件に進める（12-01：中身を綺麗にしてから書籍の発売に合わせる、と nishio が決定）。[[book-release-reader-readiness-2026-11-25]]
   書籍Web版はDD2030トップへリンクし、公式のブロードリスニング総合ページは書籍と広聴AIの両方を案内している。紙版の掲載先は公開資料で確認できていない。
   書籍Web版側で導線を足す場合の実装先は [lukec/broad-listening-book-site](https://github.com/lukec/broad-listening-book-site)。[[broad-listening-book]]
