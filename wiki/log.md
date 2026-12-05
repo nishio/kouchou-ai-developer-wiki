@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-05 12:43] filing-back | Polis の参加者地図の試用ページを公開
+
+- 1 ファイル HTML を個人 repo から GitHub Pages で公開した。例のデータで開けるほか、手元の CSV も読める。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]]
+
 ## [2026-12-04 23:28] filing-back | `#1280` が main に入り、Dependabot が transitive 依存を上げられない原因が分かった
 
 - 12-04 の 5 件は fixed（open 0 件）。Dependabot は版付きの `pnpm update <pkg>@<版>` を使い、pnpm は transitive 依存ではそれを無視するので、override の形を変えても自動の PR は出ない。[[security-maintenance]]
@@ -83,9 +87,3 @@
 
 - `#1274`（Next.js・image-size）・`#1273`・`#1272`・`#1266` を、CI・CodeRabbit 対応・相互の衝突を確かめてから nishio の admin merge で main へ。merge 後の CI は全部成功
 - Dependabot の 30 件は `#1274` で全部 fixed。「Dependabot Updates」の失敗理由も分かった。[[security-maintenance]]・[[current-status-2026-11-28]]・[[meeting-report-draft]]
-
-## [2026-11-28 03:57] filing-back | 定期メンテナンス（catchup）の初回：現在地を 11-28 時点で観測
-
-- `skills/catchup/SKILL.md` の手順で初めて回した。[[current-status-2026-11-28]] を作り、[[current-status-2026-11-26]] を superseded にした
-- 11-27 に本体 PR 4 本が main 済み、残る 5 本は競合なし・承認待ち。研究会の運営者の回答を [[municipal-workshop-issues-triage-2026-11-24]] に、Slack の続きを [[serverless-read-compatibility-contract-2026-11-26]] に、輪郭の一本化を [[scatter-cluster-contours-2026-11-25]] に追記
-- Dependabot の open alert が 30 件に増えていて対応 Issue・PR が無いことを [[security-maintenance]] と [[meeting-report-draft]] の議題候補に書いた
