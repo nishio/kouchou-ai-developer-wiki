@@ -68,6 +68,7 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - Dependabot alerts の確認頻度と担当を、週次の定期確認として固定するか
 - CodeQL action runtime（node バージョン等）の deprecation 保守を、誰がいつ見るかの運用化
 - `pnpm.overrides` の完全固定（例 `"follow-redirects": "1.16.1"`）は、次の修正版が出るたびに Dependabot の security update が `security_update_not_possible` で失敗し、人間が手で上げるまで main の Actions に赤が残る（2026-10-23〜11-07 に実際に起きた）。vulnerable range に合わせた範囲 override（[[gotchas]] の定石）に揃えれば Dependabot が自力で lockfile を上げられるのかは未検証。どちらに寄せるかは未決（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）
+  - 2026-12-04: 下の Updates（12-04 の 2 つ目）で答えが出た。範囲 override に揃えても、Dependabot は transitive 依存の security update を出せない（override の形では解決しない）。[[gotchas]] の「override を完全固定すると Dependabot の security update 自体が通らなくなる」の末尾は、この問いを未決として指したまま
 
 ## Updates
 

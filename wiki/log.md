@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-11 02:21] filing-back | lint で、答えの出た問いと `#1280` の merge の書き漏れに印
+
+- 機械 lint は孤立 1（[[yandex-strike-jp-sns-bot-claim-verification-2026-10-13]]。広聴AI の開発とは別の話題で、どこからも引かれていない。置き場を移すかは人が決める）のほかは無検出。意味の点検は 12-04 03:06 の前回以降に変わった 8 頁に絞った
+- [[security-maintenance]] の Open Questions の「範囲 override なら Dependabot が自力で上げられるか」に、12-04 の Updates で答えが出たことを足した。[[gotchas]] の完全固定 override の節の末尾は、この問いを未決として指したまま
+- [[meeting-report-draft]] の「override の固定先から続けて出る」に、`#1280` が 12-04 に merge され 5 件とも fixed になったことを足した（項目は「未 merge」のままだった）
+
 ## [2026-12-05 12:43] filing-back | Polis の参加者地図の試用ページを公開
 
 - 1 ファイル HTML を個人 repo から GitHub Pages で公開した。例のデータで開けるほか、手元の CSV も読める。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]]
@@ -42,48 +48,3 @@
 
 - 機械 lint は無検出。12-03〜12-04 の更新を見て、`#1277` を「未 merge」と書いたままの [[pstack-trial-2026-12-03]] の Updates に merge の記録を足した
 - [[meeting-report-draft]] の「そのまま読む用」の見出しが「最終更新 2026-11-07」のまま 12-04 までの項目を含んでいるので印を付けた（見出しの日付は rotate の日として残した）
-
-## [2026-12-04 01:27] filing-back | `#1277` が main に入り、`#1275` が閉じた
-
-- nishio が `#1277` を merge。残る `#1278`・`#1279` は main と衝突しない（承認待ちのまま）。[[meeting-report-draft]]
-
-## [2026-12-03 18:05] filing-back | `#1276` を PR `#1279` で直し、Dependabot の 2 件を PR `#1278` にした
-
-- 描画のエラーを「API接続エラー」と表示しない修正を `#1279` に（本番ビルドで確認、未 merge）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
-- Dependabot の 2 件は以前の範囲 override の固定先が原因で、固定先を修正版に上げる `#1278` を出した。[[security-maintenance]]
-- 3 本とも CI 成功・互いに衝突なし。`#1279` は CodeRabbit の無料枠切れでレビュー待ち
-
-## [2026-12-03 17:46] filing-back | 旧形式のレポートの表示エラー（`#1275`）を PR `#1277` で直した
-
-- `comment_num` が無いときはコメント数の欄を出さない形にし、テストと実アプリで確認（未 merge）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
-- push 時に Dependabot の open alert が 2 件あると表示された（12-01 に出たもの、詳細は公開境界により書かない）。[[security-maintenance]]
-
-## [2026-12-03 17:05] filing-back | 公開ビューアの不具合 2 件を本体の Issue にした
-
-- 旧形式の出力で画面全体がエラーになる件を `#1275`、描画のエラーを「API接続エラー」と表示する件を `#1276` にした（nishio の指示）。[[pstack-trial-2026-12-03]]・[[meeting-report-draft]]
-
-## [2026-12-03 16:42] filing-back | エージェント用ワークフロー集 pstack の試用
-
-- 起動時の自動ルーティングを切り、この clone の中だけで導入。merge まで進める手順と英語向けの文章系スキルは使わない。[[pstack-trial-2026-12-03]]
-- `create-verification-skill` で、本物の API と公開ビューアを動かす検証スキルを本体向けに生成（実験ブランチ、未 push）。3 本の操作が通った
-- 旧形式の出力で画面全体が「API接続エラー」になる不具合を見つけ、[[meeting-report-draft]] の議題候補に書いた
-
-## [2026-12-01 21:21] filing-back | ブラウザ版の輪郭分割の PR と Polis の参加者地図の試用版
-
-- ブラウザ版 PR #14（隠す案）を閉じ、本体の分割方式の移植をブラウザ版 PR #17 にした。[[scatter-cluster-contours-2026-11-25]]
-- Polis の参加者地図を、誰でも試せる 1 ファイル HTML として個人 repo に作った（未公開）。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]]
-
-## [2026-12-01 21:10] filing-back | #1226 の決定と v5.0.0 の時期を記録
-
-- `#1226` を既定の案（会議に固有の見せ方は本体の外で試作）で決めて close。[[municipal-workshop-issues-triage-2026-11-24]]
-- v5.0.0 は今は出さず、中身を綺麗にしてから書籍の発売に合わせる（nishio）。[[long-term-strategy-2026-11-02]]・[[book-release-reader-readiness-2026-11-25]]・[[meeting-report-draft]]
-
-## [2026-12-01 10:53] filing-back | ドラフトだった #1252 を main に入れた
-
-- 狭い画面の散布図 `#1252` をドラフトから外し、main を取り込んで CI 通過を確かめてから admin merge。`#121` は close
-- 本体の open PR は Polis の `#1248` だけ（CLI での試用を先に行うため保留、`#1272` の merge で main と衝突）。[[meeting-report-draft]]・[[current-status-2026-11-28]]
-
-## [2026-11-30 19:35] filing-back | 残りの本体 PR 4 本を main に入れ、Dependabot を 0 件にした
-
-- `#1274`（Next.js・image-size）・`#1273`・`#1272`・`#1266` を、CI・CodeRabbit 対応・相互の衝突を確かめてから nishio の admin merge で main へ。merge 後の CI は全部成功
-- Dependabot の 30 件は `#1274` で全部 fixed。「Dependabot Updates」の失敗理由も分かった。[[security-maintenance]]・[[current-status-2026-11-28]]・[[meeting-report-draft]]
