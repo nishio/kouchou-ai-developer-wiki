@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-11 17:50] filing-back | idobata-bot から広聴AIが取り入れられること
+
+- [[idobata-bot-lessons-for-kouchou-ai-2026-12-11]] を作成。remote MCP にするときに確かめる項目（署名・種類・宛先・scope、Web と同じ権限確認、鍵への束縛）と、LLM 対話の費用を抑える作り（固定 prefix のキャッシュ、迷ったら通す前段フィルタ、履歴をサーバーに置かない）
+- 次に見るのは、広聴AIで remote MCP を進めるときに利用者を区別する IdP を何にするか
+
 ## [2026-12-11 16:53] ingest | いどばたの 2 つのモジュールと idobata-bot の repo を読む
 
 - いどばた本体の README（main `390ea722`）から、ビジョン（テーマへの意見から論点を抽出）と政策（施策案への改善提案を GitHub の PR に）の 2 通りの使われかたを [[idobata]] に追記
@@ -30,22 +35,3 @@
 ## [2026-12-04 22:38] filing-back | 12-04 に出た Dependabot alert 5 件を PR `#1280` にした
 
 - 完全固定の override を範囲 override に、範囲 override の固定先を修正版に上げ、override の外のものは lockfile の行だけ上げた（未 merge）。[[security-maintenance]]・[[meeting-report-draft]]
-
-## [2026-12-04 17:29] filing-back | ブラウザ版の輪郭分割（PR #17）を merge
-
-- 本体の分割方式の移植を org 版 main に入れた（`7ee94fc2`）。本体・ブラウザ版とも、輪郭を表示したまま重なりを分ける。[[scatter-cluster-contours-2026-11-25]]・[[meeting-report-draft]]
-- 本体の `#1259` は残件が無くなったが、close はまだしていない
-
-## [2026-12-04 17:27] filing-back | Dependabot 対応の `#1278` が main に入った
-
-- 12-01 の 2 件は fixed。同日に新しい open alert が 5 件出た（詳細は公開境界により書かない）。うち 3 件は override の固定先が更新を止める、12-03 と同じ型。[[security-maintenance]]・[[meeting-report-draft]]
-
-## [2026-12-04 17:23] filing-back | 12-01 の作業で見つかった教訓を書き戻す
-
-- main を取り込んだ直後の CodeRabbit の範囲外チェックの誤検知を [[gotchas]] に
-- ブラウザ版の `known-divergences.json` が廃止済みであることを [[serverless-integration-options-2026-11-24]] ほか 2 ページに
-- 試作ブランチを別環境に置いたまま wiki に名前だけ書いた件（Polis の CLI 試作）から、push か再現手順を残すルールを AGENTS.md に
-
-## [2026-12-04 17:22] filing-back | `#1279` が main に入り、`#1276` が閉じた
-
-- nishio が `#1279` を merge。残る `#1278`（Dependabot）は main と衝突しない（承認待ちのまま）。[[meeting-report-draft]]

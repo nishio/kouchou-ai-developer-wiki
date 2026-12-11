@@ -31,7 +31,9 @@ sources:
 
 - 広聴AIの MCP の段階導入案 [[server-admin-api-and-mcp-2026-11-25]] で「remote にする段階で設計する」とした認証の、外部 IdP の OAuth による実装例
 - 「投稿前に重複を防ぐ」設計は、広聴AIの「集めた後に地図にする」方式と相補的。組み合わせ方は未検討
+- 広聴AIが取り入れられること（remote MCP の認証で確かめる項目、LLM 対話の費用の抑え方）は [[idobata-bot-lessons-for-kouchou-ai-2026-12-11]]
 
 ## Updates
 
 - 2026-12-11: 初回作成（main `82a2dc2` を読んだ）
+- 2026-12-11: 広聴AIが取り入れられることを考察ページに分けた
