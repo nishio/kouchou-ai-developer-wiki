@@ -151,4 +151,4 @@ nishio「今回の経緯について LLM Wiki にまとめる」を受けた振�
 - 2026-10-28: 初回作成
 - 2026-10-28: ここで挙げた論点を踏まえた「何がどうなるとよいか」の考察を [[post-review-product-direction-2026-10-28]] に分けた
 - 2026-10-28: nishio の指摘で 2-a を書き直した。ドリルダウンのツリー表示は Claude 実験ではなく、2025 年参院選のチームみらい（policy-pr-hub）で作った階層 bullet list で、2026-01 に公開ビューアの可視化 plugin「階層リスト」として移植済み。farbrain の要素（自分の投稿のハイライト、新規性スコア）を 3 節に追記
-- 2026-12-11: 1 年全体の流れの中での位置づけは [[kouchou-ai-2026-year-in-review]] に書いた。3 節の賛否スコアと対立軸の表示、2-a の階層リストの「全部読む」表示は 11 月に main に入った
+- 2026-12-11: 3 節の賛否スコアと対立軸の表示（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)・[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)）、2-a の階層リストの「全部読む」表示（[#1166](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1166)）は 11 月に main に入った。1 節のレビューを AI 開発の 1 年の中で読み直したものは [[kouchou-ai-2026-year-in-review]]
