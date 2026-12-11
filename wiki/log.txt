@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-11 23:59	filing-back	2026 年の広聴AI を振り返るページを作った
 2026-12-11 17:50	filing-back	idobata-bot から広聴AIが取り入れられること
 2026-12-11 16:53	ingest	いどばたの 2 つのモジュールと idobata-bot の repo を読む
 2026-12-11 02:21	filing-back	lint で、答えの出た問いと `#1280` の merge の書き漏れに印

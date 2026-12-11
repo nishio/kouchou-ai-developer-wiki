@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-11 23:59] filing-back | 2026 年の広聴AI を振り返るページを作った
+
+- [[kouchou-ai-2026-year-in-review]] を作成。本体に merge された PR 382 本を月ごとに並べ、1〜2 月の作り替え、5 月の CLI 先行と wiki の開始、10 月のレビューと v4.2.0、11 月の公開用データの契約と閲覧画面までを 1 本の流れにした
+- 持ち越す論点は v5.0.0 の中身、ブラウザ版の本流化、利用の観測、散布図を前提にしない結果の形。書籍の発売日・戦略会議・8/2 イベントの結果はこの wiki で未確認
+
 ## [2026-12-11 17:50] filing-back | idobata-bot から広聴AIが取り入れられること
 
 - [[idobata-bot-lessons-for-kouchou-ai-2026-12-11]] を作成。remote MCP にするときに確かめる項目（署名・種類・宛先・scope、Web と同じ権限確認、鍵への束縛）と、LLM 対話の費用を抑える作り（固定 prefix のキャッシュ、迷ったら通す前段フィルタ、履歴をサーバーに置かない）
@@ -23,15 +28,3 @@
 ## [2026-12-05 12:43] filing-back | Polis の参加者地図の試用ページを公開
 
 - 1 ファイル HTML を個人 repo から GitHub Pages で公開した。例のデータで開けるほか、手元の CSV も読める。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]]
-
-## [2026-12-04 23:28] filing-back | `#1280` が main に入り、Dependabot が transitive 依存を上げられない原因が分かった
-
-- 12-04 の 5 件は fixed（open 0 件）。Dependabot は版付きの `pnpm update <pkg>@<版>` を使い、pnpm は transitive 依存ではそれを無視するので、override の形を変えても自動の PR は出ない。[[security-maintenance]]
-
-## [2026-12-04 23:16] filing-back | 輪郭の重なりの Issue（`#1259`）を close
-
-- 本体・ブラウザ版とも分割方式が入り残件が無いので、nishio の指示で close。完了コメントに確かめた値と未確認事項（モバイル実機の計算時間）を残した。[[scatter-cluster-contours-2026-11-25]]・[[meeting-report-draft]]
-
-## [2026-12-04 22:38] filing-back | 12-04 に出た Dependabot alert 5 件を PR `#1280` にした
-
-- 完全固定の override を範囲 override に、範囲 override の固定先を修正版に上げ、override の外のものは lockfile の行だけ上げた（未 merge）。[[security-maintenance]]・[[meeting-report-draft]]
