@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-12 00:49] filing-back | 2026 年の振り返りに PR の外の動きを足した
+
+- [[kouchou-ai-2026-year-in-review]] に 2 節を足した。大木さんの Issue 28 件（研究会の 14 件を含む）が現場の観測を運び、tokoroten さんは本体の外でブラウザ版・賛否スペクトラム・書籍・voice-policy-gap を AI とともに作っていた
+- voice-policy-gap（12-05 公開、制度と声のズレを見つける手順書と道具）を [[tokoroten]] に記録。次に見るのは、本体の外で作られたものと本体をどうつなぐか
+
 ## [2026-12-11 23:59] filing-back | 2026 年の広聴AI を振り返るページを作った
 
 - [[kouchou-ai-2026-year-in-review]] を作成。PR の 9 割を AI が書いた 1 年として、足りなくなったもの（人の注意・判断・確かめ方）と引いた線（人の時間を使う操作は AI の裁量外、訂正は仕組みに置く、例は仕様と同じ重さで点検する）をまとめた
