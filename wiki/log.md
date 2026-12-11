@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-12 01:02] filing-back | 書籍の 2026 年（Web ブックの先行公開と出版準備）を振り返りに足した
+
+- [[kouchou-ai-2026-year-in-review]] の 2 節に書籍の項を足した。原稿 repo は 2026 年に約 500 commit・10 人超で、6 月に各章へ AI レビューの校正、10 月に文章ルールと機械検査、11 月に「です・ます」統一と PDF・表紙の準備
+- Web ブックは 12-12 時点でも先行公開ドラフト（目次は公開、各章は共有パスワード）。[[broad-listening-book]] に記録。発売日は未確認
+
 ## [2026-12-12 00:49] filing-back | 2026 年の振り返りに PR の外の動きを足した
 
 - [[kouchou-ai-2026-year-in-review]] に 2 節を足した。大木さんの Issue 28 件（研究会の 14 件を含む）が現場の観測を運び、tokoroten さんは本体の外でブラウザ版・賛否スペクトラム・書籍・voice-policy-gap を AI とともに作っていた
