@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-11 16:53] ingest | いどばたの 2 つのモジュールと idobata-bot の repo を読む
+
+- いどばた本体の README（main `390ea722`）から、ビジョン（テーマへの意見から論点を抽出）と政策（施策案への改善提案を GitHub の PR に）の 2 通りの使われかたを [[idobata]] に追記
+- kuboon の [[idobata-bot]]（main `82a2dc2`）を新しい entity に。GitHub を使わず版と段落を自前で持ち、似た意見を投稿前に示す。文書オーナー向けの remote MCP を OAuth で出す。観測は [[idobata-and-idobata-bot-repos-2026-12-11]]
+- remote MCP の認証の実装例として [[server-admin-api-and-mcp-2026-11-25]] の Updates に足した
+
 ## [2026-12-11 02:21] filing-back | lint で、答えの出た問いと `#1280` の merge の書き漏れに印
 
 - 機械 lint は孤立 1（[[yandex-strike-jp-sns-bot-claim-verification-2026-10-13]]。広聴AI の開発とは別の話題で、どこからも引かれていない。置き場を移すかは人が決める）のほかは無検出。意味の点検は 12-04 03:06 の前回以降に変わった 8 頁に絞った
@@ -43,8 +49,3 @@
 ## [2026-12-04 17:22] filing-back | `#1279` が main に入り、`#1276` が閉じた
 
 - nishio が `#1279` を merge。残る `#1278`（Dependabot）は main と衝突しない（承認待ちのまま）。[[meeting-report-draft]]
-
-## [2026-12-04 03:05] filing-back | lint で古くなった記述 2 か所に印
-
-- 機械 lint は無検出。12-03〜12-04 の更新を見て、`#1277` を「未 merge」と書いたままの [[pstack-trial-2026-12-03]] の Updates に merge の記録を足した
-- [[meeting-report-draft]] の「そのまま読む用」の見出しが「最終更新 2026-11-07」のまま 12-04 までの項目を含んでいるので印を付けた（見出しの日付は rotate の日として残した）

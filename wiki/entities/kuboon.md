@@ -6,6 +6,7 @@ type: entity
 sources:
   - weekly-log-2026-05-06.md
   - meeting-minutes.md
+  - idobata-and-idobata-bot-repos-2026-12-11.md
 ---
 
 ## Who
@@ -18,6 +19,7 @@ sources:
 - **MCP / dd-bot 統合** — Outline MCP server や Slack `/outline` スラッシュコマンドを実装
 - **Outline の `[[X]]` wikilink エスケープ問題** を発見し、2026-05 時点でソース修正を予定していた（[[weekly-log-2026-05-06]]）。その後の状況は未確認（2026-10 時点で `kuboon/outline` フォークの main にある独自コミット 9 件に、該当する変更は見当たらない）
 - **DD2030 website の Deno Lume 化** — `dd2030.org/newcomer` ページの移行など
+- **[[idobata-bot]]**（2026-10〜）— 文書への意見募集サービスの PoC を個人 repo で作っている。認証は自作の IdP（id.kbn.one）で、文書オーナー向けの remote MCP を OAuth で出している（[[idobata-and-idobata-bot-repos-2026-12-11]]）
 
 ## kouchou-ai 直接の貢献
 
@@ -27,3 +29,4 @@ kouchou-ai 本体への code commit よりも、**周辺のドキュメント／
 
 - 2026-05-17: 初回作成
 - 2026-10-21: Outline の運用計画と wikilink エスケープ修正の記述に 2026-05 時点と日付を付け、その後の状況を追記
+- 2026-12-11: idobata-bot を主な活動に追加

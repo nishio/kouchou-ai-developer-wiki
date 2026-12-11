@@ -1,0 +1,37 @@
+---
+title: "idobata-bot(文書への意見募集。kuboon の PoC)"
+name: idobata-bot
+summary: "kuboon の個人 repo の意見募集サービス（PoC）。文書を読んだ AI と対話して意見を定型化し、似た意見は投稿前に示す。いどばた政策と違い GitHub を使わず版と段落を自前で持ち、文書オーナー向けの remote MCP を OAuth で出す"
+type: entity
+sources:
+  - idobata-and-idobata-bot-repos-2026-12-11.md
+---
+
+## What
+
+**idobata-bot** は [[kuboon]] の個人 repo [kuboon/idobata-bot](https://github.com/kuboon/idobata-bot) で作られている、文書への意見募集サービス。トップページで proof of concept と明示している。2026-10-28 に作られた。[[idobata-and-idobata-bot-repos-2026-12-11]]より
+
+読者は、文書を読み込んだ AI と対話して意見を聞き出してもらい、対象の段落・立場・タイトル・本文の形にして投稿する。似た意見があれば AI が対話の中で示し、賛同や、その意見への応答として書くことを勧める。集めた後に AI でまとめることはしない（一部の意見が黙殺される懸念があるため）。
+
+## いどばたとの関係
+
+[[idobata]] の 2 つのモジュールのうち、**いどばた政策**（施策案への改善提案を GitHub の PR にする）と同じく「文書に意見を付ける」使われかたをする。違いは、GitHub を裏側に使わず、文書の版・段落・意見を自前の DB で持つこと。これで Markdown 以外の文書にも広げられるようにする。[[idobata-and-idobata-bot-repos-2026-12-11]]より
+
+## 構成の要点
+
+- Remix v3 + Deno、Cloudflare Workers・D1・Workers AI
+- 認証は kuboon の IdP（id.kbn.one）。Web は DPoP、MCP は OAuth 2.1 の Bearer token
+- 段落 ID を `<!-- #ID -->` の行としてオーナーの Markdown に見せ、版をまたいで意見を引き継ぐ
+- 対話の履歴はブラウザだけに置き、サーバーは保存しない
+- 文書オーナー向けの remote MCP（`/mcp`、ツール 11 個）。Web API と同じ関数とオーナー確認を使う
+
+詳細は [[idobata-and-idobata-bot-repos-2026-12-11]]。
+
+## kouchou-ai との接点
+
+- 広聴AIの MCP の段階導入案 [[server-admin-api-and-mcp-2026-11-25]] で「remote にする段階で設計する」とした認証の、外部 IdP の OAuth による実装例
+- 「投稿前に重複を防ぐ」設計は、広聴AIの「集めた後に地図にする」方式と相補的。組み合わせ方は未検討
+
+## Updates
+
+- 2026-12-11: 初回作成（main `82a2dc2` を読んだ）

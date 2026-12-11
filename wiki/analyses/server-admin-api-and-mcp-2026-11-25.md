@@ -4,6 +4,7 @@ type: analysis
 summary: サーバ版の既存 FastAPI から一覧・進捗を外部連携向けに安定化し、同じ読み取り操作を任意の MCP で試す。レポート生成の自動化は受付・再送時の契約を定めてから扱う案。
 sources:
   - source-code.md
+  - idobata-and-idobata-bot-repos-2026-12-11.md
 ---
 
 ## 現行の実装
@@ -37,3 +38,8 @@ sources:
 
 - [PR #1253](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1253) の本文に REST の一覧・進捗の呼び出し例、stdio MCP の設定とツール実行例、架空データによる動作確認の結果を記載した。
 - 初回 CI の指摘を受け、セットアップ検査に参照専用キーを任意設定として登録した（`f04eb102`）。Docker の代替コマンドを使い、Linux・macOS のセットアップが生成する設定を検証した。
+
+### 2026-12-11 remote MCP の認証の実装例
+
+- 提案 2 の「リモート接続を提供する段階で、利用者・クライアントごとの認証と権限を設計する」の参考に、[[idobata-bot]] の remote MCP がある。外部 IdP を OAuth 2.1 の認可サーバーにし、MCP サーバーはリソースサーバーとして token の署名・種類（`at+jwt`）・宛先（`aud` が自分の `/mcp`）を確かめる。ツールは Web API と同じ関数と権限確認を呼ぶ。詳細は [[idobata-and-idobata-bot-repos-2026-12-11]]
+- 広聴AIの管理キーは利用者を区別しないので、この形にするには利用者を持つ IdP が要る。そこは idobata-bot と前提が違う
