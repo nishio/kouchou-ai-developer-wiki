@@ -50,6 +50,11 @@ sources:
   - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
 
+- **パブコメの手続きと、広聴AIが手伝える範囲を調べた（2026-12-20、本体は変更なし）**
+  - 自治体の公開資料 285 案件を数えると、条例で求められるパブコメは大半が 0 件（千葉県で 81%）。市町の結果公表 12 件の表は、考え方・対応区分・案の章立てに沿った並びが中心で、csv出力モードはそのどれも出せない。[[public-comment-process-and-kouchou-ai]] [[public-comment-results-sample-2026-12-20]]
+  - 公表表の型を試作して 3 件で試すと、既定の抽出は質問を落とし、疑問を要望に書き換えた。抽出プロンプトにパブコメ用の指示を足すと直った。[[pubcom-table-trial-2026-12-20]]
+  - 次の一手：csv出力モードでパブコメ用の抽出プロンプトを選べるようにし、公表表の型を出力に足す案を Issue にするか
+
 - **レポートに「どの版で・いつ作ったか」を記録する（2026-12-19、main 済み：PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291)、`24d1d61c`、nishio の merge）**
   - これまで、生成したバージョンは結果の JSON に入っていなかった。日時は `config` に実行状態（`start_time`、`status: "running"`、タイムゾーンなし）が混ざって残っているだけだった。Issue [#1290](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1290)
   - PR では、集約の段がトップレベルに `generator`（`name` / analysis-core の `version` / UTC の `generated_at`）を書き、公開用の `public_result.json` にも写す。テスト全体と CLI からの実行で確かめた。[[report-generator-provenance-2026-12-19]]

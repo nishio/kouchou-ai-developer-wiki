@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 08:47] filing-back | パブコメの公表表の型を 3 件の公表資料で試した
+
+- csv出力モードの結果を公表表の型に並べ替える試作を、袖ケ浦市・五霞町・苫小牧市の公表から戻した入力で試した（[[pubcom-table-trial-2026-12-20]]）
+- 既定の抽出は質問を落とし（42 件中 3 件）、疑問を要望に書き換え、ページ指定を消す。パブコメ用の抽出プロンプトで直るが、分ける粒度と案の項目への振り分け（一致 6 割弱）は残る
+- 次は、パブコメ用の抽出と公表表の型を csv出力モードに足す案を Issue にするかを nishio が決める
+
 ## [2026-12-20 08:32] filing-back | 広聴AI の Kami の憲章草案と試し実行を analysis にした
 
 - [[kami-of-kouchou-ai-charter-2026-12-20]] を作成。civic.ai の Kami の骨組みで、ソフトとコミュニティを健康に保つ AI の憲章 v0.3 を kami-of-kouchou-ai に置いた（合意前）。決まったこと・未決のこと・Devin の App の権限と約束の差をまとめた
