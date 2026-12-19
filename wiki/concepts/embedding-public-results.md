@@ -101,3 +101,4 @@ python3 apps/api/src/services/shell_export.py \
 
 - 2026-11-25: GitHub の本体 main `afde1cb9` と関連 PR の状態を照合し、静的シェルの埋め込み方と各図の入力を整理。
 - 2026-11-25: 本体の開発用サンプルを公開結果の入力例に使い、Chromium で `/listening/` 配下のレポートを iframe 内に表示し、階層リストからツリーマップへ切り替えた。カタログの階層リストでも同じ JSON を読み込み、グループを展開した。
+- 2026-12-20: 公開用 JSON に、省略可能なキー `generator`（`name` / `version` / `generated_at`）が加わった（PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291)、2026-12-19 merge。`schema_version` は 2 のまま）。古いレポートには無いので、読む側は無い場合も扱う。[[report-generator-provenance-2026-12-19]]

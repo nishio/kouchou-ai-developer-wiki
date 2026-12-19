@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 08:26] filing-back | レポートの生成バージョンと日時の記録を analysis にした
+
+- [[report-generator-provenance-2026-12-19]] を作成。変更前は版の記録が無く、日時は実行状態の混入（タイムゾーンなし）だけだった。`#1291` は 12-19 に merge（`24d1d61c`）され、結果 JSON と公開用 JSON に `generator` が入る
+- [[meeting-report-draft]] の項目を main 済みに直し、[[versioning-strategy]] と [[embedding-public-results]] の Updates に追記。残りは本体のリリース番号・commit（build arg が要る）とビューアの表示
+
 ## [2026-12-20 04:15] filing-back | パブコメの件数の少なさは告知を控えた結果でもありうる、を追記した
 
 - nishio の指摘を受けて [[public-comment-process-and-kouchou-ai]] に、件数は処理の手間に押さえられた結果でもありうる、という見方を足した。広島県の 13 件→2,549 件と合うが、募集の形式が違うので決め手にはならない
