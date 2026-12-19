@@ -50,6 +50,11 @@ sources:
   - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
 
+- **レポートに「どの版で・いつ作ったか」を記録する（2026-12-19、進行中：PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291)、未 merge）**
+  - これまで、生成したバージョンは結果の JSON に入っていなかった。日時は `config` に実行状態（`start_time`、`status: "running"`、タイムゾーンなし）が混ざって残っているだけだった。Issue [#1290](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1290)
+  - PR では、集約の段がトップレベルに `generator`（`name` / analysis-core の `version` / UTC の `generated_at`）を書き、公開用の `public_result.json` にも写す。テスト全体と CLI からの実行で確かめた
+  - 次：本体のリリース番号と git commit は、Docker イメージに `.git` が無く取れないので範囲外にした（build arg で渡すなら別 Issue）。ビューアへの表示とブラウザ版での対応も別の判断
+
 - **残りの PR 4 本を main に入れ、Dependabot の open alert を 0 件にした（2026-11-30、nishio の admin merge）**
   - main 済み（squash、最終 `9887b7b4`）：[#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274)（Next.js 16.4.6・image-size 2.0.3）、[#1273](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1273)（散布図で選んだグループの意見をリストで開く）、[#1272](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1272)（既存レポートからプロンプトを読み込む）、[#1266](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1266)（ポンチ絵）。[#1262](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1262)・[#1207](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1207)・[#1203](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1203) は close
   - 入れる前に、CI 全通過・CodeRabbit の指摘への対応済み・4 本の組み合わせで衝突なしを確かめた。merge 後の main も全チェック成功。Dependabot の 30 件は [#1274](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1274) で全部 fixed になった
