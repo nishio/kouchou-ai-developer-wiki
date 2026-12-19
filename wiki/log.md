@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 08:32] filing-back | 広聴AI の Kami の憲章草案と試し実行を analysis にした
+
+- [[kami-of-kouchou-ai-charter-2026-12-20]] を作成。civic.ai の Kami の骨組みで、ソフトとコミュニティを健康に保つ AI の憲章 v0.3 を kami-of-kouchou-ai に置いた（合意前）。決まったこと・未決のこと・Devin の App の権限と約束の差をまとめた
+- Claude と Devin の書き込みなしの試し実行で、憲章の矛盾と確認問題の誤り 2 つを直した。Devin は Slack App の招待後に履歴を読めた
+- CodeRabbit に頼み直す時の注意（同時に 2 本まで、要約だけの PR には `full review`）を [[coding-agents]] に、合意待ちの議題を [[meeting-report-draft]] に足した
+
 ## [2026-12-20 08:31] ingest | 公開されているパブコメ結果を集めて csv出力モードと突き合わせた
 
 - 県・市の実施状況一覧 285 案件と市町の結果公表 12 件を [[public-comment-results-sample-2026-12-20]] に。千葉県の行政手続条例に基づくパブコメは 81% が 0 件、1,000 件超えは全体で 1 件

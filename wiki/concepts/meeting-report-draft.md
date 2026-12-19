@@ -168,6 +168,8 @@ sources:
 
 ## 議題候補（次回定例向け）
 
+- **広聴AI の Kami の憲章草案（2026-12-20、合意待ち）**。civic.ai の Kami の骨組みで、ソフトとコミュニティを健康に保つ AI の憲章 v0.3 と指示一式を [kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。キーパーは西尾・大木（後任 tokoroten）、Devin の App で動き、PR は起動した人が merge してよい。Claude と Devin で書き込みなしの試し実行をして、憲章の矛盾を直した。合意が要るのは、草案そのもの、市民と新しく来た人の代弁者、名前、週 1 回のチェックの起動方法、費用の負担。[[kami-of-kouchou-ai-charter-2026-12-20]]
+
 - **旧形式のレポートで公開ビューアの画面全体が「API接続エラー」になる（2026-12-03 観測、[#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275)・[#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276)）**。repo 同梱の `example-hierarchical-polis` の出力（`comment_num` が無い）を開くと、描画の例外がエラー境界に捕まり、接続の問題として表示される。今のパイプラインの出力では起きない。描画のエラーを接続エラーとして見せる点は別に直せる。エージェント用ワークフロー集 pstack の試用で、実アプリを動かす検証スキルを作って見つけた。[[pstack-trial-2026-12-03]]
   - 12-03：[#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275) を [#1277](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1277) で直した（12-04 に nishio が merge、`7229e672`。[#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275) は閉じた）。`comment_num` が無いときはコメント数の欄を出さない（ほかの件数から推定すると入力件数と別の数になるため補わない）。実アプリで旧形式のレポートと OGP 画像が表示できることを確かめた。ブラウザ版の `ReportViewer.tsx` にも同じ書き方があり、旧形式のファイルを読み込める経路があるかは未確認
   - 12-03：[#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276) を [#1279](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1279) で直した（12-04 に nishio が merge、`fde2f41a`。[#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276) は閉じた）。Next.js がサーバーで投げたエラーに付ける `digest` の有無で見分け、描画のエラーでは接続の案内を出さない。本番ビルドで描画エラー・API 停止・正常の 3 つを確かめた
