@@ -86,3 +86,4 @@ kouchou-ai は散布図タイプから出発したが、2026-05-28（UTC）に P
 - 2026-09-09: 「なぜサンプリングでなく全件か」の数理デモ [[zipf-broadlistening]]（nishio、https://nishio.github.io/zipf-broadlistening/ ）へのリンクを「なぜ重要か」に追加。
 - 2026-10-05: デジタル庁の条文RAG調査メモを行政 RAG との境界として接続した。
 - 2026-10-21: kouchou-ai main（b71e0b79）と照合し、`analysis_mode=llm_grouping` を「Long Context 系統の枝を内包しようとしている」（計画段階の書き方）から現状の説明に書き直した。PR [#866](https://github.com/digitaldemocracy2030/kouchou-ai/issues/866) で analysis-core に入り、PR [#987](https://github.com/digitaldemocracy2030/kouchou-ai/issues/987) から作成画面でも選べること、全件を一度に読ませるのではなくサンプルからグループを見つけて全件を 25 件ずつ割り当てること、座標は埋め込み＋UMAP であることを明記した。あわせて「民意 vs 統計的世論」の項の「Wiki スコープ外」を、書籍本文を開発向け source として扱う 2026-05-21 からの方針に合わせて直した
+- 2026-12-20: 「パブコメ職員の手作業を AI で代替」の中身を、手続きの工程（受付・整理・考え方の作成・公表）と件数の実態（自治体では 0 件が普通）に分けて [[public-comment-process-and-kouchou-ai]] に整理した。広聴AIが手伝っているのは主に整理工程の分割・分類と CSV 出力。

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-20 04:07	filing-back	パブコメの手続きと広聴AIが手伝える範囲を整理した
 2026-12-19 14:20	filing-back	レポートの生成バージョンと日時の記録を Issue と PR にした
 2026-12-12 01:02	filing-back	書籍の 2026 年（Web ブックの先行公開と出版準備）を振り返りに足した
 2026-12-12 00:49	filing-back	2026 年の振り返りに PR の外の動きを足した
