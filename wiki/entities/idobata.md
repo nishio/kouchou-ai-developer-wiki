@@ -44,6 +44,7 @@ sources:
 
 ## Updates
 
+- 2026-12-20: 本体の Dependabot alert 246 件を [PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) でまとめて解消した（nishio が merge、open 0 件）。mongoose 9 などのメジャー更新と、見つけた既存の不具合 2 つ（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)）の記録は [[idobata-dependabot-fix-2026-12-20]]
 - 2026-12-11: 本体 README（main `390ea722`）から、いどばたビジョン / いどばた政策の 2 モジュールを追記。関連バリアントに [[idobata-bot]] を追加
 - 2026-10-21: wakayama 版の記者会見を、予定から実施済み（2026-05-23）に更新
 - 2026-06-30: [[meeting-cartographer-idobata-boundary-2026-06-30]] を反映し、いどばた / Cartographer は収集・深掘り lane、kouchou-ai は分析・可視化 lane として分けて説明する方針を追記。

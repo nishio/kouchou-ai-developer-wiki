@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 08:28] filing-back | いどばた本体の Dependabot alert をまとめて解消した記録を analysis にした
+
+- [[idobata-dependabot-fix-2026-12-20]] を作成。いどばた本体の open alert 246 件を PR 513 で解消し（nishio が merge、open 0 件）、既存の不具合 2 つを Issue 514・515 にした
+- mongoose 9 の pre フックは DB を使わないテストでは見つからない。npm の override はエントリを消すと子の依存が黙って欠ける。依存の配置が変わると Dockerfile が壊れる。どれも main と並べて同じ確認を流して確かめた
+- [[idobata]]・[[security-maintenance]]・[[gotchas]]（`work/` の親の `node_modules` で欠けが隠れる）に追記
+
 ## [2026-12-20 08:26] filing-back | レポートの生成バージョンと日時の記録を analysis にした
 
 - [[report-generator-provenance-2026-12-19]] を作成。変更前は版の記録が無く、日時は実行状態の混入（タイムゾーンなし）だけだった。`#1291` は 12-19 に merge（`24d1d61c`）され、結果 JSON と公開用 JSON に `generator` が入る

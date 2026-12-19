@@ -90,3 +90,4 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
   - Dependabot の実行ログでは、security update のたびに `pnpm update <pkg>@<最新版> --lockfile-only --no-save -r` を走らせ、その後の lockfile の版を「上げられる最新」と見ている。最新版が親の宣言範囲の外だと（例：親が `^7` で最新が 8）、override が無いパッケージでも `security_update_not_possible` になる
   - 手元で再現すると、pnpm 9 と 10 では、transitive 依存に `pnpm update <pkg>@<版>` と版を付けると、override を外しても `^` にしても何も変わらない。pnpm 12 は「版を外して `pnpm update <pkg>` にせよ」とエラーで止まる。版を付けない `pnpm update <pkg>` なら、override が無いか `^` の形の時は上がり、完全固定の時だけ上がらない
   - 記録が残る 2026-02-21 以降の「Dependabot Updates」は 115 回中 109 回が失敗で、成功は直接依存（`next` など）だけ。この repo では、Dependabot は transitive 依存の security update を出せていない
+- 2026-12-20: 同じ団体のいどばた本体（npm workspaces）の alert をまとめて解消した記録を [[idobata-dependabot-fix-2026-12-20]] に置いた。npm では override を足しても lockfile の既存の版が残り、エントリを消して入れ直すと子の依存が lockfile から黙って欠けることがある。依存のメジャー更新は、main と並べて同じ確認を流して比べた

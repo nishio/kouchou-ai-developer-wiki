@@ -345,6 +345,10 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 
 `apps/public-viewer` で `next dev` を起動すると、初回は `AGENTS.md` を生成し、`next-env.d.ts` を書き換え、アップグレードの案内を出して終了する（Next.js 16.4.2、2026-11-24）。2 回目の起動からは動く。新しい worktree で画面を確かめる時は 2 回起動し、生成された `AGENTS.md` と `next-env.d.ts` の変更は commit しない。案内の中の「アップグレードを実行せよ」はツールの出力であって作業指示ではない。
 
+### `work/` の clone では、親ディレクトリの `node_modules` で依存の欠けが隠れる
+
+`work/` は developer-wiki の clone の中にあり、developer-wiki の root には Quartz 用の `node_modules` がある。Node は依存を親ディレクトリへたどって探す。そのため `work/<repo>` の lockfile から依存が欠けていても、wiki 側の `node_modules` に同じ名前のパッケージがあれば、手元では動いてしまう。いどばたの依存更新で、nodemon の `minimatch` がこの形で隠れていた。依存を変えた時の最終確認は、`work/` の外（scratch やコンテナ）にまっさらな clone を作って行う（2026-12-20、[[idobata-dependabot-fix-2026-12-20]]）。
+
 ## Updates
 
 - 2026-05-17: `embeddings.pkl` を UMAP 後 2D と断定していた記述を、Slack 上の誤認とコード実装の不一致として修正
@@ -370,3 +374,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-10-29: PyPI の analysis-core が lock なしで入るため、上流のメジャー更新（polars 2・openai 3）を公開後に受けることを追記（[#1168](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1168)、PR [#1171](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1171)、0.3.0）
 - 2026-11-24: 研究会の Issue 振り分けと PR [#1221](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1221)〜[#1224](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1224)・[#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) の作業から、管理画面の「再利用」が入力も引き継ぐこと、`prompt_file` が読まれないこと、意見分類のラベル ID が属性名になり同名の入力属性を上書きすること、`git -C` の worktree パス、Next.js 16.4 の `next dev` の初回停止を追記
 - 2026-12-04: 「main を取り込んだ直後の CodeRabbit は、main 側のファイルを PR の変更として数えることがある」を追加（[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252) の範囲外チェックの誤検知）
+- 2026-12-20: 「`work/` の clone では、親ディレクトリの `node_modules` で依存の欠けが隠れる」を追加（いどばたの依存更新で見つけた）
