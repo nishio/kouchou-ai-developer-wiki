@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 08:31] ingest | 公開されているパブコメ結果を集めて csv出力モードと突き合わせた
+
+- 県・市の実施状況一覧 285 案件と市町の結果公表 12 件を [[public-comment-results-sample-2026-12-20]] に。千葉県の行政手続条例に基づくパブコメは 81% が 0 件、1,000 件超えは全体で 1 件
+- 結果公表は提出者数・意見数・概要・考え方が全件、対応区分 9 件、案の構造に沿った並び 7 件。csv出力モードは考え方・区分・案の構造に沿った並びを出せない
+- 次は csv出力に「公表表の型」を足した場合の転記の手間を、実際の結果公表を入力に試す
+
 ## [2026-12-20 08:28] filing-back | いどばた本体の Dependabot alert をまとめて解消した記録を analysis にした
 
 - [[idobata-dependabot-fix-2026-12-20]] を作成。いどばた本体の open alert 246 件を PR 513 で解消し（nishio が merge、open 0 件）、既存の不具合 2 つを Issue 514・515 にした
