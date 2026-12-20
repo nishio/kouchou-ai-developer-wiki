@@ -7,6 +7,7 @@ sources:
   - meeting-minutes.md
   - meeting-cartographer-idobata-boundary-2026-06-30.md
   - idobata-and-idobata-bot-repos-2026-12-11.md
+  - idobata-forks-observation-2026-12-20.md
 ---
 
 ## What
@@ -41,9 +42,11 @@ sources:
 - **wakayama版いどばた（Wakayama Talk）** — 和歌山県向け。2026-05-23 に地元新聞社向けの記者会見を実施した（Slack `#2_開発_いどばた` 2026-05-23 の報告より）
 - **Cartographer** — いどばた系の派生プロトタイプ。追加質問生成・理解補助・調査設計の抜け検出に寄る
 - **[[idobata-bot]]** — [[kuboon]] の個人 repo の PoC。いどばた政策と同じく文書に意見を付けるが、GitHub を使わず版と段落を自前で持つ。似た意見を投稿前に示して重複を防ぎ、文書オーナー向けの remote MCP を持つ
+- **公開 fork** — 直接の fork 52 件のうち、本格的に枝分かれしたのは kasseika（組織内の少人数研修向けにビジョンを深掘り）と samboofficeota-hue（教育・地域向けに、広聴AI連携や AI メンバーとの会議室を足す）。どちらも本家に PR を出していない（[[idobata-forks-observation-2026-12-20]]）
 
 ## Updates
 
+- 2026-12-20: 公開 fork の観測（[[idobata-forks-observation-2026-12-20]]）を関連バリアントに追記。広聴AIに関係する点（少人数で書き手が当たる、「その他の意見」、手法の再実装、管理 API の中継）は [[idobata-forks-lessons-for-kouchou-ai-2026-12-20]]
 - 2026-12-20: 本体の Dependabot alert 246 件を [PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) でまとめて解消した（nishio が merge、open 0 件）。mongoose 9 などのメジャー更新と、見つけた既存の不具合 2 つ（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)）の記録は [[idobata-dependabot-fix-2026-12-20]]
 - 2026-12-11: 本体 README（main `390ea722`）から、いどばたビジョン / いどばた政策の 2 モジュールを追記。関連バリアントに [[idobata-bot]] を追加
 - 2026-10-21: wakayama 版の記者会見を、予定から実施済み（2026-05-23）に更新

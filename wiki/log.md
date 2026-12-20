@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 12:23] filing-back | いどばたの公開 fork を観測し、広聴AIに関係する点を整理した
+
+- 直接の fork 52 件のうち push のあった 28 件の全ブランチを本家 main と比べ、kasseika と samboofficeota-hue を clone して読んだ（[[idobata-forks-observation-2026-12-20]]）。どの fork も本家に PR を出していない
+- 広聴AIに関係する点を [[idobata-forks-lessons-for-kouchou-ai-2026-12-20]] に。20 人規模では抽出後の意見でも書き手が 13.3% 当たる、論点に拾われない意見を残す「その他」、広聴AIのクラスタリング手順がコードを使わず再実装されている、外部のアプリが管理 API を 1 本のキーで中継している
+- [[idobata]] の関連バリアントに追記。次は、少人数で使う場合の説明を広聴AIの docs に足すかを決める
+
 ## [2026-12-20 08:47] filing-back | パブコメの公表表の型を 3 件の公表資料で試した
 
 - csv出力モードの結果を公表表の型に並べ替える試作を、袖ケ浦市・五霞町・苫小牧市の公表から戻した入力で試した（[[pubcom-table-trial-2026-12-20]]）
