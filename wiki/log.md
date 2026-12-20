@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 12:35] filing-back | いどばたの系譜を樹形図にした
+
+- [[idobata-lineage-2026-12-20]] を作成。Discourse + AI の初代（2025-01〜03、アーカイブ済み）→ 2 つの試作を 2025-04-22 にまとめた本家 → fork 28 件の分岐点、と作り直した派生（Cartographer、idobata-bot）を mermaid と文字の木で並べた
+- 2025-09 以降の fork の分岐点は本家の 5 つの merge に集まり、大きな枝は本家の古い時点から分かれたまま戻っていない。Cartographer は git の上ではいどばたの子ではない
+- wakayama 版は公開 repo が見つからず、木に付けられていない
+
 ## [2026-12-20 12:29] ingest | 広聴AIの公開 fork を観測した
 
 - fork 64 件と fork の fork 2 件の全ブランチを取り込み、本体の main・ブランチ・PR に無いコミットを数えた（[[kouchou-ai-forks-observation-2026-12-20]]）。独自のコミットがあるのは 25 件

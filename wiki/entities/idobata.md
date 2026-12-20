@@ -8,6 +8,7 @@ sources:
   - meeting-cartographer-idobata-boundary-2026-06-30.md
   - idobata-and-idobata-bot-repos-2026-12-11.md
   - idobata-forks-observation-2026-12-20.md
+  - idobata-lineage-2026-12-20.md
 ---
 
 ## What
@@ -46,6 +47,7 @@ sources:
 
 ## Updates
 
+- 2026-12-20: 初代（2025-01〜03 の Discourse + AI）から今の本家、fork、作り直した派生までを樹形図にした（[[idobata-lineage-2026-12-20]]）
 - 2026-12-20: 公開 fork の観測（[[idobata-forks-observation-2026-12-20]]）を関連バリアントに追記。広聴AIに関係する点（少人数で書き手が当たる、「その他の意見」、手法の再実装、管理 API の中継）は [[idobata-forks-lessons-for-kouchou-ai-2026-12-20]]
 - 2026-12-20: 本体の Dependabot alert 246 件を [PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) でまとめて解消した（nishio が merge、open 0 件）。mongoose 9 などのメジャー更新と、見つけた既存の不具合 2 つ（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)）の記録は [[idobata-dependabot-fix-2026-12-20]]
 - 2026-12-11: 本体 README（main `390ea722`）から、いどばたビジョン / いどばた政策の 2 モジュールを追記。関連バリアントに [[idobata-bot]] を追加
