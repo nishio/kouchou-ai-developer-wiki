@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-20 15:18	filing-back	パブコメモードを用途の切り替えにする案を記録した
 2026-12-20 13:55	filing-back	CodeRabbit のレビュー済みの見分け方を訂正した
 2026-12-20 13:53	filing-back	101ta28 の監査記録の取り込みを保留にした
 2026-12-20 12:38	filing-back	101ta28 の監査記録から本体が受け取れることを整理した

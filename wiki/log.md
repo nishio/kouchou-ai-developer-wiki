@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 15:18] filing-back | パブコメモードを用途の切り替えにする案を記録した
+
+- nishio が Slack で、csv出力モードを「意見・質問を処理する用途に合ったプロンプトと設定に切り替わるパブコメモード」にする案を出した。[[pubcom-table-trial-2026-12-20]] の Updates に記録
+- 新規レポートでは csv出力モードが既定で ON なので、プロンプトまで変えるなら既定か作成時の選び方を決める必要がある
+
 ## [2026-12-20 13:55] filing-back | CodeRabbit のレビュー済みの見分け方を訂正した
 
 - 指摘が無い時、CodeRabbit は pull request review を付けず、要約のコメントを「No actionable comments」に書き換えるだけだった。[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みで、`full review` は要らなかった
