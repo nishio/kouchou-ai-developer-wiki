@@ -50,11 +50,11 @@ sources:
   - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
 
-- **OpenAI の Flex が混んだ時に標準処理へ切り替わらないバグを直す（2026-12-21、進行中：PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)）**
+- **OpenAI の Flex が混んだ時に標準処理へ切り替わらないバグを直す（2026-12-21、main 済み：PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)、`617e4165`、nishio の admin merge）**
   - gpt-5.6-terra / luna は自動で Flex（安いが遅い処理区分）に送る。混雑時の 429 のコードは公式ガイドでは `flex_unavailable` だが、コードは `resource_unavailable` しか見ておらず、標準処理に切り替わらずに Flex のまま最長 900 秒待っていた。両方を受け付けるよう直した（テスト・docs も）
   - 費用の目安（[#912](https://github.com/digitaldemocracy2030/kouchou-ai/issues/912) の 49 行の記録から計算）：Luna は通常単価だと gpt-4o-mini の約 1.7 倍、Flex 単価（通常の半額）なら約 0.84 倍。実際に Flex で処理されたかと請求額は未照合で [#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)。Luna の精度（出力の質）は測っていない
   - 決まったこと（nishio、12-21）：公式ガイドは「混雑時も Flex で待って再試行、標準処理への切り替えは呼び出し元の承認を取る」と書くが、すぐ切り替える今の方針のままでよい。費用は通常単価で見積もるので、結果は「見積もりより安い」か「見積もりどおり」のどちらかになり、切り替えても見積もりを超えない。見積もりを超えうるのは Flex と別の所（埋め込みの費用、累積 272,000 token 超の長文料金）
-  - 次：PR の CI と CodeRabbit を見る。Flex 自体は縮小予定なので、終了日が出たら対象モデルの判定を見直す
+  - 次：Flex 自体は縮小予定なので、終了日が出たら対象モデルの判定を見直す
 
 - **パブコメの手続きと、広聴AIが手伝える範囲を調べた（2026-12-20、本体は変更なし）**
   - 自治体の公開資料 285 案件を数えると、条例で求められるパブコメは大半が 0 件（千葉県で 81%）。市町の結果公表 12 件の表は、考え方・対応区分・案の章立てに沿った並びが中心で、csv出力モードはそのどれも出せない。[[public-comment-process-and-kouchou-ai]] [[public-comment-results-sample-2026-12-20]]
