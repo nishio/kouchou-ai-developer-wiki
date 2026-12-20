@@ -92,7 +92,7 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 
 健康のチェックでは、PR がレビュー済みかどうかを数える。そのために CodeRabbit の挙動を確かめた（[[coding-agents]] の CodeRabbit の節にも書いた）。
 
-- **数えるもの**：指摘があると、CodeRabbit は pull request review（GitHub のレビュー）を付ける。指摘が無いと pull request review は付かず、要約のコメントが「No actionable comments were generated in the recent review.」に書き換わり、レビューした commit へのリンクが付く。そのため、pull request review が付いているか、要約がレビューした commit が PR の最新の commit と一致していれば、レビュー済みとする。rate limit の警告だけのコメントは、レビュー済みに数えない
+- **数えるもの**：PR の最新の commit に付く CodeRabbit のチェック（check run）で見分ける。結果が success（「Finished」）ならレビュー済み、neutral（「Review rate limited」）なら未レビュー。pull request review や要約のコメントでは判断しない。指摘が無い時は pull request review が付かず、要約のコメントが「No actionable comments were generated in the recent review.」に書き換わるだけである。逆に、CodeRabbit が人の返信に答えると、まだレビューしていない commit にも pull request review の記録が残る（[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) で起きた）。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) の 10 個の commit で、check run の結果が実際のレビューの有無と一致することを確かめた
 - **同時に頼める数**：[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) に `@coderabbitai review` を一度に頼むと、2 本目より後は「Review limit reached」になった。待ち時間は 45〜60 分程度だった。間を空けて 1 本ずつ頼み直すと、6 本とも最新の commit がレビューされた。3 本（[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)・[#1284](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1284)・[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288)）は指摘つきの pull request review、残る 3 本は指摘なしの要約だった
 - **「Already reviewed the last commit」**：最新の commit をレビュー済みの PR に `@coderabbitai review` を頼むと、こう返る。この返事は正しく、レビューが済んでいる印である
 
@@ -106,3 +106,4 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 ## Updates
 
 - 2026-12-20 13:50：CodeRabbit の数え方を訂正した。初版では「pull request review が無ければ未レビュー」「要約だけの PR には `full review` が要る」と書いたが、指摘が無い時は要約が書き換わるだけで、[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みだった
+- 2026-12-20 16:05：見分け方をもう一度直した。要約のコメントや pull request review の有無ではなく、最新の commit に付く CodeRabbit の check run の結果（success / neutral）で見る

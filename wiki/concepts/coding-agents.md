@@ -36,7 +36,7 @@ sources:
 頼み直す時の注意（2026-12-20 に、[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) に頼み直して確かめた）。[[kami-of-kouchou-ai-charter-2026-12-20]]より
 
 - 同時にレビューできるのは 2 本までで、それより後の PR には「Review limit reached」と返る。45〜60 分ほど待ってから、1 本ずつ頼む
-- 指摘が無い時は pull request review（GitHub のレビュー）が付かない。要約のコメントが「No actionable comments were generated in the recent review.」に書き換わり、レビューした commit へのリンクが付く。レビュー済みかどうかは、pull request review があるか、要約がレビューした commit が PR の最新の commit と一致するかで見る。rate limit の警告だけのコメントは、レビューの代わりにならない
+- レビュー済みかどうかは、PR の最新の commit に付く CodeRabbit のチェック（check run、`gh pr checks` の `CodeRabbit` の行）で見る。success（Finished）ならレビュー済み、neutral（Review rate limited。`gh pr checks` では skipping）なら未レビュー。pull request review や要約のコメントでは判断しない。指摘が無い時は pull request review が付かず、要約が「No actionable comments were generated in the recent review.」に書き換わるだけで、逆に CodeRabbit が人の返信に答えると、まだレビューしていない commit にも pull request review の記録が残る
 - 最新の commit をレビュー済みの PR に `@coderabbitai review` を頼むと、「Already reviewed the last commit」と返る。レビューが済んでいる印で、頼み直す必要はない
 
 2025-12-29 の定例メモでは、[marumie](https://github.com/team-mirai-volunteer/marumie) のように「AI が書き、CodeRabbit がレビューする」体制を広聴AIでも目指す方針が挙がり、marumie の CodeRabbit 設定が参考として共有された。[[meeting-minutes]]より
@@ -135,7 +135,7 @@ Codex `/goal` のような persistent goal では、次を基本ループにす�
 
 ## Updates
 
-- 2026-12-20: CodeRabbit に頼み直す時の注意（同時に 2 本まで、指摘が無い時は要約が書き換わるだけで pull request review は付かない、「Already reviewed the last commit」はレビュー済みの印）を追記。[[kami-of-kouchou-ai-charter-2026-12-20]]
+- 2026-12-20: CodeRabbit に頼み直す時の注意（同時に 2 本まで、レビュー済みは最新の commit の check run で見る、「Already reviewed the last commit」はレビュー済みの印）を追記。[[kami-of-kouchou-ai-charter-2026-12-20]]
 - 2026-10-21: CodeRabbit を「導入検討」から「2025-05 から稼働」に訂正し（Issue [#417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/417) は 2026-10-12 に完了として close）、draft の PR と bot アカウントの PR には自動レビューが付かないこと、`@coderabbitai review` で起動できることを追記。本体の作業導線 `docs/development/ai-assistants.md`（PR [#925](https://github.com/digitaldemocracy2030/kouchou-ai/issues/925)）への導線を追加（main `b71e0b79` で確認）
 - 2026-10-09: エージェントの作業を解説・報告するときの注意（エージェント名とモデル名の区別、実際の指示と例示の区別、事前に参照できた資料の明示）を追記
 - 2026-06-30: [[slack-devin-ops-and-recurring-web-updates-2026-06-30]] を追加し、Devin の用途・費用上限・対象 repo の明文化、議事録から Web サイトを更新する繰り返しタスク候補、merge / billing / review owner は人間側に残す境界を追記

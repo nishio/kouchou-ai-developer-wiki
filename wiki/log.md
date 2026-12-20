@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 16:02] filing-back | CodeRabbit のレビュー済みは最新の commit の check run で見分ける
+
+- [#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) で、CodeRabbit が人の返信に答えた記録が、レビューしていない commit への pull request review として残った。success / neutral の check run なら 10 個の commit で実際と一致した
+- [[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を直した
+
 ## [2026-12-20 15:18] filing-back | パブコメモードを用途の切り替えにする案を記録した
 
 - nishio が Slack で、csv出力モードを「意見・質問を処理する用途に合ったプロンプトと設定に切り替わるパブコメモード」にする案を出した。[[pubcom-table-trial-2026-12-20]] の Updates に記録
