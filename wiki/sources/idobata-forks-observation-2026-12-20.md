@@ -108,3 +108,4 @@ sources:
 ## Updates
 
 - 2026-12-20: 初回作成
+- 2026-12-20: 広聴AI本体の fork も同じ日に観測した（[[kouchou-ai-forks-observation-2026-12-20]]）。KKA-KBS は広聴AIでも AWS でのマルチテナント化を進めていて、101ta28 は広聴AIのほうで複数ユーザー化と監査記録を作っている

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 12:29] ingest | 広聴AIの公開 fork を観測した
+
+- fork 64 件と fork の fork 2 件の全ブランチを取り込み、本体の main・ブランチ・PR に無いコミットを数えた（[[kouchou-ai-forks-observation-2026-12-20]]）。独自のコミットがあるのは 25 件
+- 本体に PR を出さずに大きく枝分かれしたのは 101ta28（Supabase で複数ユーザー化、監査記録と検証ツール）、KKA-KBS（AWS でマルチテナント化、Bedrock・S3）、BirdXplorer（X のコミュニティノート、週ごとの比較）。名前を変えて運用する fork が 2 件
+- 次は、101ta28 の監査記録と BirdXplorer の Issue 8 について作者に声をかけるかを人が決める
+
 ## [2026-12-20 12:23] filing-back | いどばたの公開 fork を観測し、広聴AIに関係する点を整理した
 
 - 直接の fork 52 件のうち push のあった 28 件の全ブランチを本家 main と比べ、kasseika と samboofficeota-hue を clone して読んだ（[[idobata-forks-observation-2026-12-20]]）。どの fork も本家に PR を出していない
