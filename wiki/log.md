@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 01:51] filing-back | Flex が混んだ時の切り替えが効かないバグを直す PR を出した
+
+- gpt-5.6-luna の費用と精度を調べる中で、Flex の混雑時のエラーコードが公式ガイド（`flex_unavailable`）とコード（`resource_unavailable`）で食い違っていると気づいた。両方を受け付ける PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) を出した
+- Luna の精度は未調査、費用は Flex 単価なら gpt-4o-mini の約 0.84 倍（通常単価なら約 1.7 倍）。定例下書き [[meeting-report-draft]] に記録
+- 次：PR の CI と CodeRabbit を見る。混雑時にすぐ標準処理へ切り替える方針を変えるかは相談
+
 ## [2026-12-21 01:37] filing-back | Kami の健康の診断は貢献を総体として見る、と直した
 
 - 試し実行の診断が、本体の commit の作者の偏りを不健康とした。nishio の指摘で、ブラウザ版・書籍・現場の会話からの Issue も貢献として見る、と憲章 1.1.1 に足し、却下の記録の最初の例にした

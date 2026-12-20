@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 01:51	filing-back	Flex が混んだ時の切り替えが効かないバグを直す PR を出した
 2026-12-21 01:37	filing-back	Kami の健康の診断は貢献を総体として見る、と直した
 2026-12-20 16:02	filing-back	パブコメモードの案を本体の Issue にした
 2026-12-20 16:02	filing-back	CodeRabbit のレビュー済みは最新の commit の check run で見分ける
