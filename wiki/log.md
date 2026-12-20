@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 01:37] filing-back | Kami の健康の診断は貢献を総体として見る、と直した
+
+- 試し実行の診断が、本体の commit の作者の偏りを不健康とした。nishio の指摘で、ブラウザ版・書籍・現場の会話からの Issue も貢献として見る、と憲章 1.1.1 に足し、却下の記録の最初の例にした
+- Kami のリポジトリに AGENTS.md を置き、Devin に「Kami として」と頼むだけで読む順番と約束が伝わるようにした
+- [#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を CodeRabbit のレビュー済みとして merge した。[[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を更新
+
 ## [2026-12-20 16:02] filing-back | パブコメモードの案を本体の Issue にした
 
 - 本体の Issue `#1302` を作った。試した結果と、決める必要のある点（既定値・名前）を載せた。[[pubcom-table-trial-2026-12-20]] と定例下書きに反映

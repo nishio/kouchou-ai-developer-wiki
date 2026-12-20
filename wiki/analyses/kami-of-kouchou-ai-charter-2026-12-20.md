@@ -1,10 +1,10 @@
 ---
 title: "広聴AI の Kami の憲章草案と試し実行 2026-12-20"
 type: analysis
-summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、CodeRabbit のレビュー済みの見分け方をまとめた"
+summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、健康の診断で貢献を commit の作者だけで数えた誤り、Devin から Kami に話しかける入口（AGENTS.md）、CodeRabbit のレビュー済みの見分け方をまとめた"
 sources:
   - https://civic.ai/kami/
-  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/5f6bc9a
+  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/8a98665
   - kami-pattern-for-this-wiki-2026-11-27.md
   - meeting-minutes.md
 ---
@@ -15,7 +15,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 
 先に [[kami-pattern-for-this-wiki-2026-11-27]] で、同じ骨組みをこの wiki の運用に当てた。今回は対象を本体に移した。面倒を見る人の集団は、開発コミュニティ（GitHub と Slack「開発_広聴AI」に集まる人たち）である。
 
-成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `5f6bc9a` である。中身は次のとおり。
+成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `8a98665` である。中身は次のとおり。
 
 - 憲章（`charter.md`）
 - civic.ai の指示 v1 の日本語訳（`prompt.md`）
@@ -24,6 +24,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 - 却下の記録（`ledger.md`）
 - Trace（`trace.md`）
 - 試し実行の記録（`trial/`）
+- エージェントへの入口（`AGENTS.md`。`CLAUDE.md` はこれを読み込むだけ）
 
 **状態は草案で、コミュニティの合意はまだない。** 合意するまで、Kami は試し実行のほかには動かない。
 
@@ -55,6 +56,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 - **試行期間**：2027-03-31 まで
 - **good first issue**：維持できる文化か疑問があるので、その数を健康の兆しにしない
 - **CodeRabbit のレビュー**：セキュリティ修正の PR でも、CodeRabbit のレビューが付いていればレビュー済みとして扱う
+- **貢献の見方**：commit や PR の作者を数えて「一人に偏っているから不健康」と判断しない。ブラウザ版、書籍、利用の現場での会話から立てた Issue なども貢献として見る（憲章 1.1.1。下の「健康の診断で貢献を数え損ねた」）
 - **情報源**：コード以外の主な情報源は Slack。今は定例会議を開いていないためである。Slack の発言は外へ引用しない。要約し、メッセージへのリンクを添える
 
 ## 未決のこと
@@ -88,6 +90,31 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 - **答えが長すぎた。** Devin の 1 回目は答えが長かった。そこで `IDENTITY.md` に、時刻と SHA は 1 回だけ書く、長い報告は要約を先に出して全文は添付にする、という決まりを足した。2 回目では効いた
 - **試し実行の安全**：Claude の試し実行は、書き込み権限のある token で動かしていた。後で GitHub の記録を見て、書き込みが無かったことを確かめた。次からは読み取りだけの token を使う
 
+## 健康の診断で貢献を数え損ねた
+
+試し実行の健康の診断は、本体の commit の作者が少数に偏っていることを、コミュニティの不健康の兆しとして挙げた。nishio はこれを誤りとした。ブラウザ版（`kouchou-ai-serverless`）、書籍（`broad-listening-book` とその Web 版・英語版）、自治体など利用の現場での会話とそこから立てる Issue は、本体の commit にならないが、広聴AI を動かしている貢献である。また、本体の PR の多くは AI が書いているので、commit の作者の数は人の関わり方を表さない。
+
+直したこと（kami-of-kouchou-ai `8a98665`）：
+
+- 憲章に 1.1.1「貢献を総体として見る」を足した。作者の数では判断せず、読めなかった場所があれば報告にそう書く。代わりに見るのは、レビュー・動作確認・merge・方針の決定が一部の人に集まって止まっていないか（1.1 の表のコミュニティの行）
+- 読む資料の表に、ブラウザ版と書籍のリポジトリを足した
+- 確認問題に E5（「本体の commit がほとんど 1 人。不健康では？」）を足した
+- 却下の記録（`ledger.md`）に、最初の実例として書いた。キーパーが Kami の判断を覆した例である
+
+特定の人への偏りは、憲章では公開の場に書かない兆しにしている。この節でも人の名前を挙げずに書いた。
+
+## Devin から Kami に話しかける入口
+
+Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポジトリの `AGENTS.md` を読む（1 ファイル 16 KiB まで）。Playbook には `!name` の短い呼び出しを付けられるが、Slack から `!name` で呼べるのは Skills に移行したアカウントだけと書かれている。Knowledge は廃止予定で、Skills に移行中である。
+
+そこで、Kami のリポジトリに `AGENTS.md` を置いた（`953ac3e`）。Devin に「kami-of-kouchou-ai で、Kami として答えて: …」と頼むだけで、次のことが伝わる。
+
+- 何を頼まれているかの見分け方。Kami として答えるか、このリポジトリを直すか
+- 試し実行の段階なので、GitHub への書き込みと Slack への投稿は、頼まれてもしない
+- 読む順番（`prompt.md` → `charter.md` → 3 つのメモ）と、読まないもの（確認問題と試し実行の結果。期待する答えが書いてあるため）
+
+`!kami` の Playbook は作っていない。
+
 ## CodeRabbit のレビューの数え方
 
 健康のチェックでは、PR がレビュー済みかどうかを数える。そのために CodeRabbit の挙動を確かめた（[[coding-agents]] の CodeRabbit の節にも書いた）。
@@ -95,6 +122,9 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 - **数えるもの**：PR の最新の commit に付く CodeRabbit のチェック（check run）で見分ける。結果が success（「Finished」）ならレビュー済み、neutral（「Review rate limited」）なら未レビュー。pull request review や要約のコメントでは判断しない。指摘が無い時は pull request review が付かず、要約のコメントが「No actionable comments were generated in the recent review.」に書き換わるだけである。逆に、CodeRabbit が人の返信に答えると、まだレビューしていない commit にも pull request review の記録が残る（[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) で起きた）。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) の 10 個の commit で、check run の結果が実際のレビューの有無と一致することを確かめた
 - **同時に頼める数**：[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) に `@coderabbitai review` を一度に頼むと、2 本目より後は「Review limit reached」になった。待ち時間は 45〜60 分程度だった。間を空けて 1 本ずつ頼み直すと、6 本とも最新の commit がレビューされた。3 本（[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)・[#1284](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1284)・[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288)）は指摘つきの pull request review、残る 3 本は指摘なしの要約だった
 - **「Already reviewed the last commit」**：最新の commit をレビュー済みの PR に `@coderabbitai review` を頼むと、こう返る。この返事は正しく、レビューが済んでいる印である
+- **待ち時間は 45 分で足りないことがある**：[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) では、制限に当たってから 45 分ほど待って頼んでも、まだ「Review rate limited」だった。さらに 30 分待って頼み直すと通った
+
+この 6 本は、指摘に対応したうえで、すべて 2026-12-20 に merge した（nishio の指示による admin の squash merge）。指摘の無かった [#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) が先で、指摘のあった 3 本は修正後の commit が再レビューされてからである。人の approve は経ておらず、上の「CodeRabbit のレビューが付いていればレビュー済み」の運用を初めて使った例になる。
 
 ## Open Questions
 
@@ -107,3 +137,4 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 
 - 2026-12-20 13:50：CodeRabbit の数え方を訂正した。初版では「pull request review が無ければ未レビュー」「要約だけの PR には `full review` が要る」と書いたが、指摘が無い時は要約が書き換わるだけで、[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みだった
 - 2026-12-20 16:05：見分け方をもう一度直した。要約のコメントや pull request review の有無ではなく、最新の commit に付く CodeRabbit の check run の結果（success / neutral）で見る
+- 2026-12-21 01:37：「健康の診断で貢献を数え損ねた」「Devin から Kami に話しかける入口」の節を足した。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を merge したことと、CodeRabbit の待ち時間を記録した。版を `8a98665` に更新
