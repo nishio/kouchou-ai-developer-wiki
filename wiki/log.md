@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 13:53] filing-back | 101ta28 の監査記録の取り込みを保留にした
+
+- nishio の判断で保留（いまのところ必要性をあまり感じない）。Issue 化も作者への提案もしない（[[audit-records-lessons-from-101ta28-2026-12-20]] の Updates）
+- 要望が出てきたら、ソースの指紋など小さく取れる部品から見直す
+
 ## [2026-12-20 12:38] filing-back | 101ta28 の監査記録から本体が受け取れることを整理した
 
 - fork の監査記録ブランチ（約 11,500 行）を main と照らした（[[audit-records-lessons-from-101ta28-2026-12-20]]）。小さく取れるのは、ソースの指紋（`#1291` の残件の答え）・実行中は入力のコピーを読む・モデルの応答のメタ情報・確認した内容をハッシュで照合して公開する手順
