@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 01:53] filing-back | Flex の混雑時はすぐ標準処理に切り替える方針のままにした
+
+- nishio の判断：費用は通常単価で見積もるので、Flex でも切り替えでも見積もりを超えない。公式ガイドの「切り替えは呼び出し元の承認を取る」に合わせる必要はない。[[meeting-report-draft]] に記録
+
 ## [2026-12-21 01:51] filing-back | Flex が混んだ時の切り替えが効かないバグを直す PR を出した
 
 - gpt-5.6-luna の費用と精度を調べる中で、Flex の混雑時のエラーコードが公式ガイド（`flex_unavailable`）とコード（`resource_unavailable`）で食い違っていると気づいた。両方を受け付ける PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) を出した
