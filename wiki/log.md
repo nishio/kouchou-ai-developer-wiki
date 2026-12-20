@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 13:55] filing-back | CodeRabbit のレビュー済みの見分け方を訂正した
+
+- 指摘が無い時、CodeRabbit は pull request review を付けず、要約のコメントを「No actionable comments」に書き換えるだけだった。[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みで、`full review` は要らなかった
+- [[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を直した
+
 ## [2026-12-20 13:53] filing-back | 101ta28 の監査記録の取り込みを保留にした
 
 - nishio の判断で保留（いまのところ必要性をあまり感じない）。Issue 化も作者への提案もしない（[[audit-records-lessons-from-101ta28-2026-12-20]] の Updates）

@@ -1,7 +1,7 @@
 ---
 title: "広聴AI の Kami の憲章草案と試し実行 2026-12-20"
 type: analysis
-summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、CodeRabbit のレビュー判定の落とし穴をまとめた"
+summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、CodeRabbit のレビュー済みの見分け方をまとめた"
 sources:
   - https://civic.ai/kami/
   - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/5f6bc9a
@@ -92,9 +92,9 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 
 健康のチェックでは、PR がレビュー済みかどうかを数える。そのために CodeRabbit の挙動を確かめた（[[coding-agents]] の CodeRabbit の節にも書いた）。
 
-- **数えるもの**：PR に pull request review（GitHub のレビュー）が付いていればレビュー済みとする。要約だけのコメントや、rate limit の警告のコメントは、レビュー済みに数えない
-- **同時に頼める数**：[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) に `@coderabbitai review` を一度に頼むと、2 本目より後は「Review limit reached」になった。待ち時間は 45〜60 分程度だった
-- **`full review` が要る場合**：要約しか付いていない [#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285) に `@coderabbitai review` を頼むと、CodeRabbit は「Already reviewed the last commit」と返すだけだった。最後の commit を見たことになっていると、普通の依頼では動かない。`@coderabbitai full review` が要る
+- **数えるもの**：指摘があると、CodeRabbit は pull request review（GitHub のレビュー）を付ける。指摘が無いと pull request review は付かず、要約のコメントが「No actionable comments were generated in the recent review.」に書き換わり、レビューした commit へのリンクが付く。そのため、pull request review が付いているか、要約がレビューした commit が PR の最新の commit と一致していれば、レビュー済みとする。rate limit の警告だけのコメントは、レビュー済みに数えない
+- **同時に頼める数**：[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) に `@coderabbitai review` を一度に頼むと、2 本目より後は「Review limit reached」になった。待ち時間は 45〜60 分程度だった。間を空けて 1 本ずつ頼み直すと、6 本とも最新の commit がレビューされた。3 本（[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)・[#1284](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1284)・[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288)）は指摘つきの pull request review、残る 3 本は指摘なしの要約だった
+- **「Already reviewed the last commit」**：最新の commit をレビュー済みの PR に `@coderabbitai review` を頼むと、こう返る。この返事は正しく、レビューが済んでいる印である
 
 ## Open Questions
 
@@ -104,3 +104,5 @@ Kami の 3 つの置き場所（頼む・ソフトウェアが強制する・人
 - 「頼む」に置かれたままの制約を、ソフトウェアの強制に移せるか。例えば、Devin の App の権限を 2 つのリポジトリに絞ると、ほかの Devin の作業も止まる
 
 ## Updates
+
+- 2026-12-20 13:50：CodeRabbit の数え方を訂正した。初版では「pull request review が無ければ未レビュー」「要約だけの PR には `full review` が要る」と書いたが、指摘が無い時は要約が書き換わるだけで、[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みだった
