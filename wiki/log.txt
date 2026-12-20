@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-20 16:02	filing-back	パブコメモードの案を本体の Issue にした
 2026-12-20 16:02	filing-back	CodeRabbit のレビュー済みは最新の commit の check run で見分ける
 2026-12-20 15:18	filing-back	パブコメモードを用途の切り替えにする案を記録した
 2026-12-20 13:55	filing-back	CodeRabbit のレビュー済みの見分け方を訂正した

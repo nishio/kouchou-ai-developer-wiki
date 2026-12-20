@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-20 16:02] filing-back | パブコメモードの案を本体の Issue にした
+
+- 本体の Issue `#1302` を作った。試した結果と、決める必要のある点（既定値・名前）を載せた。[[pubcom-table-trial-2026-12-20]] と定例下書きに反映
+- 次：既定値と名前の議論を見る
+
 ## [2026-12-20 16:02] filing-back | CodeRabbit のレビュー済みは最新の commit の check run で見分ける
 
 - [#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) で、CodeRabbit が人の返信に答えた記録が、レビューしていない commit への pull request review として残った。success / neutral の check run なら 10 個の commit で実際と一致した

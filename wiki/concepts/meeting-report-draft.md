@@ -54,7 +54,7 @@ sources:
   - 自治体の公開資料 285 案件を数えると、条例で求められるパブコメは大半が 0 件（千葉県で 81%）。市町の結果公表 12 件の表は、考え方・対応区分・案の章立てに沿った並びが中心で、csv出力モードはそのどれも出せない。[[public-comment-process-and-kouchou-ai]] [[public-comment-results-sample-2026-12-20]]
   - 公表表の型を試作して 3 件で試すと、既定の抽出は質問を落とし、疑問を要望に書き換えた。抽出プロンプトにパブコメ用の指示を足すと直った。[[pubcom-table-trial-2026-12-20]]
   - 方向（nishio、Slack）：今の csv出力モードは出力形式の切り替えだけなので、ワンクリックで「意見・質問を処理する」用途のプロンプトと設定に切り替わるパブコメモードにする。新規レポートでは既定で ON なので、既定値か作成時の選び方を決める必要がある
-  - 次の一手：この形で本体の Issue にするか
+  - 本体の Issue [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302) にした（2026-12-20）。次：既定値（新規レポートで ON）と名前を決める
 
 - **レポートに「どの版で・いつ作ったか」を記録する（2026-12-19、main 済み：PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291)、`24d1d61c`、nishio の merge）**
   - これまで、生成したバージョンは結果の JSON に入っていなかった。日時は `config` に実行状態（`start_time`、`status: "running"`、タイムゾーンなし）が混ざって残っているだけだった。Issue [#1290](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1290)
