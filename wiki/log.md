@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:40] filing-back | 利用者の環境から統計情報を集める案を議題に足した
+
+- Slack（12-21）：Luna への切り替えの時間と費用を試せないため、nishio が「統計情報の送信に同意する」の採用を提案。大木は、利用者が選べること・環境の設定で送信を無効にできること（自治体の要件）を挙げた
+- 前身の [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104) は 10-12 に見送りで閉じている。[[meeting-report-draft]] の議題候補と [[open-decisions]] の A15 に記録
+
 ## [2026-12-21 15:40] filing-back | いどばたの記述を idobata-developer-wiki に移した
 
 - nishio「今後ガンガン開発していくことを考えると、間借りより idobata-developer-wiki を作るべき」。[いどばた開発者Wiki](https://nishio.github.io/idobata-developer-wiki/) を作り、Quartz と Pages の仕組みとスクリプトも写した
