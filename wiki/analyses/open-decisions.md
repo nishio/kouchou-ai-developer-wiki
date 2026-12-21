@@ -167,6 +167,8 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 
 前身の [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104)（利用状況の把握）は、2026-10-12 に「当面見送り、同意・オプトアウトの設計とセットで再検討」として閉じている。**集めるか、既定値（無効か同意制か）、送る項目、送り先、利用者への返し方** が未決。各レポートの `hierarchical_status.json` に provider・model・段ごとの所要時間・token 数が既に残るので、送信せずに手元で要約を出す形から始める案もある（AI の案）。
 
+- 2026-12-22: nishio の判断で #104 は reopen せず、新しい Issue [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) に整理した。段階案（送信なし → 任意の送信 → 還元）と、決めることのチェックリストを載せた
+
 ## B. 方針決定済み・未着手
 
 ### B-CLI

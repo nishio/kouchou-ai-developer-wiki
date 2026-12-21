@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:00] filing-back | 統計情報を集める案を Issue #1308 に整理した
+
+- nishio の判断で #104 は reopen せず、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) を新しく作った（目的がモデルごとの時間・費用の比較に変わったため）。[[meeting-report-draft]] と [[open-decisions]] の A15 に記録
+
 ## [2026-12-22 01:40] filing-back | 利用者の環境から統計情報を集める案を議題に足した
 
 - Slack（12-21）：Luna への切り替えの時間と費用を試せないため、nishio が「統計情報の送信に同意する」の採用を提案。大木は、利用者が選べること・環境の設定で送信を無効にできること（自治体の要件）を挙げた
