@@ -50,6 +50,11 @@ sources:
   - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
 
+- **管理キーをサーバー側の `ADMIN_API_KEY` だけで読む（2026-12-22、進行中 PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) / `fix/547-admin-api-key-server-only`）**
+  - [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を nishio の「やって」で実装。安全対策ではなく、同じ値を 2 つの変数に入れる運用（渡し忘れで 500、[#1087](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1087)）と、キーがビルドに焼き込まれる問題の整理。ブラウザでキーを読んでいた 3 か所（進捗・モデル一覧・スプレッドシート取り込み）を Route Handler / Server Action 経由にした
+  - 目印の値で本番ビルドして確かめた：ブラウザ用の JS にキーが入るファイルは main で 3、この PR で 0。jest 309 件と admin の e2e 23 件が通る。既存環境は設定変更なしで動く（旧名は移行期間の予備として読む）
+  - 次：CI とレビュー。旧名 `NEXT_PUBLIC_ADMIN_API_KEY` を Dockerfile・compose・Azure から消すのは次のメジャーで。[[admin-api-key-threat-model-2026-11-11]]
+
 - **OpenAI の Flex が混んだ時に標準処理へ切り替わらないバグを直す（2026-12-21、main 済み：PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)、`617e4165`、nishio の admin merge）**
   - gpt-5.6-terra / luna は自動で Flex（安いが遅い処理区分）に送る。混雑時の 429 のコードは公式ガイドでは `flex_unavailable` だが、コードは `resource_unavailable` しか見ておらず、標準処理に切り替わらずに Flex のまま最長 900 秒待っていた。両方を受け付けるよう直した（テスト・docs も）
   - 費用の目安（[#912](https://github.com/digitaldemocracy2030/kouchou-ai/issues/912) の 49 行の記録から計算）：Luna は通常単価だと gpt-4o-mini の約 1.7 倍、Flex 単価（通常の半額）なら約 0.84 倍。実際に Flex で処理されたかと請求額は未照合で [#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)。Luna の精度（出力の質）は測っていない

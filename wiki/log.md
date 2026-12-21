@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 04:36] filing-back | #547 を実装して PR #1309 を出した
+
+- 管理キーをサーバー側の `ADMIN_API_KEY` だけで読む変更。ブラウザでキーを読んでいた 3 か所をサーバー経由にし、旧名は移行期間の予備として残した。本番ビルドで、ブラウザ用の JS にキーが入らないことを確かめた（main 3 ファイル → 0）
+- 記録は [[admin-api-key-threat-model-2026-11-11]] の Updates と [[meeting-report-draft]]。次は CI とレビュー
+
 ## [2026-12-22 04:14] filing-back | #547 に管理キーの整理と fork の参考実装を書き戻した
 
 - 11-11 の結論（キーの露出は脅威として扱わず、2 つのキーの運用整理に絞る）が #1197 にしか無かったので、nishio の「go」で [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) にコメントした。101ta28・KKA-KBS の fork を参考実装として添えた。記録は [[admin-api-key-threat-model-2026-11-11]] の Updates
