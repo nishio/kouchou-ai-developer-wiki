@@ -9,6 +9,8 @@ sources:
 
 ## What
 
+> いどばたの側から見た記述（試した結果を含む）は [いどばた開発者Wiki の idobata-bot](https://nishio.github.io/idobata-developer-wiki/entities/idobata-bot) にある。このページは広聴AIとの接点を中心に残す。
+
 **idobata-bot** は [[kuboon]] の個人 repo [kuboon/idobata-bot](https://github.com/kuboon/idobata-bot) で作られている、文書への意見募集サービス。トップページで proof of concept と明示している。2026-10-28 に作られた。[[idobata-and-idobata-bot-repos-2026-12-11]]より
 
 読者は、文書を読み込んだ AI と対話して意見を聞き出してもらい、対象の段落・立場・タイトル・本文の形にして投稿する。似た意見があれば AI が対話の中で示し、賛同や、その意見への応答として書くことを勧める。集めた後に AI でまとめることはしない（一部の意見が黙殺される懸念があるため）。
@@ -35,5 +37,6 @@ sources:
 
 ## Updates
 
+- 2026-12-21: いどばた開発者Wiki への行き先を足した
 - 2026-12-11: 初回作成（main `82a2dc2` を読んだ）
 - 2026-12-11: 広聴AIが取り入れられることを考察ページに分けた
