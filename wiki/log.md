@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:02] filing-back | #1308 に受け取る側のサーバの論点を足した
+
+- 自動送信には受け取る側のサーバが要る、という nishio の指摘を受けて、受け取り方 4 つ（GitHub の Issue フォーム・フォーム・自前のエンドポイント・外部の計測 SaaS）の比較を [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の本文に足した。[[open-decisions]] の A15 と [[meeting-report-draft]] に記録
+
 ## [2026-12-22 02:00] filing-back | 統計情報を集める案を Issue #1308 に整理した
 
 - nishio の判断で #104 は reopen せず、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) を新しく作った（目的がモデルごとの時間・費用の比較に変わったため）。[[meeting-report-draft]] と [[open-decisions]] の A15 に記録
