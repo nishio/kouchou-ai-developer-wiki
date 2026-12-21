@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 05:37] filing-back | #547 の段階 3 を v5.0 のマイルストーンに Issue #1310 として入れた
+
+- 旧名 `NEXT_PUBLIC_ADMIN_API_KEY` をなくす作業を忘れないよう、M5 に [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) を作った（消す場所のチェックリストつき）。PR #1309 と #547 からリンクした。記録は [[admin-api-key-threat-model-2026-11-11]] と [[meeting-report-draft]]
+
 ## [2026-12-22 04:36] filing-back | #547 を実装して PR #1309 を出した
 
 - 管理キーをサーバー側の `ADMIN_API_KEY` だけで読む変更。ブラウザでキーを読んでいた 3 か所をサーバー経由にし、旧名は移行期間の予備として残した。本番ビルドで、ブラウザ用の JS にキーが入らないことを確かめた（main 3 ファイル → 0）

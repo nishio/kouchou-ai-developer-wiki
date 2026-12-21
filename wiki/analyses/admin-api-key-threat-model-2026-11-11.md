@@ -80,6 +80,7 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 
 - 2026-12-22: [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) に、この整理（安全ではなく 2 つのキーの運用の問題、優先度は低め）を[コメント](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547#issuecomment-7923571413)で書き戻した。11-11 の結論は [#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) にしか無かったため。main `617e4165` でもブラウザ側でキーを読むのは同じ 3 か所。fork の 101ta28 と KKA-KBS がキーをサーバー側で付ける形にしていることを参考実装として添えた（[[kouchou-ai-forks-observation-2026-12-20]]）
 - 2026-12-22: nishio の「やって」で [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を実装し、PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を出した（未 merge）。キーを読む場所を `getAdminApiKey()` に集め、`ADMIN_API_KEY` を正、旧名を移行期間の予備にした。ブラウザで読んでいた 3 か所は Route Handler（進捗・モデル一覧）と Server Action（スプレッドシート取り込み）経由にした。目印の値で本番ビルドすると、ブラウザ用の JS にキーが入るファイルは main で 3、PR で 0。旧名を build arg から消すのは次のメジャー
+- 2026-12-22: 旧名をなくす段階 3 を、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた。リリースする人が M5 の残りで気づけるようにするため。消す場所（28 ファイル）とリリースノートの 1 行をチェックリストにしてある
 
 ## 関連
 
