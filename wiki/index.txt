@@ -417,6 +417,7 @@ tokoroten-spectral-clustering-reading	analysis	analyses/tokoroten-spectral-clust
 trial-and-error-burden-reduction-2026-05-29	analysis	analyses/trial-and-error-burden-reduction-2026-05-29.md	`#221` 系は単一機能ではなく、作成前確認、API/billing preflight、入力検証、進捗可視化、再利用の5面で「怖くて試せない」「失敗理由が分からない」「やり直しが高い」を減らすテーマである
 tttc-to-analysis-core-history	analysis	analyses/tttc-to-analysis-core-history.md	TTTC の clone / CUI 前提から、Web UI で包んだ広聴AI、さらに PyPI の analysis-core をサーバが呼ぶ現在形までの入口設計の変遷
 umap-seed-history	analysis	analyses/umap-seed-history.md	UMAP / k-means の seed 固定は「完全再現性を実現した仕組み」ではなく、「見た目の揺れを少しでも抑えたい要求」から生まれ、後に並列性とのトレードオフとして見直された
+usage-statistics-collection-2026-12-22	analysis	analyses/usage-statistics-collection-2026-12-22.md	新しいモデルの処理時間と費用をメンテナが試しきれないため、利用者の環境での実行記録を集める案（Issue #1308）。前身の #104 との違い、手元に既に残っているデータ、送信なし→任意の送信→還元の段階案、受け取る側のサーバの要否と受け取り方 4 つの比較、未決の論点
 user-api-key-leak-2026-10	analysis	analyses/user-api-key-leak-2026-10.md	管理画面で入力したユーザー API キーが hierarchical_result.json と hierarchical_status.json に平文で書き出され、公開ページにも埋め込まれていた問題（PR #868 で混入、2026-10-18 発見、#1136 で修正）の原因・経緯・対応・再発防止
 user-workflow-skills-proposal	analysis	analyses/user-workflow-skills-proposal.md	AIエージェントに自由記述の分析を任せるCLI Skillを先に試し、結果を根拠つきで読む手順をサーバ版でも使う案。
 verification-opportunities-2026-11-25	analysis	analyses/verification-opportunities-2026-11-25.md	階層レポートの件数・表示、生成から復旧までの状態遷移、LLM直接グルーピングの割当の3件を比較。現行の構造検査を通る合成レポートで、全件一致するフィルターにより件数が0から1に変わることを再現した
