@@ -76,6 +76,10 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 - リモート運用で人ごとに管理権限を取り消したい需要（自治体で担当者が異動する、など）が実際にあるか。あるなら、キーではなく管理画面の認証の作り直しとして別に扱う
 - [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の完了条件を変える場合、すでに merge 済みの shell ビルド（[#935](https://github.com/digitaldemocracy2030/kouchou-ai/issues/935)）と Node 依存一覧の docs（[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903)）は Web 側の改善として残るのか
 
+## Updates
+
+- 2026-12-22: [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) に、この整理（安全ではなく 2 つのキーの運用の問題、優先度は低め）を[コメント](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547#issuecomment-7923571413)で書き戻した。11-11 の結論は [#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) にしか無かったため。main `617e4165` でもブラウザ側でキーを読むのは同じ 3 か所。fork の 101ta28 と KKA-KBS がキーをサーバー側で付ける形にしていることを参考実装として添えた（[[kouchou-ai-forks-observation-2026-12-20]]）
+
 ## 関連
 
 - [[stale-issue-disposition-2026-11-02]] — [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) の担当確認（棚卸し D 群）

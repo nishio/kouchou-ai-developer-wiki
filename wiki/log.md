@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 04:14] filing-back | #547 に管理キーの整理と fork の参考実装を書き戻した
+
+- 11-11 の結論（キーの露出は脅威として扱わず、2 つのキーの運用整理に絞る）が #1197 にしか無かったので、nishio の「go」で [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) にコメントした。101ta28・KKA-KBS の fork を参考実装として添えた。記録は [[admin-api-key-threat-model-2026-11-11]] の Updates
+
 ## [2026-12-22 02:18] filing-back | 統計情報を集める仕組みの検討を analysis にまとめた
 
 - [[usage-statistics-collection-2026-12-22]]：発端（Luna の時間・費用を試せない）、#104 との違い、`hierarchical_status.json` に既に残る項目、段階案、受け取る側のサーバと受け取り方 4 つの比較、未決の論点。Issue [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) に対応
