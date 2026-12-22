@@ -217,6 +217,8 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 - この repo を clone しただけでは `raw/` と `work/` の必要データは揃わない。オンボーディングでは `git config core.hooksPath scripts/hooks`（公開境界チェックの有効化）、`work/kouchou-ai/` と `work/slack-logs/` の clone、`raw/meeting_minutes.txt`、必要なら `raw/meeting_minutes.html`、過去の週次要約が要る時だけ `oss_weekly_reporter` 系データ（2026-10-21 週で凍結）への到達を先に整える
 - AI エージェントは reviewer request・approval 催促・対人 escalation・admin merge のような「人間 attention を使う操作」を独断で行わず、人間の明示指示がある時だけ実行する
 - 「CI が通ったら merge」のような一括指示は、独立した PR だけに当てはめる。同じ Issue の択一候補（`[選択肢a]` / `[選択肢b]` など）は含めず、どちらにするかを人に確かめる。同じファイルの近い行を触る PR は `git merge-tree --write-tree origin/<a> origin/<b>` で衝突を事前に確かめ、1 本ずつ入れて残りを rebase する。admin merge は、CI・mergeable・未解決の指摘を確かめたうえで、人が実行するコマンドを渡す
+- 「次のメジャーで消す」のような、リリースや期日に結びついた後片付けは、エージェントの記憶や PR 本文の一文に任せず、本体の Issue にして該当するマイルストーンに入れる（消す場所のチェックリストつき）。エージェントはセッションをまたいで覚えていない（例: 管理キーの旧名を v5.0 でなくす [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) を M5 に入れた）
+- `gh pr edit` は GitHub の Projects (classic) 廃止のエラーで失敗することがある。PR 本文の更新は `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@<file>` で行う
 - 自分の環境で確かめられない動作確認（特定の OS・GPU・ローカル LLM・外部サービスなど）は、PR や報告に「未確認」と書いて終わらせず、`[検証のお願い] <何が動くか>` の Issue に切り出す（確かめてほしいことのチェックリスト、結果の書き方、確認済みの範囲を書く）。PR の未確認の行からその Issue へリンクする
 - 戦略や計画に「人を増やす」「判断者を複数にする」のような、他人の参加を前提にした項目を入れない（OSS では人をアサインできない）。かといって「一人で回す」とも書かない。「人間が誰であっても何人であってもボトルネックにならない形」（判断を既定と期限の規則にする、止まっても壊れない自動化、手順を repo に置く）で答える
 - 外部プロジェクトとの関連が見つかったら、まずその枠組みで自分たちの docs を点検して埋める。先方への事例提供・寄稿などの働きかけは、人が判断する

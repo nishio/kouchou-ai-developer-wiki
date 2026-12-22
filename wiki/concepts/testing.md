@@ -135,3 +135,11 @@ sources:
 - mock を信じる前に、lock で固定された版の SDK を入れて実際の戻り値の型を確かめる。mock は `MagicMock` でなく `types.SimpleNamespace` で実物の形に合わせる（`MagicMock` は存在しない属性も作ってしまい、確かめたい分岐を隠す）
 - SDK の中で例外になる経路（OpenAI・Azure の `beta.chat.completions.parse` がスキーマ違反を `ValidationError` で弾き usage が取れない、など）は、`parse` を差し替えると原理的に検出できない。本物の `OpenAI` / `AzureOpenAI` クライアントに `httpx.MockTransport` で HTTP 応答を返すテストなら SDK の実挙動を通せる（[#1128](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1128) → PR [#1154](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1154)）。api と analysis-core では lock の SDK 版が違うので両方で回す
 
+## Updates — 2026-12-22 秘密の値がブラウザ用の JS に入らないことを確かめる（PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)）
+
+- **ビルドの出力を検索する**。コードを grep して「クライアントのコードは読んでいない」と言うだけでは、Next.js が `NEXT_PUBLIC_*` をどこに埋め込むかまでは分からない。環境変数に目印の値（例: `LEGACYMARK7731`）を入れて `next build` し、`.next/static`（ブラウザに配る JS）を検索する。`.next/server` に入るのはサーバー側なので問題ない
+- **検査が漏れを捉えられるかを、変更前の main で確かめる**。#1309 では、変更前の main で目印が 3 ファイルに出て、変更後は 0 だった。変更後の 0 だけでは、検索の仕方が間違っていても 0 になる
+- **どこで読むかの規則は、単体テストでも固定する**。ビルドは CI で毎回やらないので、「環境変数を読むのは 1 つの関数だけ」「その関数を import するのは `"use server"`・`route.ts`・サーバー専用のファイルだけ」をソースを走査するテストにした（`apps/admin/app/utils/__tests__/serverEnvConfig.test.ts`）。走査の正規表現は、`process.env["X"]`・分割代入・相対パスの import も拾うようにする（CodeRabbit の指摘）
+- **Server Action で投げた例外のメッセージは、本番では伏せられる**。メッセージの文言で利用者向けの案内を変えていた処理（スプレッドシート取り込みの `handleApiError`）を Server Action に移す時は、失敗を `{ ok: false, message }` の値で返し、言い換えはクライアント側に残す
+- **ブラウザの呼び出しを Server Action に移すと、e2e の `page.route` で応答を差し替えられなくなる**（上の 2026-10-05 の項と同じ理由）。ダミーサーバ（`utils/dummy-server`）に E2E 専用の経路を足し、受け取った本文をテストから取り直して確かめる。dev サーバーは初回の呼び出しで経路をコンパイルするので、その直後の確認は待ち時間を延ばす（#1309 では 5 秒で落ち、30 秒で通った）
+- 手元で admin の e2e を並列に回すと、毎回違うテストが 1〜2 件落ちた。落ちたものだけ回し直すと通り、CI と同じ 1 ワーカーでは全部通る。並列で落ちたものは、直列で回し直してから原因を疑う

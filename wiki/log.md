@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 11:33] filing-back | 管理キーの作業（#1309 / #1310）で得た知見を書き戻した
+
+- [[testing]]：秘密の値がブラウザ用の JS に入らないことを、目印の値でビルドして確かめる方法（変更前の main と比べる）、Server Action の例外メッセージが本番で伏せられる件、e2e の経路の移し方
+- [[kouchou-ai-forks-observation-2026-12-20]]：本体でも同じ方向で実装したことを Updates に足した
+- AGENTS.md：リリース連動の後片付けはマイルストーンの Issue にする、`gh pr edit` が失敗する時は API で更新する
+
 ## [2026-12-22 05:37] filing-back | #547 の段階 3 を v5.0 のマイルストーンに Issue #1310 として入れた
 
 - 旧名 `NEXT_PUBLIC_ADMIN_API_KEY` をなくす作業を忘れないよう、M5 に [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) を作った（消す場所のチェックリストつき）。PR #1309 と #547 からリンクした。記録は [[admin-api-key-threat-model-2026-11-11]] と [[meeting-report-draft]]

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 11:33	filing-back	管理キーの作業（#1309 / #1310）で得た知見を書き戻した
 2026-12-22 05:37	filing-back	#547 の段階 3 を v5.0 のマイルストーンに Issue #1310 として入れた
 2026-12-22 04:36	filing-back	#547 を実装して PR #1309 を出した
 2026-12-22 04:14	filing-back	#547 に管理キーの整理と fork の参考実装を書き戻した
