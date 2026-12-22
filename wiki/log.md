@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-23 04:14] filing-back | 抽出プロンプトの合格数のずれ（264・243 と 258・240）に答えた
+
+- [[extraction-faithfulness-public-models-2026-10-08]] の Updates：同じ出力を、感謝だけの文 2 件の正解の決め方を変えて数えた差だった。120 件と 117 件は、合否に数えない 3 件を引くかどうかの違い。表の 264・243 は残し、Open Questions の行に解決の印を付けた
+- 258・240 を出した設問ファイルは実験 repo に無く、記録された方針を当てると一致する、という形の確認。nishio の了承で反映
+
 ## [2026-12-22 11:33] filing-back | 管理キーの作業（#1309 / #1310）で得た知見を書き戻した
 
 - [[testing]]：秘密の値がブラウザ用の JS に入らないことを、目印の値でビルドして確かめる方法（変更前の main と比べる）、Server Action の例外メッセージが本番で伏せられる件、e2e の経路の移し方
