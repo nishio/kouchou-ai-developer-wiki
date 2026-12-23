@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 05:10] filing-back | 可視化設定の不具合を直す PR を出し、依存更新の PR 6 本を確認した
+
+- #1312 の修正は PR #1314。[[plugin-system]] と [[meeting-report-draft]] に反映
+- [[testing]]：static-site-builder は PR の CI で検査されないことを追記（#1300 は CI が緑でも型検査で落ちる）
+- 次は #1313 → #1314 の順の merge と、#1300 のコード対応
+
 ## [2026-12-24 04:23] filing-back | 可視化プラグインの docs を点検し、wiki の古い記述を直した
 
 - 本体 main `617e4165` と照合。[[plugin-system]]・[[embedding-public-results]]・[[optional-visualization-plugins-2026-11-25]]・[[open-decisions]] A14・[[design-principles]] に、対立軸ビューが本体に入ったことを反映

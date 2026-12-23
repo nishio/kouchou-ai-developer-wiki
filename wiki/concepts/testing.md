@@ -143,3 +143,8 @@ sources:
 - **Server Action で投げた例外のメッセージは、本番では伏せられる**。メッセージの文言で利用者向けの案内を変えていた処理（スプレッドシート取り込みの `handleApiError`）を Server Action に移す時は、失敗を `{ ok: false, message }` の値で返し、言い換えはクライアント側に残す
 - **ブラウザの呼び出しを Server Action に移すと、e2e の `page.route` で応答を差し替えられなくなる**（上の 2026-10-05 の項と同じ理由）。ダミーサーバ（`utils/dummy-server`）に E2E 専用の経路を足し、受け取った本文をテストから取り直して確かめる。dev サーバーは初回の呼び出しで経路をコンパイルするので、その直後の確認は待ち時間を延ばす（#1309 では 5 秒で落ち、30 秒で通った）
 - 手元で admin の e2e を並列に回すと、毎回違うテストが 1〜2 件落ちた。落ちたものだけ回し直すと通り、CI と同じ 1 ワーカーでは全部通る。並列で落ちたものは、直列で回し直してから原因を疑う
+
+## Updates — 2026-12-24 static-site-builder は PR の CI で検査されない
+
+- `apps/static-site-builder` をビルド・型検査する PR の CI は無く、main への push 後のデプロイで初めてビルドされる。[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300)（archiver 7→8）は CI がすべて緑でも、`import archiver from "archiver"` が型検査で落ちる（v8 は `ZipArchive` などの名前付き export だけ）
+- このアプリの依存を上げる PR は、手元で `cd apps/static-site-builder && npx tsc --noEmit` を実行してから判断する

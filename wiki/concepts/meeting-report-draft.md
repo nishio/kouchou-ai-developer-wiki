@@ -52,8 +52,13 @@ sources:
 
 - **可視化まわりの docs の点検と、デザインで参加する入口（2026-12-24、進行中 PR [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)）**
   - 11-25 以降の可視化の変更に追いついていなかったガイド・ギャラリー・読み方を直し、CONTRIBUTING に「デザインで参加する」を足した。design の [#227](https://github.com/digitaldemocracy2030/kouchou-ai/issues/227)・[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)・[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に、今の状態と残っている論点をコメントした
-  - 点検中に見つけた不具合：可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)、未着手）
-  - 次に見ること：[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313) のレビュー、[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312) の直し方。デモ環境の案内の仕方と、デザイン・リサーチでの AI 利用の決まりは未定
+  - 点検中に見つけた不具合：可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）。表示の一覧を 1 か所にまとめる修正を [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) に出した（進行中）。すでに保存済みのレポートは自動では直さない
+  - 次に見ること：[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313) を入れてから [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) を合わせ直して入れる。デモ環境の案内の仕方と、デザイン・リサーチでの AI 利用の決まりは未定
+
+- **依存更新の PR 6 本の確認（2026-12-24、いずれも未 merge）**
+  - [#1295](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1295)・[#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306)・[#1299](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1299)・[#1298](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1298) は問題なし。[#1311](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1311) は [#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306) に含まれるので不要になる
+  - [#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300)（archiver 8）はこのままでは入れられない。default export がなくなり、static-site-builder が型検査で落ちる。このアプリをビルドする CI がないため、PR の CI は緑のまま
+  - 次に見ること：[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) のコード対応と、static-site-builder の型検査を CI に足すか
 
 - **管理キーをサーバー側の `ADMIN_API_KEY` だけで読む（2026-12-22、進行中 PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) / `fix/547-admin-api-key-server-only`）**
   - [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を nishio の「やって」で実装。安全対策ではなく、同じ値を 2 つの変数に入れる運用（渡し忘れで 500、[#1087](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1087)）と、キーがビルドに焼き込まれる問題の整理。ブラウザでキーを読んでいた 3 か所（進捗・モデル一覧・スプレッドシート取り込み）を Route Handler / Server Action 経由にした
