@@ -25,7 +25,7 @@ sources:
 
 1. **入力 (input) plugin** — `apps/api/src/plugins/`。サンプルとして YouTube plugin (`youtube.py`) が同梱。`ENABLE_{ID}_INPUT_PLUGIN=true` env で有効化。`pkgutil.iter_modules` で auto-import → `@PluginRegistry.register` で class-level 登録
 2. **解析 (analysis) plugin** — `packages/analysis-core/src/analysis_core/plugins/builtin/` の `register_all` が **10 個の builtin**（extraction, opinion_classification, embedding, hierarchical_clustering, llm_grouping, hierarchical_initial_labelling / merge_labelling / overview / aggregation / visualization）を登録。既存ステップ関数を `legacy_config` を再構築して呼び出す薄いラッパー。なお `hierarchical_layout_generation.py` は 11 個目のモジュールとして存在するが `register_all` は登録しない（実験用の dormant。判断は [[pipeline-step-default-policy-decision-2026-05-28]]）
-3. **可視化 (visualization) plugin** — `why-plugin-system.md` で第 3 軸として語られるが、**バックエンド側に Python plugin システムは無い**。一方でフロント側には `apps/public-viewer/components/charts/plugins/` があり、`registry.ts`, `types.ts`, `validation.ts` と built-in の `scatter` / `treemap` / `hierarchy-list` plugin が実装済み
+3. **可視化 (visualization) plugin** — `why-plugin-system.md` で第 3 軸として語られるが、**バックエンド側に Python plugin システムは無い**。一方でフロント側には `apps/public-viewer/components/charts/plugins/` があり、`registry.ts`, `types.ts`, `validation.ts` と built-in の `scatter` / `treemap` / `hierarchy-list` / `opposition`（対立軸ビュー。公開結果に `opposition_axes` を添付したレポートだけで使える）plugin が実装済み
 
 ## 採用理由
 
@@ -125,6 +125,7 @@ YouTube plugin はこの形で壊れていた。`google-api-python-client` は `
 
 ## Updates
 
+- 2026-12-24: 組み込みの可視化に `opposition` を追記（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)、2026-11-25 merge）。表示の一覧と既定値は管理画面と公開ビューアで別々に定義されていて、可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える。修正は [#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)。plugin を足す時は、管理画面の選択肢・ビューアの既定・本体 docs（プラグインガイド、ビューのギャラリー、レポートの読み方）を一緒に確かめる。本体 docs の追従は [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)
 - 2026-11-25: 既存サービスで公開結果を表示する手順と図ごとの入力条件を [[embedding-public-results]] にまとめた。
 - 2026-11-25: 組み込み可視化の ID の一意性と、レポートが有効にした利用可能なモードだけを描画する契約を [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) に実装した。Lean の対象は選択規則で、各ビューの追加データ・フィルター・出典・操作は実装とテストで確認する。既存 PR の競合と対立軸の採点内訳は [[optional-visualization-plugins-2026-11-25]] を参照。
 - 2026-11-25: 可視化レジストリから管理画面の有効化・公開ビューアの切替までを、マンダラートと付箋で試作した。公開結果で足りる条件、個別意見・出典の共通動作、図専用の追加データを導入する条件は [[optional-visualization-plugins-2026-11-25]] を参照。

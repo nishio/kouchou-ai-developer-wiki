@@ -25,7 +25,7 @@ sources:
 
 **判断の例**
 - 別のレポートの UMAP の平面を使い回す（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）：core では `fit_transform` を `transform` に変えるだけだが、管理画面では「使い回す元のレポートを選び、新しいデータを選ぶ」画面が要り、それが重くて止まっていた。CLI の設定項目として出し（PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)）、画面側は [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) に分けた。[[meeting-report-2026-10-18]]より
-- tokoroten の賛否分離の 2 手法：本体には取り込まず docs で関連研究として紹介し、「入れるとしても CLI から」（[[open-decisions]] の A14）
+- tokoroten の賛否分離の 2 手法：本体には取り込まず docs で関連研究として紹介し、「入れるとしても CLI から」（[[open-decisions]] の A14）。その後、DivCon の計算済みの結果を**表示する**ビューは公開ビューアに入った（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)）。軸の発見と採点は本体の外にある
 - 利用者が定義するラベル（[#1225](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1225)）も CLI 先行で起こした。[[municipal-workshop-issues-triage-2026-11-24]]より
 
 **当てはめ方**：機能を「仕上げる」依頼を受けたら、core・spec・CLI の docs・テストまでを 1 つの成果として出す。画面への配線は、先送りできる別の判断として示す（黙って省かず、勝手に作り込みもしない）。確かめる時は step 関数を直接呼ぶテストだけで済ませず、CLI の起動経路（設定の検証を含む）を通す。#515 の旧ブランチは、spec に設定項目が無いため起動時の検証で落ちるのに、step を直接呼ぶテストは全部通っていた。

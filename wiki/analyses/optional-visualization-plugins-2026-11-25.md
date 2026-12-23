@@ -58,3 +58,9 @@ sources:
 - [基盤 #1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) をレビュー可能にした。CI は成功し、必須レビュー待ち。GitHub のリポジトリ設定で自動マージが無効なため、レビュー後に通常のマージ操作が必要。
 - [対立軸 #1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) の `44ffb257` で、全画面を往復しても話題と対立軸を保持するようにした。添付元に個別 ID がなく「該当なし」と「未採点」が混在する軸は添付を中止する。回帰テストでは混在と片方だけの入力を区別した。[階層図 #1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244) の `8ccd48bf` では、チャートの表示領域をモードの宣言から決め、密度フィルターと共存できるようにした。
 - 更新後の 2 本、基盤、マンダラート・付箋の試作を含むローカル統合コミット `a38cf51c` で、通常のレポート詳細を Chrome の 1280px と 390px で確認した。6 種類の切替、階層図の密度設定の維持、対立軸の話題への往復と全画面の選択維持、マンダラートの親子移動、付箋の拡大・意見詳細・出典リンク、絞り込みの該当 0 件を確認した。旧レポート、対立軸の欠損、付箋の座標の欠損も確認した。統合ブラウザ試験はリポジトリの確認用レポートをダミー API から配信し、ローカル既存依存の Next.js 16.2.6 で実施。対象の統合 Jest は 70 件成功した。
+
+### 2026-12-24 その後の状態
+
+- [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250)・[#1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244)・[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は、いずれも 2026-11-25 に本体 main に入った。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）は draft のまま
+- マンダラートと付箋の本体への組み込みは未公開の試作のままで、PR はない。[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に試作の所在と、決まっていない点を書いた
+- 「管理画面と公開ビューアで食い違わないようにしたい」と書いた境界で、実際に食い違いが見つかった。可視化設定を初めて保存すると、公開画面から「詳細クラスタ」「リスト」「対立」が消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）

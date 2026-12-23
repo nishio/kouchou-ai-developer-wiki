@@ -76,3 +76,5 @@ sources:
   - チームみらいの公開データを通常のレポート API から読み、4 クラスタ・12 軸で動作を確認。クラスタ一覧・階層リスト・ツリーマップから選んだクラスタの軸を開き、元の表示へ戻る。テキストフィルター後の件数、出典リンク、全画面、幅 390px の操作、対立軸のない既存レポートを Chromium で確認した。
 
 - 2026-11-25: [本体 PR #1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) を作成。4 クラスタ・12 軸の確認結果と手動のデータ添付手順を本文に記載し、利用ガイドにも閲覧操作を追加した。
+
+- 2026-12-24: [#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は 2026-11-25 に main に入った。本体 docs の追従は [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)。

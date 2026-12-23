@@ -18,7 +18,7 @@ sources:
 | サーバー版の既存レポート | 公開 API の `GET /reports/{slug}`。公開・限定公開の完了済みレポートが対象。サーバー側で `x-api-key` を付けて取得し、表示が許可された範囲で配信する |
 | 古い結果や管理画面からダウンロードした `hierarchical_result.json` | サーバーに元レポートがあれば公開 API を使う。ファイルだけがあれば、対応版の analysis-core 環境で `analysis_core.public_result.build_public_result()` に JSON を読み込んだ辞書を渡し、戻り値を `public_result.json` に保存する |
 
-公開形式は `schema_version: 1`。管理用の設定を含む `hierarchical_result.json` はサーバー側に置く。公開する直前に、抽出意見の本文・属性・元コメント・出典 URL を確認する。たとえば `hidden_properties` で公開用の `propertyMap` から属性列を除いても、抽出された意見は残る。限定公開は一覧と検索への露出を抑える設定で、URL を知っている人はアクセスできる。会員向けなら JSON と埋め込み先のページの両方にサービスの認可を適用する。[[source-code]]より。[公開結果の仕様と対象項目](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9/docs/development/public-result.md)・[公開 API の実装](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9/apps/api/src/routers/report.py)
+公開形式は `schema_version: 2`（1 の旧レポートもある）。管理用の設定を含む `hierarchical_result.json` はサーバー側に置く。公開する直前に、抽出意見の本文・属性・元コメント・出典 URL を確認する。たとえば `hidden_properties` で公開用の `propertyMap` から属性列を除いても、抽出された意見は残る。限定公開は一覧と検索への露出を抑える設定で、URL を知っている人はアクセスできる。会員向けなら JSON と埋め込み先のページの両方にサービスの認可を適用する。[[source-code]]より。[公開結果の仕様と対象項目](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9/docs/development/public-result.md)・[公開 API の実装](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9/apps/api/src/routers/report.py)
 
 ## 2. 公開ビューアを埋め込む
 
@@ -72,6 +72,7 @@ python3 apps/api/src/services/shell_export.py \
 | 散布図 | `scatterAll`、`scatterDetail`、`scatterDensity` | 意見の有限な 2D 座標（`arguments[].x` / `y`）とクラスタ所属。詳細と濃い意見は複数階層が必要。濃い意見は密度・件数条件を満たすクラスタが必要 |
 | ツリーマップ（階層） | `treemap` | クラスタの親子関係と意見の所属。2D 座標は不要 |
 | 階層リスト（詳細モード） | `hierarchyList` | クラスタの親子関係と意見本文。公開された元コメント・出典があれば辿れる。2D 座標は不要 |
+| 対立軸ビュー | `opposition` | 事前計算した `opposition_axes`（軸・両極・意見ごとの採点）。ない場合は切り替えに出ない |
 
 本体の可視化プラグインは公開ビューアの内部モジュールで、ビューアを埋め込めばそこで使える。本体コードを別の React アプリに移植する場合は、React コンポーネント、ビューアの型・UI・描画依存を合わせて取り込む作業になる。本体には個別の図を外部から読み込む公開 SDK や npm パッケージの配布経路は確認できない。コードを再配布する場合の本体のライセンス案内は [[agpl-output-and-plugin-boundaries-2026-10-12]] を参照。[[plugin-system]]より。[内部の描画インターフェース](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9/apps/public-viewer/components/charts/plugins/types.ts)・[利用者向けライセンス案内](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9/docs/user-guide/license.md)
 
@@ -87,11 +88,11 @@ python3 apps/api/src/services/shell_export.py \
 | 話題の流れ・議論の楽譜 | 意見ごとの日時属性（ISO 8601）がある公開結果 |
 | マンダラート | 公開結果から生成した 8 分割の木。埋め込みを省略すると 2D 座標で作る。本体の試作枝には既存クラスタの木をそのままたどる別方式がある |
 | 付箋ズーム | 公開結果に加え、2D 座標から作った付箋の配置 JSON。本体の試作枝では表示時に配置を計算する |
-| 対立軸（DivCon） | クラスタ別に事前計算した対立軸と意見ごとの採点。本体への組み込みは [#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) で提案中 |
+| 対立軸（DivCon） | クラスタ別に事前計算した対立軸と意見ごとの採点。表示は本体に入った（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)）。軸と採点は本体の外で計算して添付する |
 | 賛否スライダー | 賛否スコアと埋め込みから作った、重みに応じた位置データ |
 | 要約から落ちた声・一緒に言われた話題 | 対応する孤立度・共起の計算結果。孤立度は埋め込みと 2D 座標で距離の意味が変わる |
 
-元の公開結果と、そこから作った追加 JSON は同じ版を一緒に配る。クラスタや意見 ID が変わる再分析では追加 JSON も作り直す。マンダラートと付箋の本体実装はローカル試作で、表示モードの選択基盤は [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) で提案中。Polis の参加者の散布図と推移は投票 CSV を使う管理画面の機能提案 [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)。[[optional-visualization-plugins-2026-11-25]]より。[カタログの各図の入力](https://github.com/nishio/broadlistening-visualizations/blob/6da2edc/README.md#カタログ)
+元の公開結果と、そこから作った追加 JSON は同じ版を一緒に配る。クラスタや意見 ID が変わる再分析では追加 JSON も作り直す。マンダラートと付箋の本体実装はローカル試作で、表示モードの選択基盤は [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) で本体に入った。Polis の参加者の散布図と推移は投票 CSV を使う管理画面の機能提案 [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)。[[optional-visualization-plugins-2026-11-25]]より。[カタログの各図の入力](https://github.com/nishio/broadlistening-visualizations/blob/6da2edc/README.md#カタログ)
 
 ## Open Questions
 
@@ -102,3 +103,4 @@ python3 apps/api/src/services/shell_export.py \
 - 2026-11-25: GitHub の本体 main `afde1cb9` と関連 PR の状態を照合し、静的シェルの埋め込み方と各図の入力を整理。
 - 2026-11-25: 本体の開発用サンプルを公開結果の入力例に使い、Chromium で `/listening/` 配下のレポートを iframe 内に表示し、階層リストからツリーマップへ切り替えた。カタログの階層リストでも同じ JSON を読み込み、グループを展開した。
 - 2026-12-20: 公開用 JSON に、省略可能なキー `generator`（`name` / `version` / `generated_at`）が加わった（PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291)、2026-12-19 merge。`schema_version` は 2 のまま）。古いレポートには無いので、読む側は無い場合も扱う。[[report-generator-provenance-2026-12-19]]
+- 2026-12-24: 本体 main `617e4165` と照合。[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)・[#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) を merge 済みに直し、対立軸ビューを組み込みの表に追加。公開形式の版を 2 に訂正。
