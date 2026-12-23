@@ -254,6 +254,8 @@ PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038)（202
 `apps/public-viewer/components/charts/plugins/` に registry / types / validation と built-in plugin (`scatter`, `treemap`, `hierarchy-list`) がある。**基盤自体は既に main にある**。  
 未完なのは、外部 plugin ロードやバックエンドの「第 3 軸」としての統一設計まで含めた完成形。
 
+- 2026-12-24（lint）: 組み込みの plugin には `opposition`（対立軸ビュー、[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)、2026-11-25 merge）も加わっている。表示の一覧と既定値が管理画面と公開ビューアで別々に定義されていることによる不具合は [#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)。[[plugin-system]]より
+
 ---
 
 ## 進行のスナップショット（2026-05 時点）

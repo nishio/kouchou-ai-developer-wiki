@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 06:19] filing-back | 点検で見つけた古い記述・食い違いの 9 件を直した
+
+- 内訳: 古くなった記述 3、リンク 3、頁どうしの食い違い 2、索引 1
+- 触った頁: issue-1156-opinion-comment-contract-2026-11-25、open-decisions、pr-934-flex-review-2026-09-09、report-generator-provenance-2026-12-19、versioning-strategy、broadlistening、extraction-faithfulness、llm-providers、index、public-comment-results-sample-2026-12-20
+- 12-24 の夜に Claude が読み、別の担当が 1 件ずつ根拠の頁を開いて確かめた分だけを当てた（西尾の go の後）
+
 ## [2026-12-24 05:10] filing-back | 可視化設定の不具合を直す PR を出し、依存更新の PR 6 本を確認した
 
 - #1312 の修正は PR #1314。[[plugin-system]] と [[meeting-report-draft]] に反映

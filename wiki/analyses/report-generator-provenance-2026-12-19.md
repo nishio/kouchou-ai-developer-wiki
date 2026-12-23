@@ -65,3 +65,4 @@ Issue [#1290](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1290) �
 
 - 2026-12-19: 初版。質問への回答として main `e48f1d59` を読み、Issue [#1290](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1290) と PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291) を作成した
 - 2026-12-20: PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291) が 2026-12-19 に merge されたこと（`24d1d61c`）を main `4d7ec1f5` で確かめて追記した
+- 2026-12-24（lint）: 「残っていること」の main の commit の区別には、build arg を使わない別の案がある。analysis-core のソースの SHA-256（指紋）を `generator` に足す形で、commit そのものは分からないが、同じソースで作ったかどうかを区別できる。fork の 101ta28 が監査記録で使っている方法を参考にした案で、2026-12-20 に nishio の判断で保留（[[audit-records-lessons-from-101ta28-2026-12-20]]）
