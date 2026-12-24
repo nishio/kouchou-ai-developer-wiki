@@ -151,3 +151,12 @@ sources:
 - 同日、[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) で `static-site-builder-build.yml` を足し、依存かこのアプリが変わる PR では Dockerfile と同じ `tsc` が走るようになった。上の「手元で確認する」は、この workflow が動かない場合の予備
 - lock を手元で作り直すと、公開直後の版が入ることがある（Dependabot の cooldown 3 日は手元の `pnpm install` に効かない）。[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) では公開から 1 日未満の版が混ざり、元の PR の版に戻した。作り直した後は、増えた版の公開日を `npm view <package> time` で確かめる
 - admin と public-viewer の Jest を同時に走らせると、負荷で admin がタイムアウトすることがある。落ちたら、片方だけで回し直して切り分ける
+
+## Updates — 2026-11-26 手元の検証で別の版・別のパッケージを拾わない
+
+[[pr-conflict-resolution-2026-11-26]]で 3 本の PR に main をマージし、手元で検証した時に踏んだこと。
+
+- **フロントエンドは `packageManager` の版の pnpm と Node 22 以上で回す**。本体の `package.json` は `pnpm@9.15.4`、engines は `node >=22`。手元の既定が Node 20 / pnpm 7 だと、`pnpm install --frozen-lockfile` が lockfile の形式違い（`ERR_PNPM_LOCKFILE_BREAKING_CHANGE`）で失敗する。nvm なら Node 24 の bin を PATH の先頭に置くと pnpm 9.15.4 が使える
+- **`npx biome` / `npx jest` ではなく `pnpm exec` を使う**。依存の install が失敗した状態で `npx biome check` を実行すると、npm から無関係な `biome` パッケージ（環境変数を管理する別のツール。Biome 本体は `@biomejs/biome`）を取ってきて実行してしまう。この時は空の `~/.biome` フォルダを作っただけで済んだが、install の失敗に気づかないまま「lint が通った」と読み違える。`pnpm exec` ならプロジェクトに入っている版しか使わない
+- **api のテストを `uv run` で回す時は、openai の版を `requirements-dev.lock` に合わせる**。`apps/api/uv.lock` は gitignore されていて、`uv run` がその場で最新の openai（11-26 時点で 3.60.0）を解決する。CI は `requirements-dev.lock` の `openai==1.77.0`。版が違うと、`/admin/environment/verify` で残高不足（insufficient_quota）をレート制限と分類するテストが 1 件落ちる（例外のメッセージの形が変わるため）。`uv run --with "$(grep -i '^openai==' requirements-dev.lock)" --with pytest --with pytest-asyncio --with-editable ../../packages/analysis-core python -m pytest tests` で、CI と同じ 600 件が通った
+

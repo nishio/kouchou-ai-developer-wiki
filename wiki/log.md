@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 21:30] filing-back | 11-26 の PR 整理・コンフリクト解消と、手元の検証で別の版を拾う罠
+
+- [[pr-conflict-resolution-2026-11-26]] を追加：#1260 を #1271 に置き換えて閉じた判断、衝突しやすいファイル（利用ガイド・`ClientContainer.tsx`）、`config.name` は入力の識別名でタイトルは `config.question`
+- [[testing]] の Updates に、pnpm 9.15.4 と Node 22 以上で回すこと、`npx biome` が無関係なパッケージを拾うので `pnpm exec` を使うこと、`uv run` の openai を `requirements-dev.lock` に合わせることを追記
+
 ## [2026-12-24 21:23] filing-back | Polis のコメントの取り込みだけを別の PR に分けた
 
 - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) から `comments.csv` の取り込みだけを [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) に分けて出した。散布図・推移・グループ別の票数はドラフトに残した。[[meeting-report-draft]] を更新
