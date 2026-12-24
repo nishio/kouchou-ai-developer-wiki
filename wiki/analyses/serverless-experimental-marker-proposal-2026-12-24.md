@@ -8,7 +8,7 @@ sources:
   - serverless-implementation-2026-11-24.md
 ---
 
-ブラウザ版とサーバ版の約束を「ブラウザ版で作ったもののうち、experimental と印を付けたもの以外はサーバ版で読める」に絞る方針案がある（[[serverless-read-compatibility-contract-2026-11-26]]）。このページは、その印をどう書くかの案。西尾が 2026-12-24 にこの案で進めると決め、PR にした。tokoroten の意見はまだ聞いていない（状況は末尾の Updates）。
+ブラウザ版とサーバ版の約束を「ブラウザ版で作ったもののうち、experimental と印を付けたもの以外はサーバ版で読める」に絞る方針案がある（[[serverless-read-compatibility-contract-2026-11-26]]）。このページは、その印をどう書くかの案。西尾が 2026-12-24 にこの案で進めると決め、ブラウザ版には反映済み。本体の docs は PR の段階。tokoroten の意見はまだ聞いていない（状況は末尾の Updates）。
 
 ## 結論
 
@@ -141,3 +141,4 @@ sources:
   - 本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)：`docs/development/public-result.md` に `experimental` の扱いを書いた。ブラウザ版の README へリンクするので、#18 の後に merge する
   - 実験の名前ごとに公開用の変換を登録する仕組みは、最初の実験が出てくるまで作らない
   - tokoroten の意見で書き方が変わる時は、上の README と本体の docs を合わせて直す
+- 2026-12-24（続き 2）: [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) と [#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19) を merge した（ブラウザ版 main `142ec5f`）。実験を足す時の手順は、ブラウザ版の README「実験的な機能の足し方」が正本になった。本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) は未 merge

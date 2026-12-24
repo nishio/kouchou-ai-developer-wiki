@@ -8,6 +8,11 @@
 - [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317)（`comments.csv` をそのまま取り込む）を merge。[#1247](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1247) は散布図などが残るので開いたまま。[[meeting-report-draft]] を更新
 - 次：デモ環境で Polis の `comments.csv` から 1 本作り、公開レポートで票数の絞り込みを確かめる
 
+## [2026-12-24 23:35] filing-back | 実験的な出力の印を、ブラウザ版の main に入れた
+
+- [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) と [ブラウザ版 PR #19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19) を merge した。以後、ブラウザ版だけが足した項目は `experimental` の下に置かない限り CI で止まる。[[serverless-experimental-marker-proposal-2026-12-24]]
+- 次は [本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)（公開契約の docs）の merge と、tokoroten の意見を聞くこと。
+
 ## [2026-12-24 22:04] filing-back | どこからも引かれていなかったページに参照を足した
 
 - lint の孤立 1 件（[[yandex-strike-jp-sns-bot-claim-verification-2026-10-13]]）を、X API の料金と取得条件の参照先として [[note-annotakahiro-broadlistening-resources-2025-02-05]] から引いた。広聴AI の開発とは別の話題なので、置き場を移すかは引き続き人が決める。

@@ -4,6 +4,7 @@
 # Regenerate: python3 scripts/refresh_logs.py
 
 2026-12-24 23:35	filing-back	Polis のコメントの取り込みを merge した
+2026-12-24 23:35	filing-back	実験的な出力の印を、ブラウザ版の main に入れた
 2026-12-24 22:04	filing-back	どこからも引かれていなかったページに参照を足した
 2026-12-24 22:04	filing-back	実験的な出力の印を、ブラウザ版と本体の 3 本の PR に反映した
 2026-12-24 22:01	filing-back	KJ法のCLI試作を公開データ 1,093 枚で動かした結果
