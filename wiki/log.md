@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 17:08] filing-back | KJ法のCLI試作を共有し再現手順を記録
+
+- 本体 `codex/kj-bottom-up` の先端 `c808b5ae` を公開ブランチで確認。
+- 取得・実行手順と保存出力の照合を [[kj-method-broadlistening-framing-2026-05-25]] に追記し、[[meeting-report-draft]] を更新。
+
 ## [2026-12-24 16:55] filing-back | 階層レポートの件数検証を公開ブランチへ保存
 
 - 本体の検証コミット `d30e7e0c` を `codex/report-count-verification` に公開し、取得先を確認。

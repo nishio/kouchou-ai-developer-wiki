@@ -1,7 +1,7 @@
 ---
 title: "KJ法と広聴AIの接続: 公共的仮説形成 2026-05-25"
 name: kj-method-broadlistening-framing-2026-05-25
-summary: "広聴AIをKJ法の公共的仮説形成へ接続する目的論。KJ法プロンプトの品質向上を検証済みとはせず、未検証の仮説と製品設計原則を分ける"
+summary: "広聴AIをKJ法の公共的仮説形成へつなぐ設計と、軽い統合判定のあと大きな束だけを強い推論で読み直すCLI試作。試作の取得・再現手順と、仮の表札が原文から外れた探索実験を記録する"
 type: analysis
 sources:
   - gpt-kawakita-kj-method-broadlistening-2026-05-25.md
@@ -162,3 +162,21 @@ current `kouchou-ai` の implementation backlog に対しては、本ブレス�
 「同じ場面でも解決すべき問題が異なるなら分ける」という判定例を加えた比較（`e5137470`）では、3枚と2枚の束に加え、「入力項目の意味が分からずやめた」を単独で残した。再検討3件のうち2件は見送り、1件は無効引用で保留した。小型モデルは判定例から題材にない「病院」を仮の表札に混ぜたため、例の話題を一般化した。また、逐語引用の言い換えで統合を保留する問題に対し、最終版はカードID・支持の有無・理由をモデルから取得して、本文を入力から直接たどれるようにした。
 
 カードIDで根拠を残す版（`0ca4c350`）でも、窓口時間の3枚を一次判定3件と再検討1件で「仕事の後に役所の窓口を夜まで開けてほしい」の束にまとめ、本文3件への対応を確認した。7,273トークン中5,353が再検討。同時に別の実行をしていたため所要時間は性能比較に使わない。出力 SHA-256 は `294a34eeab53edf16238b711cd77679014707b7435c5dec988946870ba07f664`。判断例を一般化した版（`c808b5ae`）で記入例と大きな字の2枚を再試行すると、例の話題は表札から消えたが、「記入例がなくても」と本文と合わない仮の表札を作った。小さな束の命名と、実データでの再検討の妥当性は今後の比較対象。
+
+### 2026-12-24 試作ブランチの取得と再現手順
+
+11月25日の試作を本体の `codex/kj-bottom-up` に保存し、先端が `c808b5ae` であることを GitHub で確認した。確認時の本体 `main` は `1e76667e` で、試作を実行するには以下の手順で専用の作業ツリーを用意する。[試作ブランチ](https://github.com/digitaldemocracy2030/kouchou-ai/tree/codex/kj-bottom-up)・[固定コミットのCLI手順](https://github.com/digitaldemocracy2030/kouchou-ai/blob/c808b5ae4389b9573768fcd7658abcf6853176ff/packages/analysis-core/README.md#L45-L67)
+
+本体 clone から作業ツリーを切り、Python 3.12 以上の環境に `packages/analysis-core` をインストールする。以下では `args.csv` と `embeddings.pkl` がそろった既存の分析結果を使う。ローカルの `qwen3:4b` で3枚を試すには、一次判定を `none`、再検討を `high` に設定し、再検討の閾値を3枚にする。
+
+```bash
+git fetch origin refs/heads/codex/kj-bottom-up
+git worktree add --detach ../kouchou-ai-kj-repro c808b5ae4389b9573768fcd7658abcf6853176ff
+cd ../kouchou-ai-kj-repro
+python -m pip install -e packages/analysis-core
+kouchou-analyze kj-group --from-run /path/to/analysis-output \
+  --provider local --model qwen3:4b --limit 3 --neighbors 1 \
+  --reflect-from-size 3 --merge-effort none --reflection-effort high
+```
+
+`kj_groups.json` の `roots` で残った束、`decisions` で一次判定と再検討、`cards` で元の本文を確認できる。カードIDがそろっていることと、表札が本文の意味に合っていることをそれぞれ確かめる。11月25日の保存出力では3枚の根拠とカードIDの対応、SHA-256を12月24日に照合した。次の評価では、実データ上で仮の表札が条件を付け足した例と、再検討で過剰な統合を見送れた例を確認する。
