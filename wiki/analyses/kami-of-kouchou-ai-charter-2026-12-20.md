@@ -1,10 +1,10 @@
 ---
 title: "広聴AI の Kami の憲章草案と試し実行 2026-12-20"
 type: analysis
-summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、健康の診断で貢献を commit の作者だけで数えた誤り、Devin から Kami に話しかける入口（AGENTS.md）、CodeRabbit のレビュー済みの見分け方をまとめた"
+summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、健康の診断で貢献を commit の作者だけで数えた誤り、Devin から Kami に話しかける入口（AGENTS.md）、CodeRabbit のレビュー済みの見分け方、2027 年の進め方の議論の一部として idobata-bot で意見を集め始めたことをまとめた"
 sources:
   - https://civic.ai/kami/
-  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/8a98665
+  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/27a3379
   - kami-pattern-for-this-wiki-2026-11-27.md
   - meeting-minutes.md
 ---
@@ -15,7 +15,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 
 先に [[kami-pattern-for-this-wiki-2026-11-27]] で、同じ骨組みをこの wiki の運用に当てた。今回は対象を本体に移した。面倒を見る人の集団は、開発コミュニティ（GitHub と Slack「開発_広聴AI」に集まる人たち）である。
 
-成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `8a98665` である。中身は次のとおり。
+成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `27a3379` である。中身は次のとおり。
 
 - 憲章（`charter.md`）
 - civic.ai の指示 v1 の日本語訳（`prompt.md`）
@@ -115,6 +115,33 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 
 `!kami` の Playbook は作っていない。
 
+## 2027 年の進め方の議論の一部として意見を集める
+
+2026-12-23 に、[[idobata-bot]] に「[広聴AI2027](https://idobata-bot.kuboon.workers.dev/d/21f2a030-c235-4c5f-8a5d-2cc3413f360c)」を載せた。締め切りは 2027-01-01 0:00（日本時間）。2026-12-24 18:16 の時点で、意見はまだ 0 件。
+
+**載せ方**：
+
+- 憲章だけを載せるのではなく、「2027 年の広聴AI プロジェクトの進め方について議論したい」を前に出した。Kami の導入は、その中の一つの節にした。nishio の判断で、いどばた本家の「いどばた2027」に付いた意見を参考にした。その文書には、何にどう使えるかが見えないまま手段を聞かれても答えにくい、という意見が付いていた。文書が提供を前提にしているように見える、という意見も付いていた
+- はじめは、進め方の文書と憲章を別々の文書にする案だった。nishio が「2 つに分けるのは面倒」として、1 つにまとめた。憲章の全文は、最後の付録に入れた
+- 冒頭に、決定ではないことを書いた。西尾が要点を箇条書きで出し、AI が文章に整えたことも書いた。意見を書くときの AI の下書きは口調が強くなりやすいので、自分の言葉に直してから投稿するよう頼んだ。これは、「いどばた2027」に意見を書いた人の感想を受けたもの
+- 付録の冒頭で、憲章の項目を 3 種類に分けて示した。印の無い項目は西尾の判断で書いたが、コミュニティの合意はまだ。`【要合意】` は、まだ誰も決めていない。`【要確認】` は、調べてから決める
+- 載せたのは commit `8a98665` の時点の憲章。正本は GitHub のまま置く。付いた意見を受けて正本を直し、合意は Slack で取る。憲章の「5. 始め方」と README にも、そう書いた（`27a3379`）
+
+**本文に書いた nishio の意見（決定ではない）**：
+
+- v5.0.0 は、書籍の発売に合わせて出す
+- ブラウザ版は、サーバ版と別のリポジトリで運用する。実装言語や方針への要件が違うので、モノレポにしないほうがよい、という考え。振る舞いが同じであることは、テストなどで保証する。「ブラウザ版（Serverless 版）」という名前には、まだ考える余地がある
+- 入口の役割分担。ブラウザ版は手軽に体験する入口、サーバ版は組織内で繰り返し使う道具、CLI は再現できる比較と自動処理の道具
+- 自治体のパブコメや意見募集に特化した支援を強めていくか（問いとして書いた）
+- Kami を、広聴AI プロジェクトのマネジメントに取り入れる
+
+**idobata-bot に載せるときに分かったこと**：
+
+- 意見を付ける単位は、Markdown の一番上の階層のブロックである。箇条書きは丸ごとで 1 つ、表も丸ごとで 1 つになる。そのままでは、憲章の「しないこと」の 12 項目に、1 つずつ意見を付けられない。400 字を超える箇条書きは、idobata-bot に載せる版でだけ、項目ごとの段落に分けた（「・」や「（1）」で始まる）。表はそのままにした。こうすると単位は 131、本文は約 1 万 4 千字になった
+- 単位の数は、登録の前に手元で数えられる。idobata-bot と同じ部品（remark-parse と remark-gfm）で Markdown を読み、一番上のブロックを数えればよい。登録した後に API が返した単位の数も 131 で、手元の数と合っていた
+- 登録した版の本文を、ヘッドレスブラウザで API の応答から取り出した。手元の下書きと同じだった
+
+
 ## CodeRabbit のレビューの数え方
 
 健康のチェックでは、PR がレビュー済みかどうかを数える。そのために CodeRabbit の挙動を確かめた（[[coding-agents]] の CodeRabbit の節にも書いた）。
@@ -137,4 +164,5 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 
 - 2026-12-20 13:50：CodeRabbit の数え方を訂正した。初版では「pull request review が無ければ未レビュー」「要約だけの PR には `full review` が要る」と書いたが、指摘が無い時は要約が書き換わるだけで、[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みだった
 - 2026-12-20 16:05：見分け方をもう一度直した。要約のコメントや pull request review の有無ではなく、最新の commit に付く CodeRabbit の check run の結果（success / neutral）で見る
+- 2026-12-24 18:16：「2027 年の進め方の議論の一部として意見を集める」の節を足した。版を `27a3379` に更新
 - 2026-12-21 01:37：「健康の診断で貢献を数え損ねた」「Devin から Kami に話しかける入口」の節を足した。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を merge したことと、CodeRabbit の待ち時間を記録した。版を `8a98665` に更新

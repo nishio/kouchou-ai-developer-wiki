@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 18:16	filing-back	2027 年の進め方と Kami の憲章を idobata-bot に載せた
 2026-12-24 17:24	filing-back	表札のある束と単独の意見をKozanebaに渡す例
 2026-12-24 17:11	filing-back	マンダラートと付箋の試作を共有し再現手順を記録
 2026-12-24 17:08	filing-back	KJ法のCLI試作を共有し再現手順を記録

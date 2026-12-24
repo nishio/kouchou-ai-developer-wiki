@@ -257,6 +257,7 @@ AI エージェントが進められるのは、PR・RC・docs・RFC・計測の
   - **ずれ 3：作業の中心が 5 本の柱にない「ローカル LLM・Bedrock・データの国内完結」に移った**（[#471](https://github.com/digitaldemocracy2030/kouchou-ai/issues/471)、[#1191](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1191)、[[domestic-data-residency-options-2026-11-10]]）。事業者からの実際の需要に引かれた動きで、柱 2 が想定した「需要を知る」が外から先に来た形。**「導入できる」を 6 本目の柱にする案**
   - **ずれ 4：この wiki 自体が個人アカウント（nishio.github.io）で公開され、raw/ と work/ は手元にしかない**。成功の定義 (iii)「再開時に AI が wiki から文脈を復元できる」が一人のアカウントに依存している。org に移すかは未決の問い
   - **次の 3 か月の優先順の案**：(1) 書籍と切り離して v5.0.0-rc1 を切り、stable として約束する範囲を docs に書く。(2) 事業者に渡せる「導入の材料」を本体 docs の 1 ページにまとめる（[#1202](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1202) の PC の目安と GPU なし構成、[#1191](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1191) の Bedrock 構成例が部品）。(3) チームみらいデータと [#1198](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1198) で、新しいモデルを人手なしで測り直す流れを作る。(4) 戦略会議を待たず、決めることを「既定の案＋期限」で Issue に出す（例：v5.0 を書籍と切り離すか、Discussions を有効にするか）。やらないことは 4 節のまま
+- 2026-12-24: nishio が 2026-12-23 に、2027 年の進め方についての自分の意見を idobata-bot の「広聴AI2027」に載せた（決定ではない）。このページは AI の叩き台なので、nishio の意見はそちらを見る。[[kami-of-kouchou-ai-charter-2026-12-20]]
 
 ### 2026-11-25 利用者が根拠を確かめて説明できるところまで通す
 
