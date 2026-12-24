@@ -8,7 +8,7 @@ sources:
   - serverless-implementation-2026-11-24.md
 ---
 
-ブラウザ版とサーバ版の約束を「ブラウザ版で作ったもののうち、experimental と印を付けたもの以外はサーバ版で読める」に絞る方針案がある（[[serverless-read-compatibility-contract-2026-11-26]]）。このページは、その印をどう書くかの案。まだ決まっていない。
+ブラウザ版とサーバ版の約束を「ブラウザ版で作ったもののうち、experimental と印を付けたもの以外はサーバ版で読める」に絞る方針案がある（[[serverless-read-compatibility-contract-2026-11-26]]）。このページは、その印をどう書くかの案。西尾が 2026-12-24 にこの案で進めると決め、PR にした。tokoroten の意見はまだ聞いていない（状況は末尾の Updates）。
 
 ## 結論
 
@@ -135,3 +135,9 @@ sources:
 ## Updates
 
 - 2026-12-24: 初版。本体 `78b869bc` とブラウザ版 `7ee94fc` のコードに、ブラウザ版のサンプル（意見 7,491 件）から作った 3 種類のファイルを通した。画面での表示は確かめていない
+- 2026-12-24（続き）: 西尾の判断で、この案を 3 本の PR に反映した。いずれも未 merge
+  - [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)：README に 3 つの問いと書き方を載せ、共通契約テストで `experimental` の下だけを比較から外した。旗だけの印は失敗させる
+  - [ブラウザ版 PR #19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)：賛否スペクトラムの画面に「実験的」と、保存した JSON はサーバ版で開けないことを書いた
+  - 本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)：`docs/development/public-result.md` に `experimental` の扱いを書いた。ブラウザ版の README へリンクするので、#18 の後に merge する
+  - 実験の名前ごとに公開用の変換を登録する仕組みは、最初の実験が出てくるまで作らない
+  - tokoroten の意見で書き方が変わる時は、上の README と本体の docs を合わせて直す

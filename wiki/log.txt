@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 22:04	filing-back	実験的な出力の印を、ブラウザ版と本体の 3 本の PR に反映した
 2026-12-24 22:01	filing-back	KJ法のCLI試作を公開データ 1,093 枚で動かした結果
 2026-12-24 21:54	filing-back	ブラウザ版の実験的な出力に付ける印の案
 2026-12-24 21:50	filing-back	ブラウザ版の公開 JSON をサーバ版で読む検査を PR にした

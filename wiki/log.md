@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 22:04] filing-back | 実験的な出力の印を、ブラウザ版と本体の 3 本の PR に反映した
+
+- [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)（検査と README）、[ブラウザ版 PR #19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)（賛否スペクトラムの画面）、[本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)（公開契約の docs）。いずれも未 merge。[[serverless-experimental-marker-proposal-2026-12-24]]
+- 次はレビューと、印を使う側の tokoroten の意見を聞くこと。本体の PR は #18 の後に merge する。
+
 ## [2026-12-24 22:01] filing-back | KJ法のCLI試作を公開データ 1,093 枚で動かした結果
 
 - 11 月 27 日の実行を [[kj-method-broadlistening-framing-2026-05-25]] に追記した。126 束になり、再検討 438 回のうち否決は 2 回、表札の 37 は同じ内容の言い換えだった。
