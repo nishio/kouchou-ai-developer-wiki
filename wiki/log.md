@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 00:26] filing-back | 実験的な出力の扱いを、本体の公開契約にも入れた
+
+- [本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge した。ブラウザ版の 2 本と合わせて、案の反映は終わり。[[serverless-experimental-marker-proposal-2026-12-24]]
+- 次は tokoroten の意見を聞くこと。公開用の変換は、最初の実験を足す時に作る。
+
 ## [2026-12-24 23:35] filing-back | Polis のコメントの取り込みを merge した
 
 - [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317)（`comments.csv` をそのまま取り込む）を merge。[#1247](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1247) は散布図などが残るので開いたまま。[[meeting-report-draft]] を更新

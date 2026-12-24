@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 00:26	filing-back	実験的な出力の扱いを、本体の公開契約にも入れた
 2026-12-24 23:35	filing-back	Polis のコメントの取り込みを merge した
 2026-12-24 23:35	filing-back	実験的な出力の印を、ブラウザ版の main に入れた
 2026-12-24 22:04	filing-back	どこからも引かれていなかったページに参照を足した
