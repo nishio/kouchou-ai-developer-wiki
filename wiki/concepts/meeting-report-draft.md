@@ -67,7 +67,7 @@ sources:
 
 - **OpenAI の Flex が混んだ時に標準処理へ切り替わらないバグを直す（2026-12-21、main 済み：PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)、`617e4165`、nishio の admin merge）**
   - gpt-5.6-terra / luna は自動で Flex（安いが遅い処理区分）に送る。混雑時の 429 のコードは公式ガイドでは `flex_unavailable` だが、コードは `resource_unavailable` しか見ておらず、標準処理に切り替わらずに Flex のまま最長 900 秒待っていた。両方を受け付けるよう直した（テスト・docs も）
-  - 費用の目安（[#912](https://github.com/digitaldemocracy2030/kouchou-ai/issues/912) の 49 行の記録から計算）：Luna は通常単価だと gpt-4o-mini の約 1.7 倍、Flex 単価（通常の半額）なら約 0.84 倍。実際に Flex で処理されたかと請求額は未照合で [#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)。Luna の精度（出力の質）は測っていない
+  - 費用の目安（[#912](https://github.com/digitaldemocracy2030/kouchou-ai/issues/912) の 49 行の記録から計算）：Luna は通常単価だと gpt-4o-mini の約 1.7 倍、Flex 単価（通常の半額）なら約 0.84 倍。実際に Flex で処理されたかと請求額は未照合で [#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)。Luna の精度（出力の質）は測っていない。[[gpt-5-6-luna-cost-and-flex-2026-12-21]]
   - 決まったこと（nishio、12-21）：公式ガイドは「混雑時も Flex で待って再試行、標準処理への切り替えは呼び出し元の承認を取る」と書くが、すぐ切り替える今の方針のままでよい。費用は通常単価で見積もるので、結果は「見積もりより安い」か「見積もりどおり」のどちらかになり、切り替えても見積もりを超えない。見積もりを超えうるのは Flex と別の所（埋め込みの費用、累積 272,000 token 超の長文料金）
   - 次：Flex 自体は縮小予定なので、終了日が出たら対象モデルの判定を見直す
 

@@ -98,3 +98,4 @@ OpenAI の **Sign in with ChatGPT (SIWC)** は、OSS / local-hosted アプリが
 - 2026-05-31: Windows local 完結 route の候補として Foundry Local / Chrome Prompt API / Phi Silica を追記。Foundry Local は現行 OpenAI-compatible local endpoint に接続しやすいが未実装
 - 2026-05-17: 初回作成
 - 2026-05-17: `main@3809a7a` を確認し、LOCAL LLM の HTTPS 対応は「議事メモ上の報告あり・main 反映は要再確認」という書き方に修正
+- 2026-12-24: gpt-5.6-luna の費用（通常単価・Flex 単価での gpt-4o-mini との比）、Flex に送られる仕組み、精度が未測定であることを [[gpt-5-6-luna-cost-and-flex-2026-12-21]] にまとめた

@@ -45,3 +45,4 @@ PR差分より、temperature省略、Flex判定、900秒timeout、resource_unava
 
 - 2026-11-07: Open Questions から除去 — 「SDK内部の再試行を維持するのか、アプリ側へ集約するのか。」。SDK内の再試行を変更することを merge 条件としないとユーザーが判断し、[#934](https://github.com/digitaldemocracy2030/kouchou-ai/issues/934) は merge 済み。（根拠: 0f2ebe6:wiki/analyses/pr-934-flex-review-2026-09-09.md:39（既存 Updates）；kouchou-ai git log upstream/main: [#934](https://github.com/digitaldemocracy2030/kouchou-ai/issues/934)（2026-09-09））。
 - 2026-12-24（lint）: 上の「未決事項」のうち、通常料金への自動切替の是非は 2026-12-21 に決まった。混雑時はすぐ標準処理に切り替える今の方針のままにする（nishio の判断。費用は通常単価で見積もるので、切り替えても見積もりを超えないため）。また、切り替えの条件は `resource_unavailable` だけでなく `flex_unavailable` も受け付けるようになった（PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)、2026-12-21 merge）。[[meeting-report-draft]]より
+- 2026-12-24: Flex に送られる仕組みの現状（[#934](https://github.com/digitaldemocracy2030/kouchou-ai/issues/934) 以降の rate_limit.py による送り直しを含む）と、Luna の費用は [[gpt-5-6-luna-cost-and-flex-2026-12-21]] にまとめた

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:17] filing-back | gpt-5.6-luna の費用・精度と Flex への送られ方をまとめた
+
+- 12-21 の問い（Luna の精度は調べたか・費用はどう変わるか・Flex にどう送られるか）の答えを [[gpt-5-6-luna-cost-and-flex-2026-12-21]] にした。精度は未測定、費用は通常単価で gpt-4o-mini の約 1.7 倍・Flex 単価で約 0.84 倍
+- 混雑のエラーコードの修正（[#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)）と、すぐ標準処理に切り替える方針のままにした判断も同じページに置いた。[[llm-providers]] と [[pr-934-flex-review-2026-09-09]] からリンク
+- 次：Luna を既定の候補にするなら、ラベルの blind A/B と抽出の忠実性で測る
+
 ## [2026-12-24 18:16] filing-back | 2027 年の進め方と Kami の憲章を idobata-bot に載せた
 
 - nishio が 2026-12-23 に「広聴AI2027」を idobata-bot に載せた。2027 年の進め方の意見を前に出し、Kami の導入をその一節に、憲章の全文を付録にした。2027-01-01 0:00 まで意見を募集
