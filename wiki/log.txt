@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 16:55	filing-back	階層レポートの件数検証を公開ブランチへ保存
 2026-12-24 12:53	filing-back	苫小牧市の公表 PDF から 42 件を取り出すスクリプトを repo に置いた
 2026-12-24 12:16	filing-back	可視化設定の修正と依存更新の PR を main に入れた記録
 2026-12-24 06:19	filing-back	点検で見つけた古い記述・食い違いの 9 件を直した

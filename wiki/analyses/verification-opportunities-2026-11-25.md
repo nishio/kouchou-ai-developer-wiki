@@ -42,3 +42,16 @@ LLM の応答を置き換えて、欠落・重複・余分な ID・未知のグ�
 - 2026-11-25。第一候補を本体のローカルブランチ `codex/report-count-verification`（`d30e7e0c`）で実装。読み取り専用の `validate_output` が所属意見数と `value` の不一致と、1 本の経路のクラスタ重複を検出する。合成レポートは修正前に通過し、修正後は終了コード 1。既存の結果 JSON 3 件は通過した。
 - 共通の木 4 種類、意見部分集合 77 通りで Python の診断と TypeScript の階層図・説明欄の件数を確認。Lean 4.36 で、妥当な経路を前提に親の件数が「子クラスタの件数合計＋直接所属する意見数」と等しいこと、描画対象を減らしても子の合計が親を超えないことを証明した。Python と Lean の件数について、1,500 例それぞれで妥当な保存値の受理と 1 件ずれた保存値の拒否を確認した。
 - 適用先は任意の診断コマンドとテスト。旧版データの表示補正や読み込み時の強制検査は別途判断する。
+
+### 2026-12-24 の公開と再現手順
+
+11月25日に検証した版を公開ブランチ `codex/report-count-verification` に置いた。12月24日に確認した本体 `main`（`1e76667e`）では未マージ。保存件数を1件ずらしたケースは診断コマンドで検出できる。検証した版の取得先と依存関係は次の資料を参照。[[source-code]]より [検証コミット](https://github.com/digitaldemocracy2030/kouchou-ai/commit/d30e7e0cdf6881e522711c328754e4650ca12cc3)・[Lean 検証の README](https://github.com/digitaldemocracy2030/kouchou-ai/blob/d30e7e0cdf6881e522711c328754e4650ca12cc3/packages/analysis-core/verification/README.md)
+
+本体の clone で検証時のコミットを取得する。
+
+```bash
+git fetch origin codex/report-count-verification
+git worktree add --detach ../kouchou-ai-report-count-check d30e7e0cdf6881e522711c328754e4650ca12cc3
+```
+
+作成した worktree で README に沿って Lean と Python の依存関係を準備する。`packages/analysis-core/verification/lean` で `lake build` を実行し、`packages/analysis-core` で `python -m pytest -q tests/test_validate_output.py verification/difftest.py` を実行する。ビューアは依存関係を入れたあと、`apps/public-viewer` で `pnpm exec jest --runInBand components/charts/__tests__/treemapCounts.test.ts` を実行する。

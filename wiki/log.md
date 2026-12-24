@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 16:55] filing-back | 階層レポートの件数検証を公開ブランチへ保存
+
+- 本体の検証コミット `d30e7e0c` を `codex/report-count-verification` に公開し、取得先を確認。
+- 診断コマンド、Lean、ビューアの再現手順を [[verification-opportunities-2026-11-25]] に追記し、[[meeting-report-draft]] を更新。
+
 ## [2026-12-24 12:53] filing-back | 苫小牧市の公表 PDF から 42 件を取り出すスクリプトを repo に置いた
 
 - 一時フォルダだけにあったものを `scripts/pubcom_parse_tomakomai.py` に移した。PDF から作り直して、当時の 42 件と一致した。[[pubcom-table-trial-2026-12-20]] から参照
