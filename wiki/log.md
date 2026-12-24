@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 22:01] filing-back | KJ法のCLI試作を公開データ 1,093 枚で動かした結果
+
+- 11 月 27 日の実行を [[kj-method-broadlistening-framing-2026-05-25]] に追記した。126 束になり、再検討 438 回のうち否決は 2 回、表札の 37 は同じ内容の言い換えだった。
+- 次に見るのは、カードの言い回しを変えると表札が分かれるか。
+
 ## [2026-12-24 21:54] filing-back | ブラウザ版の実験的な出力に付ける印の案
 
 - 公開 JSON の形を変えない実験は印なし、項目を足すだけなら `experimental` の下、既存の項目の意味を変えるなら別の形式で包む、という案を [[serverless-experimental-marker-proposal-2026-12-24]] にまとめた（未決）。
