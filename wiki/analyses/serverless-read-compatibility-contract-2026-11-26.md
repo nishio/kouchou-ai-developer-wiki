@@ -81,3 +81,4 @@ experimental の印を外す前に、サーバ版がその形を読めるよう�
 - 2026-12-24（続き）: 約束の向きの検査を共通契約テストに足す [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) を作った（`test/browser-report-readable-by-server`、未 merge）。ブラウザ版の公開 JSON を本体の `validate_output` と `build_public_result` に渡し、参照の問題がなく、変換の前後で内容が変わらないことを確かめる。通常の分析・再クラスタリング・多対多の出典の 3 つのテストで使う（多対多の出典はクラスタのないデータなので、変換の検査だけ）
   - ブラウザ版の変換にサーバ版が知らない項目をわざと足すと、従来のテストは通り、新しい検査だけが失敗した
   - この検査は、公開 JSON に増えた項目をすべて止める。experimental の印の書き方を決めたら、印の付いた項目を検査から外す。それまでは、項目を足すたびに本体側の対応か印の決定が要る
+- 2026-12-24（続き 2）: experimental の印の書き方を [[serverless-experimental-marker-proposal-2026-12-24]] に案としてまとめた（未決）。上の「2. experimental の印をどこに付けるか」のうち、項目の印は一番上の `experimental` 1 か所に置く。レポート全体の印は、旗ではなく別の形式で包む形にする。旗だけだと、サーバ版が意味の変わった値を普通のレポートとして読むため

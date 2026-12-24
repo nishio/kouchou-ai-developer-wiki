@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 21:54] filing-back | ブラウザ版の実験的な出力に付ける印の案
+
+- 公開 JSON の形を変えない実験は印なし、項目を足すだけなら `experimental` の下、既存の項目の意味を変えるなら別の形式で包む、という案を [[serverless-experimental-marker-proposal-2026-12-24]] にまとめた（未決）。
+- 旗を立てるだけの方式では、サーバ版が意味の変わった値を黙って読むことを、両版のコードで確かめた。次は tokoroten と案を決める。
+
 ## [2026-12-24 21:50] filing-back | ブラウザ版の公開 JSON をサーバ版で読む検査を PR にした
 
 - [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) で、共通契約テストに約束の向きの検査を足した。ブラウザ版だけが項目を足すと失敗することを確かめた。[[serverless-read-compatibility-contract-2026-11-26]]

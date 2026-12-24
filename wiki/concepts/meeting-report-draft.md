@@ -53,7 +53,7 @@ sources:
 
 - **ブラウザ版の結果をサーバ版で読めることを CI で検査する（2026-12-24、進行中：[ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)、`test/browser-report-readable-by-server`）**
   - 「experimental 以外はサーバ版で読める」ことだけを両版の約束にする方針案（11-26、西尾）を、テストで守れる形にした。ブラウザ版だけが項目を足すと失敗する。
-  - 賛否スペクトラムの保存ファイルは別の形式で、サーバ版では読めない。次は PR のレビューと、experimental の印の書き方を決める。[[serverless-read-compatibility-contract-2026-11-26]]
+  - 賛否スペクトラムの保存ファイルは別の形式で、サーバ版では読めない。印の書き方は案を作った（項目を足すだけなら `experimental` の下、既存の項目の意味を変えるなら別の形式で包む）。次は PR のレビューと、案でよいかを tokoroten と決める。[[serverless-read-compatibility-contract-2026-11-26]] [[serverless-experimental-marker-proposal-2026-12-24]]
 
 - **可視化まわりの docs の点検と、デザインで参加する入口（2026-12-24、[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)・[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) を merge 済み）**
   - 11-25 以降の可視化の変更に追いついていなかったガイド・ギャラリー・読み方を直し、CONTRIBUTING に「デザインで参加する」を足した。design の [#227](https://github.com/digitaldemocracy2030/kouchou-ai/issues/227)・[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)・[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に、今の状態と残っている論点をコメントした
