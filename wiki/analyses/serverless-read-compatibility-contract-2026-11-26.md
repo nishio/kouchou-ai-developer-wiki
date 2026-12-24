@@ -78,3 +78,6 @@ experimental の印を外す前に、サーバ版がその形を読めるよう�
   - **約束の土台になる決まりは本体の docs にある**。`docs/development/public-result.md` は、省略可能なキーを足すのは互換な変更で、読む側は知らないキーを無視する、キーを消したり意味や型を変えたりする時は `schema_version` を上げる、と定めている。experimental の書き方の正本も、ここに足すのが自然
   - 本体の main に合わせて毎週走る共通契約テストは、11-30 から 12-21 までの 4 回とも成功した。この間にブラウザ版へ入った変更は、輪郭の分割（[ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17)）の 1 本だけで、公開 JSON の形は変えていない
   - ブラウザ版に experimental の印はまだなく、本体に結果 JSON の取り込み口もまだない。Open Questions のうち、印の置き場所は上の docs が候補になり、残りは未決のまま
+- 2026-12-24（続き）: 約束の向きの検査を共通契約テストに足す [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) を作った（`test/browser-report-readable-by-server`、未 merge）。ブラウザ版の公開 JSON を本体の `validate_output` と `build_public_result` に渡し、参照の問題がなく、変換の前後で内容が変わらないことを確かめる。通常の分析・再クラスタリング・多対多の出典の 3 つのテストで使う（多対多の出典はクラスタのないデータなので、変換の検査だけ）
+  - ブラウザ版の変換にサーバ版が知らない項目をわざと足すと、従来のテストは通り、新しい検査だけが失敗した
+  - この検査は、公開 JSON に増えた項目をすべて止める。experimental の印の書き方を決めたら、印の付いた項目を検査から外す。それまでは、項目を足すたびに本体側の対応か印の決定が要る

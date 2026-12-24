@@ -51,6 +51,10 @@ sources:
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
   - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) を見直し、ドラフトのままがよいと判断した（2026-12-24、AI の確認）。地図で近い人どうしに共通回答が無い組が多いのに、画面に共通回答数が出ない。少人数のグループでは、公開した票数から個人の投票が分かりうる。nishio の判断で、コメントの取り込みだけを先に [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) に分けた（進行中、`feat/1247-polis-comments`）。`comments.csv` を編集せずに読み、除外済みと空欄の行を外す。賛成数・反対数は任意の属性になる。散布図・推移・グループ別の票数は [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) に残る。次に見ること：実際の AI でのレポート作成と、公開レポートでの票数の絞り込み（未確認）
 
+- **ブラウザ版の結果をサーバ版で読めることを CI で検査する（2026-12-24、進行中：[ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)、`test/browser-report-readable-by-server`）**
+  - 「experimental 以外はサーバ版で読める」ことだけを両版の約束にする方針案（11-26、西尾）を、テストで守れる形にした。ブラウザ版だけが項目を足すと失敗する。
+  - 賛否スペクトラムの保存ファイルは別の形式で、サーバ版では読めない。次は PR のレビューと、experimental の印の書き方を決める。[[serverless-read-compatibility-contract-2026-11-26]]
+
 - **可視化まわりの docs の点検と、デザインで参加する入口（2026-12-24、[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)・[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) を merge 済み）**
   - 11-25 以降の可視化の変更に追いついていなかったガイド・ギャラリー・読み方を直し、CONTRIBUTING に「デザインで参加する」を足した。design の [#227](https://github.com/digitaldemocracy2030/kouchou-ai/issues/227)・[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)・[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に、今の状態と残っている論点をコメントした
   - 点検中に見つけた不具合：可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）。表示の一覧を 1 か所にまとめる修正を [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) で入れた。実ブラウザでの通し操作は未確認。すでに保存済みのレポートは自動では直さない

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 21:50	filing-back	ブラウザ版の公開 JSON をサーバ版で読む検査を PR にした
 2026-12-24 21:36	filing-back	ブラウザ版の結果をサーバ版で読める約束を、両版の最新 main で確かめた
 2026-12-24 21:30	filing-back	11-26 の PR 整理・コンフリクト解消と、手元の検証で別の版を拾う罠
 2026-12-24 21:23	filing-back	Polis のコメントの取り込みだけを別の PR に分けた

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 21:50] filing-back | ブラウザ版の公開 JSON をサーバ版で読む検査を PR にした
+
+- [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) で、共通契約テストに約束の向きの検査を足した。ブラウザ版だけが項目を足すと失敗することを確かめた。[[serverless-read-compatibility-contract-2026-11-26]]
+- 次は PR のレビューと、experimental の印の書き方の決定。[[meeting-report-draft]] にも記録。
+
 ## [2026-12-24 21:36] filing-back | ブラウザ版の結果をサーバ版で読める約束を、両版の最新 main で確かめた
 
 - 通常レポートは本体の検査と公開用変換を通り、`experimental` のキーは両側の変換で落ちる。賛否スペクトラムの保存ファイルは別形式で、本体では読めない。[[serverless-read-compatibility-contract-2026-11-26]]
