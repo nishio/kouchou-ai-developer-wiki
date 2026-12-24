@@ -41,7 +41,7 @@ csv出力モードの出力（`final_result_with_comments.csv`）を読み、次
 - 比べたのは抽出プロンプトだけ。既定のプロンプトと、パブコメ用の指示を足したプロンプトの 2 通り（下の「パブコメ用の抽出プロンプト」）
 - 入力は 3 件だけなので、探索的な試行として扱う。採用の判断には使わない
 
-一次データ（入力・設定・出力・評価スクリプト・`manifest.json`）は `raw/experiments/2026-12-20-pubcom-table-trial/`（gitignored）にある。
+一次データ（入力・設定・出力・評価スクリプト・`manifest.json`）は `raw/experiments/2026-12-20-pubcom-table-trial/`（gitignored）にある。苫小牧市の PDF から 42 件を取り出すスクリプトは [scripts/pubcom_parse_tomakomai.py](https://github.com/nishio/kouchou-ai-developer-wiki/blob/main/scripts/pubcom_parse_tomakomai.py) に置いた。
 
 ## 結果
 

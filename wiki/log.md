@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 12:53] filing-back | 苫小牧市の公表 PDF から 42 件を取り出すスクリプトを repo に置いた
+
+- 一時フォルダだけにあったものを `scripts/pubcom_parse_tomakomai.py` に移した。PDF から作り直して、当時の 42 件と一致した。[[pubcom-table-trial-2026-12-20]] から参照
+
 ## [2026-12-24 12:16] filing-back | 可視化設定の修正と依存更新の PR を main に入れた記録
 
 - #1313・#1314・#1295・#1306・#1299・#1298・#1300 が merge 済み。[[meeting-report-draft]]・[[plugin-system]] の「進行中」を直した
