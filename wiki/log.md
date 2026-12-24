@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 23:35] filing-back | Polis のコメントの取り込みを merge した
+
+- [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317)（`comments.csv` をそのまま取り込む）を merge。[#1247](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1247) は散布図などが残るので開いたまま。[[meeting-report-draft]] を更新
+- 次：デモ環境で Polis の `comments.csv` から 1 本作り、公開レポートで票数の絞り込みを確かめる
+
 ## [2026-12-24 22:04] filing-back | どこからも引かれていなかったページに参照を足した
 
 - lint の孤立 1 件（[[yandex-strike-jp-sns-bot-claim-verification-2026-10-13]]）を、X API の料金と取得条件の参照先として [[note-annotakahiro-broadlistening-resources-2025-02-05]] から引いた。広聴AI の開発とは別の話題なので、置き場を移すかは引き続き人が決める。
