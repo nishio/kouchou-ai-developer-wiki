@@ -74,6 +74,7 @@ PR [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) で Pyt
 
 ## Updates
 
+- 2026-12-25（lint）: Makefile から Azure に公開する時、管理キーなどが初期値か空、または Basic 認証が空なら、始める前に止まるようになった（[#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)、2026-12-24 merge）。GitHub Actions のデプロイには影響しない。確かめたのは docker を身代わりにしたテストだけで、実際の Azure では試していない。[[meeting-report-draft]]より
 - 2026-10-21: 2026-06-05 の行に残っていたデモ環境のキー構成の具体（設定項目・設定場所）を外し、本文とあわせて「現在のキー構成は公開 wiki に書かない」抽象度にそろえた
 - 2026-10-18: public-viewer の起動時 build は 2026-06-01（`73b28cbd`）で廃止済みであることを本文に反映。デモ環境のキー構成の記述を公開境界に合わせて抽象化
 - 2026-05-17: 初回作成

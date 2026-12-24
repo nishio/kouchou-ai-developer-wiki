@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 02:27] filing-back | 点検で見つけた古い記述・食い違いの 12 件を直した
+
+- 内訳: 古くなった記述 9、リンク 3
+- 触った頁: open-decisions、polis-export-input-2026-11-25、serverless-integration-options-2026-11-24、serverless-product-direction-2026-09-08、versioning-strategy、architecture-overview、deployment、embedding-public-results、local-dev-setup、meeting-report-draft、idobata-bot
+- 12-25 の夜の無人の自走で Claude の Agent が読み、起こした側の Claude が 1 件ずつ根拠の頁を開いて確かめた分を当てた
+
 ## [2026-12-25 00:26] filing-back | 実験的な出力の扱いを、本体の公開契約にも入れた
 
 - [本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge した。ブラウザ版の 2 本と合わせて、案の反映は終わり。[[serverless-experimental-marker-proposal-2026-12-24]]

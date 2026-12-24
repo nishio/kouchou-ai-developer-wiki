@@ -144,6 +144,7 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 - 2026-11-07: カタログの置き場を [nishio/broadlistening-visualizations](https://github.com/nishio/broadlistening-visualizations) として作成し、最初の項目として意見マンダラートの試作を GitHub Pages で公開（表札は LLM 不使用の代表意見）。次は付箋ズームと、上の段の表札を LLM で付けるかどうか
 - 2026-11-11: nishio の方針の確認。**可視化を試すたびに本体（公開契約やビューア）を直すのでは、個人 repo に切り分けた意味がない**。試作は今の契約の中で描く。題材の列は変換スクリプトで `arguments[].attributes`（自由形式）に入れ、どの属性が何か（同じ投稿を束ねる・日時など）は URL 引数で渡す。足りない項目は、本体に入れると決めたときの材料として個人 repo の README に残し、試作の段階では契約の変更を提案しない。AI が [[new-visualization-axes-2026-11-11]] のあとに、属性の型と役割を宣言するキー（`attribute_meta` の案）と、[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165) の公開設定の許可リストに賛否の対象などを足す小さな PR を判断に上げたことへの答え。同日、散布図が描いていない軸の可視化 4 つを、契約を変えずに公開した
 - 2026-10-29: 付箋表示の置き場について nishio の暫定の意向は **「CLI の standalone HTML と、Web（公開ビューア）の可視化 plugin の両方」**（Kozaneba 側には置かない）。同じ結果 JSON から描く前提なので、先に決めるのは結果 JSON からの書き出し契約（意見・座標・クラスタの経路・表札）で、描画は canvas 試作の知見を両方で使う。確定の判断と着手順は未定（[[post-review-product-direction-2026-10-28]] の順序 4）
+- 2026-12-25（lint）: 付箋とマンダラートを公開ビューアの表示として足した試作が、本体の公開ブランチ `codex/optional-report-views` にある（2026-11-25 の試作、2026-12-24 に公開）。本体に取り込むかは未判断。取得と起動の手順は [[optional-visualization-plugins-2026-11-25]]
 
 ### A14. tokoroten の賛否分離 2 手法（センチメント次元の付与・DivCon）の取り込み
 
@@ -255,6 +256,7 @@ PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038)（202
 未完なのは、外部 plugin ロードやバックエンドの「第 3 軸」としての統一設計まで含めた完成形。
 
 - 2026-12-24（lint）: 組み込みの plugin には `opposition`（対立軸ビュー、[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)、2026-11-25 merge）も加わっている。表示の一覧と既定値が管理画面と公開ビューアで別々に定義されていることによる不具合は [#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)。[[plugin-system]]より
+- 2026-12-25（lint）: 上の不具合は [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314)（2026-12-24 merge）で直った。表示の一覧は `apps/shared/reportCharts.ts` にまとまり、管理画面の選択肢・初期値と公開ビューアの既定をここから作る。[[plugin-system]]より
 
 ---
 

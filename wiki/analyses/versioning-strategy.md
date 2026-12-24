@@ -89,3 +89,4 @@ sources:
 - 2026-11-24: 公開 JSON の出力と文書化は main で確認済み。`public_result.json`（`schema_version: 1`）を外部ツール向けに告知する文案を [#1178](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1178) に追記し、M5 に追加した。リリースノートへの掲載が残件。[[issue-resolution-candidates-2026-11-24]]
 - 2026-12-20: レポートの結果 JSON が、生成した analysis-core の版と UTC の生成時刻を `generator` に持つようになった（PR [#1291](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1291)、2026-12-19 merge）。本体の版番号はタグにしかないので、レポートにはまだ入らない。[[report-generator-provenance-2026-12-19]]
 - 2026-12-24（lint）: 上の 2026-11-24 の項の `schema_version: 1` は当時の版。main の公開形式は、2026-12-24 の照合では 2（1 の旧レポートもある。[[embedding-public-results]]）。リリースノートに載せる時は版を確かめる
+- 2026-12-25（lint）: Open Questions の「v5 をいつ切るか」は、2026-12-01 に nishio が、中身を綺麗にしてから書籍の発売に合わせて出すと決めた。何を満たしたら出せるかは未定のまま。[[long-term-strategy-2026-11-02]]より

@@ -110,3 +110,5 @@ serverlessを主役にすることも、既存版を組織運用向けに維持�
 ### 2026-11-26 両版の互換を片方向の約束に絞る方針案
 
 西尾の方針案: ブラウザ版で作ったもののうち experimental と印を付けたもの以外はサーバ版で読める、という約束だけを守り、両版はそれ以外で足並みを揃えずに発展してよい。上の判断 2「互換性は実データが通る経路で検証する」を、守る範囲をブラウザ版からサーバ版への読込に限って言い直したものになる。「読める」の定義、experimental の印の付け方、昇格の手順、公開範囲の扱いは [[serverless-read-compatibility-contract-2026-11-26]] に整理した。チームの決定ではない。
+
+- 2026-12-25（lint）: 印の書き方を西尾が 2026-12-24 に決め、この約束はブラウザ版の README と CI、本体の公開契約の docs に入った（[ブラウザ版 #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)・[#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)、本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)、いずれも merge 済み）。サーバ版の画面での表示と再分析は、まだ検査していない。tokoroten の意見はまだ聞いていない。[[serverless-read-compatibility-contract-2026-11-26]] [[serverless-experimental-marker-proposal-2026-12-24]]より

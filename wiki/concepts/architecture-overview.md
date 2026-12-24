@@ -99,6 +99,7 @@ CSV アップロード (admin UI)        ┐
 
 ## Updates
 
+- 2026-12-25（lint）: `apps/shared/` には CSP ヘルパのほかに、可視化の表示一覧 `reportCharts.ts` も入った（[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314)、2026-12-24 merge）。管理画面の選択肢・初期値と、公開ビューアの既定をここから作る。[[plugin-system]]より
 - 2026-10-21: main `b71e0b79` と照合し、次を訂正。API はパイプラインを subprocess（`sys.executable -m analysis_core`）で起動するが、接続確認とローカル LLM のモデル一覧では `analysis_core` を直接 import する（「import しない」は誤り）。`apps/api/broadlistening/pipeline/` を「旧・sample のみ」から「API の実行時データ置き場（git 管理はサンプルのみ）」に。ollama は NVIDIA GPU 必須、dummy-server は Next.js 16・port 8002、`apps/shared/` はサービスでなく CSP ヘルパ。データフロー図は既定経路で、LLM grouping は別経路と注記
 - 2026-10-18: main `083593ba` と照合し、static-site-builder の技術スタックを Next.js→Express 5 に、旧 `broadlistening/pipeline/` を「shim」→「sample のみ」に訂正。フロー図に `opinion_classification` を追加
 - 2026-05-17: 初回作成

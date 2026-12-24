@@ -27,3 +27,4 @@ Polis入力プラグインは過去の構想で候補に挙がっていた。通
 - 2026-11-25: サーバ版の [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) をドラフトに戻し、CLIでの手元利用を先に試す。本体 `main` の `d857fd53` から分けたローカルの `codex/polis-cli`（`52a8f95d`）で、Polisの出力フォルダから単体HTMLを生成する試作を作った。公式データ234人の日付変更と軌跡、履歴が一部欠ける合成データで参加者2人が表示されることを、オフラインのChromiumで確認した。
 
 - 2026-11-25: 公開2会話の投票でPCAとUMAPを比較した。画面上で近い2人の共通回答数と賛否を確かめる表示、位置が決まらない人も名簿で確認できる表示を手元で試した。[[polis-participant-map-design-2026-11-25]]
+- 2026-12-25（lint）: コメントの取り込みだけを [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) から分けた [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) が、2026-12-24 に本体 main に入った。`comments.csv` を編集せずに読み、除外済みと空欄の行を外すので、上の「取り込み前に `moderated = -1` の行を除く」作業は要らなくなる。賛成数・反対数は任意の属性として渡せる。散布図・推移・グループ別の票数は、ドラフトの [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) に残る。実際の AI でのレポート作成と、公開レポートでの票数の絞り込みは未確認。[[meeting-report-draft]]より
