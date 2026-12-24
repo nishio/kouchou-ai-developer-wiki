@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:31] filing-back | 管理キーの整理と semver・minimatch の更新を merge した
+
+- [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（管理キーをサーバー側だけで読む）と [#1315](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1315)（間接依存 2 件の更新）を merge。[[meeting-report-draft]]・[[admin-api-key-threat-model-2026-11-11]] を更新
+- 次：デモ環境で、モデル一覧・進捗表示・スプレッドシートの取り込みを確かめる。旧名のキーは v5.0 でなくす（[#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)）
+
 ## [2026-12-24 18:17] filing-back | gpt-5.6-luna の費用・精度と Flex への送られ方をまとめた
 
 - 12-21 の問い（Luna の精度は調べたか・費用はどう変わるか・Flex にどう送られるか）の答えを [[gpt-5-6-luna-cost-and-flex-2026-12-21]] にした。精度は未測定、費用は通常単価で gpt-4o-mini の約 1.7 倍・Flex 単価で約 0.84 倍

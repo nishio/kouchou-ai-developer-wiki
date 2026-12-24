@@ -58,12 +58,13 @@ sources:
 - **依存更新の PR をまとめて入れた（2026-12-24、merge 済み）**
   - [#1295](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1295)（Actions 11 件）・[#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306)（minor/patch 20 件）・[#1299](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1299)（motion 15）・[#1298](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1298)（jest 30）・[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300)（archiver 8）。[#1311](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1311) は [#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306) に含まれるので閉じた
   - [#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) は CI が緑でも型検査で落ちる状態だった。コードを直し、static-site-builder の型検査を PR の CI に足した
+  - Dependabot が自動で上げられない間接依存の 2 件（semver・minimatch）は、手動の PR [#1315](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1315) で上げた
   - 次に見ること：実際のレポートを静的サイトとして書き出し、ZIP が開けるか
 
-- **管理キーをサーバー側の `ADMIN_API_KEY` だけで読む（2026-12-22、進行中 PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) / `fix/547-admin-api-key-server-only`）**
+- **管理キーをサーバー側の `ADMIN_API_KEY` だけで読む（2026-12-24、[#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を merge 済み）**
   - [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を nishio の「やって」で実装。安全対策ではなく、同じ値を 2 つの変数に入れる運用（渡し忘れで 500、[#1087](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1087)）と、キーがビルドに焼き込まれる問題の整理。ブラウザでキーを読んでいた 3 か所（進捗・モデル一覧・スプレッドシート取り込み）を Route Handler / Server Action 経由にした
   - 目印の値で本番ビルドして確かめた：ブラウザ用の JS にキーが入るファイルは main で 3、この PR で 0。jest 309 件と admin の e2e 23 件が通る。既存環境は設定変更なしで動く（旧名は移行期間の予備として読む）
-  - CI は全部通り、CodeRabbit の指摘 3 件（ログでのキー値の伏せ、Windows のパス、検査の書き方）も直した。次：レビューと merge の判断。旧名 `NEXT_PUBLIC_ADMIN_API_KEY` をなくす段階 3 は、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた（消す場所 28 ファイルのチェックリストつき）。[[admin-api-key-threat-model-2026-11-11]]
+  - CI は全部通り、CodeRabbit の指摘 3 件（ログでのキー値の伏せ、Windows のパス、検査の書き方）も直した。merge 前に、その間に main へ入った依存更新と合わせた状態で jest 313 件・admin の e2e 23 件・本番ビルドを確かめ直した。次に見ること：デモ環境で、モデル一覧・進捗表示・実際の Google スプレッドシートの取り込みが動くか（未確認）。旧名 `NEXT_PUBLIC_ADMIN_API_KEY` をなくす段階 3 は、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた（消す場所 28 ファイルのチェックリストつき）。[[admin-api-key-threat-model-2026-11-11]]
 
 - **OpenAI の Flex が混んだ時に標準処理へ切り替わらないバグを直す（2026-12-21、main 済み：PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)、`617e4165`、nishio の admin merge）**
   - gpt-5.6-terra / luna は自動で Flex（安いが遅い処理区分）に送る。混雑時の 429 のコードは公式ガイドでは `flex_unavailable` だが、コードは `resource_unavailable` しか見ておらず、標準処理に切り替わらずに Flex のまま最長 900 秒待っていた。両方を受け付けるよう直した（テスト・docs も）
