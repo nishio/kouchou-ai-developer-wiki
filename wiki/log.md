@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 12:16] filing-back | 可視化設定の修正と依存更新の PR を main に入れた記録
+
+- #1313・#1314・#1295・#1306・#1299・#1298・#1300 が merge 済み。[[meeting-report-draft]]・[[plugin-system]] の「進行中」を直した
+- [[testing]]：static-site-builder の型検査が CI に入ったこと、lock を作り直す時の公開日の確認、Jest の同時実行によるタイムアウト
+- 次は、実際のレポートでの静的サイト書き出しの確認
+
 ## [2026-12-24 06:19] filing-back | 点検で見つけた古い記述・食い違いの 9 件を直した
 
 - 内訳: 古くなった記述 3、リンク 3、頁どうしの食い違い 2、索引 1

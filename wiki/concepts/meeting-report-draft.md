@@ -50,15 +50,15 @@ sources:
   - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
 
-- **可視化まわりの docs の点検と、デザインで参加する入口（2026-12-24、進行中 PR [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)）**
+- **可視化まわりの docs の点検と、デザインで参加する入口（2026-12-24、[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)・[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) を merge 済み）**
   - 11-25 以降の可視化の変更に追いついていなかったガイド・ギャラリー・読み方を直し、CONTRIBUTING に「デザインで参加する」を足した。design の [#227](https://github.com/digitaldemocracy2030/kouchou-ai/issues/227)・[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)・[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に、今の状態と残っている論点をコメントした
-  - 点検中に見つけた不具合：可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）。表示の一覧を 1 か所にまとめる修正を [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) に出した（進行中）。すでに保存済みのレポートは自動では直さない
-  - 次に見ること：[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313) を入れてから [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) を合わせ直して入れる。デモ環境の案内の仕方と、デザイン・リサーチでの AI 利用の決まりは未定
+  - 点検中に見つけた不具合：可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）。表示の一覧を 1 か所にまとめる修正を [#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) で入れた。実ブラウザでの通し操作は未確認。すでに保存済みのレポートは自動では直さない
+  - 次に見ること：デモ環境の案内の仕方と、デザイン・リサーチでの AI 利用の決まりは未定
 
-- **依存更新の PR 6 本の確認（2026-12-24、いずれも未 merge）**
-  - [#1295](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1295)・[#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306)・[#1299](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1299)・[#1298](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1298) は問題なし。[#1311](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1311) は [#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306) に含まれるので不要になる
-  - [#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300)（archiver 8）はこのままでは入れられない。default export がなくなり、static-site-builder が型検査で落ちる。このアプリをビルドする CI がないため、PR の CI は緑のまま
-  - 次に見ること：[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) のコード対応と、static-site-builder の型検査を CI に足すか
+- **依存更新の PR をまとめて入れた（2026-12-24、merge 済み）**
+  - [#1295](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1295)（Actions 11 件）・[#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306)（minor/patch 20 件）・[#1299](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1299)（motion 15）・[#1298](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1298)（jest 30）・[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300)（archiver 8）。[#1311](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1311) は [#1306](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1306) に含まれるので閉じた
+  - [#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) は CI が緑でも型検査で落ちる状態だった。コードを直し、static-site-builder の型検査を PR の CI に足した
+  - 次に見ること：実際のレポートを静的サイトとして書き出し、ZIP が開けるか
 
 - **管理キーをサーバー側の `ADMIN_API_KEY` だけで読む（2026-12-22、進行中 PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) / `fix/547-admin-api-key-server-only`）**
   - [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を nishio の「やって」で実装。安全対策ではなく、同じ値を 2 つの変数に入れる運用（渡し忘れで 500、[#1087](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1087)）と、キーがビルドに焼き込まれる問題の整理。ブラウザでキーを読んでいた 3 か所（進捗・モデル一覧・スプレッドシート取り込み）を Route Handler / Server Action 経由にした

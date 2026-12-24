@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 12:16	filing-back	可視化設定の修正と依存更新の PR を main に入れた記録
 2026-12-24 06:19	filing-back	点検で見つけた古い記述・食い違いの 9 件を直した
 2026-12-24 05:10	filing-back	可視化設定の不具合を直す PR を出し、依存更新の PR 6 本を確認した
 2026-12-24 04:23	filing-back	可視化プラグインの docs を点検し、wiki の古い記述を直した

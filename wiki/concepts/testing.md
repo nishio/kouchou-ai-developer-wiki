@@ -148,3 +148,6 @@ sources:
 
 - `apps/static-site-builder` をビルド・型検査する PR の CI は無く、main への push 後のデプロイで初めてビルドされる。[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300)（archiver 7→8）は CI がすべて緑でも、`import archiver from "archiver"` が型検査で落ちる（v8 は `ZipArchive` などの名前付き export だけ）
 - このアプリの依存を上げる PR は、手元で `cd apps/static-site-builder && npx tsc --noEmit` を実行してから判断する
+- 同日、[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) で `static-site-builder-build.yml` を足し、依存かこのアプリが変わる PR では Dockerfile と同じ `tsc` が走るようになった。上の「手元で確認する」は、この workflow が動かない場合の予備
+- lock を手元で作り直すと、公開直後の版が入ることがある（Dependabot の cooldown 3 日は手元の `pnpm install` に効かない）。[#1300](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1300) では公開から 1 日未満の版が混ざり、元の PR の版に戻した。作り直した後は、増えた版の公開日を `npm view <package> time` で確かめる
+- admin と public-viewer の Jest を同時に走らせると、負荷で admin がタイムアウトすることがある。落ちたら、片方だけで回し直して切り分ける
