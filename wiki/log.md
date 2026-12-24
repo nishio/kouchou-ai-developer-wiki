@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 22:04] filing-back | どこからも引かれていなかったページに参照を足した
+
+- lint の孤立 1 件（[[yandex-strike-jp-sns-bot-claim-verification-2026-10-13]]）を、X API の料金と取得条件の参照先として [[note-annotakahiro-broadlistening-resources-2025-02-05]] から引いた。広聴AI の開発とは別の話題なので、置き場を移すかは引き続き人が決める。
+
 ## [2026-12-24 22:04] filing-back | 実験的な出力の印を、ブラウザ版と本体の 3 本の PR に反映した
 
 - [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)（検査と README）、[ブラウザ版 PR #19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)（賛否スペクトラムの画面）、[本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)（公開契約の docs）。いずれも未 merge。[[serverless-experimental-marker-proposal-2026-12-24]]
