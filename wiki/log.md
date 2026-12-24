@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 21:23] filing-back | Polis のコメントの取り込みだけを別の PR に分けた
+
+- [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) から `comments.csv` の取り込みだけを [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) に分けて出した。散布図・推移・グループ別の票数はドラフトに残した。[[meeting-report-draft]] を更新
+- 次：[#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) のレビューと、実際の AI でのレポート作成の確認
+
 ## [2026-12-24 19:57] filing-back | 出典 URL の制限と公開前の設定の確認を merge し、Polis の PR を見直した
 
 - [#1282](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1282)（出典 URL を http(s) に限る）と [#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)（弱い設定のまま Azure に公開しない）を merge。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）はドラフトのまま。[[meeting-report-draft]] を更新
