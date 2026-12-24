@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 19:57	filing-back	出典 URL の制限と公開前の設定の確認を merge し、Polis の PR を見直した
 2026-12-24 18:31	filing-back	管理キーの整理と semver・minimatch の更新を merge した
 2026-12-24 18:17	filing-back	gpt-5.6-luna の費用・精度と Flex への送られ方をまとめた
 2026-12-24 18:16	filing-back	2027 年の進め方と Kami の憲章を idobata-bot に載せた

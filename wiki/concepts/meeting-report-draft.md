@@ -49,6 +49,7 @@ sources:
   - v5.0.0：今は出さない。中身を綺麗にしてから書籍の発売に合わせる。「綺麗にする」の中身は未定
   - ブラウザ版の輪郭：本体の分割方式に揃える。初期表示で隠す [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) は閉じ、本体 [#1271](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1271) の移植を [ブラウザ版 PR #17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) にし、12-04 に merge（`7ee94fc2`）。残件が無くなったので [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も 12-04 に close。[[scatter-cluster-contours-2026-11-25]]
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
+  - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) を見直し、ドラフトのままがよいと判断した（2026-12-24、AI の確認）。地図で近い人どうしに共通回答が無い組が多いのに、画面に共通回答数が出ない。少人数のグループでは、公開した票数から個人の投票が分かりうる。コメントの取り込みだけを先に別の PR にする案を nishio に出し、返答待ち
 
 - **可視化まわりの docs の点検と、デザインで参加する入口（2026-12-24、[#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)・[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314) を merge 済み）**
   - 11-25 以降の可視化の変更に追いついていなかったガイド・ギャラリー・読み方を直し、CONTRIBUTING に「デザインで参加する」を足した。design の [#227](https://github.com/digitaldemocracy2030/kouchou-ai/issues/227)・[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)・[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に、今の状態と残っている論点をコメントした
@@ -65,6 +66,11 @@ sources:
   - [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を nishio の「やって」で実装。安全対策ではなく、同じ値を 2 つの変数に入れる運用（渡し忘れで 500、[#1087](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1087)）と、キーがビルドに焼き込まれる問題の整理。ブラウザでキーを読んでいた 3 か所（進捗・モデル一覧・スプレッドシート取り込み）を Route Handler / Server Action 経由にした
   - 目印の値で本番ビルドして確かめた：ブラウザ用の JS にキーが入るファイルは main で 3、この PR で 0。jest 309 件と admin の e2e 23 件が通る。既存環境は設定変更なしで動く（旧名は移行期間の予備として読む）
   - CI は全部通り、CodeRabbit の指摘 3 件（ログでのキー値の伏せ、Windows のパス、検査の書き方）も直した。merge 前に、その間に main へ入った依存更新と合わせた状態で jest 313 件・admin の e2e 23 件・本番ビルドを確かめ直した。次に見ること：デモ環境で、モデル一覧・進捗表示・実際の Google スプレッドシートの取り込みが動くか（未確認）。旧名 `NEXT_PUBLIC_ADMIN_API_KEY` をなくす段階 3 は、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた（消す場所 28 ファイルのチェックリストつき）。[[admin-api-key-threat-model-2026-11-11]]
+
+- **出典 URL の制限と、公開前の設定の確認（2026-12-24、[#1282](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1282)・[#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281) を merge 済み）**
+  - [#1282](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1282)：公開 API と公開ビューアの散布図で、出典 URL を `http://`・`https://` で始まるものに限った。既存のレポートにも効く。`http(s)://` のない URL はリンクにならなくなる
+  - [#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)：Makefile から Azure に公開する時、管理キーなどが初期値か空、または Basic 認証が空なら、始める前に止まる。GitHub Actions のデプロイには影響しない
+  - 未確認：[#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281) は docker を身代わりにしたテストだけで、実際の Azure では試していない
 
 - **OpenAI の Flex が混んだ時に標準処理へ切り替わらないバグを直す（2026-12-21、main 済み：PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)、`617e4165`、nishio の admin merge）**
   - gpt-5.6-terra / luna は自動で Flex（安いが遅い処理区分）に送る。混雑時の 429 のコードは公式ガイドでは `flex_unavailable` だが、コードは `resource_unavailable` しか見ておらず、標準処理に切り替わらずに Flex のまま最長 900 秒待っていた。両方を受け付けるよう直した（テスト・docs も）

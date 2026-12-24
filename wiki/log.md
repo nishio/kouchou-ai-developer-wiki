@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 19:57] filing-back | 出典 URL の制限と公開前の設定の確認を merge し、Polis の PR を見直した
+
+- [#1282](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1282)（出典 URL を http(s) に限る）と [#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)（弱い設定のまま Azure に公開しない）を merge。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）はドラフトのまま。[[meeting-report-draft]] を更新
+- 次：[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) からコメントの取り込みだけを分けるかを nishio が決める
+
 ## [2026-12-24 18:31] filing-back | 管理キーの整理と semver・minimatch の更新を merge した
 
 - [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（管理キーをサーバー側だけで読む）と [#1315](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1315)（間接依存 2 件の更新）を merge。[[meeting-report-draft]]・[[admin-api-key-threat-model-2026-11-11]] を更新
