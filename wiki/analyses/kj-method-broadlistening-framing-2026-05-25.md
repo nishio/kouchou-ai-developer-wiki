@@ -180,3 +180,28 @@ kouchou-analyze kj-group --from-run /path/to/analysis-output \
 ```
 
 `kj_groups.json` の `roots` で残った束、`decisions` で一次判定と再検討、`cards` で元の本文を確認できる。カードIDがそろっていることと、表札が本文の意味に合っていることをそれぞれ確かめる。11月25日の保存出力では3枚の根拠とカードIDの対応、SHA-256を12月24日に照合した。次の評価では、実データ上で仮の表札が条件を付け足した例と、再検討で過剰な統合を見送れた例を確認する。
+
+### 2026-12-24 手で束を組み替えるためのKozanebaへの受け渡し
+
+11月の窓口の例で、広聴AIの分析を読んだ人が別の作業画面で表札を試す方法を考える。意見を付箋として動かせるKozanebaには、カードの位置と束をJSONで貼り付ける機能がある。広聴AI側で埋め込みから決めた初期位置は各カードの `position` に、読み手が決めたまとまりはグループの `items` に表せる。近くに置いただけのカードも単独で残せる。[[analysis-stance]]・[Kozanebaの書き出し形式](https://github.com/nishio/kozaneba/blob/2036a6c809f73c166b8da92ec8eff5318244d5f0/src/Menu/copy_json.ts#L61-L67)より。
+
+以下は架空の3枚を使った例。JSONだけをコピーして空の場に貼り付ける。「仕事の後でも申請したい」の束を開いた状態で2枚を置き、初回の確認を求める1枚を右に残す。貼り付けると全体がもう一つのグループに入る。[貼り付け時の処理](https://github.com/nishio/kozaneba/blob/2036a6c809f73c166b8da92ec8eff5318244d5f0/src/utils/JSON/do_kozaneba_v4.ts#L104-L118)より。
+
+```json
+{
+  "format": "Kozaneba",
+  "version": 4,
+  "drawOrder": ["time", "c"],
+  "itemStore": {
+    "a": {"type":"kozane","id":"a","text":"A 仕事終わりに窓口へ行けない","position":[-80,0],"scale":1},
+    "b": {"type":"kozane","id":"b","text":"B オンラインなら夜に申請できる","position":[80,0],"scale":1},
+    "c": {"type":"kozane","id":"c","text":"C 初回は誰かと書類を確認したい","position":[205,0],"scale":1},
+    "time": {"type":"group","id":"time","text":"仕事の後でも申請したい","items":["a","b"],"position":[-100,0],"scale":1,"isOpen":true}
+  },
+  "annotation": []
+}
+```
+
+AIに「Cにも時間の希望が書かれているか」と問い返させると、Cを単独で残す理由を原文で確かめられる。次に「初回の確認を受けた後なら、夜に自分で申請できるか」と、束と1枚の関係を聞き取りの問いにできる。
+
+Kozanebaの上記コミットの読み込み処理で、3枚の本文、束の表札と内訳、Cが束の外に残ることをテストした。広聴AIからの自動出力は設計案。実データでは、貼り付け先に同じIDがあると[内部IDが変わる](https://github.com/nishio/kozaneba/blob/2036a6c809f73c166b8da92ec8eff5318244d5f0/src/utils/JSON/do_kozaneba_v4.ts#L51-L66)ので、カードに出典を引ける番号も残す。

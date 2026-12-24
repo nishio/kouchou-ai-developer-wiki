@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 17:24] filing-back | 表札のある束と単独の意見をKozanebaに渡す例
+
+- [[kj-method-broadlistening-framing-2026-05-25]] に、架空の窓口の意見3枚を使って手で束を組み替えるためのJSON例を追加。
+- Kozanebaの読み込み処理で表札と2枚の内訳、単独の1枚を確認。次は原文に戻って表札に合わない条件を探す。[[meeting-report-draft]]
+
 ## [2026-12-24 17:11] filing-back | マンダラートと付箋の試作を共有し再現手順を記録
 
 - 本体の公開ブランチ `codex/optional-report-views` の先端が `47bb3ba2` と一致することを確認。
