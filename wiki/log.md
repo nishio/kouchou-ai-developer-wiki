@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 17:11] filing-back | マンダラートと付箋の試作を共有し再現手順を記録
+
+- 本体の公開ブランチ `codex/optional-report-views` の先端が `47bb3ba2` と一致することを確認。
+- 取得と試し方、本体の表示一覧の共通化を [[optional-visualization-plugins-2026-11-25]] に追記し、[[meeting-report-draft]] を更新。
+
 ## [2026-12-24 17:08] filing-back | KJ法のCLI試作を共有し再現手順を記録
 
 - 本体 `codex/kj-bottom-up` の先端 `c808b5ae` を公開ブランチで確認。

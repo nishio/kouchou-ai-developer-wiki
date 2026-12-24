@@ -64,3 +64,19 @@ sources:
 - [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250)・[#1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244)・[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は、いずれも 2026-11-25 に本体 main に入った。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）は draft のまま
 - マンダラートと付箋の本体への組み込みは未公開の試作のままで、PR はない。[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に試作の所在と、決まっていない点を書いた
 - 「管理画面と公開ビューアで食い違わないようにしたい」と書いた境界で、実際に食い違いが見つかった。可視化設定を初めて保存すると、公開画面から「詳細クラスタ」「リスト」「対立」が消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）
+
+### 2026-12-24 試作の再現と、表示一覧の共通化
+
+マンダラートと付箋の試作を、広聴AI本体の公開ブランチに保存した。検証時のコミットは `47bb3ba2`。Node.js 22 と pnpm 9.15.4 を用意し、広聴AI本体の clone から次を実行すると、試作時の画面を開ける。[試作ブランチ](https://github.com/digitaldemocracy2030/kouchou-ai/tree/codex/optional-report-views)、[試作コミット](https://github.com/digitaldemocracy2030/kouchou-ai/commit/47bb3ba2bfa5c61db3ec978d9466a95404702aab)
+
+```bash
+git fetch origin codex/optional-report-views
+git worktree add --detach ../kouchou-ai-optional-views-repro 47bb3ba2bfa5c61db3ec978d9466a95404702aab
+cd ../kouchou-ai-optional-views-repro
+pnpm install --frozen-lockfile
+pnpm --filter @kouchou-ai/public-viewer dev --webpack
+```
+
+起動時に表示されるローカルURLで `/dev/viewer-states/` を開き、「状態」で「オプション可視化」を選ぶ。「表示方法」からマンダラートと付箋に切り替えられる。同梱の確認用データを使うため、APIの起動やレポートの再分析は不要。事前に有効化した状態で動く画面なので、管理画面での保存は管理画面のテストで確認する。
+
+本体 main の `1e76667e` では、可視化設定の初回保存で一部の表示が消える問題を修正済み。管理画面の選択肢・初期値と公開ビューアの既定値が共通の `apps/shared/reportCharts.ts` を使う。今回の試作を現行 main に載せる際は、その一覧とビューの登録・利用条件を揃え、保存済みレポートの表示設定と、追加ビューが既定で有効になるかを確認する。[[plugin-system]]より。[修正 #1314](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1314)、[共通の表示一覧](https://github.com/digitaldemocracy2030/kouchou-ai/blob/1e76667e/apps/shared/reportCharts.ts)

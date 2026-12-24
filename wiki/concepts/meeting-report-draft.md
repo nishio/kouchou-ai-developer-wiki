@@ -337,6 +337,7 @@ sources:
   [#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) に採点内訳と選択維持の修正、[#1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244) に表示レイアウトの調整を反映した。統合枝で6種類の切替、絞り込み0件、旧レポート・欠損データを Chrome で確認。[[optional-visualization-plugins-2026-11-25]]
 
 - **マンダラートと付箋のWeb可視化（2026-11-25、ローカル試作 `codex/optional-report-views` / `47bb3ba2`）**。管理画面で有効にした表示を読者が選び、既存レポートの木や座標から意見を読む。PC幅・スマートフォン幅のChromeで切替を確認。次は実利用での読みやすさを確かめる。[[optional-visualization-plugins-2026-11-25]]
+  12-24 に [試作ブランチ](https://github.com/digitaldemocracy2030/kouchou-ai/tree/codex/optional-report-views) を共有し、再現手順を確認できるようにした。次は本体の共通表示一覧に合わせて取り込むかを判断する。[[optional-visualization-plugins-2026-11-25]]
 
 - **Polisの参加者散布図（2026-11-25、進行中 [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) / `codex/polis-import`）**。公式データ234人で日付変更と個人の軌跡を確認し、画面例を利用ガイドに追加してPRを出した。通常CSVのE2Eを修正し、`f51e51c8` のGitHub Actionsは全5件成功。次はレビューと大規模会話での動作確認。[[polis-export-input-2026-11-25]]
 
