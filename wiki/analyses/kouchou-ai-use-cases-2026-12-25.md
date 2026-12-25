@@ -177,7 +177,7 @@ sources:
 - **公式ページ以外の出典**: 品川区と加古川市は、支援した Code for Japan の報告が出典です。北見市の資料には「AI」とだけあり、ツール名は協力した参加者の Slack の投稿によります。
 - **混ぜないもの**: Talk to the City やほかのツールを使った事例は、広聴AIの事例に数えません。広い意味のブロードリスニングの国内事例は [[japan-broadlistening-use-case-map-2026-06-30]] にあります。
 
-DD2030 公式サイトの[活用事例ページ](https://dd2030.org/kouchou-ai/case)にも同じ内容を載せる [PR](https://github.com/digitaldemocracy2030/website/pull/237) を出しています（2026-12-25 時点で未 merge）。
+DD2030 公式サイトの[活用事例ページ](https://dd2030.org/kouchou-ai/case)にも同じ内容を載せています（[PR](https://github.com/digitaldemocracy2030/website/pull/237)、2026-12-25 に merge）。
 
 ## Open Questions
 
