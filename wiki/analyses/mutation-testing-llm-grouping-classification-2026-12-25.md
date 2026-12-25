@@ -65,3 +65,4 @@ timeout は 0 件。
   - 新しく分かった穴: 複数の出典を持つ意見の代表（最初の出典）、`enable_source_link` の無い設定で出典 URL を出さないこと、任意工程を使った古いレポートの再集計の判定、分類結果の無い意見の後ろにラベルが付くこと、数字だけのラベルの読み取り、config に書いた `reuse_from`。本体の不具合は見つかっていない
   - 残る 222 件は、前回の仕分けで実害なし・軽微とした行と、文面だけの変化が中心。前回から変わっていない行は、改めて 1 件ずつ検証していない
   - 変わった関数だけに絞るには、`mutmut run` に `analysis_core.core.orchestration.x_<関数名>__mutmut_*` の形で名前を渡す
+- 2026-12-25: [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) を merge した（main `1bbcca6d`）。残る候補は、まだかけていない API（`apps/api`）と TypeScript 側
