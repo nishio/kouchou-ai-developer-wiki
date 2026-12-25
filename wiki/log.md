@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 21:35] filing-back | 公式サイトの「プロジェクトの歴史」を年表にする PR を出した
+
+- [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247)（年表）と [website PR #248](https://github.com/digitaldemocracy2030/website/pull/248)（終わったサミットへのリンクをフッターから外す）。どちらも未 merge
+- 立ち上げの会見は 2025-01-16、Polimoney の発表は 2025-04-19 と確かめた。[[meeting-report-draft]] を更新。次は文面の確認と [website #246](https://github.com/digitaldemocracy2030/website/issues/246) の段階 2・3
+
 ## [2026-12-25 21:25] filing-back | 公式サイトの「プロジェクトの歴史」を年表に刷新する計画を Issue にした
 
 - [website #246](https://github.com/digitaldemocracy2030/website/issues/246) に、年表に載せる基準・最初の候補 10 件・3 段階の進め方を書いた。更新が終わったことは明記済みだが、リンク集のままで何があったか読み取れないため

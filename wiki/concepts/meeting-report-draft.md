@@ -72,9 +72,11 @@ sources:
   - workflow が使っていた API キーは不要になったので、発行した大木さんに [website #170 のコメント](https://github.com/digitaldemocracy2030/website/issues/170#issuecomment-8064988262)で知らせた。失効と設定の削除は大木さんの判断に任せる
   - 次に見ること：大木さんの返信
 
-- **公式サイトの「プロジェクトの歴史」を年表に刷新する計画を Issue にした（2026-12-25、未着手）**
-  - [website #246](https://github.com/digitaldemocracy2030/website/issues/246)：週次レポートのリンク集から、出典つきの節目の年表に変える。週次レポートは URL を変えずに残し、タイトルと「AI の要約」という注意を足す
-  - 次に見ること：並び順、週次レポートをサイト内検索から外すこと、第51週以降を足さないことへの異論と、年表に抜けている節目
+- **公式サイトの「プロジェクトの歴史」を年表に刷新する（2026-12-25、進行中）**
+  - 計画は [website #246](https://github.com/digitaldemocracy2030/website/issues/246)。週次レポートのリンク集から、出典つきの節目の年表に変える。並び順などの方針は nishio が了承した
+  - [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247)：年表（10 件）を作り、週次レポートは URL を変えずに月ごとに畳んだ（未 merge）
+  - [website PR #248](https://github.com/digitaldemocracy2030/website/pull/248)：終わったサミットへのリンクをフッターから外す（未 merge）
+  - 次に見ること：10 件の選び方と文面。merge 後に、週次レポートのタイトル（段階 2）と英語版（段階 3）へ進む
 
 - **公式サイトの open Issue を整理した（2026-12-25）**
   - 17 件を今のサイトと照らし、9 件を理由か回答を書いて閉じた（[#7](https://github.com/digitaldemocracy2030/website/issues/7)・[#19](https://github.com/digitaldemocracy2030/website/issues/19)・[#23](https://github.com/digitaldemocracy2030/website/issues/23)・[#31](https://github.com/digitaldemocracy2030/website/issues/31)・[#32](https://github.com/digitaldemocracy2030/website/issues/32)・[#123](https://github.com/digitaldemocracy2030/website/issues/123)・[#127](https://github.com/digitaldemocracy2030/website/issues/127)・[#147](https://github.com/digitaldemocracy2030/website/issues/147)・[#151](https://github.com/digitaldemocracy2030/website/issues/151)）。[#4](https://github.com/digitaldemocracy2030/website/issues/4) も、残っていた事例を足す [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244) を merge して閉じた（広聴AIの事例は 25 件）
