@@ -180,3 +180,4 @@ workflow default 化を止めていた実装差分と、その後どこまで解
 - 2026-10-12: Phase 2.5 の PyPI 公開版記述を `0.1.2` → 現行 `0.1.3`（AGPL-3.0）に更新。旧 MIT 表記の `0.1.0` / `0.1.2` は yank 済み（[#979](https://github.com/digitaldemocracy2030/kouchou-ai/issues/979) 完結、[[analysis-core-license-intent-2026-10-12]]）。deployment.md 等の日付つき `0.1.2` 歴史観測は dated-correct なので据え置き。[[wiki-self-audit-2026-10-12]]
 - 2026-10-21: kouchou-ai main（`c57e0bfa`）と照合し、Phase 1 の存在しない引用「Migration: 完了」を `naming_convention.md` の実際の文言と PR [#746](https://github.com/digitaldemocracy2030/kouchou-ai/issues/746) に差し替えた。Phase 2 の「8 ステップ」を、旧 8 ステップの移行と、その後に追加されたステップ（既定 9 ステップ・builtin 10 個）が分かる書き方に直した。Phase 2 / Phase 8 の残存物に `outputs/`（`REPORT_DIR`）を加え、API の実行時データ置き場だと明記した
 - 2026-11-03: Phase 2.5 の PyPI 現行版を `0.1.3` → `0.3.0` に更新（PyPI JSON API で 0.1.3 / 0.2.0 / 0.3.0 が非 yank、0.1.0 / 0.1.2 が yank 済みと確認）
+- 2026-12-25: PyPI の現行版は 0.4.0（[#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)）。Phase 2.5 の `0.3.0` は 2026-11-03 時点の記録

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 23:43] filing-back | analysis-core 0.4.0 を PyPI に公開した
+
+- CLI の既定モデルも `gpt-5.6-luna` になり、main の新機能を PyPI 版で試せる（[#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)）。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]]・[[cli]]・[[refactoring-status]] を更新
+- 次：[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303) を閉じるかを決める
+
 ## [2026-12-25 22:57] filing-back | API・管理画面・公開ビューアにミューテーションテストをかけた
 
 - 塞ぐテストを [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)・[#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327)・[#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328) にした（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]] を作成、[[testing]]・[[meeting-report-draft]]・[[mutation-testing-llm-grouping-classification-2026-12-25]] を更新

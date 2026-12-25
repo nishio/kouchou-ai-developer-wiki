@@ -159,3 +159,9 @@ main から v4.3.0 を出すと、下の実験的な機能も一緒に世に出�
 
 - 0.3.0 に修正だけを足す 0.3.1 ではなく、main をそのまま 0.4.0 として出す。新機能は CLI で試せるべき、という nishio の判断。本体（v4.2.1）は修正だけ、CLI は新機能も先に届ける、という分け方になる。
 - 版上げの PR は [#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)（未 merge）。lock なしの新しい環境でもテストが通った。残りは実 API の確認とタグの push。
+
+### 2026-12-25：analysis-core 0.4.0 を PyPI に公開した
+
+- [#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325) を merge し（`90a320e7`）、[analysis-core 0.4.0](https://pypi.org/project/kouchou-ai-analysis-core/0.4.0/) を公開した。モデルを省略した CLI の実行も `gpt-5.6-luna` を使うので、0.4.0 に上げれば GPT-4o 系の終了の影響を受けない。0.3.0 以前のままの人は、版を上げるかモデルを指定する必要がある。
+- 公開前に、通常の分析（独自ラベル・賛否・新規性つき）、LLM 直接グルーピング、指定カテゴリへの分類が実 API で完走した。推定費用は合計 0.033 ドル（[記録](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303#issuecomment-8068995330)）。PyPI の wheel は、確認に使ったファイルと同じもの。
+- Linux（aarch64）以外では確かめていない。
