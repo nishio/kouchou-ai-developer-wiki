@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 21:13] filing-back | 公式サイトの open Issue 17 件を整理した
+
+- 9 件を閉じ、[#4](https://github.com/digitaldemocracy2030/website/issues/4) は [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244)（未 merge）で閉じる。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
+- 次は、[#117](https://github.com/digitaldemocracy2030/website/issues/117)（プライバシーポリシーと利用規約）の文面をどう決めるか
+
 ## [2026-12-25 20:48] filing-back | 大きい作業ファイルを /tmp に置かないルールを足した
 
 - 全セッションで共有する `/tmp` が上限に達し、コマンドの出力が失われた。clone・worktree・ビルド出力は `work/` に置くと `AGENTS.md` に書いた

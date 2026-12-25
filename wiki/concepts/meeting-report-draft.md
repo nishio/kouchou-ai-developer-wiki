@@ -72,6 +72,11 @@ sources:
   - workflow が使っていた API キーは不要になったので、発行した大木さんに [website #170 のコメント](https://github.com/digitaldemocracy2030/website/issues/170#issuecomment-8064988262)で知らせた。失効と設定の削除は大木さんの判断に任せる
   - 次に見ること：大木さんの返信
 
+- **公式サイトの open Issue を整理した（2026-12-25）**
+  - 17 件を今のサイトと照らし、9 件を理由か回答を書いて閉じた（[#7](https://github.com/digitaldemocracy2030/website/issues/7)・[#19](https://github.com/digitaldemocracy2030/website/issues/19)・[#23](https://github.com/digitaldemocracy2030/website/issues/23)・[#31](https://github.com/digitaldemocracy2030/website/issues/31)・[#32](https://github.com/digitaldemocracy2030/website/issues/32)・[#123](https://github.com/digitaldemocracy2030/website/issues/123)・[#127](https://github.com/digitaldemocracy2030/website/issues/127)・[#147](https://github.com/digitaldemocracy2030/website/issues/147)・[#151](https://github.com/digitaldemocracy2030/website/issues/151)）。[#4](https://github.com/digitaldemocracy2030/website/issues/4) は、残っていた事例を足す [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244)（未 merge）で閉じる
+  - 残るのは [#66](https://github.com/digitaldemocracy2030/website/issues/66)・[#100](https://github.com/digitaldemocracy2030/website/issues/100)・[#117](https://github.com/digitaldemocracy2030/website/issues/117)・[#199](https://github.com/digitaldemocracy2030/website/issues/199)・[#220](https://github.com/digitaldemocracy2030/website/issues/220)・[#236](https://github.com/digitaldemocracy2030/website/issues/236)。優先度が高いのは [#117](https://github.com/digitaldemocracy2030/website/issues/117)：プライバシーポリシーと利用規約が今も「準備中です」のまま。アクセス解析（[#199](https://github.com/digitaldemocracy2030/website/issues/199)）を戻すにも先に要る
+  - 次に見ること：[#117](https://github.com/digitaldemocracy2030/website/issues/117) の文面を誰がどう決めるか、[#220](https://github.com/digitaldemocracy2030/website/issues/220)（SECURITY.md）の PR を作るか
+
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
   - 管理画面で指定したクラスタ数が無視されても気づけない、などの穴があった。
