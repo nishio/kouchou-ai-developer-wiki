@@ -86,7 +86,7 @@ sources:
 
 - **API・管理画面・公開ビューアのテストの穴を塞ぐ（2026-12-25、[#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)・[#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327)・[#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328) を merge 済み）**
   - コードをわざと壊してテストが気づくかを見た。気づけた割合は API 51.5%、管理画面 39.9%、公開ビューア 43% 以上。テストを足して 73.9%・68.5%・59% 以上になる。
-  - 途中で本体の不具合も見つかった。意見グループの編集で別のグループを上書きする、属性フィルターのチェックが 2 回に 1 回効かない、など。次は、どれから直すかを決める。[[mutation-testing-api-admin-viewer-2026-12-25]]
+  - 途中で本体の不具合も見つかった。意見グループの編集で別のグループを上書きする、属性フィルターのチェックが 2 回に 1 回効かない、など。この 2 件を含む 4 件は修正 PR を出した（[#1329](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1329)〜[#1332](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1332)、未 merge）。残り 19 件は [#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) の Issue にまとめた。[[mutation-testing-api-admin-viewer-2026-12-25]]
 
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない

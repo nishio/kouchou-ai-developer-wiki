@@ -62,3 +62,9 @@ sources:
 - 2026-12-25: [#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327)（管理画面）と [#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328)（公開ビューア）を merge した。[#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)（API）は CI が通り、未 merge
 - 2026-12-25: [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326) で、テスト中の保存先を `conftest.py` でローカルに固定した。開発者の `.env` が Azure 向けだと、テスト用のレポート一覧で実際のストレージを上書きしうるという CodeRabbit の指摘による
 - 2026-12-25: [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)（API）も merge した。3 本とも main に入った
+- 2026-12-25: 見つかった不具合 23 件のうち 4 件の修正 PR を出した（未 merge）。残り 19 件は、管理画面 [#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・API [#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・公開ビューア [#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) の Issue にまとめた
+  - [#1329](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1329)：意見グループの編集で、別のグループの内容で上書きされる
+  - [#1330](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1330)：キー除去スクリプトの再実行で、ストレージに残ったファイルも上書きする
+  - [#1331](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1331)：属性フィルターのチェックが 2 回に 1 回効かない
+  - [#1332](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1332)：フィルターなしの散布図で、ホバーに元コメントと出典の案内が出ない
+  - 公開ビューアの 2 件は、修正前と修正後のビューアを並べて起動し、Chromium で同じ操作をして確かめた

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 23:50	filing-back	テスト追加で見つかった不具合の修正 PR 4 本と Issue 3 本を出した
 2026-12-25 23:43	filing-back	analysis-core 0.4.0 を PyPI に公開した
 2026-12-25 22:57	filing-back	API・管理画面・公開ビューアにミューテーションテストをかけた
 2026-12-25 22:02	filing-back	Polis の参加者の散布図と推移が本体 main に入った
