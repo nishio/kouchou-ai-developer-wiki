@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 21:25] filing-back | 公式サイトの「プロジェクトの歴史」を年表に刷新する計画を Issue にした
+
+- [website #246](https://github.com/digitaldemocracy2030/website/issues/246) に、年表に載せる基準・最初の候補 10 件・3 段階の進め方を書いた。更新が終わったことは明記済みだが、リンク集のままで何があったか読み取れないため
+- [[meeting-report-draft]]・[[website-kouchou-ai-case-live-2026-06-30]] を更新。次は、決めたいこと 3 点への異論の有無を見る
+
 ## [2026-12-25 21:13] filing-back | 公式サイトの open Issue 17 件を整理した
 
 - 10 件を閉じ（[#4](https://github.com/digitaldemocracy2030/website/issues/4) は [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244) の merge で）、About の改善案 [#245](https://github.com/digitaldemocracy2030/website/issues/245) を立てた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 21:25	filing-back	公式サイトの「プロジェクトの歴史」を年表に刷新する計画を Issue にした
 2026-12-25 21:13	filing-back	公式サイトの open Issue 17 件を整理した
 2026-12-25 20:48	filing-back	大きい作業ファイルを /tmp に置かないルールを足した
 2026-12-25 20:43	filing-back	週次更新をやめて不要になった API キーを、発行者に知らせた

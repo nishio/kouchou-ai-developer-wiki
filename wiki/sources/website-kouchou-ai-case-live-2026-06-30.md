@@ -95,6 +95,7 @@ website repo には、product 別の case page がある。
 
 ## Updates
 
+- 2026-12-25: 「プロジェクトの歴史」の刷新計画を [website #246](https://github.com/digitaldemocracy2030/website/issues/246) に書いた。節目の年表を主役にし、週次レポート 218 ページは URL を変えずに記録として残す。218 ページすべてに `title` がなく、サイト内検索の対象（日本語 249 ページ）の大半を占めていることも分かった。
 - 2026-12-25: open Issue 17 件を整理した。このページで横断一覧の候補にしていた [#123](https://github.com/digitaldemocracy2030/website/issues/123) は、「お知らせ」と分野別の事例ページができたので閉じた（製品やタグでの絞り込みは未実装）。[#4](https://github.com/digitaldemocracy2030/website/issues/4) は [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244) の merge で閉じた。[#7](https://github.com/digitaldemocracy2030/website/issues/7) の元の目的（誰がやっているのかが分かるようにする）は、About の改善案 [#245](https://github.com/digitaldemocracy2030/website/issues/245) に引き継いだ。残りは [#66](https://github.com/digitaldemocracy2030/website/issues/66)・[#100](https://github.com/digitaldemocracy2030/website/issues/100)・[#117](https://github.com/digitaldemocracy2030/website/issues/117)・[#199](https://github.com/digitaldemocracy2030/website/issues/199)・[#220](https://github.com/digitaldemocracy2030/website/issues/220)・[#236](https://github.com/digitaldemocracy2030/website/issues/236)。
 - 2026-12-25: 活用事例以外の website の状態。上の本文で open としていた [#135](https://github.com/digitaldemocracy2030/website/issues/135) は閉じた。
   - **技術解説への動線**: [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240) で、広聴AIのページ（日英）に技術解説スライドへのボタンを足した。
