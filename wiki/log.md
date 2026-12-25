@@ -5,7 +5,7 @@
 
 ## [2026-12-25 21:13] filing-back | 公式サイトの open Issue 17 件を整理した
 
-- 9 件を閉じ、[#4](https://github.com/digitaldemocracy2030/website/issues/4) は [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244)（未 merge）で閉じる。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
+- 10 件を閉じ（[#4](https://github.com/digitaldemocracy2030/website/issues/4) は [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244) の merge で）、About の改善案 [#245](https://github.com/digitaldemocracy2030/website/issues/245) を立てた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
 - 次は、[#117](https://github.com/digitaldemocracy2030/website/issues/117)（プライバシーポリシーと利用規約）の文面をどう決めるか
 
 ## [2026-12-25 20:48] filing-back | 大きい作業ファイルを /tmp に置かないルールを足した
