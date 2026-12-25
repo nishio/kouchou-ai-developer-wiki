@@ -66,3 +66,4 @@ timeout は 0 件。
   - 残る 222 件は、前回の仕分けで実害なし・軽微とした行と、文面だけの変化が中心。前回から変わっていない行は、改めて 1 件ずつ検証していない
   - 変わった関数だけに絞るには、`mutmut run` に `analysis_core.core.orchestration.x_<関数名>__mutmut_*` の形で名前を渡す
 - 2026-12-25: [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) を merge した（main `1bbcca6d`）。残る候補は、まだかけていない API（`apps/api`）と TypeScript 側
+- 2026-12-25: 残る候補だった API・管理画面・公開ビューアにもかけた。結果は [[mutation-testing-api-admin-viewer-2026-12-25]]

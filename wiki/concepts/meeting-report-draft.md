@@ -84,6 +84,10 @@ sources:
   - 残るのは [#66](https://github.com/digitaldemocracy2030/website/issues/66)・[#100](https://github.com/digitaldemocracy2030/website/issues/100)・[#117](https://github.com/digitaldemocracy2030/website/issues/117)・[#199](https://github.com/digitaldemocracy2030/website/issues/199)・[#220](https://github.com/digitaldemocracy2030/website/issues/220)・[#236](https://github.com/digitaldemocracy2030/website/issues/236)。優先度が高いのは [#117](https://github.com/digitaldemocracy2030/website/issues/117)：プライバシーポリシーと利用規約が今も「準備中です」のまま。アクセス解析（[#199](https://github.com/digitaldemocracy2030/website/issues/199)）を戻すにも先に要る
   - 次に見ること：[#117](https://github.com/digitaldemocracy2030/website/issues/117) の文面を誰がどう決めるか、[#245](https://github.com/digitaldemocracy2030/website/issues/245) の「運営メンバー」への連絡方法と名前の載せ方、[#220](https://github.com/digitaldemocracy2030/website/issues/220)（SECURITY.md）の PR を作るか
 
+- **API・管理画面・公開ビューアのテストの穴を塞ぐ（2026-12-25、進行中：[#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)・[#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327)・[#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328)、未 merge）**
+  - コードをわざと壊してテストが気づくかを見た。気づけた割合は API 51.5%、管理画面 39.9%、公開ビューア 43% 以上。テストを足して 73.9%・68.5%・59% 以上になる。
+  - 途中で本体の不具合も見つかった。意見グループの編集で別のグループを上書きする、属性フィルターのチェックが 2 回に 1 回効かない、など。次は、どれから直すかを決める。[[mutation-testing-api-admin-viewer-2026-12-25]]
+
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
   - 管理画面で指定したクラスタ数が無視されても気づけない、などの穴があった。
