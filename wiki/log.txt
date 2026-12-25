@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 18:43	filing-back	公式サイトのいどばたの活用事例を 8 件に増やした結果を反映した
 2026-12-25 18:39	filing-back	v4.2.1 候補を実 API で確認し、1Password 対応の PR を記録した
 2026-12-25 17:39	filing-back	Polis の参加者地図に共通回答の数と警告を足した
 2026-12-25 17:39	filing-back	公式サイトの「プロジェクトの歴史」に更新の終了を明記する PR を出した

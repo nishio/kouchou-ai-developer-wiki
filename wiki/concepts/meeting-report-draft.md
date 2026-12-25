@@ -56,7 +56,8 @@ sources:
   - Slack 全期間と Web 検索から、公開資料で確かめられた 24 件を分野別にまとめた。wiki では公開済み。[[kouchou-ai-use-cases-2026-12-25]]
   - 公式サイトの活用事例ページを 4 件から 24 件に広げる [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) も merge した。候補者名・政党名の掲載と北見市の書き方は、西尾が確認した
   - いどばたの活用事例ページも、リンク切れと古くなった記述を直した（[website PR #238](https://github.com/digitaldemocracy2030/website/pull/238)、merge 済み）。website の [#208](https://github.com/digitaldemocracy2030/website/issues/208) と [#125](https://github.com/digitaldemocracy2030/website/issues/125) は閉じた
-  - 次に見ること：いどばたの利用事例の追加（[#207](https://github.com/digitaldemocracy2030/website/issues/207)）。いまページにあるのはチームみらいの事例だけ
+  - いどばたの活用事例は、チームみらいだけだったページを 8 件に増やした（[website PR #242](https://github.com/digitaldemocracy2030/website/pull/242)、merge 済み）。[#207](https://github.com/digitaldemocracy2030/website/issues/207) は閉じた
+  - 次に見ること：群馬県太田市の「いどばたマニュフェスト」が、いどばたをもとにしたツールかの確認。確かめられれば足せる
 
 - **公式サイトのいどばた・広聴AIのページの案内を直す（2026-12-25、広聴AI側は merge 済み、いどばた側はドラフト）**
   - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)：いどばたのページに目的別の行き先の表を載せる。nishio の判断で、いどばた v2.0 が出るまでドラフトで待つ。文書への意見募集は idobata-bot を中心に案内し、いどばた政策は短い補足にとどめる。いどばた開発者 Wiki を参照し、意見を頼まれた人への案内と、idobata-bot を試すときの注意も足した

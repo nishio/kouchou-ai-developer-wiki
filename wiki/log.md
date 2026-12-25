@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 18:43] filing-back | 公式サイトのいどばたの活用事例を 8 件に増やした結果を反映した
+
+- [website PR #242](https://github.com/digitaldemocracy2030/website/pull/242) を merge し、[#207](https://github.com/digitaldemocracy2030/website/issues/207) を閉じた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
+- 次は、群馬県太田市のツールがいどばたをもとにしたものかの確認
+
 ## [2026-12-25 18:39] filing-back | v4.2.1 候補を実 API で確認し、1Password 対応の PR を記録した
 
 - 既定の `gpt-5.6-luna` で 30 件の分析が 2 方式とも完走。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
