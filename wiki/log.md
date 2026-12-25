@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:39] filing-back | Polis の参加者地図に共通回答の数と警告を足した
+
+- [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（ドラフト）を main に合わせ、近い 10 人との共通回答の表と、共通回答が少ない組の割合の警告を足した。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]] を更新
+- 次：少人数のグループ別票数の公開をどう制限するか
+
 ## [2026-12-25 17:39] filing-back | 公式サイトの「プロジェクトの歴史」に更新の終了を明記する PR を出した
 
 - [website PR #241](https://github.com/digitaldemocracy2030/website/pull/241)（未 merge）。週次の自動化はせず、記録として残す形。[[meeting-report-draft]] に追記
