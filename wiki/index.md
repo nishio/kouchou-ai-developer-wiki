@@ -9,6 +9,7 @@ summary: 公開レポートの実例から広聴AIの使い方を知り、開発
 ## 目的から選ぶ
 
 - **実際の意見を読む**　[舞鶴市の公開レポート](https://maizuru2040.jp/kouchou-ai-reports/c479cdba-f3da-44d8-b096-08bdd335170f/)で「リスト」を開くと、公共交通の要約からバスの本数と運賃に触れた意見をたどれます。[操作例と件数の読み方](analyses/maizuru-report-walkthrough-2026-11-25.md)
+- **使われた例を知る**　自治体・選挙・企業・市民活動などで広聴AIが使われた例を、出典つきで並べています。[広聴AIの活用事例](analyses/kouchou-ai-use-cases-2026-12-25.md)
 - **自分のデータで試す**　CSVで分析を始める手順、必要なAI設定、組織で利用する場合の選択肢を案内しています。[書籍を読んだ方へ](https://digitaldemocracy2030.github.io/kouchou-ai/book)
 - **開発に参加する**　[プロジェクトの概要](concepts/kouchou-ai.md)と[使い方の違い](concepts/usage-modes.md)を押さえてから、[分析コアとWeb画面の関係](concepts/analysis-core-and-web-ui.md)、[システム構成](concepts/architecture-overview.md)、[開発環境の準備](concepts/local-dev-setup.md)へ進めます。[開発でつまずきやすい点](analyses/gotchas.md)
 - **進行中の作業を調べる**　直近7日間にWikiへ記録した調査や判断は[作業履歴](log.md)にあります。本体で現在開いているものは [Pull Request](https://github.com/digitaldemocracy2030/kouchou-ai/pulls) と [Issue](https://github.com/digitaldemocracy2030/kouchou-ai/issues) で確認できます。

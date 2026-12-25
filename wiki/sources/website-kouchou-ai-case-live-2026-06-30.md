@@ -95,5 +95,6 @@ website repo には、product 別の case page がある。
 
 ## Updates
 
+- 2026-12-25: 活用事例ページを 24 件に広げる [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) を出した（未 merge）。「選挙報道」と「2050東京戦略（案）」は広聴AIの公開前の事例として分けた。一覧は [[kouchou-ai-use-cases-2026-12-25]]。
 - 2026-06-30: 18:37 JST に website repo / issue / PR を再確認し、`work/website/main@2d28aad` から変化なし、case page 直接更新 PR なしと補正。[#125](https://github.com/digitaldemocracy2030/website/issues/125) の hosted viewer 候補は公開 wiki に URL 転記せず、canonical public artifact 確認待ちの candidate として扱う方針を追記。
 - 2026-06-30: 初回作成。website repo の case page 構造、関連 issue ([#208](https://github.com/digitaldemocracy2030/website/issues/208)/[#216](https://github.com/digitaldemocracy2030/website/issues/216)/[#125](https://github.com/digitaldemocracy2030/website/issues/125)/[#123](https://github.com/digitaldemocracy2030/website/issues/123)/[#126](https://github.com/digitaldemocracy2030/website/issues/126)/[#40](https://github.com/digitaldemocracy2030/website/issues/40)/[#135](https://github.com/digitaldemocracy2030/website/issues/135))、open PR を確認し、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の外部正本候補としての DD2030 website の現在地を固定した。

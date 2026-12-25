@@ -94,6 +94,7 @@ Slack `#dd_prance_event2026` の 8/2 実践セッション計画は、奈良 / �
 
 ## Updates
 
+- 2026-12-25: 広聴AIを使った事例に絞り、公開資料を確かめ直した一覧を [[kouchou-ai-use-cases-2026-12-25]] に作った。このページは、ほかのツールを含む国内事例の 6 月時点の分類として残す。
 - 2026-06-30 19:39 JST: 追加公開Web検索で DD2030 公式広聴AIページと西尾 note を確認し、TTTC direct / pre-kouchou lineage と広聴AI confirmed case を分ける根拠として [[public-web-kouchouai-tttc-lineage-2026-06-30]] を追加。
 - 2026-06-30 19:04 JST: `#dd_prance_event2026` の 8/2 実践セッション計画を反映し、奈良 / 舞鶴2040は地方自治側の優先確認候補、国会側は国会・国政選挙・政党・選挙報道の claim 分離が必要だと追記。
 - 2026-06-30: 18:46 JST の追加検索を反映し、東京都AI戦略いどばた会議 / すぎなみブロードリスニング / 中央区みんなでアップデート会議を `collect / deepen / deliberate` 側に分類し、相模原市 official PDF は実施済み事例ではなく demand signal として扱う方針にした。

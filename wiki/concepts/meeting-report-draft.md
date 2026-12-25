@@ -51,6 +51,10 @@ sources:
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
   - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) を見直し、ドラフトのままがよいと判断した（2026-12-24、AI の確認）。地図で近い人どうしに共通回答が無い組が多いのに、画面に共通回答数が出ない。少人数のグループでは、公開した票数から個人の投票が分かりうる。nishio の判断で、コメントの取り込みだけを先に [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) に分け、同日に merge した。`comments.csv` を編集せずに読み、除外済みと空欄の行を外す。賛成数・反対数は任意の属性になる。散布図・推移・グループ別の票数は [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) に残る。次に見ること：実際の AI でのレポート作成と、公開レポートでの票数の絞り込み（未確認）
 
+- **広聴AIの活用事例を集めて公開した（2026-12-25、公式サイトへの反映は進行中）**
+  - Slack 全期間と Web 検索から、公開資料で確かめられた 24 件を分野別にまとめた。wiki では公開済み。[[kouchou-ai-use-cases-2026-12-25]]
+  - 公式サイトの活用事例ページを 4 件から 24 件に広げる [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) は未 merge。次は、北見市の書き方と、候補者名・政党名を載せてよいかを人が確かめる
+
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
   - 管理画面で指定したクラスタ数が無視されても気づけない、などの穴があった。

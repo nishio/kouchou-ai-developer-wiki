@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 15:56] ingest | 広聴AIの活用事例を Slack と Web から集め、一覧ページを作った
+
+- 公開資料で確かめられた 24 件を分野別・出典つきで並べた。[[kouchou-ai-use-cases-2026-12-25]]
+- 公式サイトにも載せる [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) を出した（未 merge）。次は、北見市の書き方と政治の事例の扱いを人が確かめる。
+
 ## [2026-12-25 15:32] filing-back | 再計測で見つけた穴を塞ぐテストの merge を反映した
 
 - [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) を merge（main `1bbcca6d`）。[[mutation-testing-llm-grouping-classification-2026-12-25]]・[[meeting-report-draft]] を更新
