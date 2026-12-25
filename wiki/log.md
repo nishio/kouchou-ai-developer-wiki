@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 13:07] filing-back | v4.2.1 を先に出すことに決まり、PR を 2 本作った
+
+- main 向け #1319 と、v4.2.0 から切った release/4.2 向け #1320（どちらも未 merge）。入れる修正は 3 つ。[[v5-stable-release-readiness-2026-12-25]] の Updates に記録。
+- 次は、費用上限を決めて実 API で小さなレポートを確認し、タグと Release を出す。
+
 ## [2026-12-25 12:44] filing-back | v5.0 を長期の安定版にする前にやることと、実験的扱いにするものを洗い出した
 
 - [[v5-stable-release-readiness-2026-12-25]] を追加（AI の案、未決）。GPT-4 系の提供終了（2027-01-14）は v5.0 を待たず v4.2.1 で先に直す案。[[versioning-strategy]]・[[long-term-strategy-2026-11-02]]・[[meeting-report-draft]] からつないだ。
