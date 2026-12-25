@@ -201,6 +201,7 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 - **二分原則**: 「コード実験は `work/kouchou-ai/` 配下で topic branch / worktree を切る、developer-wiki repo 自体は常に main で作業する」。developer-wiki に topic branch を作って commit を溜めると、main に届かないまま wiki サイト (Quartz / GitHub Pages 公開先) に反映されない事故が起きる。実際 2026-05 にこの形で 9 commits 分の wiki 更新が main 不在のまま積まれていた
 - developer-wiki 更新は PR 経由ではなく **`main` 直接 push を基本** にする。CI が必要な変更 (Quartz build / 内部リンク検査) は CI 失敗が出てから fix push する流れで十分
 - コード本体については `work/kouchou-ai/` の local clone を一次参照とし、docs / DeepWiki / meeting minutes は補助線として使う
+- clone・worktree・ビルド出力のような大きいものは、`/tmp`（セッションの scratchpad を含む）でなく `work/` に置く。`/tmp` はメモリ上の 16GB を全セッションで分け合っていて、2026-12-25 には上限に達してコマンドの出力が失われた。scratchpad は小さな一時ファイルだけに使い、終わった worktree は `git worktree remove` で消す
 - `work/kouchou-ai/` の HEAD は常に `main` を指す。実験ブランチや別 PR ブランチの観察は `git worktree add work/kouchou-ai-<topic> <branch>` で別 worktree に切ること。短時間のコード grep でも `work/kouchou-ai/` 内で `git checkout <other-branch>` して HEAD を動かさない (別セッションが上書きしたり main 復帰し忘れたりして、次の観察で想定外の state にぶつかる事故が起きる)
 - コードの調査を subagent に委譲する時は、`git show origin/main:<path>` で読ませ、`git checkout` を明示的に禁じる（「git を触るな」だけでは共有 clone の HEAD を動かした例がある）。終わったら `work/kouchou-ai/` の HEAD が main か確かめる
 - この developer-wiki の clone は、複数のセッションが同時に main で編集することがある。commit は自分のファイルだけを明示して stage し（`git add -A` しない）、push 後は自分の commit が origin/main に届いたかを確かめる。新しいページへの `[[...]]` は、そのページと同じ commit か、ページより後に push する（参照だけ先に届くと全員の deploy が赤くなる）
