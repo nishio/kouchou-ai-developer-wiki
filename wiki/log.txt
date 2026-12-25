@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 20:43	filing-back	週次更新をやめて不要になった API キーを、発行者に知らせた
 2026-12-25 20:21	filing-back	Polis の取り込みから公開レポートまでを実際の AI で通した
 2026-12-25 20:14	filing-back	公式サイトの「プロジェクトの歴史」の終了と技術解説への動線を website のページに反映した
 2026-12-25 19:55	filing-back	CLI は main から analysis-core 0.4.0 を出すことに決まり、PR を作った

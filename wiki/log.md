@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:43] filing-back | 週次更新をやめて不要になった API キーを、発行者に知らせた
+
+- 失効の判断は発行した大木さんに任せた（[website #170 のコメント](https://github.com/digitaldemocracy2030/website/issues/170#issuecomment-8064988262)）。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
+- 次は、大木さんの返信を見る
+
 ## [2026-12-25 20:21] filing-back | Polis の取り込みから公開レポートまでを実際の AI で通した
 
 - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（ドラフト）で、UBI の公開データ 70 件のレポートを作り、票数の絞り込みまで確かめた。[[meeting-report-draft]] を更新
