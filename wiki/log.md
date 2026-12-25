@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:48] filing-back | 大きい作業ファイルを /tmp に置かないルールを足した
+
+- 全セッションで共有する `/tmp` が上限に達し、コマンドの出力が失われた。clone・worktree・ビルド出力は `work/` に置くと `AGENTS.md` に書いた
+- worktree はファイルシステムをまたいで `git worktree move` できない。push 済みと確かめてから消し、移した先で作り直す
+
 ## [2026-12-25 20:43] filing-back | 週次更新をやめて不要になった API キーを、発行者に知らせた
 
 - 失効の判断は発行した大木さんに任せた（[website #170 のコメント](https://github.com/digitaldemocracy2030/website/issues/170#issuecomment-8064988262)）。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
