@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 12:44] filing-back | v5.0 を長期の安定版にする前にやることと、実験的扱いにするものを洗い出した
+
+- [[v5-stable-release-readiness-2026-12-25]] を追加（AI の案、未決）。GPT-4 系の提供終了（2027-01-14）は v5.0 を待たず v4.2.1 で先に直す案。[[versioning-strategy]]・[[long-term-strategy-2026-11-02]]・[[meeting-report-draft]] からつないだ。
+- 次は、v4.2.1 を出すかと、「標準／実験的」の線引きを nishio が決める。
+
 ## [2026-12-25 02:27] filing-back | 点検で見つけた古い記述・食い違いの 12 件を直した
 
 - 内訳: 古くなった記述 9、リンク 3
