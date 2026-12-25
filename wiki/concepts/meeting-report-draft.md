@@ -51,6 +51,10 @@ sources:
   - Polis の参加者地図（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：誰でも試せる 1 ファイル HTML を個人 repo に作り、12-05 に公開した（[試用ページ](https://nishio.github.io/broadlistening-visualizations/polis/)、UBI とシアトルの例つき、手元の CSV も読める）。参加者を選ぶと、地図上で近い 10 人との共通回答も出る。[[polis-participant-map-design-2026-11-25]]
   - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) を見直し、ドラフトのままがよいと判断した（2026-12-24、AI の確認）。地図で近い人どうしに共通回答が無い組が多いのに、画面に共通回答数が出ない。少人数のグループでは、公開した票数から個人の投票が分かりうる。nishio の判断で、コメントの取り込みだけを先に [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) に分け、同日に merge した。`comments.csv` を編集せずに読み、除外済みと空欄の行を外す。賛成数・反対数は任意の属性になる。散布図・推移・グループ別の票数は [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) に残る。次に見ること：実際の AI でのレポート作成と、公開レポートでの票数の絞り込み（未確認）
 
+- **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（進行中、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) は未 merge）**
+  - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
+  - 管理画面で指定したクラスタ数が無視されても気づけない、などの穴があった。次は [#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) のレビューと merge。[[mutation-testing-llm-grouping-classification-2026-12-25]]
+
 - **ブラウザ版の結果をサーバ版で読めることを CI で検査する（2026-12-24、[ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)・[#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)、本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge 済み）**
   - 「experimental 以外はサーバ版で読める」ことだけを両版の約束にする方針案（11-26、西尾）を、テストで守れる形にした。ブラウザ版だけが項目を足すと失敗する。
   - 実験の印の書き方も決め、ブラウザ版の README に載せた。項目を足すだけなら `experimental` の下、既存の項目の意味を変えるなら別の形式で包む。賛否スペクトラムの画面には「実験的」と表示した。本体の公開契約の docs にも同じ扱いを書いた。次は、tokoroten の意見を聞くこと。[[serverless-read-compatibility-contract-2026-11-26]] [[serverless-experimental-marker-proposal-2026-12-24]]

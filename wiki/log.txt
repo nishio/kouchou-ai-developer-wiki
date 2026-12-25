@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 13:29	filing-back	LLM 直接グルーピングと意見分類にミューテーションテストをかけ、穴を塞ぐ PR を出した
 2026-12-25 13:07	filing-back	v4.2.1 を先に出すことに決まり、PR を 2 本作った
 2026-12-25 12:44	filing-back	v5.0 を長期の安定版にする前にやることと、実験的扱いにするものを洗い出した
 2026-12-25 02:27	filing-back	点検で見つけた古い記述・食い違いの 12 件を直した
