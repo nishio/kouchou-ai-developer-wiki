@@ -1,7 +1,7 @@
 ---
 title: API・管理画面・公開ビューアのミューテーションテスト 2026-12-25
 type: analysis
-summary: "apps/api・apps/admin・apps/public-viewer に初めてミューテーションテストをかけた。テストが気づけた割合は API 51.5%、管理画面 39.9%、公開ビューア 43% 以上。PR #1326・#1327・#1328（未 merge）のテストで 73.9%・68.5%・59% 以上になる。別の意見グループを上書きする保存や、効かないチェックボックスなど、本体の不具合も見つかった"
+summary: "apps/api・apps/admin・apps/public-viewer に初めてミューテーションテストをかけた。テストが気づけた割合は API 51.5%、管理画面 39.9%、公開ビューア 43% 以上。PR #1326・#1327・#1328 のテストで 73.9%・68.5%・59% 以上になる。別の意見グループを上書きする保存や、効かないチェックボックスなど、本体の不具合も見つかった"
 sources:
   - source-code.md
   - mutation-testing-llm-grouping-classification-2026-12-25.md
@@ -56,3 +56,8 @@ sources:
 - 見つかった不具合をどの単位で Issue にし、どれから直すか
 - API の `shell_export`（書き出し時の noindex、重複 slug の検出など）に、塞ぐ価値のある穴が残っている
 - MCP のテストは `FastMCP` を偽物に差し替えている。実物の `mcp` パッケージとの結合は未確認
+
+## Updates
+
+- 2026-12-25: [#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327)（管理画面）と [#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328)（公開ビューア）を merge した。[#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)（API）は CI が通り、未 merge
+- 2026-12-25: [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326) で、テスト中の保存先を `conftest.py` でローカルに固定した。開発者の `.env` が Azure 向けだと、テスト用のレポート一覧で実際のストレージを上書きしうるという CodeRabbit の指摘による
