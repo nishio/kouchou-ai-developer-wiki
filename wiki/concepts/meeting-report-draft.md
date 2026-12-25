@@ -67,7 +67,8 @@ sources:
 
 - **公式サイトの「プロジェクトの歴史」に更新の終了を明記する（2026-12-25、進行中・未 merge）**
   - [website PR #241](https://github.com/digitaldemocracy2030/website/pull/241)：第50週（2026-04-15）で更新を終えたことと、その後の動きを見られる場所を書く。「はじめての方へ」といどばたのページの「直近」という案内も直す
-  - 次に見ること：merge と、不要になる週次更新の Issue（website の 168・170・173）を閉じるか
+  - 週次更新の Issue [#168](https://github.com/digitaldemocracy2030/website/issues/168)・[#170](https://github.com/digitaldemocracy2030/website/issues/170)・[#173](https://github.com/digitaldemocracy2030/website/issues/173) は、更新を終えたという理由を書いて閉じた
+  - 次に見ること：PR #241 の merge（[#177](https://github.com/digitaldemocracy2030/website/issues/177) も閉じる）と、無効化済みの `weekly-summary.yml` を消すか
 
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない

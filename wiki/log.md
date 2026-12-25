@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 19:40] filing-back | 公式サイトの週次更新の Issue を閉じた
+
+- 更新を終えたため、website の [#168](https://github.com/digitaldemocracy2030/website/issues/168)・[#170](https://github.com/digitaldemocracy2030/website/issues/170)・[#173](https://github.com/digitaldemocracy2030/website/issues/173) を理由を書いて閉じた。[[meeting-report-draft]] を更新
+- 次は、[website PR #241](https://github.com/digitaldemocracy2030/website/pull/241) の merge と、無効化済みの workflow を消すか
+
 ## [2026-12-25 19:37] filing-back | 活用事例の更新は自動化せず、必要なときに依頼する形に決めた
 
 - website の [#216](https://github.com/digitaldemocracy2030/website/issues/216) を、理由と次の更新のしかたを書いて閉じた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
