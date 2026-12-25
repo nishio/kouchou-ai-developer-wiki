@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 17:06	filing-back	公式サイトのいどばた・広聴AIのページの案内を直す PR を出した
 2026-12-25 16:29	filing-back	公式サイトの活用事例ページの merge を反映した
 2026-12-25 15:56	ingest	広聴AIの活用事例を Slack と Web から集め、一覧ページを作った
 2026-12-25 15:32	filing-back	再計測で見つけた穴を塞ぐテストの merge を反映した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:06] filing-back | 公式サイトのいどばた・広聴AIのページの案内を直す PR を出した
+
+- [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)（目的別の案内）と [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240)（技術解説スライドへのリンク）。どちらも未 merge。[[meeting-report-draft]] に追記
+- 次は、idobata-bot の載せ方を kuboon さんに確かめる
+
 ## [2026-12-25 16:29] filing-back | 公式サイトの活用事例ページの merge を反映した
 
 - [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) を merge。[[kouchou-ai-use-cases-2026-12-25]]・[[meeting-report-draft]] を更新
