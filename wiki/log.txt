@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-26 05:32	filing-back	テスト追加で見つかった不具合の残り 19 件に、修正 PR を 5 本出した
 2026-12-26 00:18	filing-back	スマホ幅の数値フィルターの修正が main に入った
 2026-12-26 00:14	filing-back	テスト追加で見つかった不具合 5 件の修正が本体 main に入った
 2026-12-26 00:04	filing-back	スマホ幅で数値フィルターの入力欄がつぶれるのを直す PR を出した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 05:32] filing-back | テスト追加で見つかった不具合の残り 19 件に、修正 PR を 5 本出した
+
+- [#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) の分。[#1338](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1338)・[#1339](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1339)・[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1340)・[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1341)・[#1342](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1342)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：CI とレビューの指摘を見て merge するかを決める。提供終了のモデルのままの再利用を止める仕様でよいかも確かめる
+
 ## [2026-12-26 00:18] filing-back | スマホ幅の数値フィルターの修正が main に入った
 
 - [#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337)（`07ddc335`）。[[meeting-report-draft]] を main 済みに更新
