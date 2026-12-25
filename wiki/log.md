@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 18:39] filing-back | v4.2.1 候補を実 API で確認し、1Password 対応の PR を記録した
+
+- 既定の `gpt-5.6-luna` で 30 件の分析が 2 方式とも完走。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
+- 任意のシークレット管理ツール対応は [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1322)（未 merge）
+- 次：v4.2.1 のタグと Release、#1322 の Docker 版の実機確認
+
 ## [2026-12-25 17:39] filing-back | Polis の参加者地図に共通回答の数と警告を足した
 
 - [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（ドラフト）を main に合わせ、近い 10 人との共通回答の表と、共通回答が少ない組の割合の警告を足した。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]] を更新
