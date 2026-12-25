@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 19:55	filing-back	CLI は main から analysis-core 0.4.0 を出すことに決まり、PR を作った
 2026-12-25 19:48	filing-back	公式サイトの使わなくなった週次更新の workflow を削除した
 2026-12-25 19:44	filing-back	v4.2.1 を公開した
 2026-12-25 19:44	filing-back	「プロジェクトの歴史」の更新終了を公式サイトに反映し、workflow を削除する PR を出した

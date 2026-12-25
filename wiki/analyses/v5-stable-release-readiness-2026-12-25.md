@@ -154,3 +154,8 @@ main から v4.3.0 を出すと、下の実験的な機能も一緒に世に出�
 
 - nishio がレポート 2 件を見て問題ないことを確認し、[v4.2.1](https://github.com/digitaldemocracy2030/kouchou-ai/releases/tag/v4.2.1) を最新版として公開した。
 - PyPI の analysis-core は別に公開が要る。最新の 0.3.0 は既定が `gpt-4o-mini` のままなので、モデルを省略した CLI の実行は 2027-01-14 以降に失敗する。
+
+### 2026-12-25：CLI は main から analysis-core 0.4.0 を出すことに決めた
+
+- 0.3.0 に修正だけを足す 0.3.1 ではなく、main をそのまま 0.4.0 として出す。新機能は CLI で試せるべき、という nishio の判断。本体（v4.2.1）は修正だけ、CLI は新機能も先に届ける、という分け方になる。
+- 版上げの PR は [#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)（未 merge）。lock なしの新しい環境でもテストが通った。残りは実 API の確認とタグの push。
