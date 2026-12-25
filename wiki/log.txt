@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 17:16	filing-back	公式サイトのいどばたのページを、いどばた開発者 Wiki に照らして直した
 2026-12-25 17:12	filing-back	公式サイトのいどばたの活用事例ページを直した結果を反映した
 2026-12-25 17:12	filing-back	公式サイトのいどばたのページは v2.0 を待つことにした
 2026-12-25 17:06	filing-back	公式サイトのいどばた・広聴AIのページの案内を直す PR を出した

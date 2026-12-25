@@ -57,10 +57,10 @@ sources:
   - いどばたの活用事例ページも、リンク切れと古くなった記述を直した（[website PR #238](https://github.com/digitaldemocracy2030/website/pull/238)、merge 済み）。website の [#208](https://github.com/digitaldemocracy2030/website/issues/208) と [#125](https://github.com/digitaldemocracy2030/website/issues/125) は閉じた
   - 次に見ること：いどばたの利用事例の追加（[#207](https://github.com/digitaldemocracy2030/website/issues/207)）。いまページにあるのはチームみらいの事例だけ
 
-- **公式サイトのいどばた・広聴AIのページの案内を直す（2026-12-25、進行中・未 merge）**
-  - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)：いどばたのページに目的別の行き先の表を載せる。nishio の判断で、いどばた v2.0 が出るまでドラフトで待つ。文書への意見募集は idobata-bot を中心に案内し、いどばた政策は短い補足にとどめる
-  - [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240)：広聴AIのページから技術解説スライドへリンクする
-  - 次に見ること：website PR #240 の merge。website PR #239 は v2.0 が出たら記述を合わせ、idobata-bot の載せ方を kuboon さんに確かめてから merge する
+- **公式サイトのいどばた・広聴AIのページの案内を直す（2026-12-25、広聴AI側は merge 済み、いどばた側はドラフト）**
+  - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)：いどばたのページに目的別の行き先の表を載せる。nishio の判断で、いどばた v2.0 が出るまでドラフトで待つ。文書への意見募集は idobata-bot を中心に案内し、いどばた政策は短い補足にとどめる。いどばた開発者 Wiki を参照し、意見を頼まれた人への案内と、idobata-bot を試すときの注意も足した
+  - [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240)：広聴AIのページから技術解説スライドへリンクする（merge 済み）
+  - 次に見ること：website PR #239 は、「いどばた2027」の意見募集（12-31 まで）の結果と食い違わないかを見て、v2.0 が出たら記述を合わせ、idobata-bot の載せ方を kuboon さんに確かめてから merge する
 
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
