@@ -114,7 +114,7 @@ sources:
 - 生存した変異には実害の無いもの（ヘッダ名の大小文字、ログ文言、本番経路では同じ値に揃う二重の守りの片側など）が多く混じる。件数ではなく、1 件ずつ「本番経路で振る舞いが変わるか」を見て選ぶ
 - テスト一式が重い（素で約 2 分）ので、常設するなら全体ではなく PR で変わったファイルだけを対象にする
 - 対象を `core/orchestration.py` と `steps/hierarchical_aggregation.py` に広げると kill 率は 71.5%。管理画面の再集約（`--only`）、管理画面が作る config の検証、期限切れロック、結果 JSON のクラスタ ID・元コメントなど、管理画面と公開ビューアに直接響く穴が残っていた。[[mutation-testing-orchestration-aggregation-2026-11-24]]より
-- 2026-12-25: LLM 直接グルーピングと意見分類など 8 ファイルにもかけた。偽の LLM が受け取った引数を確かめていないと、モデルや接続先の渡し忘れに気づけない。偽の LLM では応答だけでなく要求の中身も確かめる（[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321)、未 merge）。[[mutation-testing-llm-grouping-classification-2026-12-25]]より
+- 2026-12-25: LLM 直接グルーピングと意見分類など 8 ファイルにもかけた。偽の LLM が受け取った引数を確かめていないと、モデルや接続先の渡し忘れに気づけない。偽の LLM では応答だけでなく要求の中身も確かめる（[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321)）。[[mutation-testing-llm-grouping-classification-2026-12-25]]より
 
 ## Updates — 2026-11-24 判定ロジックを Lean で証明し、差分テストでコードとつなぐ
 

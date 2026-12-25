@@ -57,3 +57,7 @@ timeout は 0 件。
 
 - `orchestration.py` と `hierarchical_aggregation.py` は前回の後に変わっている。変わった関数だけをかけ直すか
 - API（`apps/api`）と、管理画面・公開ビューアの TypeScript にはまだかけていない
+
+## Updates
+
+- 2026-12-25: [#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge した（main `f5e597c9`）。直前に入った [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1319)（既定モデルの変更）と合わせた状態で 1072 passed、merge 後の main でも Analysis Core CI・Server Tests・CodeQL が success

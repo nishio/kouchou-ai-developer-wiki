@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 13:45] filing-back | ミューテーションテストの穴を塞ぐテストの merge を反映した
+
+- [#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge（main `f5e597c9`）。[[mutation-testing-llm-grouping-classification-2026-12-25]]・[[testing]]・[[meeting-report-draft]] を更新
+- 次は、`orchestration.py` と `hierarchical_aggregation.py` をかけ直すかを決める。
+
 ## [2026-12-25 13:29] filing-back | LLM 直接グルーピングと意見分類にミューテーションテストをかけ、穴を塞ぐ PR を出した
 
 - 前回以降に変わった 8 ファイルが対象。検出率は 77.1% で、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) のテストを足すと 91.3%。[[mutation-testing-llm-grouping-classification-2026-12-25]]
