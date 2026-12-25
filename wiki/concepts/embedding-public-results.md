@@ -92,7 +92,7 @@ python3 apps/api/src/services/shell_export.py \
 | 賛否スライダー | 賛否スコアと埋め込みから作った、重みに応じた位置データ |
 | 要約から落ちた声・一緒に言われた話題 | 対応する孤立度・共起の計算結果。孤立度は埋め込みと 2D 座標で距離の意味が変わる |
 
-元の公開結果と、そこから作った追加 JSON は同じ版を一緒に配る。クラスタや意見 ID が変わる再分析では追加 JSON も作り直す。マンダラートと付箋の本体実装はローカル試作で、表示モードの選択基盤は [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) で本体に入った。Polis の参加者の散布図と推移は投票 CSV を使う管理画面の機能提案 [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)。[[optional-visualization-plugins-2026-11-25]]より。[カタログの各図の入力](https://github.com/nishio/broadlistening-visualizations/blob/6da2edc/README.md#カタログ)
+元の公開結果と、そこから作った追加 JSON は同じ版を一緒に配る。クラスタや意見 ID が変わる再分析では追加 JSON も作り直す。マンダラートと付箋の本体実装はローカル試作で、表示モードの選択基盤は [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) で本体に入った。Polis の参加者の散布図と推移は投票 CSV を使う管理画面の機能で、[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) が 2026-12-25 に本体へ入った。[[optional-visualization-plugins-2026-11-25]]より。[カタログの各図の入力](https://github.com/nishio/broadlistening-visualizations/blob/6da2edc/README.md#カタログ)
 
 ## Open Questions
 

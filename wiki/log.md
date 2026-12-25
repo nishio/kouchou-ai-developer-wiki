@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 22:02] filing-back | Polis の参加者の散布図と推移が本体 main に入った
+
+- [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) を merge（`0d2890a9`）。[[polis-participant-map-design-2026-11-25]]・[[polis-export-input-2026-11-25]]・[[embedding-public-results]]・[[meeting-report-draft]] を更新
+- 次：商用 API と Docker 構成での確認、公開レポートのフィルタの数値欄がスマホ幅で切れる件を直すか
+
 ## [2026-12-25 21:35] filing-back | 公式サイトの「プロジェクトの歴史」を年表にする PR を出した
 
 - [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247)（年表）と [website PR #248](https://github.com/digitaldemocracy2030/website/pull/248)（終わったサミットへのリンクをフッターから外す）。どちらも未 merge
