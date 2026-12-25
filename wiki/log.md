@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:21] filing-back | Polis の取り込みから公開レポートまでを実際の AI で通した
+
+- [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（ドラフト）で、UBI の公開データ 70 件のレポートを作り、票数の絞り込みまで確かめた。[[meeting-report-draft]] を更新
+- 次：ドラフトを外すか。公開レポートのフィルタの数値欄がスマホ幅で切れる件は未対応
+
 ## [2026-12-25 20:14] filing-back | 公式サイトの「プロジェクトの歴史」の終了と技術解説への動線を website のページに反映した
 
 - [[website-kouchou-ai-case-live-2026-06-30]] で open のままだった website の [#135](https://github.com/digitaldemocracy2030/website/issues/135) を直し、定期更新をやめる時はほかのページの案内も直す、という気づきを足した
