@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:12] filing-back | 公式サイトのいどばたの活用事例ページを直した結果を反映した
+
+- [website PR #238](https://github.com/digitaldemocracy2030/website/pull/238) を merge し、[#208](https://github.com/digitaldemocracy2030/website/issues/208)・[#125](https://github.com/digitaldemocracy2030/website/issues/125) を閉じた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
+- 次は、いどばたの利用事例の追加（[#207](https://github.com/digitaldemocracy2030/website/issues/207)）
+
 ## [2026-12-25 17:12] filing-back | 公式サイトのいどばたのページは v2.0 を待つことにした
 
 - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239) をドラフトに戻し、idobata-bot を中心にした案内に書き換えた。[[meeting-report-draft]] を更新
