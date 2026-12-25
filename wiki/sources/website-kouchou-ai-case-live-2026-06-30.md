@@ -95,6 +95,11 @@ website repo には、product 別の case page がある。
 
 ## Updates
 
+- 2026-12-25: 活用事例以外の website の状態。上の本文で open としていた [#135](https://github.com/digitaldemocracy2030/website/issues/135) は閉じた。
+  - **技術解説への動線**: [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240) で、広聴AIのページ（日英）に技術解説スライドへのボタンを足した。
+  - **「プロジェクトの歴史」**: 第50週（2026-04-15）で更新を終えたことを [website PR #241](https://github.com/digitaldemocracy2030/website/pull/241) でページに明記し、更新用の workflow を [website PR #243](https://github.com/digitaldemocracy2030/website/pull/243) で削除した。要約の元だった `oss_weekly_reporter` が 2026-10-22 に止まったため。自動化の要望 [#177](https://github.com/digitaldemocracy2030/website/issues/177) と、改修の [#168](https://github.com/digitaldemocracy2030/website/issues/168)・[#170](https://github.com/digitaldemocracy2030/website/issues/170)・[#173](https://github.com/digitaldemocracy2030/website/issues/173) も閉じた。過去の記録は公開したまま残している。
+  - **分かったこと**: 定期更新をやめる時は、そのページだけでなく、「直近の活動」「最新週を読む」のように案内しているほかのページも直す。今回は「はじめての方へ」といどばたのページ（日英）に残っていた。
+  - **いどばたのページの案内**: [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239) はドラフトのまま、いどばた v2.0 を待つ。再開は「いどばた2027」の意見募集が終わる 2026-12-31 より後。確かめることは PR 本文にある。
 - 2026-12-25: このページで受け皿の候補にしていた [#208](https://github.com/digitaldemocracy2030/website/issues/208) と [#125](https://github.com/digitaldemocracy2030/website/issues/125) を閉じた。最初の一歩は、横断一覧（[#123](https://github.com/digitaldemocracy2030/website/issues/123)）を待たずに今の活用事例ページを広げる形にした。
   - **データの持ち方**: 直書きをやめ、`src/_data/kouchouCases.yml` に 1 件ずつ日英で書くと両方のページに載る。使ったツールの違いは項目にはせず、見出し（広聴AIの事例／広聴AIをもとにしたツール／広聴AIが生まれる前）で分けた。
   - **いどばたの活用事例ページ**: [website PR #238](https://github.com/digitaldemocracy2030/website/pull/238) で、文中リンクをボタンに揃え、404 になっていたリンク 2 件を直した。運用に至らなかった事例は外し、終わった運用は過去形にした。

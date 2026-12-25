@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:14] filing-back | 公式サイトの「プロジェクトの歴史」の終了と技術解説への動線を website のページに反映した
+
+- [[website-kouchou-ai-case-live-2026-06-30]] で open のままだった website の [#135](https://github.com/digitaldemocracy2030/website/issues/135) を直し、定期更新をやめる時はほかのページの案内も直す、という気づきを足した
+- 次は、[website PR #239](https://github.com/digitaldemocracy2030/website/pull/239) の再開（2026-12-31 より後）
+
 ## [2026-12-25 19:55] filing-back | CLI は main から analysis-core 0.4.0 を出すことに決まり、PR を作った
 
 - 新機能を CLI で試せるようにするため。版上げは [#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)（未 merge）。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
