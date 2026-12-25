@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 23:55] filing-back | 公式サイトの Issue 整理で得た教訓と、残した Issue の見立てを書いた
+
+- Issue を閉じる前に起票のきっかけまで読むルールを AGENTS.md に足した。残した 6 件の見立てを [[website-kouchou-ai-case-live-2026-06-30]] に追記し、古くなっていた要約も直した
+- 次は、[#245](https://github.com/digitaldemocracy2030/website/issues/245) のうち公開情報だけで書ける部分の PR を作るかを決める
+
 ## [2026-12-25 23:50] filing-back | テスト追加で見つかった不具合の修正 PR 4 本と Issue 3 本を出した
 
 - 修正 PR は [#1329](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1329)〜[#1332](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1332)（未 merge）、残り 19 件は [#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335)。テスト追加の [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1326)・[#1327](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1327)・[#1328](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1328) は merge 済み。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新

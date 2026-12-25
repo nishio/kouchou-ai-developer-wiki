@@ -1,7 +1,7 @@
 ---
 title: "DD2030 website の広聴AI活用事例ページ現状 2026-06-30"
 type: source
-summary: "DD2030 website 側の広聴AI活用事例ページ live state。`src/kouchou-ai/case.vto` が直接更新先で、#208/#216/#125/#123 が #564 の外部正本候補と分類リスクに関係する"
+summary: "DD2030 website の活用事例ページと、website 全体の Issue の状態。事例は `src/_data/kouchouCases.yml`・`idobataCases.yml` に日英で足す（2026-12-25 に刷新）。本文は 2026-06-30 時点で、その後は Updates にある"
 last_checked: 2026-06-30
 coverage: "2026-06-30 18:37 JST に digitaldemocracy2030/website の GitHub issue / PR と work/website/main@2d28aad を再確認。コード変更は行っていない"
 sources:
@@ -95,6 +95,13 @@ website repo には、product 別の case page がある。
 
 ## Updates
 
+- 2026-12-25: 残した open Issue の見立て。
+  - [#117](https://github.com/digitaldemocracy2030/website/issues/117)（プライバシーポリシーと利用規約）: 優先度が最も高い。ページは「準備中です」のまま。担当者は付いている。文面は人が決める。
+  - [#199](https://github.com/digitaldemocracy2030/website/issues/199)（Google Analytics）: プライバシーポリシーが先に要るので、[#117](https://github.com/digitaldemocracy2030/website/issues/117) を待つ。
+  - [#220](https://github.com/digitaldemocracy2030/website/issues/220)（SECURITY.md）: 文書は AI でも書けるが、website では GitHub の非公開の脆弱性報告が無効なので、受け口の設定も要る。
+  - [#66](https://github.com/digitaldemocracy2030/website/issues/66)（デモへのリンク）: 広聴AIは、[ブラウザ版](https://digitaldemocracy2030.github.io/kouchou-ai-serverless/)を案内する手がある。
+  - [#100](https://github.com/digitaldemocracy2030/website/issues/100)（アクセシビリティ）: 範囲が広いので、先に点検して、見つかった問題ごとに分けるのがよい。
+  - [#245](https://github.com/digitaldemocracy2030/website/issues/245)（About の改善）: 今ある公開情報だけで書けること（冒頭の答え、立ち上げの経緯の置き場所、各 repo の Contributors へのリンク、英語版）と、人が決めてから書くこと（運営メンバーの窓口、本人の同意を得た名前、運営資金の状況）に分けた。貢献者の一覧や順位の自動生成はしない。
 - 2026-12-25: 「プロジェクトの歴史」の刷新計画を [website #246](https://github.com/digitaldemocracy2030/website/issues/246) に書いた。節目の年表を主役にし、週次レポート 218 ページは URL を変えずに記録として残す。218 ページすべてに `title` がなく、サイト内検索の対象（日本語 249 ページ）の大半を占めていることも分かった。
 - 2026-12-25: open Issue 17 件を整理した。このページで横断一覧の候補にしていた [#123](https://github.com/digitaldemocracy2030/website/issues/123) は、「お知らせ」と分野別の事例ページができたので閉じた（製品やタグでの絞り込みは未実装）。[#4](https://github.com/digitaldemocracy2030/website/issues/4) は [website PR #244](https://github.com/digitaldemocracy2030/website/pull/244) の merge で閉じた。[#7](https://github.com/digitaldemocracy2030/website/issues/7) の元の目的（誰がやっているのかが分かるようにする）は、About の改善案 [#245](https://github.com/digitaldemocracy2030/website/issues/245) に引き継いだ。残りは [#66](https://github.com/digitaldemocracy2030/website/issues/66)・[#100](https://github.com/digitaldemocracy2030/website/issues/100)・[#117](https://github.com/digitaldemocracy2030/website/issues/117)・[#199](https://github.com/digitaldemocracy2030/website/issues/199)・[#220](https://github.com/digitaldemocracy2030/website/issues/220)・[#236](https://github.com/digitaldemocracy2030/website/issues/236)。
 - 2026-12-25: 活用事例以外の website の状態。上の本文で open としていた [#135](https://github.com/digitaldemocracy2030/website/issues/135) は閉じた。
