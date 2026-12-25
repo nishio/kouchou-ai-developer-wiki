@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 00:04] filing-back | スマホ幅で数値フィルターの入力欄がつぶれるのを直す PR を出した
+
+- [#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337)（未 merge）。375px で入力欄の文字の幅が 3px しかなかったのを 60px にした。[[meeting-report-draft]] を更新
+- 次：CI とレビューの指摘を見て merge するかを決める
+
 ## [2026-12-25 23:59] filing-back | GPT-4 系の終了に備えた既定モデルの変更を完了にした
 
 - 完了条件 6 項目を main と公開済みの版（v4.2.1、analysis-core 0.4.0）に照らし、[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303) を閉じた。[[meeting-report-draft]] を更新
