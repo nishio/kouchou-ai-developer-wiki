@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 19:43] filing-back | Polis のグループ別の票数を属性の候補から外した
+
+- 個人の投票が分かる場合があるため、[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（ドラフト）で属性に選べないようにした。[[polis-participant-map-design-2026-11-25]]・[[meeting-report-draft]] を更新
+- 次：実際の AI でのレポート作成の確認と、ドラフトを外すか
+
 ## [2026-12-25 19:40] filing-back | 公式サイトの週次更新の Issue を閉じた
 
 - 更新を終えたため、website の [#168](https://github.com/digitaldemocracy2030/website/issues/168)・[#170](https://github.com/digitaldemocracy2030/website/issues/170)・[#173](https://github.com/digitaldemocracy2030/website/issues/173) を理由を書いて閉じた。[[meeting-report-draft]] を更新

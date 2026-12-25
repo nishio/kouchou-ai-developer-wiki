@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 19:43	filing-back	Polis のグループ別の票数を属性の候補から外した
 2026-12-25 19:40	filing-back	公式サイトの週次更新の Issue を閉じた
 2026-12-25 19:37	filing-back	活用事例の更新は自動化せず、必要なときに依頼する形に決めた
 2026-12-25 18:43	filing-back	公式サイトのいどばたの活用事例を 8 件に増やした結果を反映した
