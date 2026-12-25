@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 00:14] filing-back | テスト追加で見つかった不具合 5 件の修正が本体 main に入った
+
+- [#1329](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1329)〜[#1332](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1332)（意見グループの上書き・キー除去スクリプト・属性フィルター・散布図のホバー）と [#1336](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1336)（再利用でグループ数が変わる）を merge（`b18c4afa`）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：残りの不具合（[#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335)）。先に見るなら、再利用でモデルが決まる前に開始できる件
+
 ## [2026-12-26 00:04] filing-back | スマホ幅で数値フィルターの入力欄がつぶれるのを直す PR を出した
 
 - [#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337)（未 merge）。375px で入力欄の文字の幅が 3px しかなかったのを 60px にした。[[meeting-report-draft]] を更新
