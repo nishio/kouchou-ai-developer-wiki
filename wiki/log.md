@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 23:59] filing-back | GPT-4 系の終了に備えた既定モデルの変更を完了にした
+
+- 完了条件 6 項目を main と公開済みの版（v4.2.1、analysis-core 0.4.0）に照らし、[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303) を閉じた。[[meeting-report-draft]] を更新
+- 次：[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1322) の Docker 版を本物の 1Password で確かめる
+
 ## [2026-12-25 23:55] filing-back | 公式サイトの Issue 整理で得た教訓と、残した Issue の見立てを書いた
 
 - Issue を閉じる前に起票のきっかけまで読むルールを AGENTS.md に足した。残した 6 件の見立てを [[website-kouchou-ai-case-live-2026-06-30]] に追記し、古くなっていた要約も直した
