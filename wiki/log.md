@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 14:44] filing-back | 再実行の判定と集計の、変わった関数だけにミューテーションテストをかけ直した
+
+- 16 関数・1,534 変異で検出率 84.5%。塞ぐテストを [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) にした（未 merge）。[[mutation-testing-llm-grouping-classification-2026-12-25]]
+- 次は [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) のレビューと merge。
+
 ## [2026-12-25 13:45] filing-back | ミューテーションテストの穴を塞ぐテストの merge を反映した
 
 - [#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge（main `f5e597c9`）。[[mutation-testing-llm-grouping-classification-2026-12-25]]・[[testing]]・[[meeting-report-draft]] を更新

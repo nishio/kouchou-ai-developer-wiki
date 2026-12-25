@@ -53,7 +53,8 @@ sources:
 
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
-  - 管理画面で指定したクラスタ数が無視されても気づけない、などの穴があった。次は、前回の計測後に変わった `orchestration.py` と `hierarchical_aggregation.py` をかけ直すかを決める。[[mutation-testing-llm-grouping-classification-2026-12-25]]
+  - 管理画面で指定したクラスタ数が無視されても気づけない、などの穴があった。
+  - 前回の計測後に変わった `orchestration.py` と `hierarchical_aggregation.py` の 16 関数もかけ直し、塞ぐテストを [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) にした（進行中、未 merge）。次は [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) のレビューと merge。[[mutation-testing-llm-grouping-classification-2026-12-25]]
 
 - **ブラウザ版の結果をサーバ版で読めることを CI で検査する（2026-12-24、[ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)・[#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)、本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge 済み）**
   - 「experimental 以外はサーバ版で読める」ことだけを両版の約束にする方針案（11-26、西尾）を、テストで守れる形にした。ブラウザ版だけが項目を足すと失敗する。

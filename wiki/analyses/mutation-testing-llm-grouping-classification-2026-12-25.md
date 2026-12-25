@@ -61,3 +61,7 @@ timeout は 0 件。
 ## Updates
 
 - 2026-12-25: [#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge した（main `f5e597c9`）。直前に入った [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1319)（既定モデルの変更）と合わせた状態で 1072 passed、merge 後の main でも Analysis Core CI・Server Tests・CodeQL が success
+- 2026-12-25: Open Questions の 1 つ目に答えるため、`orchestration.py` と `hierarchical_aggregation.py` のうち、前回の計測（main `2a924af6`）以降に変わったか新しくできた 16 関数だけをかけ直した（main `f5e597c9`、1,534 変異、生存 237 件、検出率 84.5%）。塞ぐテストを [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) にした（未 merge）。15 件が落ち、検出率は 85.5%
+  - 新しく分かった穴: 複数の出典を持つ意見の代表（最初の出典）、`enable_source_link` の無い設定で出典 URL を出さないこと、任意工程を使った古いレポートの再集計の判定、分類結果の無い意見の後ろにラベルが付くこと、数字だけのラベルの読み取り、config に書いた `reuse_from`。本体の不具合は見つかっていない
+  - 残る 222 件は、前回の仕分けで実害なし・軽微とした行と、文面だけの変化が中心。前回から変わっていない行は、改めて 1 件ずつ検証していない
+  - 変わった関数だけに絞るには、`mutmut run` に `analysis_core.core.orchestration.x_<関数名>__mutmut_*` の形で名前を渡す
