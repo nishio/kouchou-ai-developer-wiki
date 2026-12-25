@@ -10,7 +10,7 @@
 
 ## [2026-12-25 13:07] filing-back | v4.2.1 を先に出すことに決まり、PR を 2 本作った
 
-- main 向け #1319 と、v4.2.0 から切った release/4.2 向け #1320（どちらも未 merge）。入れる修正は 3 つ。[[v5-stable-release-readiness-2026-12-25]] の Updates に記録。
+- main 向け #1319 と、v4.2.0 から切った release/4.2 向け #1320（どちらも同日 merge、Release は未公開）。入れる修正は 3 つ。[[v5-stable-release-readiness-2026-12-25]] の Updates に記録。
 - 次は、費用上限を決めて実 API で小さなレポートを確認し、タグと Release を出す。
 
 ## [2026-12-25 12:44] filing-back | v5.0 を長期の安定版にする前にやることと、実験的扱いにするものを洗い出した

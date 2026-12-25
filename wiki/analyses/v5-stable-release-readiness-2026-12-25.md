@@ -136,7 +136,7 @@ main から v4.3.0 を出すと、下の実験的な機能も一緒に世に出�
 
 ### 2026-12-25：v4.2.1 を先に出すことに決めた
 
-- nishio が v4.2.1 を先に出す方向に決めた。main 向けの [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1319) と、v4.2.0 から切った `release/4.2` 向けの [#1320](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1320) を作った（どちらも未 merge）。
+- nishio が v4.2.1 を先に出す方向に決めた。main 向けの [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1319) と、v4.2.0 から切った `release/4.2` 向けの [#1320](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1320) を作り、同じ日に両方を merge した。v4.2.1 のタグと Release はまだ出していない。
 - v4.2.1 に入れるものは 2 つでなく 3 つ。v4.2.0 の LLM 直接グルーピングは `gpt-4o-mini` に固定されていて、画面で別のモデルを選んでも変わらないので、[#1219](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1219) も要る。
 - 作業中に分かったこと：
   - 管理画面の初期値は「モデル一覧の先頭の選択可能なモデル」。GPT-4o 系を選べなくするだけでは、単価が 10 倍の Terra が初期値になる。Luna を先頭に移し、テストで固定した。
