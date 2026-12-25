@@ -61,3 +61,4 @@ sources:
 
 - 2026-12-25: [#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327)（管理画面）と [#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328)（公開ビューア）を merge した。[#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)（API）は CI が通り、未 merge
 - 2026-12-25: [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326) で、テスト中の保存先を `conftest.py` でローカルに固定した。開発者の `.env` が Azure 向けだと、テスト用のレポート一覧で実際のストレージを上書きしうるという CodeRabbit の指摘による
+- 2026-12-25: [#1326](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1326)（API）も merge した。3 本とも main に入った
