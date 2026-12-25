@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:39] filing-back | 公式サイトの「プロジェクトの歴史」に更新の終了を明記する PR を出した
+
+- [website PR #241](https://github.com/digitaldemocracy2030/website/pull/241)（未 merge）。週次の自動化はせず、記録として残す形。[[meeting-report-draft]] に追記
+- 次は、不要になる週次更新の Issue を閉じるかを人が決める
+
 ## [2026-12-25 17:16] filing-back | 公式サイトのいどばたのページを、いどばた開発者 Wiki に照らして直した
 
 - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239) に、意見を頼まれた人への案内、使える場面、idobata-bot を試すときの注意を足した。[website PR #240](https://github.com/digitaldemocracy2030/website/pull/240) の merge も [[meeting-report-draft]] に反映
