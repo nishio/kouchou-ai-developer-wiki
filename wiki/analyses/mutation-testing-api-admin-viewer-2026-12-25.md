@@ -68,3 +68,4 @@ sources:
   - [#1331](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1331)：属性フィルターのチェックが 2 回に 1 回効かない
   - [#1332](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1332)：フィルターなしの散布図で、ホバーに元コメントと出典の案内が出ない
   - 公開ビューアの 2 件は、修正前と修正後のビューアを並べて起動し、Chromium で同じ操作をして確かめた
+- 2026-12-25: [#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333) の 1 件目、再利用でグループ数が黙って変わる件の修正 PR [#1336](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1336) を出した（未 merge）。再利用ページに意見グループ数の欄も出す
