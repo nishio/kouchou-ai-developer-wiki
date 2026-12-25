@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 19:48] filing-back | 公式サイトの使わなくなった週次更新の workflow を削除した
+
+- [website PR #243](https://github.com/digitaldemocracy2030/website/pull/243) を merge し、デプロイの成功を確認した。[[meeting-report-draft]] を更新
+- 次は、PR 本文の「merge 後に人が行うこと」の片付け
+
 ## [2026-12-25 19:44] filing-back | v4.2.1 を公開した
 
 - GPT-4o 系の提供終了（2027-01-14）に備え、[v4.2.1](https://github.com/digitaldemocracy2030/kouchou-ai/releases/tag/v4.2.1) を最新版として公開。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新

@@ -65,10 +65,11 @@ sources:
   - [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240)：広聴AIのページから技術解説スライドへリンクする（merge 済み）
   - 次に見ること：website PR #239 は、「いどばた2027」の意見募集（12-31 まで）の結果と食い違わないかを見て、v2.0 が出たら記述を合わせ、idobata-bot の載せ方を kuboon さんに確かめてから merge する
 
-- **公式サイトの「プロジェクトの歴史」に更新の終了を明記する（2026-12-25、merge 済み。workflow の削除は進行中）**
+- **公式サイトの「プロジェクトの歴史」に更新の終了を明記する（2026-12-25、merge 済み）**
   - [website PR #241](https://github.com/digitaldemocracy2030/website/pull/241)：第50週（2026-04-15）で更新を終えたことと、その後の動きを見られる場所を書いた。「はじめての方へ」といどばたのページの「直近」という案内も直した（merge 済み）
   - 週次更新の Issue [#168](https://github.com/digitaldemocracy2030/website/issues/168)・[#170](https://github.com/digitaldemocracy2030/website/issues/170)・[#173](https://github.com/digitaldemocracy2030/website/issues/173) は、更新を終えたという理由を書いて閉じた。[#177](https://github.com/digitaldemocracy2030/website/issues/177) も PR #241 の merge で閉じた
-  - 次に見ること：使わなくなった workflow を削除する [website PR #243](https://github.com/digitaldemocracy2030/website/pull/243)（未 merge）
+  - 使わなくなった週次更新の workflow も削除した（[website PR #243](https://github.com/digitaldemocracy2030/website/pull/243)、merge 済み）
+  - 次に見ること：PR #243 の「merge 後に人が行うこと」の片付け
 
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない
