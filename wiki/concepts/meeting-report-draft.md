@@ -231,7 +231,7 @@ sources:
 ## 議題候補（次回定例向け）
 
 - **v5.0 を長期の安定版にする条件（2026-12-25、AI の案）**
-  - GPT-4 系の提供終了（2027-01-14）は v5.0 を待てないので、既定モデルを替えた v4.2.1 を先に出す（[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303)、nishio が 2026-12-25 に決定）。merge 済み（Release は未公開）：main 向け [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1319)、v4.2 系向け [#1320](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1320)。既定設定の実 API で 30 件の通常分析と LLM 直接グルーピングが通った（[結果](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303#issuecomment-8062514739)）。次はタグと Release を出す
+  - GPT-4 系の提供終了（2027-01-14）は v5.0 を待てないので、既定モデルを替えた v4.2.1 を先に出す（[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303)、nishio が 2026-12-25 に決定）。修正の PR：main 向け [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1319)、v4.2 系向け [#1320](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1320)。既定設定の実 API で 30 件の通常分析と LLM 直接グルーピングが通った（[結果](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303#issuecomment-8062514739)）。[v4.2.1](https://github.com/digitaldemocracy2030/kouchou-ai/releases/tag/v4.2.1) を 2026-12-25 に公開した。次は CLI 向けに PyPI の analysis-core を出す
   - 進行中：API キーを `.env` に書かず 1Password などから渡せる任意の設定 [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1322)（未 merge）。CLI では本物の 1Password から渡せた。Docker 版は模擬の `op` での確認だけなので、次は実機で確かめる
   - 決めたいこと：「標準／実験的」の線引き（意見の切り直しを既定でオフにするか、LLM 直接グルーピングを標準にするか）と、安定版を支える期間。[[v5-stable-release-readiness-2026-12-25]]
 

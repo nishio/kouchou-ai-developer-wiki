@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 19:44] filing-back | v4.2.1 を公開した
+
+- GPT-4o 系の提供終了（2027-01-14）に備え、[v4.2.1](https://github.com/digitaldemocracy2030/kouchou-ai/releases/tag/v4.2.1) を最新版として公開。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：CLI 向けに PyPI の analysis-core を出す
+
 ## [2026-12-25 19:44] filing-back | 「プロジェクトの歴史」の更新終了を公式サイトに反映し、workflow を削除する PR を出した
 
 - [website PR #241](https://github.com/digitaldemocracy2030/website/pull/241) を merge し、[#177](https://github.com/digitaldemocracy2030/website/issues/177) を閉じた。[[meeting-report-draft]] を更新
