@@ -56,9 +56,9 @@ sources:
   - 公式サイトの活用事例ページを 4 件から 24 件に広げる [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) も merge した。候補者名・政党名の掲載と北見市の書き方は、西尾が確認した
 
 - **公式サイトのいどばた・広聴AIのページの案内を直す（2026-12-25、進行中・未 merge）**
-  - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)：いどばたのページに目的別の行き先の表と、ビジョン・政策の今の状態を載せる。idobata-bot は個人のリポジトリなので、載せ方を kuboon さんに確かめるまで載せていない
+  - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)：いどばたのページに目的別の行き先の表を載せる。nishio の判断で、いどばた v2.0 が出るまでドラフトで待つ。文書への意見募集は idobata-bot を中心に案内し、いどばた政策は短い補足にとどめる
   - [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240)：広聴AIのページから技術解説スライドへリンクする
-  - 次に見ること：2 本の merge と、idobata-bot の載せ方の確認
+  - 次に見ること：website PR #240 の merge。website PR #239 は v2.0 が出たら記述を合わせ、idobata-bot の載せ方を kuboon さんに確かめてから merge する
 
 - **LLM 直接グルーピングと意見分類のテストの穴を塞ぐ（2026-12-25、[#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge 済み）**
   - コードをわざと 1,767 通りに壊し、テストが気づくかを見た。気づいた割合は 77.1% で、テストを足して 91.3% になった。本体の不具合は見つかっていない

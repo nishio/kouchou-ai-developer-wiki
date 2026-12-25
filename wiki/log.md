@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:12] filing-back | 公式サイトのいどばたのページは v2.0 を待つことにした
+
+- [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239) をドラフトに戻し、idobata-bot を中心にした案内に書き換えた。[[meeting-report-draft]] を更新
+- 次は、v2.0 が出たら記述を合わせ、kuboon さんに載せ方を確かめる
+
 ## [2026-12-25 17:06] filing-back | 公式サイトのいどばた・広聴AIのページの案内を直す PR を出した
 
 - [website PR #239](https://github.com/digitaldemocracy2030/website/pull/239)（目的別の案内）と [website PR #240](https://github.com/digitaldemocracy2030/website/pull/240)（技術解説スライドへのリンク）。どちらも未 merge。[[meeting-report-draft]] に追記
