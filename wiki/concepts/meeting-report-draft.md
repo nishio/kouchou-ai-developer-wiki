@@ -57,6 +57,7 @@ sources:
   - 公式サイトの活用事例ページを 4 件から 24 件に広げる [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) も merge した。候補者名・政党名の掲載と北見市の書き方は、西尾が確認した
   - いどばたの活用事例ページも、リンク切れと古くなった記述を直した（[website PR #238](https://github.com/digitaldemocracy2030/website/pull/238)、merge 済み）。website の [#208](https://github.com/digitaldemocracy2030/website/issues/208) と [#125](https://github.com/digitaldemocracy2030/website/issues/125) は閉じた
   - いどばたの活用事例は、チームみらいだけだったページを 8 件に増やした（[website PR #242](https://github.com/digitaldemocracy2030/website/pull/242)、merge 済み）。[#207](https://github.com/digitaldemocracy2030/website/issues/207) は閉じた
+  - Slack の投稿から更新 PR を作る仕組み（[#216](https://github.com/digitaldemocracy2030/website/issues/216)）は作らず、必要なときに AI エージェントへ依頼する形にした
   - 次に見ること：群馬県太田市の「いどばたマニュフェスト」が、いどばたをもとにしたツールかの確認。確かめられれば足せる
 
 - **公式サイトのいどばた・広聴AIのページの案内を直す（2026-12-25、広聴AI側は merge 済み、いどばた側はドラフト）**
