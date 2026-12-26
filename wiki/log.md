@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 01:00] filing-back | 次のリリースノートの下書きに、hidden_properties と extraction.categories の修正を足した
+
+- [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)・[#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を「直した不具合」に書き、[#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) の「エラーで止まることがある」という説明を消した。下書きは本体の main `a128a77a` までを含む（非公開、版は未定）
+- 次：`a128a77a` より後に入った変更を足す。版を決めたら、タグ名・タイトル・変更一覧のリンクを直す
+
 ## [2026-12-27 00:59] filing-back | hidden_properties と extraction.categories の修正が main に入った
 
 - [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を merge。[[meeting-report-draft]]・[[mutation-testing-api-admin-viewer-2026-12-25]]・[[v5-stable-release-readiness-2026-12-25]] を main 済みに更新

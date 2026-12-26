@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-27 01:00	filing-back	次のリリースノートの下書きに、hidden_properties と extraction.categories の修正を足した
 2026-12-27 00:59	filing-back	hidden_properties と extraction.categories の修正が main に入った
 2026-12-26 14:38	filing-back	hidden_properties の修正 PR に、数値の書き方の違いへの対応を足した
 2026-12-26 14:27	filing-back	削除済みの extraction.categories を早めに止める PR を出した
