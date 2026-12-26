@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 14:27] filing-back | 削除済みの extraction.categories を早めに止める PR を出した
+
+- [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：[#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) の CI とレビューの指摘を見て、merge するかを決める
+
 ## [2026-12-26 14:20] filing-back | hidden_properties を「本文だけを隠す」設定と決め、修正 PR を出した
 
 - [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) に決定を記録し、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) の修正 PR [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（未 merge）を出した。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
@@ -531,8 +536,3 @@
 - 法的な位置づけ（国は行政手続法の義務、自治体は第 46 条の努力義務で条例・要綱が根拠）、工程ごとの労力、件数の実態を [[public-comment-process-and-kouchou-ai]] にまとめた
 - 広聴AIが手伝うのは整理工程の分割・分類と csv出力モードだけ。受付・個人情報の除去・考え方の作成・公表書式は未対応で、自治体の大半を占める少件数のパブコメには散布図が効きにくい
 - 次は公開されている「意見の概要と市の考え方」を 10〜20 件集め、件数分布と表の列を CSV 出力と突き合わせる
-
-## [2026-12-19 14:20] filing-back | レポートの生成バージョンと日時の記録を Issue と PR にした
-
-- 結果の JSON にバージョンが無く、日時も実行状態の混入（タイムゾーンなし）だけだと main `e48f1d59` で確かめた。Issue `#1290`、PR `#1291`（未 merge）で `generator` を足す
-- [[meeting-report-draft]] に進行中として記録。本体のリリース番号・commit は Docker で取れないので範囲外
