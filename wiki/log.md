@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 13:57] filing-back | 次のリリースノートの下書きを本体の GitHub Releases に作った
+
+- 入力プラグインに有効化の設定が要ること（[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1341)）を「更新時の注意」に書いた。下書きは非公開で、タグ名は仮。[[meeting-report-draft]] を更新
+- 次：リリース時に正しい版のタグ名に直し、ほかの変更点と [#1178](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1178) の告知文を足す
+
 ## [2026-12-26 13:56] filing-back | website の週次レポートに見出しを付け、サイト内検索から外す PR を出した
 
 - [website PR #249](https://github.com/digitaldemocracy2030/website/pull/249)（未 merge）。[website #246](https://github.com/digitaldemocracy2030/website/issues/246) の段階 2。検索から外す指定は、メニューやフッターの語でも当たるので、本文だけでなくページ全体に付けた。[[meeting-report-draft]] を更新
