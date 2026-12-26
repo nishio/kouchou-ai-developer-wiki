@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 13:58] filing-back | 古いレポートの複製で hidden_properties が消えるのを直す PR を出した
+
+- [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：`hidden_properties` を指定した新しい分析が集計でエラーになる件を、[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) と合わせてどう直すかを決める
+
 ## [2026-12-26 13:57] filing-back | 次のリリースノートの下書きを本体の GitHub Releases に作った
 
 - 入力プラグインに有効化の設定が要ること（[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1341)）を「更新時の注意」に書いた。下書きは非公開で、タグ名は仮。[[meeting-report-draft]] を更新

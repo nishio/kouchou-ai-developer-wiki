@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-26 13:58	filing-back	古いレポートの複製で hidden_properties が消えるのを直す PR を出した
 2026-12-26 13:57	filing-back	次のリリースノートの下書きを本体の GitHub Releases に作った
 2026-12-26 13:56	filing-back	website の週次レポートに見出しを付け、サイト内検索から外す PR を出した
 2026-12-26 13:52	filing-back	狭い画面の崩れとコンテナに渡る値の確かめ方をテストのページに書いた
