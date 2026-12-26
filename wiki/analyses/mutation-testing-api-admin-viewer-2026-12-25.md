@@ -79,4 +79,5 @@ sources:
 - 2026-12-26: [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) を merge した（main `b17b1b13`）
 - 2026-12-26: `hidden_properties` は「本文だけを隠す」設定に決まり（nishio、[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180)）、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) の修正 PR [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) を出した（未 merge）
   - ガイドの例どおり数値で値を書くと何も隠れないことも分かり、一緒に直した。CSV は全列を文字列で読むため。エラーだけを直していたら、隠したつもりの本文が黙って公開されていた。テストが `args.csv` を手で作っていて、抽出が書かなくなった列に気づけなかった
+  - 最初の修正は文字列に揃えて比べていて、CSV の `10.0` と設定の `10` が一致せず、本文が公開されるままだった（別セッションと CodeRabbit の指摘）。数値は数として比べ、1 件も当たらない値は警告するようにした。足したテストの 1 件が単独実行では落ちることも分かり、直した
 - 2026-12-26: `extraction.categories` も同じ箇所でエラーになるので、始める前に止めて `opinion_classification` を案内する PR [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を出した（未 merge）。分類の処理は 2025-07-27 に消えていて、設定とガイドだけが残っていた。分類済みの古いレポートの再集計には要るので、設定項目は残した

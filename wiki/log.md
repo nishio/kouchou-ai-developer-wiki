@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 14:38] filing-back | hidden_properties の修正 PR に、数値の書き方の違いへの対応を足した
+
+- [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（未 merge）のレビューの指摘を反映し、[[mutation-testing-api-admin-viewer-2026-12-25]] に記録した
+- 次：[#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) の CI を見て、merge するかを決める
+
 ## [2026-12-26 14:27] filing-back | 削除済みの extraction.categories を早めに止める PR を出した
 
 - [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
