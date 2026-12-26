@@ -77,3 +77,5 @@ sources:
 - 2026-12-26: [#1340](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1340) のレビューで、設定ファイルの無い古いレポートは複製でも `hidden_properties` が消えると分かり、修正 PR [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) を出した（未 merge）
   - 確かめる途中で、`hidden_properties` を指定した新しい分析が最後の集計でエラーになることも分かった。抽出が属性の列を `args.csv` に書かなくなった（2025-03-30 の `745f34ab`）のに、集計はその列を求めるため。未修正で、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) にした。設定の意味を決める [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) と合わせて考える
 - 2026-12-26: [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) を merge した（main `b17b1b13`）
+- 2026-12-26: `hidden_properties` は「本文だけを隠す」設定に決まり（nishio、[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180)）、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) の修正 PR [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) を出した（未 merge）
+  - ガイドの例どおり数値で値を書くと何も隠れないことも分かり、一緒に直した。CSV は全列を文字列で読むため。エラーだけを直していたら、隠したつもりの本文が黙って公開されていた。テストが `args.csv` を手で作っていて、抽出が書かなくなった列に気づけなかった

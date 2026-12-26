@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 14:20] filing-back | hidden_properties を「本文だけを隠す」設定と決め、修正 PR を出した
+
+- [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) に決定を記録し、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) の修正 PR [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（未 merge）を出した。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：設定の名前を実態に合わせて変えるかを、v5.0 までに決める
+
 ## [2026-12-26 14:16] filing-back | 次のリリースノートの下書きに、v4.2.1 より後の変更をまとめた
 
 - 本体の main `b17b1b13` までの PR を、更新時の注意・新しくできること・直した不具合に分けて書いた（非公開の下書き、版は未定）。v4.2.1 に入っている変更と、テスト・CI は除いた
