@@ -169,3 +169,4 @@ main から v4.3.0 を出すと、下の実験的な機能も一緒に世に出�
 ## Updates
 
 - 2026-12-26: `hidden_properties` は「本文だけを隠す」に決まった（[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180)）。残りは改名するかどうか。実装は [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（未 merge）
+- 2026-12-27: [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) を merge した
