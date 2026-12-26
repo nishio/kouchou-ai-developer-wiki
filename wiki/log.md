@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 01:53] filing-back | DD2030 の月ごとの主な動きを、根拠の週次レポートつきでまとめた
+
+- 公式サイトの年表の [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247)（未 merge）に付けた月ごとの一行要約 14 か月分と根拠を [[dd2030-monthly-activity-2025-03-2026-04]] に残した。いどばたの項目は v2.0.0 に差し替えた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
+- 次：年表と一行要約の話題の選び方を人が確かめ、merge 後に英語版へ進む
+
 ## [2026-12-27 01:53] filing-back | リリースノートの下書きの扱い方と、PyPI 版に hidden_properties の修正が無いことを記録した
 
 - [[versioning-strategy]] に、変更点の数え方と下書きを更新する時の注意を足した

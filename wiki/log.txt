@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-27 01:53	filing-back	DD2030 の月ごとの主な動きを、根拠の週次レポートつきでまとめた
 2026-12-27 01:53	filing-back	リリースノートの下書きの扱い方と、PyPI 版に hidden_properties の修正が無いことを記録した
 2026-12-27 01:00	filing-back	次のリリースノートの下書きに、hidden_properties と extraction.categories の修正を足した
 2026-12-27 00:59	filing-back	hidden_properties と extraction.categories の修正が main に入った
