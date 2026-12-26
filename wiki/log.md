@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 14:16] filing-back | 次のリリースノートの下書きに、v4.2.1 より後の変更をまとめた
+
+- 本体の main `b17b1b13` までの PR を、更新時の注意・新しくできること・直した不具合に分けて書いた（非公開の下書き、版は未定）。v4.2.1 に入っている変更と、テスト・CI は除いた
+- 次：版を決めたら、タグ名・タイトル・変更一覧のリンクを直す。`b17b1b13` より後に入った変更も足す
+
 ## [2026-12-26 14:13] filing-back | hidden_properties の不具合を Issue にし、aarch64 の件に確認の手順を書いた
 
 - [#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) を作り、[#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) に Linux での確認結果と Mac での手順をコメントした。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新

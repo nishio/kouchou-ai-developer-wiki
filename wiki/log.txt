@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-26 14:16	filing-back	次のリリースノートの下書きに、v4.2.1 より後の変更をまとめた
 2026-12-26 14:13	filing-back	hidden_properties の不具合を Issue にし、aarch64 の件に確認の手順を書いた
 2026-12-26 14:12	filing-back	古いレポートの複製で hidden_properties が消える件の修正が main に入った
 2026-12-26 13:58	filing-back	古いレポートの複製で hidden_properties が消えるのを直す PR を出した
