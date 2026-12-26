@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 14:12] filing-back | 古いレポートの複製で hidden_properties が消える件の修正が main に入った
+
+- [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343)（`b17b1b13`）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
+- [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) を Linux の aarch64（Neoverse-N1）の Docker で試した。`NUMBA_CPU_NAME=generic` の有無によらずレポート作成が通り、元のエラーは再現しなかった。次は Apple Silicon の Mac での確認
+
 ## [2026-12-26 13:58] filing-back | 古いレポートの複製で hidden_properties が消えるのを直す PR を出した
 
 - [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新

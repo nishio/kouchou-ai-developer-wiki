@@ -76,3 +76,4 @@ sources:
 - 2026-12-26: 上の 5 本を merge し（main `aa609b9b`）、[#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) を閉じた。見つかった不具合 23 件の修正がすべて main に入った
 - 2026-12-26: [#1340](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1340) のレビューで、設定ファイルの無い古いレポートは複製でも `hidden_properties` が消えると分かり、修正 PR [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) を出した（未 merge）
   - 確かめる途中で、`hidden_properties` を指定した新しい分析が最後の集計でエラーになることも分かった。抽出が属性の列を `args.csv` に書かなくなった（2025-03-30 の `745f34ab`）のに、集計はその列を求めるため。未修正。設定の意味を決める [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) と合わせて考える
+- 2026-12-26: [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) を merge した（main `b17b1b13`）
