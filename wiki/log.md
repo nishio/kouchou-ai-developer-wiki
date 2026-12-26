@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 13:56] filing-back | website の週次レポートに見出しを付け、サイト内検索から外す PR を出した
+
+- [website PR #249](https://github.com/digitaldemocracy2030/website/pull/249)（未 merge）。[website #246](https://github.com/digitaldemocracy2030/website/issues/246) の段階 2。検索から外す指定は、メニューやフッターの語でも当たるので、本文だけでなくページ全体に付けた。[[meeting-report-draft]] を更新
+- 次：年表の [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247) が入ったら、英語版（段階 3）へ進む
+
 ## [2026-12-26 13:52] filing-back | 狭い画面の崩れとコンテナに渡る値の確かめ方をテストのページに書いた
 
 - [#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337) と [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) の確認で使った方法を [[testing]] に追記。[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) はガイドの修正が済み、merge 前に残るのは本物の 1Password での Docker 版の確認だけ。[[meeting-report-draft]] を更新
