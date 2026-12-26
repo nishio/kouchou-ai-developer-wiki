@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 13:52] filing-back | 狭い画面の崩れとコンテナに渡る値の確かめ方をテストのページに書いた
+
+- [#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337) と [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) の確認で使った方法を [[testing]] に追記。[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) はガイドの修正が済み、merge 前に残るのは本物の 1Password での Docker 版の確認だけ。[[meeting-report-draft]] を更新
+- 次：Docker 版の確認の結果を見て、[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) を merge するかを決める
+
 ## [2026-12-26 13:43] filing-back | テスト追加で見つかった不具合の修正がすべて main に入った
 
 - [#1338](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1338)・[#1339](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1339)・[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1340)・[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1341)・[#1342](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1342) を merge（`aa609b9b`）し、[#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) を閉じた。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新

@@ -162,3 +162,9 @@ sources:
 - **`npx biome` / `npx jest` ではなく `pnpm exec` を使う**。依存の install が失敗した状態で `npx biome check` を実行すると、npm から無関係な `biome` パッケージ（環境変数を管理する別のツール。Biome 本体は `@biomejs/biome`）を取ってきて実行してしまう。この時は空の `~/.biome` フォルダを作っただけで済んだが、install の失敗に気づかないまま「lint が通った」と読み違える。`pnpm exec` ならプロジェクトに入っている版しか使わない
 - **api のテストを `uv run` で回す時は、openai の版を `requirements-dev.lock` に合わせる**。`apps/api/uv.lock` は gitignore されていて、`uv run` がその場で最新の openai（11-26 時点で 3.60.0）を解決する。CI は `requirements-dev.lock` の `openai==1.77.0`。版が違うと、`/admin/environment/verify` で残高不足（insufficient_quota）をレート制限と分類するテストが 1 件落ちる（例外のメッセージの形が変わるため）。`uv run --with "$(grep -i '^openai==' requirements-dev.lock)" --with pytest --with pytest-asyncio --with-editable ../../packages/analysis-core python -m pytest tests` で、CI と同じ 600 件が通った
 
+## Updates — 2026-12-26 Jest で見えない表示の崩れと、コンテナに渡る値の確かめ方
+
+- **狭い画面の崩れは Jest では見つからない**。jsdom は要素の幅を計算しない。公開レポートの数値フィルターは、幅 375px で入力欄の文字の幅が 3px しか残らず、「50」が「0」のように見えていたが、値は正しく効いていたのでテストは通っていた（[#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337)）。フォームを変えたら、実ブラウザで幅 320px と 375px、並びが切り替わる境目の前後（767px と 768px）を見る。
+- **変更前後を同じ条件で比べる**。変更前のコンポーネントを別名で置き、両方を出す一時ページを `app/dev/` に作ると、レポートのデータも API も要らない。入力欄の `clientWidth` から左右の余白を引いた値が、文字を表示できる幅になる。一時ページと、`next dev` が作る `AGENTS.md`・`next-env.d.ts` の変更は commit に入れない。
+- **`next dev` のページを Playwright で開く時は `waitUntil: "domcontentloaded"` にし、見たい要素を待つ**。既定の `load` では、ページは 200 を返しているのに 30 秒でタイムアウトした（原因は調べていない）。
+- **Docker Compose の環境変数は、本物のイメージをビルドしなくても確かめられる**。`api` のイメージを `python:3.13-slim` に、コマンドを環境変数の表示に差し替える設定ファイルを重ねる（`build`・`ports`・`volumes` は `!reset` で外す）。[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) では、ダミーのキーで `op run` あり・付け忘れ・従来どおりの 3 通りを確かめた。分かるのは値の受け渡しまでで、アプリがその値で動くことは別に確かめる。
