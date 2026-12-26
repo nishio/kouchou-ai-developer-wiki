@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 01:58] filing-back | hidden_properties を改名する PR を出した
+
+- 新しい名前は `hide_original_comments_where`。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（未 merge）が入ると [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) が閉じる。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
+- 次：CI とレビューの指摘を見て、merge するかを決める
+
 ## [2026-12-27 01:53] filing-back | DD2030 の月ごとの主な動きを、根拠の週次レポートつきでまとめた
 
 - 公式サイトの年表の [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247)（未 merge）に付けた月ごとの一行要約 14 か月分と根拠を [[dd2030-monthly-activity-2025-03-2026-04]] に残した。いどばたの項目は v2.0.0 に差し替えた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
