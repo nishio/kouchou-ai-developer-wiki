@@ -53,4 +53,4 @@ sources:
 - 2026-06-02: source の鮮度基準として `last_read` / `coverage` と Freshness marker を明示
 - 2026-10-21: 一括リンク化で kouchou-ai に向いていた website の PR [website#212](https://github.com/digitaldemocracy2030/website/pull/212)・Polimoney の PR [polimoney#248](https://github.com/digitaldemocracy2030/polimoney/pull/248) のリンク先を、それぞれのリポジトリに直した
 
-- 2026-11-07: Open Questions の現状を更新 — 「一部チャンネル（`2_新しいプロジェクトの種`, `2_開発_cartographer`, `7_広聴ai読書会` ほか）は `ai_reports` 未統合 — backfill は有料のため翌週からフル取り込みに切り替え予定とのこと」。reporterにしかなかったSlack本文はslack-logs rawへ埋め戻し済み。今後のAI reports統合はreporter停止により前提が変わった。（根拠: 0f2ebe6:wiki/sources/slack-logs-repository.md:110（既存 Updates）；/Users/nishio/grasp-nishio/LOG.md:「2026-10-23 ops | oss_weekly_reporter の README に停止と引き継ぎ先を書く」）。
+- 2026-11-07: Open Questions の現状を更新 — 「一部チャンネル（`2_新しいプロジェクトの種`, `2_開発_cartographer`, `7_広聴ai読書会` ほか）は `ai_reports` 未統合 — backfill は有料のため翌週からフル取り込みに切り替え予定とのこと」。reporterにしかなかったSlack本文はslack-logs rawへ埋め戻し済み。今後のAI reports統合はreporter停止により前提が変わった。（根拠: 0f2ebe6:wiki/sources/slack-logs-repository.md:110（既存 Updates）；西尾の横断の作業記録（非公開）の「2026-10-23 ops | oss_weekly_reporter の README に停止と引き継ぎ先を書く」）。

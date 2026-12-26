@@ -60,5 +60,5 @@ sources:
 
 > **意見抽出の忠実性の durable 正本**: [[extraction-faithfulness]]（本ページはその dated な実測/議論の一つ）
 
-- 2026-11-07: Open Questions の現状を更新 — 「日本語の入力なら、小型ローカルモデル（既定の ELYZA 8B を含む）でも主体の逆転は起きるのか」。日本語の公開データと挑戦セットで27B・31B・2Bを追試。既定 ELYZA 8B の発生率は別途未確認。（根拠: 0f2ebe6:wiki/analyses/local-llm-extraction-faithfulness-2026-10-05.md:58（既存 Updates）；/Users/nishio/local-llm-experiments/actions/kouchou-extraction-faithfulness/QUEUE.md:173（Q27–Q33））。
-- 2026-11-07: Open Questions の現状を更新 — 「一回り大きいローカルモデル、または抽出と翻訳を別段階に分けた場合に改善するか」。大きいモデル・翻訳分離の追試と推奨プロンプト比較は実施済み。対象データ外への一般化は残る。（根拠: 0f2ebe6:wiki/analyses/local-llm-extraction-faithfulness-2026-10-05.md:58（既存 Updates）；/Users/nishio/local-llm-experiments/actions/kouchou-extraction-faithfulness/QUEUE.md:208（Q34））。
+- 2026-11-07: Open Questions の現状を更新 — 「日本語の入力なら、小型ローカルモデル（既定の ELYZA 8B を含む）でも主体の逆転は起きるのか」。日本語の公開データと挑戦セットで27B・31B・2Bを追試。既定 ELYZA 8B の発生率は別途未確認。（根拠: 0f2ebe6:wiki/analyses/local-llm-extraction-faithfulness-2026-10-05.md:58（既存 Updates）；ローカル LLM の実験記録（非公開）の実験キュー（Q27–Q33））。
+- 2026-11-07: Open Questions の現状を更新 — 「一回り大きいローカルモデル、または抽出と翻訳を別段階に分けた場合に改善するか」。大きいモデル・翻訳分離の追試と推奨プロンプト比較は実施済み。対象データ外への一般化は残る。（根拠: 0f2ebe6:wiki/analyses/local-llm-extraction-faithfulness-2026-10-05.md:58（既存 Updates）；ローカル LLM の実験記録（非公開）の実験キュー（Q34））。

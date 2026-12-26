@@ -38,4 +38,4 @@ sources:
 
 - 2026-06-02: 初版作成。
 
-- 2026-11-07: Open Questions の現状を更新 — 「`oss_weekly_reporter` の latest data branch 到達日と、そこから Wiki が実際に読んだ対象週を別々に管理するべきか。」。reporterは10/22停止、以降のlatest追従をする前提が無くなった。読解範囲の記録は過去snapshotにも必要。（根拠: 0f2ebe6:wiki/sources/slack-logs-repository.md:110（既存 Updates）；/Users/nishio/grasp-nishio/LOG.md:「2026-10-22 ops | oss_weekly_reporter を止める」）。
+- 2026-11-07: Open Questions の現状を更新 — 「`oss_weekly_reporter` の latest data branch 到達日と、そこから Wiki が実際に読んだ対象週を別々に管理するべきか。」。reporterは10/22停止、以降のlatest追従をする前提が無くなった。読解範囲の記録は過去snapshotにも必要。（根拠: 0f2ebe6:wiki/sources/slack-logs-repository.md:110（既存 Updates）；西尾の横断の作業記録（非公開）の「2026-10-22 ops | oss_weekly_reporter を止める」）。

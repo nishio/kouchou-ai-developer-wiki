@@ -27,7 +27,7 @@ digitaldemocracy2030/kouchou-ai の open Issue を `createdAt` 昇順に並べ�
 
 ## Freshness marker
 
-- 公開 GitHub: 2026-10-11 00:30 JST に `gh issue list --state open --search 'sort:created-asc'`、`gh pr list --state open`、各 Issue の `gh issue view` を取得。open Issue 103 件、open PR 10 件。snapshot は `raw/issue-audit/2026-10-11-batch1/`（gitignored）と、公開 GitHub 由来のため private キュー `kouchou-issue-audit-queue/drafts/issue-audit/2026-10-11-batch1/github-snapshot/` にも保存。
+- 公開 GitHub: 2026-10-11 00:30 JST に `gh issue list --state open --search 'sort:created-asc'`、`gh pr list --state open`、各 Issue の `gh issue view` を取得。open Issue 103 件、open PR 10 件。snapshot は `raw/issue-audit/2026-10-11-batch1/`（gitignored）と、公開 GitHub 由来のため 広聴AIの Issue 調査の依頼キュー（非公開）にも保存。
 - `work/kouchou-ai`: `main@c297bc97`、00:30 JST に `git fetch origin && git pull --ff-only`（Already up to date）。request.txt の参照 SHA と一致。
 - 検証: 公開 Issue 本文・全コメント・現行コードの読解と、分類に効く主張の spot-grep（下記）。実 LLM / 実 API 課金・本番環境変更・アプリ起動による視覚再現は**していない**。
 - 古い順 10 件の次候補（未着手）: [#170](https://github.com/digitaldemocracy2030/kouchou-ai/issues/170), [#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172), [#173](https://github.com/digitaldemocracy2030/kouchou-ai/issues/173), [#176](https://github.com/digitaldemocracy2030/kouchou-ai/issues/176), [#186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/186)。

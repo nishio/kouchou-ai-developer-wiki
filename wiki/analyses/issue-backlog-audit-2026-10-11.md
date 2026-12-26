@@ -15,7 +15,7 @@ sources:
 
 ## 観測範囲
 
-2026-10-11 00:30 JST。`kouchou-issue-audit-queue` 経由の依頼 I1「古い未解決 Issue の先頭 10 件を調査し developer-wiki に記録」に基づく。目的は Issue を減らすことではなく、**現行実装で満たした要件と残件を区別し、次に利用者の問題を解決する一手を明確化する**こと。
+2026-10-11 00:30 JST。広聴AIの Issue 調査の依頼キュー（非公開）経由の依頼 I1「古い未解決 Issue の先頭 10 件を調査し developer-wiki に記録」に基づく。目的は Issue を減らすことではなく、**現行実装で満たした要件と残件を区別し、次に利用者の問題を解決する一手を明確化する**こと。
 
 対象は open Issue を `createdAt` 昇順に並べた先頭 10 件: [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11), [#44](https://github.com/digitaldemocracy2030/kouchou-ai/issues/44), [#52](https://github.com/digitaldemocracy2030/kouchou-ai/issues/52), [#55](https://github.com/digitaldemocracy2030/kouchou-ai/issues/55), [#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56), [#60](https://github.com/digitaldemocracy2030/kouchou-ai/issues/60), [#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79), [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104), [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121), [#143](https://github.com/digitaldemocracy2030/kouchou-ai/issues/143)。本体は `work/kouchou-ai` の current main `c297bc97bb2bbce42964a90d7501c2d3592aeaf0`（00:30 JST に fetch / pull --ff-only）を一次根拠に、公開 Issue 本文・全コメント・関連 PR・現行コードまで確認した。要件別の file:line 根拠と freshness marker は [[issue-audit-2026-10-11-batch1]]。
 
