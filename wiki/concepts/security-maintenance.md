@@ -37,7 +37,7 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 
 ## 対応の粒度と進め方
 
-- **依存保守の home issue を 1 本持つ**。新規 advisory は原則そこで扱い、issue 乱立を避ける。現行の home は [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949)（依存保守の追跡 issue）。
+- **依存保守の home issue を 1 本持つ**。新規 advisory は原則そこで扱い、issue 乱立を避ける。2026-12-28 までの home は [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949)。open の alert が 0 件になったので閉じた。次に追跡が要る alert が出たら、開き直すか新しく 1 本立てる。
 - 上流に patched 版がある alert は lockfile 更新 / override で塞ぐ。transitive 依存を巻き込まずに塞ぐ実務（Dependabot の vulnerable range に合わせた範囲 override）は [[gotchas]] の該当 recipe を参照。確立した PR は [#1013](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1013)、同形式の前例は [#950](https://github.com/digitaldemocracy2030/kouchou-ai/pull/950)。
 - **上流修正版が未公開の alert は dismiss / override で隠さない**。upstream の公開待ちとして home issue で追跡し、消去で見かけ上 0 件にしない。
 - lockfile / override の PR は admin / public-viewer の単体テストと build で回帰確認してから出す。
@@ -91,3 +91,4 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
   - 手元で再現すると、pnpm 9 と 10 では、transitive 依存に `pnpm update <pkg>@<版>` と版を付けると、override を外しても `^` にしても何も変わらない。pnpm 12 は「版を外して `pnpm update <pkg>` にせよ」とエラーで止まる。版を付けない `pnpm update <pkg>` なら、override が無いか `^` の形の時は上がり、完全固定の時だけ上がらない
   - 記録が残る 2026-02-21 以降の「Dependabot Updates」は 115 回中 109 回が失敗で、成功は直接依存（`next` など）だけ。この repo では、Dependabot は transitive 依存の security update を出せていない
 - 2026-12-20: 同じ団体のいどばた本体（npm workspaces）の alert をまとめて解消した記録を [[idobata-dependabot-fix-2026-12-20]] に置いた。npm では override を足しても lockfile の既存の版が残り、エントリを消して入れ直すと子の依存が lockfile から黙って欠けることがある。依存のメジャー更新は、main と並べて同じ確認を流して比べた
+- 2026-12-28: open の alert が 0 件になり、home issue の [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) を閉じた。[[issue-triage-2026-12-28]]

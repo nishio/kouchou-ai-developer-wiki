@@ -60,3 +60,4 @@ PR [#1234](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1234)（2026-
 
 - 2026-11-24 にドキュメントのビルドが通り、PR [#1234](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1234) を `main`（`0db5f614`）にマージした。大量投稿への機能面の対応は [#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345) で追跡する。
 - 2026-11-27：同じ civic.ai の「Kami」（人が確かめ・直し・止める AI の単位）の骨組みを、この wiki 自身の運用に当てた。[[kami-pattern-for-this-wiki-2026-11-27]]
+- 2026-12-28：Pack 1 を「厚い」としたのは、[p18](https://civic.ai/1/#p18)（AI の出力を、主張ごとに出典へつながり、不一致に印が付いたブローシャーとして見せる）に限れば甘かった。今のレポートのクラスタ説明文には、根拠の意見へのリンクも、食い違いの印も無い。[#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172) で試作を始めた。[[issue-triage-2026-12-28]]

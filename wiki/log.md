@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 03:20] filing-back | open Issue 58 件を棚卸しし、5 件を閉じて PR を 13 本出した
+
+- [[issue-triage-2026-12-28]] を追加。判断ごとの根拠、AI どうしで割れた所、確かめていない所を分けて書いた。[[meeting-report-draft]]・[[security-maintenance]]・[[admin-api-key-threat-model-2026-11-11]]・[[civic-ai-6pack-docs-mapping-2026-11-24]] を更新
+- 次：PR の CI とレビュー、定例で [#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921) の役割分担を確かめる
+
 ## [2026-12-27 18:20] filing-back | hidden_properties の改名が main に入った
 
 - [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) を merge（`c6d0b659`）、[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は閉じた。隠す値を `true` と `1` の間で書き換えても集計をやり直さない不具合も、同じ PR で直した。[[meeting-report-draft]]・[[v5-stable-release-readiness-2026-12-25]] を更新
@@ -488,19 +493,3 @@
 ## [2026-12-21 03:22] filing-back | Flex の混雑時の切り替えの修正を main に入れた
 
 - PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) を nishio が admin merge（`617e4165`）。CI は全部通過、CodeRabbit は skipping でレビューなし。[[meeting-report-draft]] を main 済みに直した
-
-## [2026-12-21 01:53] filing-back | Flex の混雑時はすぐ標準処理に切り替える方針のままにした
-
-- nishio の判断：費用は通常単価で見積もるので、Flex でも切り替えでも見積もりを超えない。公式ガイドの「切り替えは呼び出し元の承認を取る」に合わせる必要はない。[[meeting-report-draft]] に記録
-
-## [2026-12-21 01:51] filing-back | Flex が混んだ時の切り替えが効かないバグを直す PR を出した
-
-- gpt-5.6-luna の費用と精度を調べる中で、Flex の混雑時のエラーコードが公式ガイド（`flex_unavailable`）とコード（`resource_unavailable`）で食い違っていると気づいた。両方を受け付ける PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) を出した
-- Luna の精度は未調査、費用は Flex 単価なら gpt-4o-mini の約 0.84 倍（通常単価なら約 1.7 倍）。定例下書き [[meeting-report-draft]] に記録
-- 次：PR の CI と CodeRabbit を見る。混雑時にすぐ標準処理へ切り替える方針を変えるかは相談
-
-## [2026-12-21 01:37] filing-back | Kami の健康の診断は貢献を総体として見る、と直した
-
-- 試し実行の診断が、本体の commit の作者の偏りを不健康とした。nishio の指摘で、ブラウザ版・書籍・現場の会話からの Issue も貢献として見る、と憲章 1.1.1 に足し、却下の記録の最初の例にした
-- Kami のリポジトリに AGENTS.md を置き、Devin に「Kami として」と頼むだけで読む順番と約束が伝わるようにした
-- [#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を CodeRabbit のレビュー済みとして merge した。[[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を更新

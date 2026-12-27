@@ -82,6 +82,7 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 - 2026-12-22: nishio の「やって」で [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) を実装し、PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を出した（未 merge）。キーを読む場所を `getAdminApiKey()` に集め、`ADMIN_API_KEY` を正、旧名を移行期間の予備にした。ブラウザで読んでいた 3 か所は Route Handler（進捗・モデル一覧）と Server Action（スプレッドシート取り込み）経由にした。目印の値で本番ビルドすると、ブラウザ用の JS にキーが入るファイルは main で 3、PR で 0。旧名を build arg から消すのは次のメジャー
 - 2026-12-24: PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を merge した（[#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) は完了）。残りは、旧名 `NEXT_PUBLIC_ADMIN_API_KEY` を v5.0 でなくす [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)
 - 2026-12-22: 旧名をなくす段階 3 を、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた。リリースする人が M5 の残りで気づけるようにするため。消す場所（28 ファイル）とリリースノートの 1 行をチェックリストにしてある
+- 2026-12-28: [#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) を閉じ、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の確認には「(a) サーバー経由」と[返信した](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885#issuecomment-8126793163)。[[issue-triage-2026-12-28]]
 
 ## 関連
 
