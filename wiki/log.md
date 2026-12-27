@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 13:18] filing-back | bend2rattle を調べ、広聴AI が借りられる検証の考え方をまとめた
+
+- [[bend2rattle-survey-2026-12-27]] を追加。導入は勧めず、LLM の周りの判定に法則を書く、変異ごとに捕まえるべき検査を指定する、未確認を決まった欄に残す、の 3 点を提案。手元では動かしていない
+- 次：法則の候補のうち、既存のテストが確かめているものを調べる
+
 ## [2026-12-27 01:58] filing-back | hidden_properties を改名する PR を出した
 
 - 新しい名前は `hide_original_comments_where`。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（未 merge）が入ると [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) が閉じる。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
@@ -503,67 +508,3 @@
 
 - nishio の判断で保留（いまのところ必要性をあまり感じない）。Issue 化も作者への提案もしない（[[audit-records-lessons-from-101ta28-2026-12-20]] の Updates）
 - 要望が出てきたら、ソースの指紋など小さく取れる部品から見直す
-
-## [2026-12-20 12:38] filing-back | 101ta28 の監査記録から本体が受け取れることを整理した
-
-- fork の監査記録ブランチ（約 11,500 行）を main と照らした（[[audit-records-lessons-from-101ta28-2026-12-20]]）。小さく取れるのは、ソースの指紋（`#1291` の残件の答え）・実行中は入力のコピーを読む・モデルの応答のメタ情報・確認した内容をハッシュで照合して公開する手順
-- 取り込みにくいのは、常に有効で消さない記録、本体の公開契約（プロンプトと source_code を公開）と逆向きの公開ポリシー、約 5,000 行の検証ビューアと署名。main とは 5 ファイルが衝突する
-- 次は「誰が何を確かめたいのか」を決め、作者に分け方を提案するかを人が決める
-
-## [2026-12-20 12:35] filing-back | いどばたの系譜を樹形図にした
-
-- [[idobata-lineage-2026-12-20]] を作成。Discourse + AI の初代（2025-01〜03、アーカイブ済み）→ 2 つの試作を 2025-04-22 にまとめた本家 → fork 28 件の分岐点、と作り直した派生（Cartographer、idobata-bot）を mermaid と文字の木で並べた
-- 2025-09 以降の fork の分岐点は本家の 5 つの merge に集まり、大きな枝は本家の古い時点から分かれたまま戻っていない。Cartographer は git の上ではいどばたの子ではない
-- wakayama 版は公開 repo が見つからず、木に付けられていない
-
-## [2026-12-20 12:29] ingest | 広聴AIの公開 fork を観測した
-
-- fork 64 件と fork の fork 2 件の全ブランチを取り込み、本体の main・ブランチ・PR に無いコミットを数えた（[[kouchou-ai-forks-observation-2026-12-20]]）。独自のコミットがあるのは 25 件
-- 本体に PR を出さずに大きく枝分かれしたのは 101ta28（Supabase で複数ユーザー化、監査記録と検証ツール）、KKA-KBS（AWS でマルチテナント化、Bedrock・S3）、BirdXplorer（X のコミュニティノート、週ごとの比較）。名前を変えて運用する fork が 2 件
-- 次は、101ta28 の監査記録と BirdXplorer の Issue 8 について作者に声をかけるかを人が決める
-
-## [2026-12-20 12:23] filing-back | いどばたの公開 fork を観測し、広聴AIに関係する点を整理した
-
-- 直接の fork 52 件のうち push のあった 28 件の全ブランチを本家 main と比べ、kasseika と samboofficeota-hue を clone して読んだ（[[idobata-forks-observation-2026-12-20]]）。どの fork も本家に PR を出していない
-- 広聴AIに関係する点を [[idobata-forks-lessons-for-kouchou-ai-2026-12-20]] に。20 人規模では抽出後の意見でも書き手が 13.3% 当たる、論点に拾われない意見を残す「その他」、広聴AIのクラスタリング手順がコードを使わず再実装されている、外部のアプリが管理 API を 1 本のキーで中継している
-- [[idobata]] の関連バリアントに追記。次は、少人数で使う場合の説明を広聴AIの docs に足すかを決める
-
-## [2026-12-20 08:47] filing-back | パブコメの公表表の型を 3 件の公表資料で試した
-
-- csv出力モードの結果を公表表の型に並べ替える試作を、袖ケ浦市・五霞町・苫小牧市の公表から戻した入力で試した（[[pubcom-table-trial-2026-12-20]]）
-- 既定の抽出は質問を落とし（42 件中 3 件）、疑問を要望に書き換え、ページ指定を消す。パブコメ用の抽出プロンプトで直るが、分ける粒度と案の項目への振り分け（一致 6 割弱）は残る
-- 次は、パブコメ用の抽出と公表表の型を csv出力モードに足す案を Issue にするかを nishio が決める
-
-## [2026-12-20 08:32] filing-back | 広聴AI の Kami の憲章草案と試し実行を analysis にした
-
-- [[kami-of-kouchou-ai-charter-2026-12-20]] を作成。civic.ai の Kami の骨組みで、ソフトとコミュニティを健康に保つ AI の憲章 v0.3 を kami-of-kouchou-ai に置いた（合意前）。決まったこと・未決のこと・Devin の App の権限と約束の差をまとめた
-- Claude と Devin の書き込みなしの試し実行で、憲章の矛盾と確認問題の誤り 2 つを直した。Devin は Slack App の招待後に履歴を読めた
-- CodeRabbit に頼み直す時の注意（同時に 2 本まで、要約だけの PR には `full review`）を [[coding-agents]] に、合意待ちの議題を [[meeting-report-draft]] に足した
-
-## [2026-12-20 08:31] ingest | 公開されているパブコメ結果を集めて csv出力モードと突き合わせた
-
-- 県・市の実施状況一覧 285 案件と市町の結果公表 12 件を [[public-comment-results-sample-2026-12-20]] に。千葉県の行政手続条例に基づくパブコメは 81% が 0 件、1,000 件超えは全体で 1 件
-- 結果公表は提出者数・意見数・概要・考え方が全件、対応区分 9 件、案の構造に沿った並び 7 件。csv出力モードは考え方・区分・案の構造に沿った並びを出せない
-- 次は csv出力に「公表表の型」を足した場合の転記の手間を、実際の結果公表を入力に試す
-
-## [2026-12-20 08:28] filing-back | いどばた本体の Dependabot alert をまとめて解消した記録を analysis にした
-
-- [[idobata-dependabot-fix-2026-12-20]] を作成。いどばた本体の open alert 246 件を PR 513 で解消し（nishio が merge、open 0 件）、既存の不具合 2 つを Issue 514・515 にした
-- mongoose 9 の pre フックは DB を使わないテストでは見つからない。npm の override はエントリを消すと子の依存が黙って欠ける。依存の配置が変わると Dockerfile が壊れる。どれも main と並べて同じ確認を流して確かめた
-- [[idobata]]・[[security-maintenance]]・[[gotchas]]（`work/` の親の `node_modules` で欠けが隠れる）に追記
-
-## [2026-12-20 08:26] filing-back | レポートの生成バージョンと日時の記録を analysis にした
-
-- [[report-generator-provenance-2026-12-19]] を作成。変更前は版の記録が無く、日時は実行状態の混入（タイムゾーンなし）だけだった。`#1291` は 12-19 に merge（`24d1d61c`）され、結果 JSON と公開用 JSON に `generator` が入る
-- [[meeting-report-draft]] の項目を main 済みに直し、[[versioning-strategy]] と [[embedding-public-results]] の Updates に追記。残りは本体のリリース番号・commit（build arg が要る）とビューアの表示
-
-## [2026-12-20 04:15] filing-back | パブコメの件数の少なさは告知を控えた結果でもありうる、を追記した
-
-- nishio の指摘を受けて [[public-comment-process-and-kouchou-ai]] に、件数は処理の手間に押さえられた結果でもありうる、という見方を足した。広島県の 13 件→2,549 件と合うが、募集の形式が違うので決め手にはならない
-- 手間が下がれば集めに行ける、なら広聴AIの価値は「今の件数を楽に処理する」より「集めても処理できる」になる。県の実施状況一覧で件数の分布は取れるが、告知の量は別の材料が要る
-
-## [2026-12-20 04:07] filing-back | パブコメの手続きと広聴AIが手伝える範囲を整理した
-
-- 法的な位置づけ（国は行政手続法の義務、自治体は第 46 条の努力義務で条例・要綱が根拠）、工程ごとの労力、件数の実態を [[public-comment-process-and-kouchou-ai]] にまとめた
-- 広聴AIが手伝うのは整理工程の分割・分類と csv出力モードだけ。受付・個人情報の除去・考え方の作成・公表書式は未対応で、自治体の大半を占める少件数のパブコメには散布図が効きにくい
-- 次は公開されている「意見の概要と市の考え方」を 10〜20 件集め、件数分布と表の列を CSV 出力と突き合わせる
