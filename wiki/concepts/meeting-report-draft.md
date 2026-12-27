@@ -44,6 +44,7 @@ sources:
 
 2026-10-17 までの完了分は [[meeting-report-2026-10-18]] に退避済み。ここには rotate 以降に完了したもの（merge 済みと明記）と、進行中・判断待ちのものを置く。
 
+- **散布図の読み方を一行で常に出す（[#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)、[#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366)、未 merge）**：「点 1 つが意見 1 件です。近い点ほど内容が似ています。縦軸・横軸に意味はありません。」を散布図の下に出す。投影で見る人のため、全画面でも出す。次は、ワークショップで疑問が減るかを見る
 - **説明文の根拠を見る試作（[#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172)、2026-12-28 公開）**：クラスタの説明文を全意見と突き合わせ、支える意見と食い違う意見を並べる[試作](https://nishio.github.io/broadlistening-visualizations/grounding/)を個人 repo で公開した。エネルギーのまとまりでは「脱原発へ」28 件と「原子力の活用を」17 件が、説明文に出てこない。本体には未着手。次は、根拠を後から付けるか、対立を説明文に書かせるかを決める。[[takeaway-grounding-prototype-2026-12-28]]
 - **open Issue 58 件の棚卸し（2026-12-28）**：5 件を閉じ、PR 13 本（[#1353](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1353)〜[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365)、未 merge）を出した。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365) は、merge の前にデプロイ用 ID の権限の確認が要るのでドラフト。次は PR のレビューと merge。根拠と、AI どうしで割れた判断は [[issue-triage-2026-12-28]]
 - **決まったこと（2026-12-01、nishio の判断）**

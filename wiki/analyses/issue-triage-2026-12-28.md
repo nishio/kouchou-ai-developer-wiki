@@ -95,3 +95,7 @@ nishio が決めたのは次の範囲。
 - [#255](https://github.com/digitaldemocracy2030/kouchou-ai/issues/255) の内容を誰に確かめるか
 - 実 API での検証（[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11)・[#913](https://github.com/digitaldemocracy2030/kouchou-ai/issues/913)・[#991](https://github.com/digitaldemocracy2030/kouchou-ai/issues/991)・[#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)・[#1261](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1261)）に使うアカウントと費用の上限
 - [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) を確かめられる Apple Silicon の実機があるか
+
+## Updates
+
+- 2026-12-28: [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212) の一行を [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で実装した（未 merge）。起票者の「1 人が操作する画面を大画面に映して見ていた」という返答から、全画面でも出す形にした

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 04:25] filing-back | 散布図の読み方を一行で常に出す PR を出した
+
+- [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)・[#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366)（未 merge）。[[issue-triage-2026-12-28]]・[[meeting-report-draft]] を更新
+- 次：CI とレビューを見て、merge するかを決める
+
 ## [2026-12-28 03:57] filing-back | クラスタ説明文の根拠を見る試作を公開した
 
 - [[takeaway-grounding-prototype-2026-12-28]] を追加し、[#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172) に報告した。根拠のリンクだけでは対立が隠れるので、意見どうしの対立も探す形にした。[[team-mirai-2025-open-dataset]]・[[extraction-faithfulness]]・[[meeting-report-draft]] などを更新
