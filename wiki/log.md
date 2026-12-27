@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 03:57] filing-back | クラスタ説明文の根拠を見る試作を公開した
+
+- [[takeaway-grounding-prototype-2026-12-28]] を追加し、[#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172) に報告した。根拠のリンクだけでは対立が隠れるので、意見どうしの対立も探す形にした。[[team-mirai-2025-open-dataset]]・[[extraction-faithfulness]]・[[meeting-report-draft]] などを更新
+- 次：[#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172) の反応を見て、対立を先に見つけて説明文に書かせる形を試すかを決める
+
 ## [2026-12-28 03:20] filing-back | open Issue 58 件を棚卸しし、5 件を閉じて PR を 13 本出した
 
 - [[issue-triage-2026-12-28]] を追加。判断ごとの根拠、AI どうしで割れた所、確かめていない所を分けて書いた。[[meeting-report-draft]]・[[security-maintenance]]・[[admin-api-key-threat-model-2026-11-11]]・[[civic-ai-6pack-docs-mapping-2026-11-24]] を更新
@@ -489,7 +494,3 @@
 - nishio「今後ガンガン開発していくことを考えると、間借りより idobata-developer-wiki を作るべき」。[いどばた開発者Wiki](https://nishio.github.io/idobata-developer-wiki/) を作り、Quartz と Pages の仕組みとスクリプトも写した
 - 移したページ: [[idobata-and-idobata-bot-repos-2026-12-11]]・[[idobata-forks-observation-2026-12-20]]・[[idobata-lineage-2026-12-20]]・[[idobata-dependabot-fix-2026-12-20]]。ここには行き先と、広聴AIに関わる要点だけを残した
 - [[idobata]] は広聴AIとの関係に絞り、[[idobata-bot]]・[[kuboon]] に行き先を足した。広聴AIにとっての考察（[[idobata-bot-lessons-for-kouchou-ai-2026-12-11]]、[[idobata-forks-lessons-for-kouchou-ai-2026-12-20]]）はこちらに残す
-
-## [2026-12-21 03:22] filing-back | Flex の混雑時の切り替えの修正を main に入れた
-
-- PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) を nishio が admin merge（`617e4165`）。CI は全部通過、CodeRabbit は skipping でレビューなし。[[meeting-report-draft]] を main 済みに直した
