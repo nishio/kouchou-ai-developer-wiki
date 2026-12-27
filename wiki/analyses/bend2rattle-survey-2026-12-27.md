@@ -115,3 +115,5 @@ README の図書館の例では、2 か月目に予備費を守り忘れるバ�
 ### 2026-12-27: 同じ `comment-id` の件の修正 PR を出した
 
 [#1350](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1350) と修正 PR [#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351)（未 merge）。CLI は分析前にエラーで止め、管理画面は番号を振り直して続け、作成前の確認画面で知らせる。画面では `id` 列を利用者に確かめずに使うので、重複は利用者の間違いとは限らず、CSV の修正を求めないことにした（nishio の指摘）。ブラウザ版は、重複した ID に番号を足して両方の回答を残す作りで、変更は不要だった。
+
+同日、[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351) は main に入った（`8681a9c2`）。

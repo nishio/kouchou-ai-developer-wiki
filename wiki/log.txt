@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-27 14:51	filing-back	同じ comment-id の回答が消える不具合の修正が main に入った
 2026-12-27 14:27	filing-back	同じ comment-id の回答が消える不具合の修正 PR を出した
 2026-12-27 13:29	filing-back	法則の候補 3 つを analysis-core のテストと照合し、同じ comment-id の回答が消える不具合を再現した
 2026-12-27 13:18	filing-back	bend2rattle を調べ、広聴AI が借りられる検証の考え方をまとめた

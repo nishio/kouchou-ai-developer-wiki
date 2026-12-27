@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 14:51] filing-back | 同じ comment-id の回答が消える不具合の修正が main に入った
+
+- [#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351) を merge（`8681a9c2`）、[#1350](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1350) は閉じた。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（未 merge）を main に載せ直した。[[meeting-report-draft]]・[[bend2rattle-survey-2026-12-27]] を更新
+- 次：管理画面のブラウザでの表示を確かめ、[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) を merge するかを決める
+
 ## [2026-12-27 14:27] filing-back | 同じ comment-id の回答が消える不具合の修正 PR を出した
 
 - [#1350](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1350)・[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351)（未 merge）。CLI は止め、管理画面は番号を振り直して続ける。[[meeting-report-draft]]・[[bend2rattle-survey-2026-12-27]] を更新
