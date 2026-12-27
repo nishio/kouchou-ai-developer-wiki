@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 18:20] filing-back | hidden_properties の改名が main に入った
+
+- [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) を merge（`c6d0b659`）、[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は閉じた。隠す値を `true` と `1` の間で書き換えても集計をやり直さない不具合も、同じ PR で直した。[[meeting-report-draft]]・[[v5-stable-release-readiness-2026-12-25]] を更新
+- 次：analysis-core の次の版を PyPI に出すかを決める
+
 ## [2026-12-27 14:51] filing-back | 同じ comment-id の回答が消える不具合の修正が main に入った
 
 - [#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351) を merge（`8681a9c2`）、[#1350](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1350) は閉じた。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（未 merge）を main に載せ直した。[[meeting-report-draft]]・[[bend2rattle-survey-2026-12-27]] を更新
@@ -499,18 +504,3 @@
 - 試し実行の診断が、本体の commit の作者の偏りを不健康とした。nishio の指摘で、ブラウザ版・書籍・現場の会話からの Issue も貢献として見る、と憲章 1.1.1 に足し、却下の記録の最初の例にした
 - Kami のリポジトリに AGENTS.md を置き、Devin に「Kami として」と頼むだけで読む順番と約束が伝わるようにした
 - [#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を CodeRabbit のレビュー済みとして merge した。[[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を更新
-
-## [2026-12-20 16:02] filing-back | パブコメモードの案を本体の Issue にした
-
-- 本体の Issue `#1302` を作った。試した結果と、決める必要のある点（既定値・名前）を載せた。[[pubcom-table-trial-2026-12-20]] と定例下書きに反映
-- 次：既定値と名前の議論を見る
-
-## [2026-12-20 16:02] filing-back | CodeRabbit のレビュー済みは最新の commit の check run で見分ける
-
-- [#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) で、CodeRabbit が人の返信に答えた記録が、レビューしていない commit への pull request review として残った。success / neutral の check run なら 10 個の commit で実際と一致した
-- [[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を直した
-
-## [2026-12-20 15:18] filing-back | パブコメモードを用途の切り替えにする案を記録した
-
-- nishio が Slack で、csv出力モードを「意見・質問を処理する用途に合ったプロンプトと設定に切り替わるパブコメモード」にする案を出した。[[pubcom-table-trial-2026-12-20]] の Updates に記録
-- 新規レポートでは csv出力モードが既定で ON なので、プロンプトまで変えるなら既定か作成時の選び方を決める必要がある

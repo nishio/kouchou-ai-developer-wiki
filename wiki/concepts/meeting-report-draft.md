@@ -56,7 +56,12 @@ sources:
 - **入力 CSV に同じ ID の行があると、回答が黙って消える不具合を直した（2026-12-27、merge 済み）**
   - 同じ `comment-id` の行が 2 つあると、前の行の回答が警告なしに分析から消えていた（[#1350](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1350)）。[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351) で直した（main 済み `8681a9c2`）
   - nishio の指摘で、CLI は分析前にエラーで止め、管理画面は番号を自動で振り直して続ける形にした。`id` 列が回答者の番号なら、利用者が間違えていなくても重複するため
-  - 次に見ること：管理画面のブラウザでの表示（未確認）。衝突していた [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（未 merge）は、main に載せ直した
+  - 次に見ること：管理画面のブラウザでの表示（未確認）
+
+- **元コメントの本文を隠す設定を改名した（2026-12-27、merge 済み）**
+  - `hidden_properties` を `hide_original_comments_where` に変えた（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)、main 済み `c6d0b659`）。隠れるのは元コメントの本文だけで、抽出された意見は残ることが名前で分かるようにした。旧名も使える。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は閉じた
+  - 隠す値を `true` と `1` の間で書き換えて再実行すると、「変更なし」と判定されて集計をやり直さず、隠すはずの本文が公開されたまま残ることがあった。同じ PR で直した
+  - 次に見ること：PyPI の analysis-core に届けるには次の版が要る（出すかは未定）
 
 - **広聴AIの活用事例を集めて公開した（2026-12-25、merge 済み）**
   - Slack 全期間と Web 検索から、公開資料で確かめられた 24 件を分野別にまとめた。wiki では公開済み。[[kouchou-ai-use-cases-2026-12-25]]
