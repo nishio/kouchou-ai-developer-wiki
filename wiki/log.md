@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 14:27] filing-back | 同じ comment-id の回答が消える不具合の修正 PR を出した
+
+- [#1350](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1350)・[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1351)（未 merge）。CLI は止め、管理画面は番号を振り直して続ける。[[meeting-report-draft]]・[[bend2rattle-survey-2026-12-27]] を更新
+- 次：CI とレビューの指摘を見て、merge するかを決める
+
 ## [2026-12-27 13:29] filing-back | 法則の候補 3 つを analysis-core のテストと照合し、同じ comment-id の回答が消える不具合を再現した
 
 - 変異 19 件のうち 17 件を既存のテストが検出。詳細は [[bend2rattle-survey-2026-12-27]] の Updates
@@ -504,13 +509,3 @@
 
 - nishio が Slack で、csv出力モードを「意見・質問を処理する用途に合ったプロンプトと設定に切り替わるパブコメモード」にする案を出した。[[pubcom-table-trial-2026-12-20]] の Updates に記録
 - 新規レポートでは csv出力モードが既定で ON なので、プロンプトまで変えるなら既定か作成時の選び方を決める必要がある
-
-## [2026-12-20 13:55] filing-back | CodeRabbit のレビュー済みの見分け方を訂正した
-
-- 指摘が無い時、CodeRabbit は pull request review を付けず、要約のコメントを「No actionable comments」に書き換えるだけだった。[#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) は最新の commit をレビュー済みで、`full review` は要らなかった
-- [[kami-of-kouchou-ai-charter-2026-12-20]] と [[coding-agents]] を直した
-
-## [2026-12-20 13:53] filing-back | 101ta28 の監査記録の取り込みを保留にした
-
-- nishio の判断で保留（いまのところ必要性をあまり感じない）。Issue 化も作者への提案もしない（[[audit-records-lessons-from-101ta28-2026-12-20]] の Updates）
-- 要望が出てきたら、ソースの指紋など小さく取れる部品から見直す
