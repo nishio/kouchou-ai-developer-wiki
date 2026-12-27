@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-27 13:29] filing-back | 法則の候補 3 つを analysis-core のテストと照合し、同じ comment-id の回答が消える不具合を再現した
+
+- 変異 19 件のうち 17 件を既存のテストが検出。詳細は [[bend2rattle-survey-2026-12-27]] の Updates
+- 入力 CSV に同じ `comment-id` の行があると、前の行の回答が警告なしに消える（main `a128a77a`、未修正）
+- 次：分析前のエラーにするかを決め、Issue にする
+
 ## [2026-12-27 13:18] filing-back | bend2rattle を調べ、広聴AI が借りられる検証の考え方をまとめた
 
 - [[bend2rattle-survey-2026-12-27]] を追加。導入は勧めず、LLM の周りの判定に法則を書く、変異ごとに捕まえるべき検査を指定する、未確認を決まった欄に残す、の 3 点を提案。手元では動かしていない
