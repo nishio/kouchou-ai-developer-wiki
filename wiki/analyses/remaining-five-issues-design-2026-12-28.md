@@ -1,0 +1,60 @@
+---
+title: 残り 5 件の設計と順番（パブコメ・束ね・無作為抽出・Anthropic・実行記録）2026-12-28
+type: analysis
+summary: "方針が決まっていた 5 件（パブコメ用の設定、同じ意見の束ね、無作為に選ぶ設定、Anthropic 対応、実行記録の要約）の設計。同一文面の束ねは手元のデータでほとんど効かないため最後に回し、件数の言葉を 5 つにそろえる"
+sources:
+  - pubcom-table-trial-2026-12-20.md
+---
+
+# 残り 5 件の設計と順番（2026-12-28）
+
+[[issue-triage-2026-12-28]] で方針が決まり、まだ作っていなかった 5 件を設計した。AI が 1 件ずつ設計し、別の AI が反証し、もう 1 つが 5 件の重なりを見た。コードは main の `710976f9` で確かめた。まだ何も実装していない。
+
+## 結論
+
+5 件の方針どうしに矛盾は無い。順番は次のとおり。
+
+| 順 | 内容 | 最初の PR |
+|---|---|---|
+| 0 | [#1354](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1354) → [#1355](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1355) → [#1362](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1362) を merge する | （作成済み） |
+| 1 | 抽出の待ち時間の設定が効かない不具合を直す | `extraction.timeout_seconds` を抽出まで届ける。設定の渡し漏れを見つけるテストを足す |
+| 2 | [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302) パブコメ用の設定 | CLI の設定 `purpose: public_comment`。質問を落とさない抽出プロンプトに切り替え、CSV 出力も有効にする |
+| 3 | [#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) 無作為に選ぶ | `extraction.sample_seed`（乱数の種）を足す。件数は今の `extraction.limit` を使う |
+| 4 | [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) 実行記録の要約 | 手元で要約を表示するコマンド `kouchou-usage-summary`。通信はしない |
+| 5 | [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156)・[#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345) 同じ意見の束ね | `extraction.merge_identical`（既定は無効） |
+| 並行 | [#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042) Anthropic | CLI だけ。[#1354](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1354)・[#1355](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1355) の後ならいつでもよい |
+
+どれも CLI だけに足し、既定の動作は変えない。
+
+## 検討で分かったこと
+
+- **完全一致の束ねは、手元のデータではほとんど効かない。** 入力の完全一致は 0〜0.22%、抽出後の意見でも最大 0.68% だった。このうち入力の 4 種類（788・400・342・42 件）は別に数え直し、どれも 0 件だった。効くのは、同じ文面がそのまま大量に届いた時だけである。書き換えた大量投稿には効かないので、[#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345) は閉じない。
+- **大量に届いた時の害は大きい（合成実験）。** 1,000 件の実データに 1 件の複製を足して 300 件にすると、その文面が「濃い意見」の上位 10% に毎回入った。
+- **`extraction.timeout_seconds` は、書いても抽出に届かない。** docs は使えると書いているが、`workflows/hierarchical_default.py` の抽出の設定に項目が無い。
+- **`prompt_file` は、書いても何も起きない。** 設定の検証は通るが、読む処理が無い。
+- **Anthropic の試作は、CLI から使えない。** 起動時の検証が `anthropic` を知らず、止まる。今の main とも衝突するので、試作を直すより新しく書く。
+- **v4.2.1 の Web 版では、段ごとの処理時間がすべて 0 と記録される。** 実行記録を募集できるのは、時間を記録する版（analysis-core 0.4.0 以降）から。
+
+## 件数の言葉
+
+「分析した件数」の数え方が、5 件の案の間で食い違っていた。次の 5 つに分ける。
+
+1. 入力の回答：CSV の全行（今の `comment_num`）
+2. 空でない回答
+3. 分析した回答：件数の上限や無作為抽出で選ばれたもの。意見が 0 件だった回答も含む
+4. 意見が出た回答
+5. 意見：束ねた後の数
+
+順序は「空を除く → 選ぶ → 束ねる → LLM」に固定する。出典の数は投稿の数であり、人数ではない。
+
+## 設計で割れた点
+
+- **回答数を公開 JSON に足すか**：足さない。各意見の出典 ID から数えられ、使う画面もまだ無い。
+- **選び方の記録を結果ファイルに足すか**：足さない。概要文に「一部だけの結果」と書けば足りる。実行記録の要約では、件数を「入力の行数」と明記する。
+- **Claude に拒否された回答**：その回答だけ除いて続け、件数と ID を残す。コンテンツフィルタの扱いと同じ。
+
+## Open Questions
+
+- 設定名を `purpose` にしてよいか。公開した後は変えにくい。
+- パブコメ用のプロンプトは、3 件・1 モデルでしか試していない。意見を細かく分けすぎることがある（袖ケ浦市は、公表 5 件に対して 18 件）。
+- Claude の実 API での動作と、日本語の品質は未確認。

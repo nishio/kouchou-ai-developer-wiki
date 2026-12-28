@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 13:09	filing-back	方針が決まっていた 5 件の設計と順番をまとめた
 2026-12-28 04:25	filing-back	散布図の読み方を一行で常に出す PR を出した
 2026-12-28 03:57	filing-back	クラスタ説明文の根拠を見る試作を公開した
 2026-12-28 03:20	filing-back	open Issue 58 件を棚卸しし、5 件を閉じて PR を 13 本出した

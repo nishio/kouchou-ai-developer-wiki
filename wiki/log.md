@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:09] filing-back | 方針が決まっていた 5 件の設計と順番をまとめた
+
+- [[remaining-five-issues-design-2026-12-28]] を作成。[[issue-triage-2026-12-28]]・[[meeting-report-draft]] を更新
+- 次：設定名 `purpose` の確認と、先に入れる PR の merge
+
 ## [2026-12-28 04:25] filing-back | 散布図の読み方を一行で常に出す PR を出した
 
 - [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)・[#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366)（未 merge）。[[issue-triage-2026-12-28]]・[[meeting-report-draft]] を更新

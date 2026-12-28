@@ -99,3 +99,4 @@ nishio が決めたのは次の範囲。
 ## Updates
 
 - 2026-12-28: [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212) の一行を [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で実装した（未 merge）。起票者の「1 人が操作する画面を大画面に映して見ていた」という返答から、全画面でも出す形にした
+- 2026-12-28: 未着手だった 5 件の設計と順番を [[remaining-five-issues-design-2026-12-28]] にまとめた
