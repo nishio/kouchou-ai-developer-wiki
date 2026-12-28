@@ -15,7 +15,7 @@
 
 ## [2026-12-28 16:02] filing-back | how-to-use リマインダーが止まった原因と修正 PR を記録した
 
-- GitHub が 12-02 から公開リポジトリの `pull_request_target` を既定で止めたため。[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1378)（未 merge）で `pull_request` に変える。[[meeting-report-draft]] を更新
+- GitHub が 12-02 から公開リポジトリの `pull_request_target` を既定で止めたため。[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1378)（12-28 merge 済み）で `pull_request` に変えた。[[meeting-report-draft]] を更新
 - 次：merge 後、画面を変える PR でコメントが出るか
 
 ## [2026-12-28 14:36] filing-back | 編集直後に古い本文が残る不具合を起票し、修正 PR を出した
