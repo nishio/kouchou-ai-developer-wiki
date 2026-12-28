@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:08] filing-back | 意見グループ名の編集でも、集計後のキャッシュ消去が効くことを画面で確かめた
+
+- 第 1・第 2 階層とも、修正ありは約 6 秒で反映、修正なしは 90 秒たっても古いまま。PR 1376 の本文と [[kouchou-ai-place-in-civic-ai-2026-12-28]]・[[meeting-report-draft]] を更新
+- 次に見るもの：PR のレビューと merge
+
 ## [2026-12-28 16:02] filing-back | how-to-use リマインダーが止まった原因と修正 PR を記録した
 
 - GitHub が 12-02 から公開リポジトリの `pull_request_target` を既定で止めたため。[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1378)（未 merge）で `pull_request` に変える。[[meeting-report-draft]] を更新
