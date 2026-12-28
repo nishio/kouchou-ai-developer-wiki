@@ -162,7 +162,7 @@ Codex など AI エージェントが review comment や approval comment を残
 
 - AI 生成 PR（Devin / Copilot Agent）のレビュー責任範囲
 - Issue に投稿されたデザイン案などを、投稿者以外が本体に取り込む時の CLA への同意の手順
-- `CLA.md` の冒頭は「参加する場合は CLA を完了する必要がある」と書いていて、「PR がマージされるには同意が必要」という `CONTRIBUTING.md` と範囲が揃っていない。契約の文面なので、直すかは別に決める
+- `CLA.md` の第1条の「提出」の定義は、PR に限らず「いかなる形式のコミュニケーション」も含む。冒頭の案内文は [#1386](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1386) で「PR がマージされるには同意が必要」に揃えたが、条項は変えていない
 
 ## Updates
 
@@ -181,3 +181,4 @@ Codex など AI エージェントが review comment や approval comment を残
 - 2026-10-21: 冒頭の作業場所の説明を、本体コードの変更は `work/kouchou-ai/` ではなく別 worktree で行う運用（[[wiki-driven-workflow]]）に合わせて訂正。あわせて、2026-05-18 の open PR の本数（`#735` と `#817` が抜けていた）を訂正してその後の状況への導線を追加し、PROJECTS.md の bot の実装者を書き分けた（`/assign`・`/unassign` は nasuka、status 連動と `/ready`・`/archive` は sasano）
 - 2026-12-28: 「貢献の考え方」の節を追加。CLA の節の「すべての貢献に CLA 署名が必要」を、「PR がマージされるには同意が必要」に訂正（[#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379)）
 - 2026-12-28: [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) が merge されたので、「貢献の考え方」の正本を `CONTRIBUTING.md` とし、`CLA.md` の冒頭との食い違いを Open Questions に追記
+- 2026-12-29: `CLA.md` の冒頭を「PR がマージされるには同意が必要」に揃えた [#1386](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1386) が merge されたので（`f9e3bcdb`）、Open Questions の食い違いの項目を、残っている第1条の定義の話に書き換えた

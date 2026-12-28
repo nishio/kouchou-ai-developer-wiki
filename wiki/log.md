@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:33] filing-back | CLA.md の冒頭を直した PR が merge されたことを反映した
+
+- [#1386](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1386) を main で確認した。冒頭の案内だけの変更で、条項は変えていない。[[contributing]]・[[meeting-report-draft]] を更新
+- 次：[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199) の範囲の決定
+
 ## [2026-12-29 00:30] filing-back | パブコメ用の設定と待ち時間の修正から得た知見を残した
 
 - [[testing]] に「設定が処理まで届くかは起動経路を通して確かめる」を、[[pubcom-table-trial-2026-12-20]] に 42 件の再抽出の結果を、[[remaining-five-issues-design-2026-12-28]] に merge 済みと次の設計への申し送りを足した
