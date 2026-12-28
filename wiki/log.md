@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:34] filing-back | 古いレポートの複製を最後まで通し、Azure の検証のお願いを出した
+
+- [#1372](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1372)：v2.1.0 で作った分類つきのレポートで、修正前は止まり、修正後は最後まで通ることを確かめた。[[meeting-report-draft]] を更新
+- 次：[#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383)（Azure 上での `make azure-fix-admin`）への報告を待つ
+
 ## [2026-12-28 18:30] filing-back | 貢献の考え方の PR が merge されたことを反映した
 
 - [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) を main で確認し、[[contributing]] の正本を本体の `CONTRIBUTING.md` にした。[[meeting-report-draft]] も更新
