@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:00] filing-back | 書き出す HTML に説明文と OGP 画像の指定を戻す PR を出した
+
+- [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)（未 merge、[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385)）。[[meeting-report-draft]] に追記
+- 次：CI の確認と merge の判断。merge したら [[static-export-without-node-build-2026-12-29]] と [[deployment]] の「減ったもの」を直す
+
 ## [2026-12-29 00:58] filing-back | レポート一覧を読めないまま起動すると保存先の一覧が消えることを再現し、直し方を考えた
 
 - [[report-status-overwrite-risk-2026-12-29]] を追加。[[fetch-reports-deprecation-and-storage-health-2026-05-26]]・[[issue-triage-2026-12-28]]・[[meeting-report-draft]] を更新
