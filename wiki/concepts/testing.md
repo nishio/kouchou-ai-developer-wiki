@@ -23,7 +23,7 @@ sources:
 | API -> subprocess -> analysis-core 手元 smoke | `cd apps/api && ADMIN_API_KEY=dummy PUBLIC_API_KEY=dummy OPENAI_API_KEY=dummy rye run pytest tests/manual/report_launcher_subprocess_smoke.py -q -s` | `tests/manual/report_launcher_subprocess_smoke.py`。`execute_aggregation()` の再集約 smoke に加えて、`launch_report_generation()` から **通常フロー全体** を本物の subprocess で起動し、`hierarchical_result.json` / `hierarchical_status.json` / `report_status.json` 更新まで確認する。full flow 側は local provider と OpenAI 互換の偽 LLM で extraction / embedding / clustering / overview まで踏む。既定収集の対象外で、明示実行専用。前提は下の「API テストの前提」の 3。[[source-code]]より |
 | Frontend unit (Jest) | `apps/public-viewer/` と `apps/admin/` で `pnpm test` | |
 | Browser E2E (Playwright) | `cd test/e2e && pnpm test`（UI: `pnpm run test:ui`） | 画面を dummy-server につなぐ。設定詳細は `test/e2e/CLAUDE.md` |
-| 通しの E2E（本物の API と分析） | `test/e2e/scripts/fullstack.sh`（API キー不要） | 外部の AI だけを偽物に替える。手元で約 2 分半（ビルドのキャッシュあり）、CI で約 5 分。[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) |
+| 通しの E2E（広聴AI の API・分析・画面） | `test/e2e/scripts/fullstack.sh`（API キー不要） | 外部の AI だけを偽物に替えるので、利用料はかからない。手元で約 2 分半（ビルドのキャッシュあり）、CI で約 5 分。[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) |
 
 ### API テストの前提
 
@@ -54,7 +54,7 @@ sources:
 
 [#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) で通しの E2E と `merge-gate` を足し、main の ruleset で `merge-gate` を必須にした。それまで必須チェックは無く、CI が赤でも merge できた。
 
-- **通しの E2E が見るもの**: CSV を選ぶ → 分析 → 公開 → 公開画面で読む → HTML に書き出して読む → 非公開に戻す、を本物の API・分析・管理画面・公開画面で通す。それまでのブラウザ E2E は dummy-server が相手なので、API・分析・画面のつなぎ目が壊れても気づけなかった
+- **通しの E2E が見るもの**: CSV を選ぶ → 分析 → 公開 → 公開画面で読む → HTML に書き出して読む → 非公開に戻す、を広聴AI 自身の API サーバー・分析・管理画面・公開画面で通す。外部の AI は偽のサーバー（`test/e2e/fullstack/fake-llm.mjs`）に替え、キーもダミーなので、AI の利用料はかからない。GitHub Actions も、公開リポジトリの標準の実行環境なので無料。その代わり、本物の AI の応答の質や、提供元の仕様変更による不具合は分からない。それまでのブラウザ E2E は dummy-server が相手なので、API・分析・画面のつなぎ目が壊れても気づけなかった
 - **`merge-gate` が見るもの**: 通しの E2E と、同じ commit で動いたほかの PR の workflow がすべて成功したか。テストの workflow は `paths` で絞ってあり、それぞれを必須にすると、動かなかった PR が待ち続ける。必須にするのは `merge-gate` 1 つにし、これ自体は `paths` で絞らない。文書だけの PR では通しの E2E を省く
 - **赤くなることの確認**: 非公開のレポートも API が返す、分析に渡す設定の項目名を変える、管理画面が進み具合の確認をやめる、の 3 種類に壊すと、どれも狙った所で落ちた
 - **見つかった不具合**: 分析の開始直後に AI の応答を複数のスレッドが同時に受け取ると、本文が失われ、分析全体が止まることがあった。30 並列の処理を 100 回ずつ動かし、修正前は 26 回、修正後は 0 回。同じ PR で直した
@@ -100,6 +100,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: 通しの E2E にかかる費用（0 円）と、見つけられないものを書いた
 - 2026-12-29: 次を今の main に合わせた。workflow は 27 本。通しの E2E は HTML の書き出しと、書き出した HTML の表示も見る（[#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377)）。API のテストに `OPENAI_API_KEY` は必須でない（[#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)）。必要な Node は 26 以上（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)）。乱数シードは CLI の設定で固定できる（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)）。実 LLM の E2E のモデルは `gpt-5.6-luna`。本体の `docs/testing.md` は rye 前提でなくなった
 - 2026-12-29: `static-site-builder` とその CI（`static-site-builder-build.yml`）は廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）。下の 12-24 の節は当時の記録。HTML 書き出しは、通しの E2E が管理画面での操作から表示までを確かめている。[[static-export-without-node-build-2026-12-29]]より
 - 2026-12-28: 通しの E2E と、必須チェック `merge-gate` の節を足した（[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367)）

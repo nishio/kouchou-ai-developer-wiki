@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 05:40	filing-back	報告を月ごとに分ける時の決まりと、通しの E2E の費用を書いた
 2026-12-29 05:21	filing-back	6 月〜10-17 の過去の報告も月ごとに分けた
 2026-12-29 05:18	filing-back	12 月分にまとめていた報告を、10・11・12 月に分けた
 2026-12-29 05:15	filing-back	open PR 5 本が main に入ったことを反映した
