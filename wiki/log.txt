@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 16:02	filing-back	how-to-use リマインダーが止まった原因と修正 PR を記録した
 2026-12-28 14:36	filing-back	編集直後に古い本文が残る不具合を起票し、修正 PR を出した
 2026-12-28 14:24	filing-back	通しの E2E と必須チェック merge-gate を記録した
 2026-12-28 14:12	filing-back	調査概要の文例を公開画面で確かめ、文例を直した

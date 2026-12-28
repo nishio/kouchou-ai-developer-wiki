@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:02] filing-back | how-to-use リマインダーが止まった原因と修正 PR を記録した
+
+- GitHub が 12-02 から公開リポジトリの `pull_request_target` を既定で止めたため。[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1378)（未 merge）で `pull_request` に変える。[[meeting-report-draft]] を更新
+- 次：merge 後、画面を変える PR でコメントが出るか
+
 ## [2026-12-28 14:36] filing-back | 編集直後に古い本文が残る不具合を起票し、修正 PR を出した
 
 - [#1375](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1375)・[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376)（未 merge）。[[meeting-report-draft]]・[[kouchou-ai-place-in-civic-ai-2026-12-28]] を更新
@@ -535,9 +540,3 @@
 
 - Slack（12-21）：Luna への切り替えの時間と費用を試せないため、nishio が「統計情報の送信に同意する」の採用を提案。大木は、利用者が選べること・環境の設定で送信を無効にできること（自治体の要件）を挙げた
 - 前身の [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104) は 10-12 に見送りで閉じている。[[meeting-report-draft]] の議題候補と [[open-decisions]] の A15 に記録
-
-## [2026-12-21 15:40] filing-back | いどばたの記述を idobata-developer-wiki に移した
-
-- nishio「今後ガンガン開発していくことを考えると、間借りより idobata-developer-wiki を作るべき」。[いどばた開発者Wiki](https://nishio.github.io/idobata-developer-wiki/) を作り、Quartz と Pages の仕組みとスクリプトも写した
-- 移したページ: [[idobata-and-idobata-bot-repos-2026-12-11]]・[[idobata-forks-observation-2026-12-20]]・[[idobata-lineage-2026-12-20]]・[[idobata-dependabot-fix-2026-12-20]]。ここには行き先と、広聴AIに関わる要点だけを残した
-- [[idobata]] は広聴AIとの関係に絞り、[[idobata-bot]]・[[kuboon]] に行き先を足した。広聴AIにとっての考察（[[idobata-bot-lessons-for-kouchou-ai-2026-12-11]]、[[idobata-forks-lessons-for-kouchou-ai-2026-12-20]]）はこちらに残す
