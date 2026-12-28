@@ -23,9 +23,9 @@ sources:
 - 種類で上下を付けない。件数で比べたり、順位を付けたりしない
 - 貢献した人を紹介する時は、コード以外の貢献も対象にする。GitHub の Contributors 表示やリリースノートの自動生成は commit と PR しか拾わないので、それだけを元にしない
 - Slack や Issue の発言をもとに変更した時は、PR や Issue に元の議論へのリンクを残す
-- GitHub の外での貢献は、本人の同意を得てから名前を載せる
+- 公開の場（GitHub、Slack の公開チャンネルなど）での貢献は、公開されている名前で紹介する。事前の同意取りはせず、表記の変更や掲載の取りやめをいつでも受け付ける。非公開の場での貢献は、本人の同意を得てから載せる（[#1393](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1393)）
 
-**当てはめ方**：v5.0 の貢献者一覧（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）の範囲は、この考え方を土台に決める。コミュニティの健康を見る時も、commit の作者の数だけで判断しない（数え損ねた例は [[kami-of-kouchou-ai-charter-2026-12-20]]）。
+**当てはめ方**：v5.0 のリリースに合わせて、開始から今までのすべての貢献者を載せたページを作る（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)、nishio、2026-12-29）。本体の `CONTRIBUTORS.md` を正本にし、全員を 1 つの表に機械的な順で並べ、名前と貢献の種類だけを書く。候補と残りの作業は Issue にある。コミュニティの健康を見る時も、commit の作者の数だけで判断しない（数え損ねた例は [[kami-of-kouchou-ai-charter-2026-12-20]]）。
 
 ## 基本フロー（CONTRIBUTING.md）
 
@@ -182,3 +182,4 @@ Codex など AI エージェントが review comment や approval comment を残
 - 2026-12-28: 「貢献の考え方」の節を追加。CLA の節の「すべての貢献に CLA 署名が必要」を、「PR がマージされるには同意が必要」に訂正（[#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379)）
 - 2026-12-28: [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) が merge されたので、「貢献の考え方」の正本を `CONTRIBUTING.md` とし、`CLA.md` の冒頭との食い違いを Open Questions に追記
 - 2026-12-29: `CLA.md` の冒頭を「PR がマージされるには同意が必要」に揃えた [#1386](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1386) が merge されたので（`f9e3bcdb`）、Open Questions の食い違いの項目を、残っている第1条の定義の話に書き換えた
+- 2026-12-29: 名前の載せ方を、公開の場か非公開の場かで分ける形に変更（nishio の判断：Slack は公開情報なので同意取りは要らない。[#1393](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1393)、`79ea9ec3`）。貢献者ページの決定（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）を反映

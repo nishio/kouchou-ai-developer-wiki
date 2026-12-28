@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:36] filing-back | 貢献者ページの決定と、名前の載せ方の変更を記録した
+
+- 開始から今までの全員を `CONTRIBUTORS.md` に載せる（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）。公開の場での貢献は事前の同意取りをしない（[#1393](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1393)、merge 済み）。[[contributing]]・[[meeting-report-draft]]・[[kouchou-ai-v4-1-0-release-2026-10]] を更新
+- 次：ページの作成と、リリース直前の候補の追加
+
 ## [2026-12-29 01:26] filing-back | Node をなくす Issue（#885）を閉じ、Windows 版の検討を #289 に引き継いだ
 
 - 見直した完了条件を main のコードと照らし、満たしたことを確かめて閉じた。元の目的（Windows で実行ファイル 1 つ）は残るので、未決の点を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に書いた

@@ -82,3 +82,4 @@ v4.1.0 も従来どおり複数のコントリビュータによるリリース�
 ## Updates
 
 - 2026-11-11: 上の申し送りは Issue [#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)（M5 マイルストーン）で追う。v5.0 の一覧では、commit・PR だけでなく、デザイン、実験・動作確認のフィードバック、使ってみた事例の共有、Issue での報告・質問も貢献として載せる（nishio）。GitHub の外での貢献は、名前を出してよいか本人に確かめてから載せる
+- 2026-12-29: 上の「本人に確かめてから載せる」は変更。Slack の公開チャンネルなど公開の場での貢献は、同意取りをせずに載せる。一覧は v5.0 だけでなく、開始から今までの全員を載せる（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)、[[contributing]]）
