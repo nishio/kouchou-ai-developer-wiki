@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:36] filing-back | コード以外の活動も貢献だという方針を記録した
+
+- [[contributing]] に「貢献の考え方」を足し、CLA への同意が必要なのは PR のマージの時だと訂正した。本体の PR は [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379)（未 merge）。[[meeting-report-draft]] も更新
+- 次：PR のレビューと merge、[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199) の範囲の決定
+
 ## [2026-12-28 16:08] filing-back | 意見グループ名の編集でも、集計後のキャッシュ消去が効くことを画面で確かめた
 
 - 第 1・第 2 階層とも、修正ありは約 6 秒で反映、修正なしは 90 秒たっても古いまま。PR 1376 の本文と [[kouchou-ai-place-in-civic-ai-2026-12-28]]・[[meeting-report-draft]] を更新

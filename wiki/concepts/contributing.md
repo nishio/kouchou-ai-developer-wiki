@@ -1,7 +1,7 @@
 ---
 title: "コントリビュート手順"
 name: contributing
-summary: "コントリビュート手順 — Issue 起票・実装計画合意・PR・レビュー"
+summary: "貢献の考え方（commit や PR だけでなく、Issue・Slack への書き込みや設計文書なども貢献）と、コントリビュート手順 — Issue 起票・実装計画合意・PR・CLA・レビュー"
 type: concept
 sources:
   - github-dev-docs.md
@@ -9,6 +9,23 @@ sources:
   - source-code.md
   - pr-849-agent-review-request-observation-2026-05-21.md
 ---
+
+## 貢献の考え方
+
+**方針**（nishio、2026-12-28）：commit や PR だけでなく、Issue や Slack への書き込み、設計文書なども、すべてプロジェクトへの貢献である。感想・質問・議論への参加も含む。
+
+本体の `CONTRIBUTING.md` に明記する PR [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) を出した（2026-12-28 時点で未 merge）。merge 後は `CONTRIBUTING.md` を正本とする。
+
+**経緯**：コード以外の貢献を見えるようにする提案（[#122](https://github.com/digitaldemocracy2030/kouchou-ai/issues/122)）と、実装以外の貢献のしかたを言葉にする提案（[#130](https://github.com/digitaldemocracy2030/kouchou-ai/issues/130)）は 2025 年 3 月からあった。`CONTRIBUTING.md` には「コードを書かずに参加する」方法の案内が入ったが、何を貢献と考えるかは書かれていなかった。
+
+**PR の文案にある、方針に沿って行うこと**（レビュー待ち）
+
+- 種類で上下を付けない。件数で比べたり、順位を付けたりしない
+- 貢献した人を紹介する時は、コード以外の貢献も対象にする。GitHub の Contributors 表示やリリースノートの自動生成は commit と PR しか拾わないので、それだけを元にしない
+- Slack や Issue の発言をもとに変更した時は、PR や Issue に元の議論へのリンクを残す
+- GitHub の外での貢献は、本人の同意を得てから名前を載せる
+
+**当てはめ方**：v5.0 の貢献者一覧（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）の範囲は、この考え方を土台に決める。コミュニティの健康を見る時も、commit の作者の数だけで判断しない（数え損ねた例は [[kami-of-kouchou-ai-charter-2026-12-20]]）。
 
 ## 基本フロー（CONTRIBUTING.md）
 
@@ -36,7 +53,7 @@ sources:
 
 ## CLA
 
-`CLA.md`：すべての貢献に CLA 署名が必要。PR テンプレが合図。
+PR がマージされるには、`CLA.md` への同意が必要。同意は PR テンプレートのチェックボックスで示す。感想・質問・議論への参加なども貢献だが、CLA への同意が必要なのは PR のマージの時である（上の「貢献の考え方」）。
 
 重要なのは、**「どの repo で作業したか」ではなく、「`digitaldemocracy2030/kouchou-ai` に PR を出すか」で決まる** こと。たとえば本 Wiki repo やローカル scratch で調査・下書きをしていても、最終的に `kouchou-ai` 本体へ PR を出すなら、`kouchou-ai` 側 PR テンプレートの
 
@@ -46,6 +63,8 @@ sources:
 ```
 
 を本文に入れる必要がある。**PR 本文を独自に組み立てるとこの節を落としやすい** ので、AI エージェント経由でも人間経由でも submit 前に確認した方がよい。[[github-dev-docs]]より
+
+AI エージェントが PR を出す時は、節を残してチェックは空けておき、同意する本人に入れてもらう。
 
 ## レビュー方針
 
@@ -142,6 +161,7 @@ Codex など AI エージェントが review comment や approval comment を残
 ## Open Questions
 
 - AI 生成 PR（Devin / Copilot Agent）のレビュー責任範囲
+- Issue に投稿されたデザイン案などを、投稿者以外が本体に取り込む時の CLA への同意の手順
 
 ## Updates
 
@@ -158,3 +178,4 @@ Codex など AI エージェントが review comment や approval comment を残
 - 2026-05-21: reviewer request や approval 催促は AI が独断で行わず、人間の明示指示でのみ進める運用メモを追記
 - 2026-10-07: lint 注記。2026-05-18 snapshot の nishio 以外の人間 authored open PR `#734` / `#597` は、その後いずれも CLOSED（未 merge）。2026-10-06 には外部コントリビュータの [#952](https://github.com/digitaldemocracy2030/kouchou-ai/issues/952) が merge された（[[pr-952-ollama-host-port-review-2026-10-06]]）
 - 2026-10-21: 冒頭の作業場所の説明を、本体コードの変更は `work/kouchou-ai/` ではなく別 worktree で行う運用（[[wiki-driven-workflow]]）に合わせて訂正。あわせて、2026-05-18 の open PR の本数（`#735` と `#817` が抜けていた）を訂正してその後の状況への導線を追加し、PROJECTS.md の bot の実装者を書き分けた（`/assign`・`/unassign` は nasuka、status 連動と `/ready`・`/archive` は sasano）
+- 2026-12-28: 「貢献の考え方」の節を追加。CLA の節の「すべての貢献に CLA 署名が必要」を、「PR がマージされるには同意が必要」に訂正（[#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379)、未 merge）

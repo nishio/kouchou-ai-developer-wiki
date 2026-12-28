@@ -9,7 +9,7 @@ architecture-overview	concept	concepts/architecture-overview.md	kouchou-ai の�
 broadlistening	concept	concepts/broadlistening.md	ブロードリスニング — 大規模自由記述意見を LLM で集約・クラスタリングし「意見の地図」を作る手法
 cli	concept	concepts/cli.md	kouchou-analyze CLI と python -m analysis_core — pip install で使える
 coding-agents	concept	concepts/coding-agents.md	Devin / Claude Code / Codex の協働運用 — kouchou-ai での AI コーディング実態
-contributing	concept	concepts/contributing.md	コントリビュート手順 — Issue 起票・実装計画合意・PR・レビュー
+contributing	concept	concepts/contributing.md	貢献の考え方（commit や PR だけでなく、Issue・Slack への書き込みや設計文書なども貢献）と、コントリビュート手順 — Issue 起票・実装計画合意・PR・CLA・レビュー
 deployment	concept	concepts/deployment.md	デプロイ — 公開 wiki では方針・課題・PR/issue の粒度に留め、Azure デモ環境の詳細は Google Drive 側で管理する
 design-principles	concept	concepts/design-principles.md	広聴AI の機能を作る・直す時に繰り返し使われてきた 4 つの設計方針：高度な機能は CLI から先に出す、plugin だけが使う依存を本体に入れない、Web 版と Windows 版を 1 つの実装で両立させようとしない、所与カテゴリの分類には必ず「その他」を付ける。それぞれの理由・判断の例・当てはめ方
 embedding-public-results	concept	concepts/embedding-public-results.md	公開用JSONを使って広聴AIのレポートをiframeに埋め込む手順、自前の画面で表示する場合のデータ契約、各可視化が要求するデータを整理する

@@ -44,6 +44,7 @@ sources:
 
 2026-10-17 までの完了分は [[meeting-report-2026-10-18]] に退避済み。ここには rotate 以降に完了したもの（merge 済みと明記）と、進行中・判断待ちのものを置く。
 
+- **コード以外の活動も貢献だと明記する（2026-12-28、PR [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379)、未 merge）**：Issue や Slack への書き込み、設計文書なども貢献だという方針を `CONTRIBUTING.md` に書く。あわせて、CLA への同意が必要なのは「PR がマージされる時」だとはっきりさせた。次はレビューと merge。その後、v5.0 の貢献者一覧（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）の範囲をこの方針で決める。[[contributing]]
 - **CI が赤い PR は main に入らないようにした（2026-12-28、[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) は merge 済み）**：本物の API と分析を通す E2E を足し、`merge-gate` を必須チェックにした。テスト中に見つけた、分析が開始直後に止まることがある不具合も直した。admin は今も迂回できるので、admin merge の前に `merge-gate` が緑かを見る。[[testing]]
 - **外部の声を日本・英語圏・台湾から 43 件集めた（2026-12-28、AI の考察）**：散布図の位置に意味を読まれる、賛否が分かれない、少数の重要な指摘が埋もれる、の 3 つが国をまたいで重なった。無作為抽出ではなく、X は未収集。散布図の下に注意書きを足す案は、書きすぎになるので取り下げた。[[external-voices-needs-2026-12-28]]
 - **編集した内容が公開レポートに数分出ない不具合（[#1375](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1375)、PR [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376)、未 merge）**：タイトルや調査概要を直した直後に誰かが公開レポートを開くと、古い本文が約 5 分残っていた。集計が終わった後にもキャッシュを消すようにした。意見グループ名の編集でも同じ不具合が起き、同じ修正で直ることを画面で確かめた。次はレビューと merge
