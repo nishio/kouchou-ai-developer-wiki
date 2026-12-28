@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 13:48	filing-back	調査概要に書くことのひな形を docs に足す PR を出した
 2026-12-28 13:37	ingest	広聴AI・Talk to the City・散布図への外部の声を日本・英語圏・台湾から集めた
 2026-12-28 13:31	filing-back	Civic AI の枠組みの中での広聴AI の居場所と方向を考えた
 2026-12-28 13:16	filing-back	merge 済みの PR 56 本を見直し、修正 PR を 2 本出した
