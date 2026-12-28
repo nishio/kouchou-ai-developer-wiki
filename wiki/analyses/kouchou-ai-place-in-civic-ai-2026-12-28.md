@@ -125,3 +125,4 @@ civic.ai に広聴AI の名前は無い。ただしサイト全体では、安�
   - **見つけた不具合（未起票）**：「レポート名編集」の直後に誰かが公開レポートを開くと、古い本文が約 5 分 20 秒残った。集計のやり直しは裏で走るのに、API が公開画面のキャッシュを先に消すため。間に誰も開かなければ、すぐ反映された。意見グループ名の編集も同じ順番のコードだが、実測していない
 - 2026-12-28：上の不具合を [#1375](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1375) に起票し、集計が終わった後にもキャッシュを消す PR [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376) を出した（未 merge）。通しの E2E に足した段は、修正ありで通り、修正を外すと落ちた
 - 2026-12-28：意見グループの名前と説明の編集も画面で確かめた。第 1・第 2 階層とも、[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376) の修正ありでは約 6 秒で公開画面に反映され、修正なしでは 90 秒開き続けても古いままだった
+- 2026-12-28：[#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（調査概要のひな形）と [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376)（集計後のキャッシュ消去）が main に入った

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 17:22	filing-back	調査概要のひな形と、集計後のキャッシュ消去が main に入った
 2026-12-28 16:40	filing-back	パブコメ用の設定 purpose と、抽出の待ち時間の修正を PR にした
 2026-12-28 16:36	filing-back	コード以外の活動も貢献だという方針を記録した
 2026-12-28 16:08	filing-back	意見グループ名の編集でも、集計後のキャッシュ消去が効くことを画面で確かめた

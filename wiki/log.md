@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 17:22] filing-back | 調査概要のひな形と、集計後のキャッシュ消去が main に入った
+
+- PR 1374・1376 が merge され、Issue 1375 が閉じた。[[meeting-report-draft]]・[[kouchou-ai-place-in-civic-ai-2026-12-28]] の状態を更新
+- 次に見るもの：Azure のように結果の保存に時間がかかる環境での反映（未確認）
+
 ## [2026-12-28 16:40] filing-back | パブコメ用の設定 purpose と、抽出の待ち時間の修正を PR にした
 
 - [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) と [#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380)（どちらも未 merge）。設定名は西尾が `purpose` に決めた。[[remaining-five-issues-design-2026-12-28]] と [[meeting-report-draft]] を更新
