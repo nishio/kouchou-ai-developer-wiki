@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:40] filing-back | 回答を無作為に選んで試す設定を PR にした
+
+- [#1394](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1394)（[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) の一部、未 merge）。[[remaining-five-issues-design-2026-12-28]] と [[meeting-report-draft]] を更新
+- 次：レビューと merge、その後に [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308)
+
 ## [2026-12-29 01:38] filing-back | #885 を閉じた結果を関連ページに反映し、Issue を閉じる時の確認を 1 つ足した
 
 - [[node-runtime-free-windows-exe-2026-05-31]]・[[admin-api-key-threat-model-2026-11-11]]・[[meeting-report-draft]] の、進行中のままだった記述を更新
