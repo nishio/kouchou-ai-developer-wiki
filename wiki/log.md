@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:15] filing-back | open PR 5 本が main に入ったことを反映した
+
+- [#1388](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1388)・[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)・[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)・[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)・[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（main `a315e0ae`）。[[meeting-report-draft]] の進行中から済んだことへ移し、[[report-status-overwrite-risk-2026-12-29]]・[[gotchas]]・[[testing]] などの「未 merge」を直した
+- 次：main の CI とデプロイの結果、[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を閉じるかの判断、実際の Azure での 503 の確認
+
 ## [2026-12-29 02:08] filing-back | 報告を月 1 回の区切りに変え、済んだ項目を 12 月分へ移した
 
 - 毎週の会が続いていないため（nishio の判断）。10-18〜12-29 に済んだことを [[meeting-report-2026-12]] に移し、[[meeting-report-draft]] は進行中・これから確かめること・相談の候補だけにした。決まりは `AGENTS.md`
@@ -738,17 +743,3 @@
 ## [2026-12-22 05:37] filing-back | #547 の段階 3 を v5.0 のマイルストーンに Issue #1310 として入れた
 
 - 旧名 `NEXT_PUBLIC_ADMIN_API_KEY` をなくす作業を忘れないよう、M5 に [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) を作った（消す場所のチェックリストつき）。PR #1309 と #547 からリンクした。記録は [[admin-api-key-threat-model-2026-11-11]] と [[meeting-report-draft]]
-
-## [2026-12-22 04:36] filing-back | #547 を実装して PR #1309 を出した
-
-- 管理キーをサーバー側の `ADMIN_API_KEY` だけで読む変更。ブラウザでキーを読んでいた 3 か所をサーバー経由にし、旧名は移行期間の予備として残した。本番ビルドで、ブラウザ用の JS にキーが入らないことを確かめた（main 3 ファイル → 0）
-- 記録は [[admin-api-key-threat-model-2026-11-11]] の Updates と [[meeting-report-draft]]。次は CI とレビュー
-
-## [2026-12-22 04:14] filing-back | #547 に管理キーの整理と fork の参考実装を書き戻した
-
-- 11-11 の結論（キーの露出は脅威として扱わず、2 つのキーの運用整理に絞る）が #1197 にしか無かったので、nishio の「go」で [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) にコメントした。101ta28・KKA-KBS の fork を参考実装として添えた。記録は [[admin-api-key-threat-model-2026-11-11]] の Updates
-
-## [2026-12-22 02:18] filing-back | 統計情報を集める仕組みの検討を analysis にまとめた
-
-- [[usage-statistics-collection-2026-12-22]]：発端（Luna の時間・費用を試せない）、#104 との違い、`hierarchical_status.json` に既に残る項目、段階案、受け取る側のサーバと受け取り方 4 つの比較、未決の論点。Issue [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) に対応
-- [[open-decisions]] の A15 と [[meeting-report-draft]] からリンクした

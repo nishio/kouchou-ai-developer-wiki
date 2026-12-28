@@ -41,7 +41,7 @@ sources:
 - **`docker compose` に `-f` を付けた時**：`.env` の `COMPOSE_FILE` が無視され、重ねたはずの設定が外れる。`-f compose.yaml -f compose.cpu.yaml` のような既存の手順も当てはまるので、`-f` で全部並べる
 - **Makefile での Azure へのデプロイ**：`.env` を `include` で読むので `.env` が勝つ。`op run` を付けても効かない（同じ読み方の小さな Makefile で確認。実際のデプロイは試していない）
 
-利用者向けの説明は [#1388](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1388)（2026-12-29 時点で未 merge）で足す。
+利用者向けの説明は [#1388](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1388) で足した（2026-12-29 に main 済み）。
 
 ### `public-viewer` の build で API が要るのは `build:static` だけ
 
@@ -261,7 +261,7 @@ PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では 
 - 「データが無い」を無条件に「新しい環境」とみなさない。関連するデータが残っていれば、欠落として失敗にする
 - 見逃していた失敗を止めるように直す PR では、merge の前に、その確認が本番の権限で通るかを確かめる。Azure では、リソースを管理するロールと、Blob の中身を読み書きするロールは別
 
-確認が、守りたいものと同じ ID・同じ経路で動くかも先に見る。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、デプロイ用の ID で読めても API が読める証明にならないと分かり、workflow から確認の step を外す形に変えた。スクリプトは手動の確認用に残し、正しく失敗するように直す（2026-12-29 時点で未 merge）。一覧を失わないための修正は API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（同、未 merge）で行う。[[report-status-overwrite-risk-2026-12-29]]より
+確認が、守りたいものと同じ ID・同じ経路で動くかも先に見る。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、デプロイ用の ID で読めても API が読める証明にならないと分かり、workflow から確認の step を外す形に変えた。スクリプトは手動の確認用に残し、正しく失敗するように直した（2026-12-29 に main 済み）。一覧を失わないための修正は API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（同日に main 済み）で行った。[[report-status-overwrite-risk-2026-12-29]]より
 
 ### デプロイの途中に管理画面を操作すると、失敗することがある
 
@@ -272,7 +272,7 @@ main に merge すると、デモ環境のデプロイが自動で始まり、`a
 API は、起動処理が終わるまで `GET /` にも応答しない。Azure の Blob の SDK は、通信エラーの時に既定で 3 回、待ち時間だけで合計約 1 分再試行する。一方、本体の手順にある死活確認の設定では、約 70 秒応答しないと再起動の対象になる（どちらも設定とコードから計算した値で、Azure では測っていない）。保存先につながらないと、再起動を繰り返しうる。
 
 - **起動処理に自前の再試行を足す前に、SDK の既定の再試行を確かめる**。重ねると、待ち時間はその分延びる
-- 待つ時間に上限を付け、過ぎたら起動して、裏で続ける。[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（未 merge）は 45 秒にした。[[report-status-overwrite-risk-2026-12-29]]より
+- 待つ時間に上限を付け、過ぎたら起動して、裏で続ける。[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（main 済み）は 45 秒にした。[[report-status-overwrite-risk-2026-12-29]]より
 
 ### 続けて merge すると、途中の commit のデプロイは `cancelled` になる
 

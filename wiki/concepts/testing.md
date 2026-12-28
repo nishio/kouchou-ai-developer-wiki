@@ -241,7 +241,7 @@ sources:
 
 ## Updates — 2026-12-29 起動時の失敗と回復を、本物の起動処理で確かめる
 
-[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（未 merge）で、API が起動時に保存先を読めない場合を確かめた時のやり方。
+[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（main 済み）で、API が起動時に保存先を読めない場合を確かめた時のやり方。
 
 - **`with TestClient(main.app)` で起動処理を通す**。`with` を付けないと起動処理が走らない。保存先は、メモリ上の偽の Blob（`tests/services/test_storage_restore.py`）につなぐ
 - **応答と、保存先の中身の両方を見る**。503 が返ることに加え、保存先が 1 バイトも変わっていないこと、障害を解いた後に再起動なしで戻ることまでを 1 つのテストで通す
@@ -249,7 +249,7 @@ sources:
 - **「全部の API が対象」は、API の一覧から確かめる**。`main.app.openapi()["paths"]` を回して、レポートを扱う経路がすべて 503 になるかを見る。後から足した API の漏れにも気づける。対象が 0 件でも通ってしまわないよう、件数の下限も確かめる
 - **API のテスト用の環境変数を、管理画面のテストに渡さない**。同じシェルで `export ADMIN_API_KEY=dummy` をしてから admin の `jest` を回すと、鍵の期待値（`test-api-key`）が合わず 7 件落ちた。鍵を外せば通る。API のテストでは `ADMIN_API_KEY=dummy … pytest` のように、そのコマンドだけに付ける
 
-## Updates — 2026-12-29 Makefile の Azure 手順を、Azure につながずに確かめる（PR [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)、未 merge）
+## Updates — 2026-12-29 Makefile の Azure 手順を、Azure につながずに確かめる（PR [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)、main 済み）
 
 - **引数だけを見るテストでは、ビルドの中の失敗は見つからない**。admin の Jest（`azureDeployEnv.test.ts`）は docker を身代わりにして引数を記録する。鍵を渡さないことや、確認で止まることは見られるが、Dockerfile がコピーするファイルの不足は分からない。[#1369](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1369) が約 11 か月残ったのは、この手順のビルドを動かす CI が無かったため
 - **`scripts/check_azure_make_build.sh azure-build`（または `azure-fix-admin`）** は、`build` だけを本物の Docker に渡し、push と `az` は身代わりにする。認証は要らない。ダミーの `.env` を作るので、`.env` がある場所では止まる。別の worktree で動かす

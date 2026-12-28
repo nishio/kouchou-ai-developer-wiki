@@ -107,3 +107,4 @@ nishio が決めたのは次の範囲。
 - 2026-12-29: 上の Gemini 3.8 Flash の単価は [#1392](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1392) で直した（main 済み）。次の単価を `next_price` に書いておくと、`valid_until` の翌日から切り替わる。いつ merge しても正しい単価になる。切り替わった後に `next_price` の内容を `price` へ移す片付けが残る
 - 2026-12-29: 新しい単価の表示の確認と、`next_price` の片付けを [#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396) にした（2027-01-01 以降に着手）
 - 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365) の扱いが決まった。閉じずに、手動の確認用のスクリプトを直すだけに縮めた。デプロイの workflow からは確認を外すので、デプロイ用の権限の確認は要らなくなった。一覧を失わないための API 側の修正は [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1391) で行う。どちらもドラフト（[[report-status-overwrite-risk-2026-12-29]]）
+- 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) と [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) が main に入り、出した 13 本はすべて merge 済みになった

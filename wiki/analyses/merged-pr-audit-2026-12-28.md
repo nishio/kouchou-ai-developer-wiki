@@ -57,3 +57,4 @@ Starley の開発記事「[repair after merge](https://blog.starley.co.jp/repair
   - Makefile の Azure の手順は、ビルドの部分を CI で確かめる。PR [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。Azure への push とデプロイは CI では見ない
 - 2026-12-29: 「確かめていないこと」のうち、**linux/amd64 向けのビルドは通ることを確かめた**。[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）の CI で、`make azure-build` の 3 つのイメージ（4 分 40 秒）と `make azure-fix-admin`（43 秒）を本物の Docker でビルドした。[#1369](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1369) の壊れ方に戻すと、同じエラーで落ちることも手元で見た。Azure への push とデプロイは、引き続き [#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383) の報告待ち
 - 2026-12-29: summary の対象期間を、本文と同じ 12-19〜12-27 に直した
+- 2026-12-29: [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395) が main に入った。上の「未 merge」は当時の記録
