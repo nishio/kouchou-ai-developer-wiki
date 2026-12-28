@@ -52,7 +52,7 @@ sources:
 
 - **本体**
   - 2027-01-01 以降に、Gemini 3.8 Flash の新しい単価が管理画面に出るか（[#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396)）
-  - 一覧を読めない時の 503（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)）：実際の Azure での動作と、503 の間もキャッシュ済みの公開ページが残ること。別に、保存先に上書き前の版を残す設定は未着手
+  - 一覧を読めない時の 503（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)）：実際の Azure での動作と、503 の間もキャッシュ済みの公開ページが残ること。上書き前の版を残す設定、新旧の API が重なる間の上書き防止と合わせて [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) にまとめた（[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) は close）
   - 検証のお願いへの返事：Azure の `make azure-fix-admin`（[#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383)）、1Password からのキーの受け渡し（[#1387](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1387)）
   - 実際の画面で未確認のもの：編集がデモ環境の公開レポートにすぐ出るか（[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1376)、保留中）、同じ ID の行を振り直した時の管理画面の表示（[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1351)）、属性フィルタの数値欄のスマホ実機での表示（[#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337)）、有効なキーでの YouTube の取り込み（[#1149](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1149)）
   - 次に該当する操作があった時に見るもの：Issue の担当者を変えた時の Status の更新（[#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382)）、画面を変えた PR への手順書のコメント（[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1378)）

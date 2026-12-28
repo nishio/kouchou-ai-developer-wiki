@@ -63,3 +63,4 @@ sources:
 - 2026-12-29: 「デプロイ前の health check で守る」という方針そのものを見直す案を書いた。API が一覧を読めないまま起動すると、次の保存で保存先の一覧を上書きすることを再現した。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) では防げない。直し方は未決。[[report-status-overwrite-risk-2026-12-29]]
 - 2026-12-29: 直し方が決まった。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は手動の確認用のスクリプトの修正に縮め、デプロイの workflow からは確認の step を外す。一覧の上書きは API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) で防ぐ（どちらも未 merge）。[[report-status-overwrite-risk-2026-12-29]]
 - 2026-12-29: 上の [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) と [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) は、どちらも main に入った
+- 2026-12-29: [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を close した。main の CI とデプロイは成功。実際の Azure での 503 の確認、上書き前の版を残す設定（案 C）、条件つきの書き込み（案 B）は [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ

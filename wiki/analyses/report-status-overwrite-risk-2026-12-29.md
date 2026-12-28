@@ -103,3 +103,4 @@ sources:
   - 案 B・C は引き続き未着手
 - 2026-12-29: [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（`a315e0ae`）と [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（`83563d59`）が main に入った。実際の Azure で一覧を読めない状態にした確認と、503 の間もキャッシュ済みの公開ページが残ることの確認は、まだしていない。案 B・C は未着手
   - 「レポートの出力はあるのに一覧が無い」を 503 にするのは、保存先が Azure Blob の時だけ。`local` では、これまでどおり 0 件で起動する
+- 2026-12-29: [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を close した。main の CI とデプロイは成功。実際の Azure での 503 の確認、上書き前の版を残す設定（案 C）、条件つきの書き込み（案 B）は [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ

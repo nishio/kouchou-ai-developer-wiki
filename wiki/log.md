@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:40] filing-back | レポート一覧を失わないための Issue を閉じ、残りを新しい Issue にまとめた
+
+- [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を close し、残る 3 点（Azure での確認・前の版の保存・同時書き込みの防止）を [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ。main `a315e0ae` の CI とデプロイの成功も確かめた。[[report-status-overwrite-risk-2026-12-29]]・[[meeting-report-draft]] を更新
+- 次：[#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) の 3 点。互いに独立しているので、別々に進められる
+
 ## [2026-12-29 05:40] filing-back | 報告を月ごとに分ける時の決まりと、通しの E2E の費用を書いた
 
 - 溜まった報告は月ごとに分け、移した行を照合する。「本物の API」のような二通りに読める語は、対象の名前で書く（どちらも `AGENTS.md`）
