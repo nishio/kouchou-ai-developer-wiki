@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:53] filing-back | Azure 手順のビルドが linux/amd64 で通ったことと、その確かめ方を記録した
+
+- [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。[[testing]] に検査スクリプトの使い方と限界を、[[merged-pr-audit-2026-12-28]] に結果を足した。[[meeting-report-draft]] を更新
+- 次：[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395) の merge と、Azure 上での確認（[#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383)）
+
 ## [2026-12-29 01:52] filing-back | Gemini 3.8 Flash の単価の切り替え後にやることを Issue にした
 
 - [#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396)。表示の確認、料金ページとの照合、カタログの片付け。[[meeting-report-draft]]・[[issue-triage-2026-12-28]] を更新

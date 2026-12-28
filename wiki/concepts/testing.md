@@ -247,3 +247,11 @@ sources:
 - **守りたいテストが変更前のコードで落ちるか、変えたくない動きのテストが変更前でも通るかを、分けて数える**
 - **「全部の API が対象」は、API の一覧から確かめる**。`main.app.openapi()["paths"]` を回して、レポートを扱う経路がすべて 503 になるかを見る。後から足した API の漏れにも気づける。対象が 0 件でも通ってしまわないよう、件数の下限も確かめる
 - **API のテスト用の環境変数を、管理画面のテストに渡さない**。同じシェルで `export ADMIN_API_KEY=dummy` をしてから admin の `jest` を回すと、鍵の期待値（`test-api-key`）が合わず 7 件落ちた。鍵を外せば通る。API のテストでは `ADMIN_API_KEY=dummy … pytest` のように、そのコマンドだけに付ける
+
+## Updates — 2026-12-29 Makefile の Azure 手順を、Azure につながずに確かめる（PR [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)、未 merge）
+
+- **引数だけを見るテストでは、ビルドの中の失敗は見つからない**。admin の Jest（`azureDeployEnv.test.ts`）は docker を身代わりにして引数を記録する。鍵を渡さないことや、確認で止まることは見られるが、Dockerfile がコピーするファイルの不足は分からない。[#1369](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1369) が約 11 か月残ったのは、この手順のビルドを動かす CI が無かったため
+- **`scripts/check_azure_make_build.sh azure-build`（または `azure-fix-admin`）** は、`build` だけを本物の Docker に渡し、push と `az` は身代わりにする。認証は要らない。ダミーの `.env` を作るので、`.env` がある場所では止まる。別の worktree で動かす
+- **CI は、関係するファイル（Makefile・Dockerfile・`.dockerignore` など）が変わった PR だけで動く**。アプリのコードや lockfile だけの変更では動かない
+- arm64 の手元で buildx が無いと、`--platform linux/amd64` のビルドが失敗する。`--platform` を外す docker の身代わりを PATH の先頭に置けば手順は確かめられるが、amd64 の結果は CI で見る
+- **CI に検査を足したら、直した不具合をわざと戻し、落ちることを確かめる**。通ることだけでは、検査が効いているか分からない
