@@ -55,6 +55,7 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 
 ## 関連ページ
 
+- [[github-permission-narrowing-2026-12-29]] — GitHub の権限を絞る時の考え方（Owner と非公開 repo、workflow の権限の書き方）
 - [[codeql-introduction-context]] — CodeQL 導入の経緯（accidental 混入 → 常設化）
 - [[codeql-docs]] — CodeQL 一般の役割（公式ドキュメント要約）
 - [[dependabot-alerts-2026-10-14]] — 直近の Dependabot live state 観測（dated）
@@ -92,3 +93,4 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
   - 記録が残る 2026-02-21 以降の「Dependabot Updates」は 115 回中 109 回が失敗で、成功は直接依存（`next` など）だけ。この repo では、Dependabot は transitive 依存の security update を出せていない
 - 2026-12-20: 同じ団体のいどばた本体（npm workspaces）の alert をまとめて解消した記録を [[idobata-dependabot-fix-2026-12-20]] に置いた。npm では override を足しても lockfile の既存の版が残り、エントリを消して入れ直すと子の依存が lockfile から黙って欠けることがある。依存のメジャー更新は、main と並べて同じ確認を流して比べた
 - 2026-12-28: open の alert が 0 件になり、home issue の [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) を閉じた。[[issue-triage-2026-12-28]]
+- 2026-12-29: workflow の権限を明記した [#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) と、非公開 repo が Owner から隠せないことを [[github-permission-narrowing-2026-12-29]] にまとめた。workflow を足す時は、書き込みが要るジョブに権限を明記する
