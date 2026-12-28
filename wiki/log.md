@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:47] filing-back | レポート一覧を読めない件から、設計方針・落とし穴・テストのやり方を残した
+
+- [[design-principles]] に方針 5「読めていないを無いと扱わない」、[[gotchas]] に SDK の再試行と死活確認の関係、404 が公開画面のキャッシュを消すこと、[[testing]] に起動時の失敗と回復の確かめ方を追加
+- 次：[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) と [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) の merge の判断。公開画面のキャッシュが 503 の間も残ることは、動かして確かめる
+
 ## [2026-12-29 01:46] filing-back | HTML 書き出しの作り替えで得た知見を、手順とテストのページに書き戻した
 
 - [[gotchas]]：デプロイ中の操作は失敗することがある。[[deployment]]：使わなくなったサービスは、止めて試してから消す。[[testing]]：ビルド時に埋め込まれた値は出力から読む

@@ -237,3 +237,13 @@ sources:
 - **ビルドの出力にある値から求める**。この PR では、HTML のアイコンの指定（`/reports/meta/icon.png` など）からパスを取り出した
 - **本物の出力を使うテストを 1 つ置く**。取り出し方は画面の作りに依存するので、手で書いた HTML のテストだけでは、画面が変わって読めなくなっても気づけない。shell の E2E（`test/e2e/tests/client-static/shell/metadata.spec.ts`）が、実際にビルドした画面で確かめている
 - **JavaScript を切って確かめる**。クローラー向けの指定は、ブラウザで普通に開くと、後から JavaScript が足したものと区別できない。Playwright なら `javaScriptEnabled: false` で最初の HTML だけを見られる
+
+## Updates — 2026-12-29 起動時の失敗と回復を、本物の起動処理で確かめる
+
+[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（未 merge）で、API が起動時に保存先を読めない場合を確かめた時のやり方。
+
+- **`with TestClient(main.app)` で起動処理を通す**。`with` を付けないと起動処理が走らない。保存先は、メモリ上の偽の Blob（`tests/services/test_storage_restore.py`）につなぐ
+- **応答と、保存先の中身の両方を見る**。503 が返ることに加え、保存先が 1 バイトも変わっていないこと、障害を解いた後に再起動なしで戻ることまでを 1 つのテストで通す
+- **守りたいテストが変更前のコードで落ちるか、変えたくない動きのテストが変更前でも通るかを、分けて数える**
+- **「全部の API が対象」は、API の一覧から確かめる**。`main.app.openapi()["paths"]` を回して、レポートを扱う経路がすべて 503 になるかを見る。後から足した API の漏れにも気づける。対象が 0 件でも通ってしまわないよう、件数の下限も確かめる
+- **API のテスト用の環境変数を、管理画面のテストに渡さない**。同じシェルで `export ADMIN_API_KEY=dummy` をしてから admin の `jest` を回すと、鍵の期待値（`test-api-key`）が合わず 7 件落ちた。鍵を外せば通る。API のテストでは `ADMIN_API_KEY=dummy … pytest` のように、そのコマンドだけに付ける

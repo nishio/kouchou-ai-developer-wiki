@@ -55,6 +55,12 @@ API の場所を示す環境変数は 2 つある。ブラウザが使う `NEXT_
 
 2026-05 には `components/reporter/Reporter.tsx` だけが `new URL("/meta/reporter.png", process.env.API_BASEPATH)` を直接使っていて、`API_BASEPATH` が無いと `ERR_INVALID_URL` で root page の prerender を落としうる状態だった。PR [#828](https://github.com/digitaldemocracy2030/kouchou-ai/issues/828)（2026-05-18 merge）で `getApiUrl()` に寄せて直り、CI も `build:shell` / `build:static` には両方の変数を渡している。新しいコードで `process.env.API_BASEPATH` を直接読むと、同じずれを作り直すことになる。[[public-viewer-build-behavior]]より
 
+### API が一時的な失敗で 404 を返すと、公開画面のキャッシュ済みのページまで消える
+
+公開レポートのページ（`apps/public-viewer/app/[slug]/page.tsx`）は、API の 404 を「見つかりません」として描き、それがキャッシュされて正常なページを置き換える。404 以外の失敗では例外を投げるので、作り直しに失敗しても古いページが残る（コードとそのコメントから読んだもので、動かしては確かめていない）。
+
+**API では、本当に存在しない・公開していない時だけ 404 を返す**。読めない、準備中、といった一時的な状態は 503 にする。一覧のページと、公開画面を再起動した直後はキャッシュが無いので、503 ではエラー画面になる。[[report-status-overwrite-risk-2026-12-29]]より
+
 ### LOCAL LLM は「HTTP の `host:port`」前提を埋め込みやすい
 
 PR [#824](https://github.com/digitaldemocracy2030/kouchou-ai/issues/824)（2026-05-18 merge）で、analysis-core の LLM 呼び出しは `https://gateway.example.com` のような完全な URL と `LOCAL_LLM_API_KEY` を受け取れるようになった。ところが admin の `/admin/models` によるモデル一覧取得は、`host:port` を `http://.../v1` に組み立てる旧前提のまま残った。そのため「設定画面ではモデル一覧が取れないのに、分析そのものは通る」というずれが続いた。[[pr-824-local-llm-https-observation-2026-05-19]]より
@@ -261,6 +267,13 @@ PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では 
 
 main に merge すると、デモ環境のデプロイが自動で始まり、`api` と `admin` が新しい版に入れ替わる。2026-12-29 に、別の PR のデプロイと重なった時間に HTML 書き出しが 1 回失敗し、終わってからやり直すと成功した（重なりが原因というのは推定で、ログでは確かめていない）。**デモ環境で動作を確かめる時は、先にデプロイの workflow が動いていないかを見る**。失敗したら、変更を疑う前に、デプロイが終わってからもう一度試す。[[static-export-without-node-build-2026-12-29]]より
 
+### 起動処理で保存先を待つと、SDK の再試行だけで死活確認の制限を超える
+
+API は、起動処理が終わるまで `GET /` にも応答しない。Azure の Blob の SDK は、通信エラーの時に既定で 3 回、待ち時間だけで合計約 1 分再試行する。一方、本体の手順にある死活確認の設定では、約 70 秒応答しないと再起動の対象になる（どちらも設定とコードから計算した値で、Azure では測っていない）。保存先につながらないと、再起動を繰り返しうる。
+
+- **起動処理に自前の再試行を足す前に、SDK の既定の再試行を確かめる**。重ねると、待ち時間はその分延びる
+- 待つ時間に上限を付け、過ぎたら起動して、裏で続ける。[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（未 merge）は 45 秒にした。[[report-status-overwrite-risk-2026-12-29]]より
+
 ### 続けて merge すると、途中の commit のデプロイは `cancelled` になる
 
 デプロイの workflow は同時に 1 つだけ動く。実行中のものは止めないが、待っている実行は 1 つしか残らず、新しい push が来ると古い方が取り消される（GitHub Actions の `concurrency` の動き）。2026-12-28 に PR を続けて merge したときも、途中の commit は `cancelled` になり、最後の commit のデプロイが成功して、途中の変更もそこに含まれた。**`cancelled` を見たら、その commit ではなく、それを含む後の commit のデプロイが成功したかを見る**。
@@ -412,3 +425,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-20: 「`work/` の clone では、親ディレクトリの `node_modules` で依存の欠けが隠れる」を追加（いどばたの依存更新で見つけた）
 - 2026-12-29: 「確認の step が緑でも、対象に触っていないことがある」を追加（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) のレビューより）
 - 2026-12-29: 「`.env` の値と環境変数のどちらが勝つかは、経路で違う」と「workflow の `paths` に自分自身を入れないと、設定だけを変えた PR で CI が動かない」を追加（[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322)・[#1349](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1349)・[#1352](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1352) のレビューより）
+- 2026-12-29: 「起動処理で保存先を待つと、SDK の再試行だけで死活確認の制限を超える」と「API が一時的な失敗で 404 を返すと、公開画面のキャッシュ済みのページまで消える」を追加（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) の作業より）
