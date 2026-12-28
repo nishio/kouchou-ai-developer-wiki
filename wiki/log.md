@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 02:08] filing-back | 報告を月 1 回の区切りに変え、済んだ項目を 12 月分へ移した
+
+- 毎週の会が続いていないため（nishio の判断）。10-18〜12-29 に済んだことを [[meeting-report-2026-12]] に移し、[[meeting-report-draft]] は進行中・これから確かめること・相談の候補だけにした。決まりは `AGENTS.md`
+- 次：12-30・31 に済んだことを、1 月の初めに 12 月分へ足す
+
 ## [2026-12-29 02:00] filing-back | 毎週の開発の会が今は続いていないことを反映した
 
 - nishio に確かめた。[[contributing]]・[[glossary]]・[[meeting-minutes]]・[[other-contributors]] で、今もあるように読める記述を直した
@@ -747,11 +752,3 @@
 
 - [[usage-statistics-collection-2026-12-22]]：発端（Luna の時間・費用を試せない）、#104 との違い、`hierarchical_status.json` に既に残る項目、段階案、受け取る側のサーバと受け取り方 4 つの比較、未決の論点。Issue [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) に対応
 - [[open-decisions]] の A15 と [[meeting-report-draft]] からリンクした
-
-## [2026-12-22 02:02] filing-back | #1308 に受け取る側のサーバの論点を足した
-
-- 自動送信には受け取る側のサーバが要る、という nishio の指摘を受けて、受け取り方 4 つ（GitHub の Issue フォーム・フォーム・自前のエンドポイント・外部の計測 SaaS）の比較を [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の本文に足した。[[open-decisions]] の A15 と [[meeting-report-draft]] に記録
-
-## [2026-12-22 02:00] filing-back | 統計情報を集める案を Issue #1308 に整理した
-
-- nishio の判断で #104 は reopen せず、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) を新しく作った（目的がモデルごとの時間・費用の比較に変わったため）。[[meeting-report-draft]] と [[open-decisions]] の A15 に記録

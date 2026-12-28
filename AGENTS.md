@@ -115,16 +115,16 @@ sources:
 
 ### 定期メンテナンス（現在地の観測）
 
-PR・Issue・main の CI・Dependabot・ブラウザ版・Slack・議事録を、前回の `current-status-*` 以降の差分で読み、新しい current-status と、状態を書いている既存ページ（定例下書き・thinking-targets・open-decisions など）に反映する。手順の正本は `skills/catchup/SKILL.md`（Claude Code からは `catchup` スキルとして呼べる）。
+PR・Issue・main の CI・Dependabot・ブラウザ版・Slack・議事録を、前回の `current-status-*` 以降の差分で読み、新しい current-status と、状態を書いている既存ページ（月次報告の下書き・thinking-targets・open-decisions など）に反映する。手順の正本は `skills/catchup/SKILL.md`（Claude Code からは `catchup` スキルとして呼べる）。
 
-- 目安は週 1 回・定例の前・まとまった merge の後。トークンを多く使うので開始は人が決め、エージェントは前回から 7 日以上空いていたら提案に留める
+- 目安は週 1 回・まとまった merge の後。トークンを多く使うので開始は人が決め、エージェントは前回から 7 日以上空いていたら提案に留める
 - 観測の途中で Issue / PR に書き込まない。見つけた作業は報告の「次にやる候補」に並べる
 
-### 定例会議向け下書きのメンテ
-1. Codex が GitHub Issue / PR の実装・調査・CI 対応・wiki 更新のような実務を進めたら、`wiki/concepts/meeting-report-draft.md` に要点を追記する
+### 月次報告の下書きのメンテ
+1. AI エージェントが GitHub Issue / PR の実装・調査・CI 対応・wiki 更新のような実務を進めたら、`wiki/concepts/meeting-report-draft.md` に要点を追記する
 2. 1 項目は「何をしたか / 何が決まったか / 次に何を見るか」が 2〜4 行で読める粒度に保つ
 3. 未 merge の作業は branch / PR 番号つきで「進行中」と明示し、main 済みの項目と混同させない
-4. 定例会議が終わったら draft を `wiki/concepts/meeting-report-YYYY-MM-DD.md`（その回の日付）へ rotate し、draft 本体は次回向けに空テンプレへ戻す。過去回は draft の `## 過去回` セクションから辿れる
+4. 月 1 回、区切る（毎週の会は続いていないので、会の有無に左右されない形にする）。月が変わって最初に draft を触るエージェントが、「今月済んだこと」を前の月の `wiki/concepts/meeting-report-YYYY-MM.md` へ移し、残る確認は draft の「これから確かめること」に引き継ぐ。進行中と相談の候補は draft に残す。過去の報告は draft の `## 過去の報告` から辿れる。`wiki/index.md` のリンクも新しい月に変える
 
 ### 実験結果の蓄積
 
@@ -205,7 +205,7 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 - `work/kouchou-ai/` の HEAD は常に `main` を指す。実験ブランチや別 PR ブランチの観察は `git worktree add work/kouchou-ai-<topic> <branch>` で別 worktree に切ること。短時間のコード grep でも `work/kouchou-ai/` 内で `git checkout <other-branch>` して HEAD を動かさない (別セッションが上書きしたり main 復帰し忘れたりして、次の観察で想定外の state にぶつかる事故が起きる)
 - コードの調査を subagent に委譲する時は、`git show origin/main:<path>` で読ませ、`git checkout` を明示的に禁じる（「git を触るな」だけでは共有 clone の HEAD を動かした例がある）。終わったら `work/kouchou-ai/` の HEAD が main か確かめる
 - この developer-wiki の clone は、複数のセッションが同時に main で編集することがある。commit は自分のファイルだけを明示して stage し（`git add -A` しない）、push 後は自分の commit が origin/main に届いたかを確かめる。新しいページへの `[[...]]` は、そのページと同じ commit か、ページより後に push する（参照だけ先に届くと全員の deploy が赤くなる）
-- 作業を始める前と push の前に `git fetch origin && git rev-list --left-right --count HEAD...origin/main` で差を見る。push しない commit は公開サイトにも他の機械にも届かず、溜まるほど統合が重くなる（2026-11-26 にはローカルの 41 本とリモートの 37 本が分かれ、定例下書き・log・index など 8 ファイルが衝突した）。分かれていて自分の分だけ先に届けたい時は、origin/main から一時 worktree を切り、自分の commit を cherry-pick して push する。log.md と log.txt の衝突は、両側の entry をすべて残して日時順に並べ、`refresh_logs.py` を実行する。定例下書きの衝突で「進行中」と「main 済み」が食い違ったら、`gh pr view` で確かめた状態に合わせる
+- 作業を始める前と push の前に `git fetch origin && git rev-list --left-right --count HEAD...origin/main` で差を見る。push しない commit は公開サイトにも他の機械にも届かず、溜まるほど統合が重くなる（2026-11-26 にはローカルの 41 本とリモートの 37 本が分かれ、定例下書き・log・index など 8 ファイルが衝突した）。分かれていて自分の分だけ先に届けたい時は、origin/main から一時 worktree を切り、自分の commit を cherry-pick して push する。log.md と log.txt の衝突は、両側の entry をすべて残して日時順に並べ、`refresh_logs.py` を実行する。下書き（meeting-report-draft）の衝突で「進行中」と「main 済み」が食い違ったら、`gh pr view` で確かめた状態に合わせる
 - ただし meeting minutes は stale にしない。コード同様に source 更新前に `raw/meeting_minutes.txt` を取り直す。`txt` export はリンク URL を保持しないことがあるので、根拠に URL 自体が必要な時は `raw/meeting_minutes.html` を補助線として使う
 - Slack の発言を扱う時は、まず `digitaldemocracy2030/slack-logs` 由来の `mirror/` / `raw/` を一次参照とする。`oss_weekly_reporter` は 2026-10-21 週までの週次 AI 要約や GitHub activity と合わせて見る時の補助線として扱う（2026-10-22 に更新停止。2026-10-21 週までの過去分のみ。Slack 本文は全期間 slack-logs の `raw/` に埋め戻し済み）。それ以降の GitHub activity は GitHub の live state を見る。Slack connector の直読みは repository snapshot で足りない時の補助確認に留める
 - 未マージの進行中作業は main に出ないので、現在の論点を整理するページでは open PR 観測を併用する
@@ -231,6 +231,6 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 - GitHub 上で人に読まれる文面（Issue / PR のタイトル・本文・コメント）は、特段の指示がない限り **日本語をデフォルト** にする。人への返答・途中経過・最終報告も日本語で書く（重要な判断を伴う報告ほど）
 - AI エージェントが GitHub Issue の実装に着手する前には、まず assignee の有無を確認する。既に他の assignee がいる issue には原則として着手しない
 - AI エージェントが GitHub Issue の実装に着手する場合は、並行開発を避けるため、先に自分を assignee として assign してから実装・PR 作成へ進む
-- Codex が実装・調査・CI 対応を進めたら、次の定例で人間が読み上げやすいよう `wiki/concepts/meeting-report-draft.md` にも要点を保守する
+- AI エージェントが実装・調査・CI 対応を進めたら、人間が短時間で把握できるよう `wiki/concepts/meeting-report-draft.md` にも要点を保守する
 - 実験を通じて得た自分自身の気づきを重視
 - スキーマ（このファイル）も実験を通じて改善していく

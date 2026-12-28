@@ -205,7 +205,7 @@ for label, claim in count_mismatches:
     print(f"    - {label}: 「{claim}」")
 
 # (b) index.md's newest referenced meeting-report must be the newest one on disk.
-MR = re.compile(r"meeting-report-(\d{4}-\d{2}-\d{2})")
+MR = re.compile(r"meeting-report-(\d{4}-\d{2}(?:-\d{2})?)")
 disk_mr = sorted(
     m.group(1)
     for p in (WIKI / "concepts").glob("meeting-report-*.md")

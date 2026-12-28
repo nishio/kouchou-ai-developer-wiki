@@ -101,9 +101,9 @@ AI が自律でやるべきなのは、`REVIEW_REQUIRED` や `BLOCKED` を観測
 
 同じ境界（reviewer request、承認の催促、Slack 等への連絡、対人 escalation、admin merge を人間の明示指示なしに行わない）は、本体の `docs/development/ai-assistants.md` の「人間の判断・attentionを使う操作」節でも明文化されている（2026-09-08 の PR [#925](https://github.com/digitaldemocracy2030/kouchou-ai/issues/925) 以降）。この節は、その背景になった観察を残すためのもの。[[github-dev-docs]]より
 
-## 定例会議向けの報告下書き
+## 月次報告の下書き
 
-Codex が実務を進めた時は、Issue / PR / CI / wiki の更新が会議前に散逸しやすい。そこで、この wiki では **次の定例会議で読むための下書き** を [[meeting-report-draft]] に保守する。会議で必要なのは完全な changelog ではなく、**何を直したか、何が main に入ったか、次に何を見るか** である。[[meeting-report-draft]]より
+Codex が実務を進めた時は、Issue / PR / CI / wiki の更新が散逸しやすい。そこで、この wiki では **人が短時間でつかむための下書き** を [[meeting-report-draft]] に保守し、月ごとに報告ページへ区切る。必要なのは完全な changelog ではなく、**何を直したか、何が main に入ったか、次に何を見るか** である。[[meeting-report-draft]]より
 
 ## Codex `/goal` の速度制御
 
@@ -146,3 +146,4 @@ Codex `/goal` のような persistent goal では、次を基本ループにす�
 - 2026-05-18: AI エージェント起点の draft PR は、ready for review にするまで merge しない運用メモを追記
 - 2026-05-21: reviewer request や approval 催促のような「人間 attention を使う操作」は AI の裁量外とする運用メモを追記
 - 2026-05-21: 次の定例会議で読むための報告下書きページ [[meeting-report-draft]] への導線を追加
+- 2026-12-29: [[meeting-report-draft]] を、会ごとでなく月ごとに区切る形に変えたことを反映

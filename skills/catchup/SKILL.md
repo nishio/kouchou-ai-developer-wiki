@@ -1,6 +1,6 @@
 ---
 name: catchup
-description: 広聴AI の現在地を観測する定期メンテナンス。前回の current-status 以降に、本体 main・open PR・Issue・main の CI・Dependabot・ブラウザ版・Slack・議事録で何が変わったかを読み、wiki の current-status と、状態を書いているページ（定例下書き・思考ハブ・未決論点など）に反映する。「キャッチアップして」「現状を確認して」「定期メンテ」「current-status を更新して」などで使う。
+description: 広聴AI の現在地を観測する定期メンテナンス。前回の current-status 以降に、本体 main・open PR・Issue・main の CI・Dependabot・ブラウザ版・Slack・議事録で何が変わったかを読み、wiki の current-status と、状態を書いているページ（月次報告の下書き・思考ハブ・未決論点など）に反映する。「キャッチアップして」「現状を確認して」「定期メンテ」「current-status を更新して」などで使う。
 ---
 
 # 定期メンテナンス：現在地の観測（catchup）
@@ -9,7 +9,7 @@ wiki の「今どうなっているか」の記述は、放っておくと live 
 
 ## いつ実行するか
 
-- 目安は週 1 回、定例の前、まとまった merge の後
+- 目安は週 1 回、まとまった merge の後
 - **開始は人が決める。** トークンを多く使う作業なので、エージェントが自分から始めない。前回の current-status から 7 日以上空いていたら、作業の区切りで「キャッチアップしますか」と提案してよい
 - 個別の Issue 対応の途中で、そのついでに全体を観測しない（範囲が膨らむ）
 
@@ -53,7 +53,7 @@ wiki の「今どうなっているか」の記述は、放っておくと live 
 
 - 新しい `wiki/analyses/current-status-YYYY-MM-DD.md` を作る。形は前回の版に倣う（冒頭の要約、主題ごとの節、「観測範囲」節、Open Questions）。「観測範囲」には本体とブラウザ版の commit、PR を確かめた時刻、Dependabot の open 件数、Slack の同期時刻と読んだ範囲、議事録の取得時刻と先頭見出しを書く。次回はこれが目印になる
 - 前の版の frontmatter に `status: superseded` と `superseded_by: current-status-YYYY-MM-DD` を足す
-- 新しく人の判断が要る論点は thinking-targets か open-decisions へ、定例で話すことは meeting-report-draft へ
+- 新しく人の判断が要る論点は thinking-targets か open-decisions へ、共有したい判断と進み具合は meeting-report-draft へ
 - `python3 scripts/build_index_txt.py`、log.md に `filing-back` の entry、`python3 scripts/refresh_logs.py`、`python3 scripts/lint_wiki.py`。自分のファイルだけを stage して main に push し、origin/main への到達を確かめる
 
 ## しないこと
