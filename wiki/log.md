@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:46] filing-back | 貢献者ページの候補調べを記録した
+
+- Slack の公開チャンネルと GitHub の候補を突き合わせ、漏れは 5 人だった。集める仕組みは作らない。[[contributor-candidates-survey-2026-12-29]]
+- CodeRabbit の指摘がレビュー本文にだけ載る場合の確認方法を [[contributing]] に追記
+- 次：`CONTRIBUTORS.md` の作成と、リリース直前の差分調べ（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）
+
 ## [2026-12-29 01:42] filing-back | レポート一覧を読めないときの動きを、起動を止める形から 503 を返して読み直す形に変えた
 
 - [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（ドラフト）を作り直した。「読めていない」を「0 件」と扱わない。理由と、起動を止める案をやめた経緯は [[report-status-overwrite-risk-2026-12-29]]。[[meeting-report-draft]] を更新

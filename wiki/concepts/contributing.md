@@ -25,7 +25,7 @@ sources:
 - Slack や Issue の発言をもとに変更した時は、PR や Issue に元の議論へのリンクを残す
 - 公開の場（GitHub、Slack の公開チャンネルなど）での貢献は、公開されている名前で紹介する。事前の同意取りはせず、表記の変更や掲載の取りやめをいつでも受け付ける。非公開の場での貢献は、本人の同意を得てから載せる（[#1393](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1393)）
 
-**当てはめ方**：v5.0 のリリースに合わせて、開始から今までのすべての貢献者を載せたページを作る（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)、nishio、2026-12-29）。本体の `CONTRIBUTORS.md` を正本にし、全員を 1 つの表に機械的な順で並べ、名前と貢献の種類だけを書く。候補と残りの作業は Issue にある。コミュニティの健康を見る時も、commit の作者の数だけで判断しない（数え損ねた例は [[kami-of-kouchou-ai-charter-2026-12-20]]）。
+**当てはめ方**：v5.0 のリリースに合わせて、開始から今までのすべての貢献者を載せたページを作る（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)、nishio、2026-12-29）。本体の `CONTRIBUTORS.md` を正本にし、全員を 1 つの表に機械的な順で並べ、名前と貢献の種類だけを書く。候補と残りの作業は Issue にある。Slack だけで貢献した人の調べ方と結果は [[contributor-candidates-survey-2026-12-29]]。コミュニティの健康を見る時も、commit の作者の数だけで判断しない（数え損ねた例は [[kami-of-kouchou-ai-charter-2026-12-20]]）。
 
 ## 基本フロー（CONTRIBUTING.md）
 
@@ -128,6 +128,8 @@ Codex など AI エージェントが review comment や approval comment を残
 
 また、2026-05-18 の open PR 整理の前は、**nishio 以外の人間 authored の open PR が `#597` / `#734` / `#735` / `#817` の 4 本** あった。古い draft 3 本は close し、`#817` は同日 merge した。その後の状況（2026-10-21 時点で 5 人の 10 本が merge、open は 0 本）は [[non-nishio-human-pr-status]]。[[open-pr-snapshot-2026-05-18]]より
 
+CodeRabbit の指摘は、差分の行へのコメントでなく、レビューの本文にだけ書かれることがある。`gh api repos/<owner>/<repo>/pulls/<n>/comments` が空でも「指摘なし」とせず、`gh pr view <n> --json reviews` の本文も読む（[#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) で 1 件見落とした）。
+
 ## メンテナ・コミッタ
 
 時系列（[[meeting-minutes]]）：
@@ -183,3 +185,4 @@ Codex など AI エージェントが review comment や approval comment を残
 - 2026-12-28: [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) が merge されたので、「貢献の考え方」の正本を `CONTRIBUTING.md` とし、`CLA.md` の冒頭との食い違いを Open Questions に追記
 - 2026-12-29: `CLA.md` の冒頭を「PR がマージされるには同意が必要」に揃えた [#1386](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1386) が merge されたので（`f9e3bcdb`）、Open Questions の食い違いの項目を、残っている第1条の定義の話に書き換えた
 - 2026-12-29: 名前の載せ方を、公開の場か非公開の場かで分ける形に変更（nishio の判断：Slack は公開情報なので同意取りは要らない。[#1393](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1393)、`79ea9ec3`）。貢献者ページの決定（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）を反映
+- 2026-12-29: CodeRabbit の指摘がレビュー本文にだけ載る場合の確認方法と、[[contributor-candidates-survey-2026-12-29]] への導線を追記
