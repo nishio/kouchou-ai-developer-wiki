@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:52] filing-back | Gemini 3.8 Flash の単価の切り替え後にやることを Issue にした
+
+- [#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396)。表示の確認、料金ページとの照合、カタログの片付け。[[meeting-report-draft]]・[[issue-triage-2026-12-28]] を更新
+- 次：2027-01-01 以降に着手する（サーバーが UTC なら、切り替わりは日本時間の 9:00）
+
 ## [2026-12-29 01:47] filing-back | レポート一覧を読めない件から、設計方針・落とし穴・テストのやり方を残した
 
 - [[design-principles]] に方針 5「読めていないを無いと扱わない」、[[gotchas]] に SDK の再試行と死活確認の関係、404 が公開画面のキャッシュを消すこと、[[testing]] に起動時の失敗と回復の確かめ方を追加
