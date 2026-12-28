@@ -3,6 +3,16 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:30] filing-back | 貢献の考え方の PR が merge されたことを反映した
+
+- [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379) を main で確認し、[[contributing]] の正本を本体の `CONTRIBUTING.md` にした。[[meeting-report-draft]] も更新
+- 次：[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199) の範囲の決定と、`CLA.md` の冒頭を直すかの判断
+
+## [2026-12-28 18:29] filing-back | HTML 書き出しを API に切り替えられる PR が main に入った
+
+- [#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377)（main `40d21c0c`、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の計画 2）。[[meeting-report-draft]] に追記し、同 Issue の「返答待ち」の記述に回答済みと補った
+- 次：計画 3（既定の切り替えと static-site-builder の退役）
+
 ## [2026-12-28 17:23] filing-back | 見直しで出した修正 PR 2 本が main に入った
 
 - [#1371](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1371)（main `d5a968cb`）と [#1372](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1372)（main `14a46f86`）。[[meeting-report-draft]] を更新
