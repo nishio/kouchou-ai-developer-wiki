@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:37] filing-back | 書き出す HTML に説明文と OGP 画像の指定を戻す PR が main に入った
+
+- [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)（main `c6c0f571`、[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) は close）。[[static-export-without-node-build-2026-12-29]]・[[deployment]]・[[meeting-report-draft]] を更新
+- 次：実際の SNS での表示を見る
+
 ## [2026-12-29 01:36] filing-back | GitHub の権限を絞る時の考え方をまとめた
 
 - 非公開 repo は organization の Owner から隠せないこと、置き場所の選び方、workflow の権限の書き方を [[github-permission-narrowing-2026-12-29]] に書き、[[security-maintenance]] からつないだ

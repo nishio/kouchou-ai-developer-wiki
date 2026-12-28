@@ -31,8 +31,8 @@ Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL�
 
 書き出し方は 2 つある。
 
-- **管理画面の「HTML書き出し」**: API が、事前にビルドした画面とレポートの JSON から ZIP を組み立てる。書き出しは軽いが、説明文と OGP 画像の指定（[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) で対応予定）と、最初の HTML に入るレポート本文が無い
-- **`make client-build-static`**: 公開ビューアをビルドし、レポートの内容を HTML に埋め込む。説明文・OGP・本文を HTML に入れたい場合や、GitHub Pages の手順で使う
+- **管理画面の「HTML書き出し」**: API が、事前にビルドした画面とレポートの JSON から ZIP を組み立てる。書き出しは軽いが、レポートの本文は最初の HTML に入らない（JavaScript で読み込む）。共有した時の画像を出すには、公開先の URL を `NEXT_PUBLIC_SITE_URL` に設定する（[#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)）
+- **`make client-build-static`**: 公開ビューアをビルドし、レポートの内容を HTML に埋め込む。本文も HTML に入れたい場合や、GitHub Pages の手順で使う
 
 ```bash
 make client-build-static

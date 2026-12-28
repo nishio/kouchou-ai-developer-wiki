@@ -99,10 +99,12 @@ flowchart TB
 
 ### 減ったもの
 
-- **説明文（description）と OGP 画像の指定**: SNS などで URL を共有した時に、説明文と画像が出なくなる。戻す作業は [#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) で追っている
-- **最初の HTML に入っていたレポートの本文**: 本文はブラウザが JavaScript で読み込む。JavaScript を実行しない検索エンジンや AI のクローラーには、タイトルしか読めない
+- **最初の HTML に入っていたレポートの本文**: 本文はブラウザが JavaScript で読み込む。JavaScript を実行しない検索エンジンや AI のクローラーが読めるのは、タイトルと説明文までになる。本文も必要な場合は、`make client-build-static` を使う
 
-どちらかが必要な場合は、`make client-build-static` を使う。
+説明文（description）と OGP 画像の指定も [#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384) の時点では無くなったが、同じ日に [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390) で戻した。
+
+- 説明文は設定なしで付く。レポートのページはレポートの概要、一覧は `metadata.json` の `message` を使う
+- OGP 画像（SNS などで共有した時の画像。全ページ共通）は、公開先の URL を `NEXT_PUBLIC_SITE_URL` に設定した時だけ付く。書き出す時に読むので、イメージの作り直しは要らない。未設定や `localhost` のままなら、画像の指定だけを省いて書き出す
 
 ### 更新する時
 
@@ -115,17 +117,18 @@ flowchart TB
 ## 確かめたこと・まだのこと
 
 - **確かめた**: 管理画面から書き出し、ZIP を展開して配信し、一覧・詳細・「よくあるご質問」が表示されるまでを自動テストが通している。Azure のデモ環境でも、廃止後の版の管理画面から書き出しが完了した（2026-12-29、nishio が操作。書き出した ZIP の表示までは見ていない）。古いコンテナを止めた状態でも書き出せることを見てから、コンテナを削除した。途中で書き出しが 1 回失敗したが、別のデプロイで管理画面と API が入れ替わる時間と重なっていて、デプロイの後にやり直すと成功した（重なりが原因というのは推定で、ログでは確かめていない）
-- **まだ**: 以前の方式と新しい方式の ZIP を並べた比較
+- **まだ**: 以前の方式と新しい方式の ZIP を並べた比較。SNS で共有した時の実際の表示
 
 ## Updates
 
+- 2026-12-29：説明文と OGP 画像の指定を戻した（[#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)、main `c6c0f571`、[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) は close）。「減ったもの」を書き換えた
 - 2026-12-29：[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じた。見直した完了条件（書き出しのたびに Node.js のビルドを動かさない）を満たしたため。元の目的だった Windows 向けの配布は実現していないので、未決の点（配布の形、外部の API を使う版と API 契約なしの版の比較、モデルの配り方、機材を 1 台置く案）を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に引き継いだ
 - 2026-12-29：[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384) は、Makefile の不具合も一緒に直していた。以前の `make azure-build` は、イメージのビルドに失敗しても成功として終わり、続く手順で古いイメージを送るおそれがあった。`make build` も、`.env` を変えた直後のビルドでは同じだった。今はどちらも失敗で止まる。確かめ方は [[testing]]
 
 ## Open Questions
 
 - 本文を最初の HTML に入れる必要はあるか。概要やクラスタの説明だけを差し込む形なら、今の仕組みに足せそうだが、必要とする人がどれだけいるかは分かっていない
-- `make client-build-static`（以前と同じ形式）をいつまで残すか。[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) が済んでも、本文を HTML に含む書き出しはこちらにしかない
+- `make client-build-static`（以前と同じ形式）をいつまで残すか。本文を HTML に含む書き出しはこちらにしかない
 
 ## 関連ページ
 
