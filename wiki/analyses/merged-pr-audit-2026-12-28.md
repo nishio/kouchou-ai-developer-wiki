@@ -10,7 +10,7 @@ sources:
 
 - 2026-12-19〜12-27 に本体の main へ入った PR 56 本を、merge の後にまとめて読み直した。不具合は 2 件で、どちらも同日に直して merge した
 - この期間の変更で新しく生じたのは 1 件で、影響は狭い。もう 1 件は 1 月から壊れていたもので、こちらのほうが重い
-- **merge のたびに監査するのは見合わない。リリースの前に、まとめて 1 回行うほうが合う**（AI の見立て。運用にするかは決まっていない）
+- **merge のたびに監査するのは見合わない。リリースの前に、まとめて 1 回行うほうが合う**（AI の見立て。2026-12-29 に、v5.0 の確認項目に入れると決まった）
 
 ## きっかけ
 
@@ -50,7 +50,8 @@ Starley の開発記事「[repair after merge](https://blog.starley.co.jp/repair
 - 商用の API と、管理画面の操作からの複製
 - 監査では、本番のコードの差分は全部読んだが、テストコードと lockfile の中身は精査していない。見落としがあっても、この結果からは分からない
 
-## Open Questions
+## Updates
 
-- リリース前の監査を手順に入れるか。入れるなら、[[v5-stable-release-readiness-2026-12-25]] の確認項目に足すのが自然
-- Makefile の Azure の手順は、CI で一度も動かない。ビルドの部分だけでも CI で確かめるか
+- 2026-12-29: nishio が次の 2 つを決めた
+  - リリース前の監査を v5.0 の確認項目に入れる。項目は [[v5-stable-release-readiness-2026-12-25]] の Updates にある
+  - Makefile の Azure の手順は、ビルドの部分を CI で確かめる。PR [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。Azure への push とデプロイは CI では見ない

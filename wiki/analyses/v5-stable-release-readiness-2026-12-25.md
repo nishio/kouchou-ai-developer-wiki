@@ -172,3 +172,8 @@ main から v4.3.0 を出すと、下の実験的な機能も一緒に世に出�
 - 2026-12-27: [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) を merge した
 - 2026-12-27: `hidden_properties` を `hide_original_comments_where` に改名する PR [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) を出した（未 merge）。旧名も使えるので、既存の設定ファイルと記録はそのまま動く。旧名をなくす予定は決めていない
 - 2026-12-27: [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) を merge した（`c6d0b659`）。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は閉じた
+- 2026-12-29: **リリース前の監査を、確認項目に入れた**（nishio の決定。上の「進める順番」の 4 で、RC を出す前に行う）。前のリリースから main に入った PR をまとめて 1 回見直す。理由は [[merged-pr-audit-2026-12-28]]
+  - [ ] 本番のコードの差分を、PR ごとでなく全体として読む。PR どうしの組み合わせと、差分の外にある周りの手順（Makefile・Docker・セットアップ）を重点に見る
+  - [ ] 認証・秘密情報・公開範囲・データ形式・依存関係の変更は、別に取り出して見る
+  - [ ] 見つけた不具合は、再現させてから Issue にする。v5.0 までに直すか、既知の問題として書くかを 1 件ずつ決める
+  - [ ] 監査した commit を記録し、その後に入った変更だけを RC の前にもう一度見る
