@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:37] filing-back | Azure でも HTML 書き出しができることを確かめた
+
+- [[static-export-without-node-build-2026-12-29]] と [[meeting-report-draft]] の「未確認」を書き換えた。nishio がデモ環境の管理画面で操作し、「HTML書き出し完了」と出た
+- 次：使わなくなった `static-site-builder` のコンテナの削除
+
 ## [2026-12-29 00:33] filing-back | CLA.md の冒頭を直した PR が merge されたことを反映した
 
 - [#1386](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1386) を main で確認した。冒頭の案内だけの変更で、条項は変えていない。[[contributing]]・[[meeting-report-draft]] を更新
