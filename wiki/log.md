@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:42] filing-back | Jigsaw Sensemaker の今の版を調べ、広聴AI と動かし比べた
+
+- [[sensemaker-comparison-2026-12-29]] を追加。2026-04-24 から自由記述が主な入力の Python 版になっていたので、[[jigsaw-sensemaker]]・[[talk-to-the-city]]・[[thinking-targets]] の「Polis 型データ向き」に注記した
+- 比較中に、LLM 直接グルーピングで 25 件が先頭のグループに落ちるのを確認（[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397)）
+- 次：[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) の修正と、意見の文で書くラベルを試すかの判断
+
 ## [2026-12-29 05:41] filing-back | 無作為に選ぶ設定の確認結果と、設定を足す時の見落としやすい場所を書いた
 
 - [#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)（main 済み）の実走の結果、選び方の性質、シードを使わない人への影響を [[remaining-five-issues-design-2026-12-28]] に足した

@@ -67,7 +67,7 @@ Brand Compass は、この queue の外に別途置く議題というより、8/
 
 ### 0-8. 広聴AI / いどばた / Cartographer / 外部の LLM grouping ツール（Jigsaw Sensemaker・tttc-light-js）の tool catalog をどこに置くか
 
-- 問い: `広聴AI = 収集済み自由記述の分析・可視化`（既定は埋め込み＋階層クラスタリング。LLM grouping も `analysis_mode=llm_grouping`（LLM 直接グルーピング）として持つ）、`いどばた / Cartographer = 収集・深掘り`、`Jigsaw Sensemaker / tttc-light-js = LLM grouping 寄りの外部ツール例`（Sensemaker は Polis 型データ向け、tttc-light-js は TTTC 系譜の固定 pipeline で散布図なし）という役割境界を、DD2030 website、kouchou-ai docs、8/2 event material、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) case page のどこに置くか。LLM grouping は方法のカテゴリ名で、特定の外部ツールの名前ではない（[[jigsaw-sensemaker]]）
+- 問い: `広聴AI = 収集済み自由記述の分析・可視化`（既定は埋め込み＋階層クラスタリング。LLM grouping も `analysis_mode=llm_grouping`（LLM 直接グルーピング）として持つ）、`いどばた / Cartographer = 収集・深掘り`、`Jigsaw Sensemaker / tttc-light-js = LLM grouping 寄りの外部ツール例`（Sensemaker は 2026-04 から自由記述のアンケートが主な入力 → [[sensemaker-comparison-2026-12-29]]、tttc-light-js は TTTC 系譜の固定 pipeline で散布図なし）という役割境界を、DD2030 website、kouchou-ai docs、8/2 event material、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) case page のどこに置くか。LLM grouping は方法のカテゴリ名で、特定の外部ツールの名前ではない（[[jigsaw-sensemaker]]）
 - 思考の最小単位: [[public-tool-catalog-draft-2026-06-30]] の `collect / deepen / analyze / show / classify / read-and-act` を、外部正本へ置くかどうか決める。対立軸発見は魅力的だが、現行 default ではなく LLM grouping / long-context route の未決論点として表現する
 - 決まれば動けること: 8/2 のツール比較、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の初回説明 FAQ、自治体 user research の質問項目、idobata bridge の owner 論点を同じ language で扱える
 - 関連: [[public-tool-catalog-draft-2026-06-30]], [[meeting-cartographer-idobata-boundary-2026-06-30]], [[broadlistening]], [[idobata]], [[jigsaw-sensemaker]], [[talk-to-the-city]], [[meeting-municipality-user-research-scope-2026-06-30]]
@@ -175,6 +175,7 @@ Brand Compass は、この queue の外に別途置く議題というより、8/
 
 ## Updates
 
+- 2026-12-29: 0-8 の Sensemaker の説明を「Polis 型データ向け」から今の版に合わせて直した。
 - 2026-06-30: `#dd_prance_event2026` source と 19:15 JST GitHub live check を反映し、0-1 を first demo だけでなく実践 lane の話者・文脈選定まで含む問いに補正。
 - 2026-06-30: [[development-next-actions-live-2026-06-30]] を追加し、開発 next action は [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) 作成前確認パネルを第一候補、[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) review comment を低リスク補助、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) / [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) を次点として見ると 0-4 に追記。
 - 2026-06-30: 18:13 JST の book 章確認を反映し、Code for Japan / 公明党 / litela / 富士通は first demo ではなく implementation partner / adjacent practice として 0-1 と 0-7 に追加。

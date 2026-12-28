@@ -41,6 +41,7 @@ TTTC は CLI ツール。チームあんのが SaaS 風のプレビュー／共�
 
 ## Updates
 
+- 2026-12-29: 「Jigsaw Sensemaker は Polis 型 data に強い」は 2025 年の議事録の見立て。Sensemaker は 2026-04-24 から自由記述を主な入力にする Python のパイプラインになった。[[sensemaker-comparison-2026-12-29]]
 - 2026-06-30: [[public-web-kouchouai-tttc-lineage-2026-06-30]] を反映し、DD2030 公式ページ上の TTTC → 国内前史 → 広聴AI OSS 公開の公開 lineage を追加。公開事例では TTTC direct / pre-kouchou lineage と広聴AI confirmed case を分ける。
 - 2026-06-30: [[meeting-cartographer-idobata-boundary-2026-06-30]] を反映し、tttc-light-js は現行上流だが scatter なし、Sensemaker とは data fit が異なるという切り分けを追記。
 - 2026-05-17: 初回作成

@@ -3,6 +3,7 @@ title: "Jigsaw Sensemaker(LLM grouping の一例)"
 type: entity
 summary: "Jigsaw Sensemaker は、広義には LLM grouping に属する外部ツール / 分析アプローチとして扱う。LLM grouping 全体を Jigsaw と呼ぶと、一般カテゴリと固有名詞が混ざって混乱する"
 sources:
+  - sensemaker-comparison-2026-12-29.md
   - nishio-llm-grouping-terminology-correction-2026-06-02.md
   - llm-grouping-background-history.md
   - slack-dev-kouchouai-2025-q4.md
@@ -17,6 +18,8 @@ sources:
 Jigsaw Sensemaker は、この wiki では **広義の `LLM grouping` に属する外部ツール / 分析アプローチ** として扱う。ここでいう `LLM grouping` は、embedding 空間や 2D 散布図を主成果物にするのではなく、LLM による直接的な分類・整理・論点構造化を中心に置く分析様式である。[[nishio-llm-grouping-terminology-correction-2026-06-02]]より [[llm-grouping-background-history]]より
 
 ただし、`Jigsaw Sensemaker` は固有名詞であり、`LLM grouping` 全体の一般名ではない。したがって、`analysis_mode=llm_grouping` や LLM 直接グルーピング一般を `Jigsaw` と呼ぶと、外部ツールそのものの話なのか、広聴AI 内の分析 mode の話なのか、LLM grouping という方法カテゴリの話なのかが混ざる。[[nishio-llm-grouping-terminology-correction-2026-06-02]]より
+
+> **2026-12-29 時点**：Jigsaw Sensemaker は 2026-04-24 に Python のパイプラインへ置き換わり、自由記述のアンケートを主な入力にしている。今の作りと広聴AI との比較は [[sensemaker-comparison-2026-12-29]]。
 
 ## なぜ混乱するか
 
@@ -44,6 +47,8 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 
 ## Data Fit
 
+> この節は、TypeScript 版だった 2025 年の議事録に基づく見立て。今の版は自由記述が主な入力なので、当てはまらない（[[sensemaker-comparison-2026-12-29]]）。
+
 議事録では、Jigsaw Sensemaker は Polis 型の agreement / disagreement data に強く、広聴AIで扱うような自由記述 survey data には `tttc-light-js` の方が素直ではないか、という見立てが出ている。つまり、Sensemaker は「LLM grouping の先行例」ではあるが、広聴AIの自由記述 corpus にそのまま置けばよい、という話ではない。[[meeting-cartographer-idobata-boundary-2026-06-30]]より
 
 また、対立軸発見は政治的に重要な problem setting として議事録・Slack の両方に出ているが、現行 kouchou-ai の default capability として断定しない方がよい。大規模 corpus から自動的に対立構造を見つけるなら、embedding + 2D scatter に sentiment を足すより、LLM long context / 直接分類 / tree-native route の設計論点として扱う方が自然である。[[meeting-cartographer-idobata-boundary-2026-06-30]]より [[slack-algorithm-themes]]より
@@ -56,5 +61,6 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 
 ## Updates
 
+- 2026-12-29: 今の版（Python、自由記述が主な入力）を [[sensemaker-comparison-2026-12-29]] で調べた。「Polis 型 data に強い」は TypeScript 版の時の見立てだと注記した。
 - 2026-06-30: [[meeting-cartographer-idobata-boundary-2026-06-30]] を反映し、Sensemaker は Polis 型 data に強い先行例であり、自由記述 survey では `tttc-light-js` / kouchou-ai 系の data fit と分けて見ると追記。
 - 2026-06-02: 初版作成。Jigsaw Sensemaker を LLM grouping の一例として位置づけ、LLM grouping 全体を Jigsaw と呼ぶ混乱を避けるための呼び分けを整理。

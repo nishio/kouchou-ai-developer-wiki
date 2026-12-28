@@ -48,6 +48,8 @@ sources:
 - **一部の回答で試す設定（[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)、[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) の一部、2026-12-29、main 済み）**：CLI の設定 `extraction.sample_seed` で、分析する回答を無作為に選べる。一部だけを分析したレポートには、調査概要に「空でない回答○件から無作為に選んだ○件だけの結果です」と出る。シードを使わず `limit` だけで切り詰めたレポートも、集計をやり直すと「先頭○件だけ」の文が入り、翻訳つきなら調査概要の翻訳のやり直しが要る。次は実行記録の要約（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308)）
 - **Makefile の Azure 手順のビルドを CI で確かめる（[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)、2026-12-29、main 済み）**：関係するファイルが変わった時に、本物の Docker でビルドする。push とデプロイは見ない
 
+- **Jigsaw Sensemaker の今の版と比べた（2026-12-29、調査のみ）**：2026-04-24 から、自由記述を主な入力にする Python のパイプラインになっていた。乗り換えは勧めない。比較中に、LLM 直接グルーピングで 106 件中 25 件が記録なしで先頭のグループに入るのを実際に確認し、[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) に起票した（修正は未着手）。次は、[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) を直すことと、ラベルを意見の文で書く案を [#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882) の比較に足すかの判断。[[sensemaker-comparison-2026-12-29]]
+
 ## これから確かめること
 
 - **本体**
