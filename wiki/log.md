@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:16] filing-back | merge 済みの PR 56 本を見直し、修正 PR を 2 本出した
+
+- [#1369](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1369)（PR [#1371](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1371)）と [#1370](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1370)（PR [#1372](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1372)）。どちらも未 merge。[[meeting-report-draft]] を更新
+- 次：CI とレビュー、Azure 上での `make azure-fix-admin` の確認
+
 ## [2026-12-28 13:09] filing-back | 方針が決まっていた 5 件の設計と順番をまとめた
 
 - [[remaining-five-issues-design-2026-12-28]] を作成。[[issue-triage-2026-12-28]]・[[meeting-report-draft]] を更新
