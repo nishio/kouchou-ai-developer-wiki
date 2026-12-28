@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:44] filing-back | Jigsaw Sensemaker が合意を集めそうな文を作る方法を調べた
+
+- [[sensemaker-common-ground-method-2026-12-29]] を追加。LLM が候補の文を多めに作り、参加者ごとの賛否を LLM に予測させ、投票理論の方法で選ぶ。最後は人の投票で確かめる設計
+- 付属の検査は満点だったが、架空の 18 人全員が同じ投票で、人ごとの違いを予測できるかは測れない
+- 次：実際の投票と比べた研究ノートが公開されたら読む
+
 ## [2026-12-29 05:42] filing-back | Jigsaw Sensemaker の今の版を調べ、広聴AI と動かし比べた
 
 - [[sensemaker-comparison-2026-12-29]] を追加。2026-04-24 から自由記述が主な入力の Python 版になっていたので、[[jigsaw-sensemaker]]・[[talk-to-the-city]]・[[thinking-targets]] の「Polis 型データ向き」に注記した

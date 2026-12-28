@@ -19,7 +19,7 @@ Jigsaw Sensemaker は、この wiki では **広義の `LLM grouping` に属す�
 
 ただし、`Jigsaw Sensemaker` は固有名詞であり、`LLM grouping` 全体の一般名ではない。したがって、`analysis_mode=llm_grouping` や LLM 直接グルーピング一般を `Jigsaw` と呼ぶと、外部ツールそのものの話なのか、広聴AI 内の分析 mode の話なのか、LLM grouping という方法カテゴリの話なのかが混ざる。[[nishio-llm-grouping-terminology-correction-2026-06-02]]より
 
-> **2026-12-29 時点**：Jigsaw Sensemaker は 2026-04-24 に Python のパイプラインへ置き換わり、自由記述のアンケートを主な入力にしている。今の作りと広聴AI との比較は [[sensemaker-comparison-2026-12-29]]。
+> **2026-12-29 時点**：Jigsaw Sensemaker は 2026-04-24 に Python のパイプラインへ置き換わり、自由記述のアンケートを主な入力にしている。今の作りと広聴AI との比較は [[sensemaker-comparison-2026-12-29]]。合意を集めそうな文の作り方は [[sensemaker-common-ground-method-2026-12-29]]。
 
 ## なぜ混乱するか
 

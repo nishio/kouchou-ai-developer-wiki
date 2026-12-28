@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 05:44	filing-back	Jigsaw Sensemaker が合意を集めそうな文を作る方法を調べた
 2026-12-29 05:42	filing-back	Jigsaw Sensemaker の今の版を調べ、広聴AI と動かし比べた
 2026-12-29 05:41	filing-back	無作為に選ぶ設定の確認結果と、設定を足す時の見落としやすい場所を書いた
 2026-12-29 05:41	filing-back	v5.0 のリリースノートに書く変更と、PR をまとめて merge する手順を残した
