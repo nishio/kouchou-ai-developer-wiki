@@ -1,9 +1,9 @@
 ---
 title: "Civic AI（6-Pack of Care）公開サイトの要約 2026-11-24"
 type: source
-summary: "Audrey Tang・Caroline Green の Civic AI（6-Pack of Care、civic.ai）のトップと Pack 1〜6 を読んだ要約。broad listening・Polis・Community Notes を道具や例に使うが、広聴AI・Talk to the City・日本の broad listening 事例への言及はない"
-last_checked: 2026-11-24 JST
-coverage: "civic.ai のトップと /1/〜/6/ のみ。/measures/・/faq/・/glossary/・/kami/・/sources/ などは未読。raw/ に固定 snapshot なし"
+summary: "Audrey Tang・Caroline Green の Civic AI（6-Pack of Care、civic.ai）のトップと Pack 1〜6 を読んだ要約。broad listening・Polis・Community Notes を道具や例に使う。読んだ範囲に広聴AI・日本の broad listening 事例への言及はないが、講演録や FAQ には安野・チームみらい・Talk to the City が出てくる（2026-12-28 追記）"
+last_checked: 2026-12-28 JST
+coverage: "civic.ai のトップと /1/〜/6/ のみ。/measures/・/faq/・/glossary/・/kami/・/sources/ などは未読。raw/ に固定 snapshot なし。2026-12-28 に読み足した範囲は Updates を参照"
 sources:
   - https://civic.ai/
   - https://aiethicsafp.web.ox.ac.uk/node/4460246
@@ -37,3 +37,10 @@ Pack 1〜4 の 4 段階はケアの倫理（Fisher・Tronto 1990、van Wynsbergh
 
 - サイト自身が、架空の合成事例（洪水対応のボット）や未計測の提案（異議の期限、trust-under-loss テスト）を含むと明記している。実績と提案を区別して引用する
 - 本の刊行前なので、論文で引くときはサイトと章番号の対応が変わりうる
+
+## Updates
+
+- 2026-12-28：GitHub の [commit `264b6db`](https://github.com/audreyt/civic.ai/tree/264b6db1452552bcfe2c4d33d694a397978b68f4) で、Measures と Pack 1〜6 の主要部を読み、残りのページは日本と broad listening に関わる語で検索した。
+  - 訂正：上の「言及はない」は、トップと Pack 1〜6 に限った話。`manifesto`・`faq`・`sources`・`outrage-to-overlap` などが安野の都知事選とチームみらいを、`ai-crisis-diplomacy` が Talk to the City を取り上げている。`software-freedom-as-civic-care` には dd2030 の詐欺広告データベースへのリンクがある。広聴AI の名前は無い
+  - Measures は、Pack ごとに 1 つの公開指標（representation gap、promise fidelity、verified execution rate、trust-under-loss、uncommon-ground index、exit readiness）と、「Civic AI と呼ぶ前に」の 6 つの問いを置く。著者自身が、測定の基準としては検証されていない提案だと書いている
+  - 広聴AI への当てはめは [[kouchou-ai-place-in-civic-ai-2026-12-28]]

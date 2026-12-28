@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:31] filing-back | Civic AI の枠組みの中での広聴AI の居場所と方向を考えた
+
+- [[kouchou-ai-place-in-civic-ai-2026-12-28]] を追加。「聞く」段の部品と位置づけ、根拠と対立の表示・返事の支援・投稿者への控え・聞けていない人の明記を方向に挙げた（AI の叩き台）
+- [[civic-ai-6pack-docs-mapping-2026-11-24]]・[[public-web-civic-ai-6pack-of-care-2026-11-24]] の「安野・Talk to the City への言及はない」を訂正
+- 次：調査概要に書く 4 項目のひな形を docs に足すかを決める
+
 ## [2026-12-28 13:16] filing-back | merge 済みの PR 56 本を見直し、修正 PR を 2 本出した
 
 - [#1369](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1369)（PR [#1371](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1371)）と [#1370](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1370)（PR [#1372](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1372)）。どちらも未 merge。[[meeting-report-draft]] を更新
