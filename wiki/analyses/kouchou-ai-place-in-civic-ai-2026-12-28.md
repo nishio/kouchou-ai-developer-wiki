@@ -126,3 +126,4 @@ civic.ai に広聴AI の名前は無い。ただしサイト全体では、安�
 - 2026-12-28：上の不具合を [#1375](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1375) に起票し、集計が終わった後にもキャッシュを消す PR [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376) を出した（未 merge）。通しの E2E に足した段は、修正ありで通り、修正を外すと落ちた
 - 2026-12-28：意見グループの名前と説明の編集も画面で確かめた。第 1・第 2 階層とも、[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376) の修正ありでは約 6 秒で公開画面に反映され、修正なしでは 90 秒開き続けても古いままだった
 - 2026-12-28：[#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（調査概要のひな形）と [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376)（集計後のキャッシュ消去）が main に入った
+- 2026-12-29：[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1376) は手元の環境で確かめたところまで。クラウドのように結果の保存に時間がかかる環境での反映は未確認で、確認は保留にした。手元での確かめ方と注意は [[testing]] に書いた

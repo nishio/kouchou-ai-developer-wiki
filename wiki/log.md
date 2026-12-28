@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:20] filing-back | 通しの E2E を手元の確認に使う時の注意を残し、デモ環境での反映確認を保留にした
+
+- [[testing]] に、まっさらな状態が前提であること、コンテナ内の変更が手元のファイルに及ぶこと、修正の有無の比べ方を追記
+- PR 1376 の、結果の保存に時間がかかる環境での確認は保留。[[kouchou-ai-place-in-civic-ai-2026-12-28]]・[[meeting-report-draft]] に反映
+
 ## [2026-12-29 00:14] filing-back | HTML 書き出しの作り替えと static-site-builder の廃止を解説するページを作った
 
 - [[static-export-without-node-build-2026-12-29]] を追加（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）。[[architecture-overview]] を 4 サービスに改め、[[deployment]]・[[local-dev-setup]]・[[testing]]・[[glossary]]・[[kouchou-ai]]・[[meeting-report-draft]] も更新
