@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:01] filing-back | GitHub Actions の権限を明記する PR が main に入った
+
+- [#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382)（main `51e3fd1c`）。docs の公開とデプロイの成功を確かめ、[[meeting-report-draft]] を更新
+- 次：Issue の Status の更新が動くかを見る
+
 ## [2026-12-28 18:36] filing-back | GitHub Actions の権限を明記する PR を出した
 
 - [#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382)（未 merge、CI 通過）。[[meeting-report-draft]] に追記
