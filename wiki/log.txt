@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 01:00	filing-back	1Password 対応のレビューで見つけた、設定が効かない場合を記録した
 2026-12-29 01:00	filing-back	書き出す HTML に説明文と OGP 画像の指定を戻す PR を出した
 2026-12-29 00:58	filing-back	レポート一覧を読めないまま起動すると保存先の一覧が消えることを再現し、直し方を考えた
 2026-12-29 00:56	filing-back	棚卸しで出した PR のレビュー結果と、確認の step の落とし穴を残した

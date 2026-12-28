@@ -32,6 +32,17 @@ sources:
 
 `docker compose up --build` し直さないと反映されない env var がある。`Makefile` が `.env` / `.env.azure` のハッシュを `.env-hashes/` に保存し、変更検知で `docker compose build --no-cache` を強制する救済策がある。
 
+### `.env` の値と環境変数のどちらが勝つかは、経路で違う
+
+キーを `op run` などで環境変数から渡す時に踏む（[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) のレビュー、2026-12-28）。負けた側の値が警告なしに使われるので、`op://...` という文字列がそのままキーとして渡る。
+
+- **CLI**：環境変数が勝つ
+- **`docker compose`**：`compose.yaml` だけなら、`env_file` の `.env` がそのままコンテナに入る。環境変数を優先させるには `compose.secrets-from-env.yaml` を重ねる
+- **`docker compose` に `-f` を付けた時**：`.env` の `COMPOSE_FILE` が無視され、重ねたはずの設定が外れる。`-f compose.yaml -f compose.cpu.yaml` のような既存の手順も当てはまるので、`-f` で全部並べる
+- **Makefile での Azure へのデプロイ**：`.env` を `include` で読むので `.env` が勝つ。`op run` を付けても効かない（同じ読み方の小さな Makefile で確認。実際のデプロイは試していない）
+
+利用者向けの説明は [#1388](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1388)（2026-12-29 時点で未 merge）で足す。
+
 ### `public-viewer` の build で API が要るのは `build:static` だけ
 
 PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888)（2026-06-01 merge）以降、通常の `pnpm build`（サーバーモード）は `/` と `/faq` をリクエスト時に描画するので、build 中に API を読まない。public-viewer を変更した PR では、CI の「Run API-less dynamic build」がこれを確かめている。build 中にレポート API を読むのは static export の `build:static` だけで、`/reports` に届かなければ `generateStaticParams()` が日本語の明示的なエラーで止まる（PR [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835)）。`build:shell` はレポートを読まない。
@@ -232,6 +243,10 @@ Issue [#860](https://github.com/digitaldemocracy2030/kouchou-ai/issues/860) / PR
 
 PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では docs deploy や repo checkout 上の client build が success でも、Docker image の runner stage に `apps/shared` が入っていないため、container 起動後の `public-viewer` runtime build が失敗した。**docs build success、source tree 上の build success、Docker image build success、container 起動後の runtime build success は別物**。特に Dockerfile が builder stage / runner stage を分けている場合、repo には存在するファイルでも runtime image には無いことがある。[[windows-real-machine-e2e-lessons]]より [[source-code]]より
 
+### workflow の `paths` に自分自身を入れないと、設定だけを変えた PR で CI が動かない
+
+`paths` で絞った workflow は、自分の yml を `paths` に書かない限り、yml だけの変更では起動しない。壊れた設定に merge 後まで気づけない。admin の build・テスト（[#1349](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1349)）と `ruff-check.yml`（[#1352](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1352)）がこの形で、2026-12-28 に直した。`push` と `pull_request` の両方に書く。yml だけを変えた PR でその workflow が起動すれば、直った証拠になる。
+
 ### 確認の step が緑でも、対象に触っていないことがある
 
 デプロイ前のストレージ確認は、`STORAGE_TYPE` が渡らず既定値の `local`（読み書きが何もしない実装）で動いていた。ログには例外も出ていたが、終了コードが 0 なので成功扱いだった（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) で修正中）。**確認の step は、成功の印だけでなく、ログで何に対して確かめたかを見る**。書く時は次の 3 つを満たす。
@@ -390,3 +405,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-04: 「main を取り込んだ直後の CodeRabbit は、main 側のファイルを PR の変更として数えることがある」を追加（[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252) の範囲外チェックの誤検知）
 - 2026-12-20: 「`work/` の clone では、親ディレクトリの `node_modules` で依存の欠けが隠れる」を追加（いどばたの依存更新で見つけた）
 - 2026-12-29: 「確認の step が緑でも、対象に触っていないことがある」を追加（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) のレビューより）
+- 2026-12-29: 「`.env` の値と環境変数のどちらが勝つかは、経路で違う」と「workflow の `paths` に自分自身を入れないと、設定だけを変えた PR で CI が動かない」を追加（[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322)・[#1349](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1349)・[#1352](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1352) のレビューより）
