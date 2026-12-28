@@ -81,6 +81,7 @@ user share の rough estimate では、Chrome Prompt API は一般 desktop な�
 
 ## Updates
 
+- 2026-12-29: `#885` は、書き出しのたびに Node のビルドを動かすのをやめたところで閉じた。Web の管理画面は Next.js のサーバー層を保つことになったので（[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)）、このページの「Web UI 全体から runtime Node をなくす」案は Web 版では採らない。単一実行ファイルの目的は残っていて、2 つの route の比較・モデルの配り方・Local Box を別にするかの検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に引き継いだ。[[static-export-without-node-build-2026-12-29]]
 - 2026-05-31: hardware 調達込み route を追加。担当者 PC を高性能化するより、認定済み local box を 1 台置いて browser から使わせる方が support boundary を切りやすい
 - 2026-05-31: Chrome / Foundry Local / Phi Silica route の user share estimate を追加。Foundry Local + small model は first spike 候補、Chrome Prompt API は補助用途、Phi Silica / Copilot+ は future option と整理
 - 2026-05-31: tokoroten 指摘「Chrome / Windows の native LLM support を使えないか」を受け、offline route に native local AI runtime route を追加。Chrome Prompt API は browser lifecycle 依存が強く、Foundry Local は Python/OpenAI-compatible/embedding まで揃うため最初の spike 候補と整理

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 01:38	filing-back	#885 を閉じた結果を関連ページに反映し、Issue を閉じる時の確認を 1 つ足した
 2026-12-29 01:37	filing-back	Gemini 3.8 Flash の新しい単価への切り替えが main に入った
 2026-12-29 01:37	filing-back	書き出す HTML に説明文と OGP 画像の指定を戻す PR が main に入った
 2026-12-29 01:36	filing-back	GitHub の権限を絞る時の考え方をまとめた

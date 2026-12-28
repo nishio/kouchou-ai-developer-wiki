@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:38] filing-back | #885 を閉じた結果を関連ページに反映し、Issue を閉じる時の確認を 1 つ足した
+
+- [[node-runtime-free-windows-exe-2026-05-31]]・[[admin-api-key-threat-model-2026-11-11]]・[[meeting-report-draft]] の、進行中のままだった記述を更新
+- `AGENTS.md` に、検討の集約先になっている Issue は、参照元へ未決の点を書き戻してから閉じることを足した
+
 ## [2026-12-29 01:37] filing-back | Gemini 3.8 Flash の新しい単価への切り替えが main に入った
 
 - [#1392](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1392)（main `c5cf6dad`）。デプロイの成功を確かめた。[[meeting-report-draft]]・[[issue-triage-2026-12-28]] を更新し、[[gotchas]] に「確認は、守りたいものと同じ ID・経路で動くか」を足した

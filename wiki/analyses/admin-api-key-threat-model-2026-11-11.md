@@ -74,7 +74,6 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 
 - Windows 版を「CLI と静的 HTML」にした場合、非専門家の Windows 利用者が CSV を入れてレポートを作るまでの画面をどこまで用意するか。[[windows-distribution-options]] の段階 2〜3（ランチャー、デスクトップアプリ）との関係は未整理
 - リモート運用で人ごとに管理権限を取り消したい需要（自治体で担当者が異動する、など）が実際にあるか。あるなら、キーではなく管理画面の認証の作り直しとして別に扱う
-- [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の完了条件を変える場合、すでに merge 済みの shell ビルド（[#935](https://github.com/digitaldemocracy2030/kouchou-ai/issues/935)）と Node 依存一覧の docs（[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903)）は Web 側の改善として残るのか
 
 ## Updates
 
@@ -83,6 +82,7 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 - 2026-12-24: PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を merge した（[#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) は完了）。残りは、旧名 `NEXT_PUBLIC_ADMIN_API_KEY` を v5.0 でなくす [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)
 - 2026-12-22: 旧名をなくす段階 3 を、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた。リリースする人が M5 の残りで気づけるようにするため。消す場所（28 ファイル）とリリースノートの 1 行をチェックリストにしてある
 - 2026-12-28: [#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) を閉じ、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の確認には「(a) サーバー経由」と[返信した](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885#issuecomment-8126793163)。[[issue-triage-2026-12-28]]
+- 2026-12-29: [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じた。Open Questions の「完了条件を変える場合、shell ビルドと Node 依存一覧は Web 側の改善として残るのか」は、残ると決着した。shell ビルドは Web 版の HTML 書き出しに使われ、一覧は廃止前の記録つきで docs に残る。Windows 版の検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289)
 
 ## 関連
 
