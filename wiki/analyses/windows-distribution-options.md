@@ -143,6 +143,7 @@ kouchou-ai の主要利用者層（自治体・政党・運用担当者）の中
 
 ## Updates
 
+- 2026-12-29: `#885` を閉じ、Windows 向けの配布の検討を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に戻した。Web の管理画面は Next.js のサーバー層を保ち（[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)）、Windows 版は別の配布物として考える。上の Open Questions の「`#885` を段階 4 の前提 refactor として進めるか」は、この形ではもう問わない。レポートの画面は Python だけで組み立てられるようになったが、管理画面にあたる操作をどう用意するかは未決。[[static-export-without-node-build-2026-12-29]]
 - 2026-10-21: GitHub と main を照合し、段階 1 を「main に導入済み」に訂正（PR [#863](https://github.com/digitaldemocracy2030/kouchou-ai/issues/863) が 2026-06-01 に merge、[#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) は close）。docs のパスを `docs/self-hosting/windows-setup.md` に更新し、PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) の close（2026-10-13）を追記
 - 2026-10-06: [[slack-municipal-pc-wsl2-2026-10-05]] を反映。自治体内で流用可能な Windows 11 PC で、ルート B（WSL2 + `./start_linux.sh`、Docker Desktop なし）が動いたという大木の報告が出た。5 月時点では GPT のブレストしか根拠がなかったルート B に、初めて実機の成功例がついた。あわせて次を確認した
   - Docker Desktop の規約では、政府機関は組織規模に関係なく有料サブスクリプションが必須（無料は従業員 250 人未満かつ年間売上 1000 万ドル未満の組織などに限られる）。広聴AIの主要利用者である自治体は、そのまま有料の条件に当たる。「大企業 / 政府機関では有料になる場合がある」という上の書き方より強い

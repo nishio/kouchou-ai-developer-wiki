@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:26] filing-back | Node をなくす Issue（#885）を閉じ、Windows 版の検討を #289 に引き継いだ
+
+- 見直した完了条件を main のコードと照らし、満たしたことを確かめて閉じた。元の目的（Windows で実行ファイル 1 つ）は残るので、未決の点を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に書いた
+- [[static-export-without-node-build-2026-12-29]]・[[windows-distribution-options]]・[[meeting-report-draft]] を更新。次：Windows 版をどの形で試すかの判断
+
 ## [2026-12-29 01:14] filing-back | レポート一覧を読めないときに起動を止める PR を出した
 
 - [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（ドラフト）で API 側を直し、[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（ドラフト）は手動の確認用に縮めた。[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の目的も書き直した。[[report-status-overwrite-risk-2026-12-29]]・[[meeting-report-draft]] を更新

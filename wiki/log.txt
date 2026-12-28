@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 01:26	filing-back	Node をなくす Issue（#885）を閉じ、Windows 版の検討を #289 に引き継いだ
 2026-12-29 01:14	filing-back	レポート一覧を読めないときに起動を止める PR を出した
 2026-12-29 01:13	filing-back	Makefile の失敗時の動きの確かめ方と、Azure の設定の説明を足したことを記録した
 2026-12-29 01:00	filing-back	1Password 対応のレビューで見つけた、設定が効かない場合を記録した

@@ -119,13 +119,13 @@ flowchart TB
 
 ## Updates
 
+- 2026-12-29：[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じた。見直した完了条件（書き出しのたびに Node.js のビルドを動かさない）を満たしたため。元の目的だった Windows 向けの配布は実現していないので、未決の点（配布の形、外部の API を使う版と API 契約なしの版の比較、モデルの配り方、機材を 1 台置く案）を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に引き継いだ
 - 2026-12-29：[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384) は、Makefile の不具合も一緒に直していた。以前の `make azure-build` は、イメージのビルドに失敗しても成功として終わり、続く手順で古いイメージを送るおそれがあった。`make build` も、`.env` を変えた直後のビルドでは同じだった。今はどちらも失敗で止まる。確かめ方は [[testing]]
 
 ## Open Questions
 
 - 本文を最初の HTML に入れる必要はあるか。概要やクラスタの説明だけを差し込む形なら、今の仕組みに足せそうだが、必要とする人がどれだけいるかは分かっていない
 - `make client-build-static`（以前と同じ形式）をいつまで残すか。[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) が済んでも、本文を HTML に含む書き出しはこちらにしかない
-- [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じられるか。見直した完了条件（書き出しのたびに Node.js のビルドを動かさない）と、残る項目を照らして判断する
 
 ## 関連ページ
 
