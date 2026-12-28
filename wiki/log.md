@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:42] filing-back | レポート一覧を読めないときの動きを、起動を止める形から 503 を返して読み直す形に変えた
+
+- [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（ドラフト）を作り直した。「読めていない」を「0 件」と扱わない。理由と、起動を止める案をやめた経緯は [[report-status-overwrite-risk-2026-12-29]]。[[meeting-report-draft]] を更新
+- 次：merge の判断。その前に、デモ環境の一覧が正しく読める状態かを確かめる
+
 ## [2026-12-29 01:41] filing-back | リリース前の監査を v5.0 の確認項目に入れ、Azure 手順のビルドを見る CI の PR を出した
 
 - [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。[[v5-stable-release-readiness-2026-12-25]]・[[merged-pr-audit-2026-12-28]]・[[meeting-report-draft]] を更新
