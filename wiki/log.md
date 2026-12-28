@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:05] filing-back | 1Password などからキーを渡す設定が main に入ったことを反映した
+
+- [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322)（main `e2748f53`）。main の `merge-gate` と、この変更を含むデプロイの成功を確かめた。続けて merge すると途中のデプロイが `cancelled` になることを [[gotchas]] に書いた。[[testing]]・[[meeting-report-draft]] を更新
+- 次：本物の 1Password で Docker 版を確かめる
+
 ## [2026-12-29 00:05] filing-back | merge 済みの PR 56 本の見直しを、分析ページにまとめた
 
 - [[merged-pr-audit-2026-12-28]] を追加。古い版で作ったレポートを、いまの main で確かめる手順を [[testing]] に足した。[[meeting-report-draft]] からリンク

@@ -62,7 +62,7 @@ sources:
 使うときの注意:
 
 - 落ちた workflow だけを再実行しても `merge-gate` は赤のまま。`merge-gate` も再実行する
-- `merge-gate` が付いていない古い PR は、main を取り込むと付く
+- `merge-gate` が付いていない古い PR は、main を取り込むと付く（2026-12-28 に [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) で確かめた）
 - Organization の admin は必須チェックも迂回できる。承認なしの admin merge をするときは、先に `merge-gate` が緑かを見る（[[gotchas]]）
 - merge queue は使っていない。別々に緑だった PR どうしの組み合わせで壊れた場合は、merge 後の main の CI で分かる
 

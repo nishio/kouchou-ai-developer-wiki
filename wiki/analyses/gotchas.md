@@ -232,6 +232,10 @@ Issue [#860](https://github.com/digitaldemocracy2030/kouchou-ai/issues/860) / PR
 
 PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では docs deploy や repo checkout 上の client build が success でも、Docker image の runner stage に `apps/shared` が入っていないため、container 起動後の `public-viewer` runtime build が失敗した。**docs build success、source tree 上の build success、Docker image build success、container 起動後の runtime build success は別物**。特に Dockerfile が builder stage / runner stage を分けている場合、repo には存在するファイルでも runtime image には無いことがある。[[windows-real-machine-e2e-lessons]]より [[source-code]]より
 
+### 続けて merge すると、途中の commit のデプロイは `cancelled` になる
+
+デプロイの workflow は同時に 1 つだけ動く。実行中のものは止めないが、待っている実行は 1 つしか残らず、新しい push が来ると古い方が取り消される（GitHub Actions の `concurrency` の動き）。2026-12-28 に PR を続けて merge したときも、途中の commit は `cancelled` になり、最後の commit のデプロイが成功して、途中の変更もそこに含まれた。**`cancelled` を見たら、その commit ではなく、それを含む後の commit のデプロイが成功したかを見る**。
+
 ### subprocess を mock した API テストが green でも、analysis-core の不具合が直った根拠にはならない
 
 2026-05-25 に Issue [#584](https://github.com/digitaldemocracy2030/kouchou-ai/issues/584)（レポート編集後にトークン使用量が 0 になる）を、API 側の `test_execute_aggregation_runs_monitor_flow_and_preserves_existing_status` が green であることを根拠に stale として close した。しかしこのテストは `subprocess.Popen` を差し替えて手で書いた status ファイルを読み戻すだけで、analysis-core を実行していなかった。実際には analysis-core が `--only` 実行の開始時にトークン数を 0 にしており、症状は 2026-10-19 の PR [#1031](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1031) まで残った。Issue を stale と判断するときは、成果物を書く側のコードを追うか、実際の subprocess を通して確かめる。[[bug-issue-triage-2026-05-25]]より
