@@ -188,3 +188,13 @@ sources:
 - **変更前後を同じ条件で比べる**。変更前のコンポーネントを別名で置き、両方を出す一時ページを `app/dev/` に作ると、レポートのデータも API も要らない。入力欄の `clientWidth` から左右の余白を引いた値が、文字を表示できる幅になる。一時ページと、`next dev` が作る `AGENTS.md`・`next-env.d.ts` の変更は commit に入れない。
 - **`next dev` のページを Playwright で開く時は `waitUntil: "domcontentloaded"` にし、見たい要素を待つ**。既定の `load` では、ページは 200 を返しているのに 30 秒でタイムアウトした（原因は調べていない）。
 - **Docker Compose の環境変数は、本物のイメージをビルドしなくても確かめられる**。`api` のイメージを `python:3.13-slim` に、コマンドを環境変数の表示に差し替える設定ファイルを重ねる（`build`・`ports`・`volumes` は `!reset` で外す）。[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) では、ダミーのキーで `op run` あり・付け忘れ・従来どおりの 3 通りを確かめた。分かるのは値の受け渡しまでで、アプリがその値で動くことは別に確かめる。
+
+## Updates — 2026-12-29 古い版で作ったレポートを、いまの main で動かして確かめる
+
+古いレポートとの互換は、手で組んだ設定のテストだけでは本物の形とずれることがある。[#1372](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1372) では、当時の版で実際にレポートを作り、いまの API から複製して確かめた（[[merged-pr-audit-2026-12-28]]）。
+
+- **当時の版を別の worktree に出し、当時の処理で作る**。v2.1.0 なら `server/broadlistening/pipeline` で `python hierarchical_main.py configs/<名前>.json --skip-interaction --without-html`。pandas が要る（いまの環境には入っていないので、`uv pip install --target <一時フォルダ>` で入れて `PYTHONPATH` に足す）。provider を `openai` にし、`OPENAI_BASE_URL` をローカル LLM に向けると、OpenAI のキー無しで動く。埋め込みは `is_embedded_at_local: true`
+- **成果物を新しい側の `apps/api/broadlistening/pipeline/` の `inputs`・`configs`・`outputs` に置き、`apps/api/data/report_status.json` に登録して API を起動する**。設定ファイルがある場合と無い場合（結果の JSON に埋め込まれた設定から作る）で経路が違うので、両方を試す
+- **修正前の commit でも同じことをする**。修正前に止まることを見て、はじめて直ったと言える
+- **「抽出を再利用するはず」の複製がやり直しになったら、`hierarchical_status.json` の `plan` の `reason` を見る**。設定にプロンプトが書かれていないと、既定のプロンプトが版で変わった分だけ「変更あり」になる。管理画面から作ったレポートは、設定にプロンプトが入っているので当たらない
+- **テストの出力を `| tail` に渡すと、失敗しても `set -e` で止まらない**。[#1372](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1372) では、これで落ちたテストのまま push した。`set -o pipefail` を付けるか、終了コードを別に見る
