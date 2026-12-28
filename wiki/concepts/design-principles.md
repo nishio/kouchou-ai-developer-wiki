@@ -3,7 +3,7 @@ title: 機能設計の方針
 type: concept
 summary: "広聴AI の機能を作る・直す時に繰り返し使われてきた 5 つの設計方針：高度な機能は CLI から先に出す、plugin だけが使う依存を本体に入れない、Web 版と Windows 版を 1 つの実装で両立させようとしない、所与カテゴリの分類には必ず「その他」を付ける、「読めていない」を「無い」と扱わない。それぞれの理由・判断の例・当てはめ方"
 sources:
-  - meeting-report-2026-10-18.md
+  - meeting-report-2026-10.md
   - open-decisions.md
   - municipal-workshop-issues-triage-2026-11-24.md
   - plugin-system.md
@@ -25,7 +25,7 @@ sources:
 **理由**：Web UI と CLI を分けて analysis-core を共通の本体にしたのは、研究・開発向けの入口と非専門家向けの入口を分けるためだった（[[analysis-core-and-web-ui]]）。core で安く実現できる機能を、重い画面設計の都合で止めずに済む。実際に使われてから画面を作れば、画面設計の手間をかける価値があるかも分かる。
 
 **判断の例**
-- 別のレポートの UMAP の平面を使い回す（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）：core では `fit_transform` を `transform` に変えるだけだが、管理画面では「使い回す元のレポートを選び、新しいデータを選ぶ」画面が要り、それが重くて止まっていた。CLI の設定項目として出し（PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)）、画面側は [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) に分けた。[[meeting-report-2026-10-18]]より
+- 別のレポートの UMAP の平面を使い回す（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）：core では `fit_transform` を `transform` に変えるだけだが、管理画面では「使い回す元のレポートを選び、新しいデータを選ぶ」画面が要り、それが重くて止まっていた。CLI の設定項目として出し（PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)）、画面側は [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) に分けた。[[meeting-report-2026-10]]より
 - tokoroten の賛否分離の 2 手法：本体には取り込まず docs で関連研究として紹介し、「入れるとしても CLI から」（[[open-decisions]] の A14）。その後、DivCon の計算済みの結果を**表示する**ビューは公開ビューアに入った（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)）。軸の発見と採点は本体の外にある
 - 利用者が定義するラベル（[#1225](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1225)）も CLI 先行で起こした。[[municipal-workshop-issues-triage-2026-11-24]]より
 

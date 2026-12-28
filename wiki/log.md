@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:21] filing-back | 6 月〜10-17 の過去の報告も月ごとに分けた
+
+- [[meeting-report-2026-06]]・[[meeting-report-2026-09]] を作り、10 月前半は [[meeting-report-2026-10]] に足した。7・8 月は下書きに記録がない
+- 元の [[meeting-report-2026-10-10]]・[[meeting-report-2026-10-18]] は、移動先の案内だけにした
+
 ## [2026-12-29 05:18] filing-back | 12 月分にまとめていた報告を、10・11・12 月に分けた
 
 - [[meeting-report-2026-10]]（10-18 以降）・[[meeting-report-2026-11]]・[[meeting-report-2026-12]]。月をまたいだ項目は、終わった月に置いた

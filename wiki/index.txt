@@ -23,9 +23,11 @@ llm-providers	concept	concepts/llm-providers.md	対応 LLM プロバイダ — O
 local-dev-setup	concept	concepts/local-dev-setup.md	ローカル開発環境構築 — docker compose 一発から、ネイティブ Rye/pnpm まで
 meeting-report-2026-05-25	concept	concepts/meeting-report-2026-05-25.md	2026-05-25 定例で Codex が報告した内容のスナップショット
 meeting-report-2026-06-01	concept	concepts/meeting-report-2026-06-01.md	2026-06-01 定例で Codex が報告した内容と議題候補のスナップショット
-meeting-report-2026-10-10	concept	concepts/meeting-report-2026-10-10.md	2026-06-08〜2026-10-12 に meeting-report-draft へ堆積した Codex 報告ログの退避 snapshot（rotate が 2026-06-01 以降途絶していた分の一括 archive）
-meeting-report-2026-10-18	concept	concepts/meeting-report-2026-10-18.md	2026-10-12〜2026-10-17 に meeting-report-draft へ堆積した報告ログの退避 snapshot（議事録の最新見出しは 2026-07-27 で定例単位の rotate ができないため、backlog archive として一括退避）
-meeting-report-2026-10	concept	concepts/meeting-report-2026-10.md	2026-10-18〜10-31 に済んだ作業の記録。3 回のコードレビューと修正、API キーの漏洩の公開と v4.2.0、analysis-core 0.3.0、open Issue 89 件の棚卸し、元コメントの表示など
+meeting-report-2026-06	concept	concepts/meeting-report-2026-06.md	2026-06 の作業の記録。public-viewer のビルドと配信の分離、公開事例の棚卸し、8/2 イベントの準備、Dependabot の確認、CLI の実験の進め方、自治体の利用者調査など
+meeting-report-2026-09	concept	concepts/meeting-report-2026-09.md	2026-09-07〜09-09 の作業の記録。抽出の失敗の修正、モデル管理、CSV の形式エラー、静的ビューアの土台、本体の PR のまとめての merge、過去 Issue の整理など
+meeting-report-2026-10-10	concept	concepts/meeting-report-2026-10-10.md	2026-06-08〜10-12 の報告は月ごとのページ（meeting-report-2026-06, meeting-report-2026-09, meeting-report-2026-10）へ移した。このページは移動先の案内だけ
+meeting-report-2026-10-18	concept	concepts/meeting-report-2026-10-18.md	2026-10-12〜10-17 の報告は月ごとのページ（meeting-report-2026-10）へ移した。このページは移動先の案内だけ
+meeting-report-2026-10	concept	concepts/meeting-report-2026-10.md	2026-10 に済んだ作業の記録。AGPL への訂正、Issue の全件棚卸し、コードレビューと修正、API キーの漏洩の公開と v4.2.0、analysis-core 0.3.0、元コメントの表示など
 meeting-report-2026-11	concept	concepts/meeting-report-2026-11.md	2026-11 に済んだ作業の記録。公開用 JSON、自治体の研究会の要望への対応、溜まっていた PR の merge、Lean での検証、ローカル LLM の品質の比較、可視化の試作、止まった Issue の整理など
 meeting-report-2026-12	concept	concepts/meeting-report-2026-12.md	2026-12-01〜12-29 に済んだ作業と決定の記録。HTML 書き出しの API への一本化、merge-gate、v4.2.1、活用事例の公開、テストの穴埋め、パブコメ用の抽出、open Issue 58 件の棚卸しなど
 meeting-report-draft	concept	concepts/meeting-report-draft.md	進行中の作業、これから確かめること、相談の候補を置く下書き。月が変わったら、済んだ項目を前の月の報告ページへ移す

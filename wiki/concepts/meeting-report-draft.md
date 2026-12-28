@@ -101,12 +101,13 @@ sources:
 
 - [[meeting-report-2026-12]] — 2026-12-01〜12-29 に済んだ作業と決定の記録。HTML 書き出しの API への一本化、merge-gate、v4.2.1、活用事例の公開、テストの穴埋め、パブコメ用の抽出、open Issue 58 件の棚卸しなど
 - [[meeting-report-2026-11]] — 2026-11 に済んだ作業の記録。公開用 JSON、自治体の研究会の要望への対応、溜まっていた PR の merge、Lean での検証、ローカル LLM の品質の比較、可視化の試作、止まった Issue の整理など
-- [[meeting-report-2026-10]] — 2026-10-18〜10-31 に済んだ作業の記録。3 回のコードレビューと修正、API キーの漏洩の公開と v4.2.0、analysis-core 0.3.0、open Issue 89 件の棚卸し、元コメントの表示など
-- [[meeting-report-2026-10-18]] — 2026-10-12〜10-17 の draft 堆積分の backlog snapshot（AGPL 再ライセンスと PyPI 0.1.3 公開・旧版 yank、Issue 全件棚卸し、[#982](https://github.com/digitaldemocracy2030/kouchou-ai/issues/982)–[#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988) merge、[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515) / [#176](https://github.com/digitaldemocracy2030/kouchou-ai/issues/176) の CLI 実装、docs Tier 0、Azure OIDC 移行、Dependabot、ソースコードレビュー確定 10 件と [#1015](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1015)–[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) merge）
-- [[meeting-report-2026-10-10]] — 2026-06-08〜2026-10-12 の draft 堆積分を一括退避した backlog snapshot（依存保守・PR 群 main 反映、WSL2 自治体報告、CLI/setup バグ [#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953)/[#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956)、Biome gate [#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963)、取材機能要望、Issue 棚卸し、Docker Hub 429 [#969](https://github.com/digitaldemocracy2030/kouchou-ai/issues/969)、README 直リンク [#977](https://github.com/digitaldemocracy2030/kouchou-ai/issues/977) など）
+- [[meeting-report-2026-10]] — 2026-10 に済んだ作業の記録。AGPL への訂正、Issue の全件棚卸し、コードレビューと修正、API キーの漏洩の公開と v4.2.0、analysis-core 0.3.0、元コメントの表示など
+- [[meeting-report-2026-09]] — 2026-09-07〜09-09 の作業の記録。抽出の失敗の修正、モデル管理、CSV の形式エラー、静的ビューアの土台、本体の PR のまとめての merge、過去 Issue の整理など
+- [[meeting-report-2026-06]] — 2026-06 の作業の記録。public-viewer のビルドと配信の分離、公開事例の棚卸し、8/2 イベントの準備、Dependabot の確認、CLI の実験の進め方、自治体の利用者調査など
 - [[meeting-report-2026-06-01]] — ラベル品質仕切り直し、構造把握スタンス、open issue 全件棚卸し、PR [#887](https://github.com/digitaldemocracy2030/kouchou-ai/issues/887) deploy false positive / runtime build risk、PR [#883](https://github.com/digitaldemocracy2030/kouchou-ai/issues/883) 撤回後の quickstart 再設計、Windows / local LLM route など
 - [[meeting-report-2026-05-25]] — 大リファクタリング完了、LLM grouping 実験、ラベル refinement 実験、open issue 棚卸し、Windows setup 切り替えなど
 
 ## Updates
 
+- 2026-12-29: 6 月〜10-17 の過去の報告も、月ごとのページに分け直した
 - 2026-12-29: 毎週の会が続いていないので、会ごとでなく月ごとに区切る形に変えた。12-29 までに済んだ項目とこれまでの記録を、[[meeting-report-2026-10]]・[[meeting-report-2026-11]]・[[meeting-report-2026-12]] へ移した

@@ -92,7 +92,7 @@ nishio「今回の経緯について LLM Wiki にまとめる」を受けた振�
 **今あるもの**
 
 - nishio の別 repo `canvas_kozaneba_prototype`（2025-08-26〜29）。広聴AI の embedding＋UMAP の結果を 1 万件の付箋として Canvas に描き、LOD でズームする。実験サブルートには、密度でクラスタを切って大きな付箋にまとめる semantic zoom と、AI による表札の自動付与まである。既定の画面には統合されておらず、最終 commit 日に「クラスタ抽出の方針」「併合の閾値」「1 万件以上を扱う路線と、1,000 件未満を手で構造化する Kozaneba を同一視してよいか」が未解決のまま止まっている。2026-06 に「Google Maps のタイル方式で割り切る」案が出て、前 2 つは解消方向、後 1 つは未決（Kozaneba 側の wiki の記録）
-- このレポート wiki では「マンダラート・付箋ビュー」を、ラベル品質の改善ループに接続する view prototype として、Web の既定にせず CLI の standalone HTML / JSON として読みやすさを確認する順序に置いている。[[cli-pipeline-experiment-roadmap-2026-06-02]]より [[meeting-report-2026-10-10]]より
+- このレポート wiki では「マンダラート・付箋ビュー」を、ラベル品質の改善ループに接続する view prototype として、Web の既定にせず CLI の standalone HTML / JSON として読みやすさを確認する順序に置いている。[[cli-pipeline-experiment-roadmap-2026-06-02]]より [[meeting-report-2026-06]]より
 
 **未決の点**
 
