@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:18] filing-back | 12 月分にまとめていた報告を、10・11・12 月に分けた
+
+- [[meeting-report-2026-10]]（10-18 以降）・[[meeting-report-2026-11]]・[[meeting-report-2026-12]]。月をまたいだ項目は、終わった月に置いた
+- 12 月分に抜けていた v4.2.1 と analysis-core 0.4.0 の公開を足した
+
 ## [2026-12-29 05:15] filing-back | open PR 5 本が main に入ったことを反映した
 
 - [#1388](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1388)・[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)・[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)・[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)・[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（main `a315e0ae`）。[[meeting-report-draft]] の進行中から済んだことへ移し、[[report-status-overwrite-risk-2026-12-29]]・[[gotchas]]・[[testing]] などの「未 merge」を直した

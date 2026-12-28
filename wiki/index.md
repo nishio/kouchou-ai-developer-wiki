@@ -101,7 +101,7 @@ summary: 公開レポートの実例から広聴AIの使い方を知り、開発
 - [meeting-minutes](sources/meeting-minutes.md) — 議事メモ Google Doc (2025-03 〜)、ingest 時の refresh protocol
 - [slack-logs-repository](sources/slack-logs-repository.md) — dd2030 Slack public channel log の新しい一次置き場。直近は mirror（raw の最新月と重なる rolling window。2026-10 時点で 75 日）、それより古い月は raw canonical（約 2 か月遅れ）を読む
 - [slack-dev-kouchouai-2026-q1](sources/slack-dev-kouchouai-2026-q1.md) など — `#2_開発_広聴ai` の Slack ログ source（他 quarter / channel は index.txt で `slack-` 検索）
-- [meeting-report-draft](concepts/meeting-report-draft.md) — 進行中の作業・これから確かめること・相談の候補をまとめた月次報告の下書き（最新の報告: [meeting-report-2026-12](concepts/meeting-report-2026-12.md)、その前: [meeting-report-2026-10-18](concepts/meeting-report-2026-10-18.md)、[meeting-report-2026-10-10](concepts/meeting-report-2026-10-10.md)、[meeting-report-2026-06-01](concepts/meeting-report-2026-06-01.md)）
+- [meeting-report-draft](concepts/meeting-report-draft.md) — 進行中の作業・これから確かめること・相談の候補をまとめた月次報告の下書き（最新の報告: [meeting-report-2026-12](concepts/meeting-report-2026-12.md)、その前: [meeting-report-2026-11](concepts/meeting-report-2026-11.md)、[meeting-report-2026-10](concepts/meeting-report-2026-10.md)、[meeting-report-2026-10-18](concepts/meeting-report-2026-10-18.md)、[meeting-report-2026-10-10](concepts/meeting-report-2026-10-10.md)、[meeting-report-2026-06-01](concepts/meeting-report-2026-06-01.md)）
 
 ## 全件カタログ / 人物・組織
 
