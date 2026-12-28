@@ -3,7 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
-2026-12-29 00:39	filing-back	使わなくなった static-site-builder のコンテナを消した
+2026-12-29 00:39	filing-back	古いコンテナを止める作業の中で、HTML 書き出しが 1 回失敗した
 2026-12-29 00:37	filing-back	Azure でも HTML 書き出しができることを確かめた
 2026-12-29 00:33	filing-back	CLA.md の冒頭を直した PR が merge されたことを反映した
 2026-12-29 00:30	filing-back	パブコメ用の設定と待ち時間の修正から得た知見を残した
