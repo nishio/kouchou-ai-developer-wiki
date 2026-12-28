@@ -39,7 +39,7 @@ sources:
 ### sasano（Masato Sasano、GitHub `masatosasano2`）
 
 - Project ボードの status 自動更新 — `/assign`・`/unassign`（`assign-bot.yml`。2025-03 に [[nasuka]] が実装）に連動して status を更新する仕組み（PR [#512](https://github.com/digitaldemocracy2030/kouchou-ai/issues/512)）と、`/ready`・`/archive` コマンド（PR [#570](https://github.com/digitaldemocracy2030/kouchou-ai/issues/570)）。`PROJECTS.md` 本体は [[nasuka]] が作成し、sasano が status コマンドの説明を追記した
-- 週次会議のファシリテータ ローテーション
+- 週次会議（今は続いていない）のファシリテータ ローテーション
 
 ### imai（Tatsuya Imai）
 

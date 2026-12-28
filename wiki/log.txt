@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 02:00	filing-back	毎週の開発の会が今は続いていないことを反映した
 2026-12-29 01:55	filing-back	説明文と OGP を戻した版のデプロイが成功した
 2026-12-29 01:54	filing-back	今の main や Issue の状態と食い違う記述を、Wiki 全体で直した
 2026-12-29 01:53	filing-back	Azure 手順のビルドが linux/amd64 で通ったことと、その確かめ方を記録した

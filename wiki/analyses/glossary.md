@@ -89,13 +89,14 @@ sources:
 
 | 用語 | 意味 |
 |---|---|
-| 議事メモ | 週次会議の Google Doc（[[meeting-minutes]]） |
-| Brand Compass | プロダクト戦略文書。毎週の「今後追求する事」の筆頭 |
+| 議事メモ | 週次会議の Google Doc（[[meeting-minutes]]）。週次会議は今は続いておらず、記録は 2026-07-27 が最後 |
+| Brand Compass | プロダクト戦略文書。議事メモの「今後追求する事」の筆頭だった |
 | PROJECTS.md | board 運用と自動化 bot の定義 |
 
 ## Updates
 
 - 2026-12-29: Ollama の既定モデルを ELYZA-JP から gemma4:e4b に訂正（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)、2026-11-11 merge）
+- 2026-12-29: 週次会議は今は続いていないので、「議事メモ」と「Brand Compass」の説明を過去の運用として書き直した
 - 2026-12-29: static-site-builder を廃止済みに改め、shell を追加（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）
 - 2026-05-17: 初回作成
 - 2026-05-21: 書籍を「Wiki スコープ外」から「開発向け source」表記へ更新

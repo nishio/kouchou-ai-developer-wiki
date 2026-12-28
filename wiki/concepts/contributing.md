@@ -141,7 +141,7 @@ CodeRabbit の指摘は、差分の行へのコメントでなく、レビュー
 
 ## High Priority Issues
 
-毎週の会で「既存 Issues のうち high priority にすべきものは？」を確認する運用（議事メモのテンプレ）。継続的に追求する 4 つ：
+毎週の会を開いていた頃は、「既存 Issues のうち high priority にすべきものは？」を会で確認していた（議事メモのテンプレ）。毎週の会は、今は続いていない（議事メモの記録は 2026-07-27 が最後）。当時、継続的に追求するとしていた 4 つ：
 
 1. Brand Compass に沿った開発
 2. High priority Issues の消化
@@ -187,3 +187,4 @@ v5.0.0 は、中身を整えてから書籍の発売に合わせて出す方針�
 - 2026-12-29: 名前の載せ方を、公開の場か非公開の場かで分ける形に変更（nishio の判断：Slack は公開情報なので同意取りは要らない。[#1393](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1393)、`79ea9ec3`）。貢献者ページの決定（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）を反映
 - 2026-12-29: CodeRabbit の指摘がレビュー本文にだけ載る場合の確認方法と、[[contributor-candidates-survey-2026-12-29]] への導線を追記
 - 2026-12-29: 書籍の発売に向けた計画の参照先を、9 月の発売を前提にしたものから、v5.0.0 の今の方針と [[v5-stable-release-readiness-2026-12-25]] に替えた
+- 2026-12-29: 毎週の会は今は続いていないので、high priority の Issue を会で確認する運用を過去のこととして書き直した

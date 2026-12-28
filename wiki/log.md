@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 02:00] filing-back | 毎週の開発の会が今は続いていないことを反映した
+
+- nishio に確かめた。[[contributing]]・[[glossary]]・[[meeting-minutes]]・[[other-contributors]] で、今もあるように読める記述を直した
+- 次：会を前提にした [[meeting-report-draft]] の使い方をどうするか
+
 ## [2026-12-29 01:55] filing-back | 説明文と OGP を戻した版のデプロイが成功した
 
 - [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)（main `c6c0f571`）の全チェックとデプロイの成功を確かめ、[[static-export-without-node-build-2026-12-29]] の「まだ」に残る確認を書いた。AGENTS.md に、worktree を消す前の注意を足した
