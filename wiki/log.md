@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:13] filing-back | Makefile の失敗時の動きの確かめ方と、Azure の設定の説明を足したことを記録した
+
+- docker を偽物に替えて `make` を動かす方法を [[testing]] に、直っていた Makefile の不具合と [#1389](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1389)（merge 済み）を [[static-export-without-node-build-2026-12-29]] に足した
+- 次：[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じられるかの判断
+
 ## [2026-12-29 01:00] filing-back | 1Password 対応のレビューで見つけた、設定が効かない場合を記録した
 
 - `.env` と環境変数の優先順位が経路で違うことと、workflow の `paths` の抜けを [[gotchas]] に追加。[[meeting-report-draft]] を更新。[#1348](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1348)・[#1349](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1349)・[#1352](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1352) は 2026-12-28 に merge 済み

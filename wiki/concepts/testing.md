@@ -219,3 +219,13 @@ sources:
 - **項目の一覧は spec から取る**。`test_extraction_config_delivery.py` は、spec にある抽出の設定がすべて届くかを見る。項目を足して、テストに値を足さないと落ちる。抽出以外の工程には、まだ同じテストが無い
 - **省略できる設定は workflow の項目に足さない**。`${config.…}` は、キーが無いとエラーになる。`PipelineOrchestrator` に最小の設定を直接渡す使い方が止まるので、プラグインの中で `inputs.config` から読む（`random_seed` と同じ）
 - **`core` から `prompts` を先頭で import しない**。`prompts` → `steps` → `core` と戻り、循環 import で起動できなくなる。関数の中で import する（[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) で踏んだ）
+
+## Updates — 2026-12-29 Makefile の失敗時の動きを、docker を偽物に替えて確かめる
+
+`make azure-build` がビルドの失敗で止まるようになったこと（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）を、実際のビルドも Azure への操作もせずに確かめた方法。PR の CI は Makefile のこの部分を動かさないので、手元で見る。
+
+- **`docker` という名前の小さなスクリプトを `PATH` の先頭に置く**。受け取った引数をファイルに書き、環境変数で指定したイメージの時だけ失敗を返す。Makefile と試験用の `.env` だけを、試すたびに新しい一時フォルダに置いて `make` を動かす
+- **変更前の Makefile でも同じ組み合わせを動かす**。`.env` の変更あり・なしと、失敗させるイメージを掛け合わせ、終了コード、ビルドを呼んだ回数、`.env` のハッシュが保存されたかを比べた。変更前は `make azure-build` がどの失敗でも終了コード 0 だった
+- **引数の記録から、ビルドに渡る値も見られる**。`.env` に書いた公開先のパスと測定 ID が、API のビルドに渡ることをこれで確かめた
+- **確かめられるのは Makefile の流れまで**。イメージが本当に作れるか、Azure で動くかは別に見る
+- **シェルで失敗が消える形**：`A; B` は A が失敗しても B に進む。`A && B; C` も、A が失敗した後に C が動き、C の結果が全体の結果になる。複数のコマンドに展開される make の変数を `&&` の後に置く時は、`{ …; }` で囲む
