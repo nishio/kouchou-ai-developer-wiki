@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 18:36	filing-back	GitHub Actions の権限を明記する PR を出した
 2026-12-28 18:34	filing-back	古いレポートの複製を最後まで通し、Azure の検証のお願いを出した
 2026-12-28 18:30	filing-back	貢献の考え方の PR が merge されたことを反映した
 2026-12-28 18:29	filing-back	HTML 書き出しを API に切り替えられる PR が main に入った
