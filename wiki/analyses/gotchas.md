@@ -257,6 +257,10 @@ PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では 
 
 確認が、守りたいものと同じ ID・同じ経路で動くかも先に見る。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、デプロイ用の ID で読めても API が読める証明にならないと分かり、workflow から確認の step を外す形に変えた（2026-12-29、未 merge）。[[report-status-overwrite-risk-2026-12-29]]より
 
+### デプロイの途中に管理画面を操作すると、失敗することがある
+
+main に merge すると、デモ環境のデプロイが自動で始まり、`api` と `admin` が新しい版に入れ替わる。2026-12-29 に、別の PR のデプロイと重なった時間に HTML 書き出しが 1 回失敗し、終わってからやり直すと成功した（重なりが原因というのは推定で、ログでは確かめていない）。**デモ環境で動作を確かめる時は、先にデプロイの workflow が動いていないかを見る**。失敗したら、変更を疑う前に、デプロイが終わってからもう一度試す。[[static-export-without-node-build-2026-12-29]]より
+
 ### 続けて merge すると、途中の commit のデプロイは `cancelled` になる
 
 デプロイの workflow は同時に 1 つだけ動く。実行中のものは止めないが、待っている実行は 1 つしか残らず、新しい push が来ると古い方が取り消される（GitHub Actions の `concurrency` の動き）。2026-12-28 に PR を続けて merge したときも、途中の commit は `cancelled` になり、最後の commit のデプロイが成功して、途中の変更もそこに含まれた。**`cancelled` を見たら、その commit ではなく、それを含む後の commit のデプロイが成功したかを見る**。

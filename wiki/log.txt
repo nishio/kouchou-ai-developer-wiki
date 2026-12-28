@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 01:46	filing-back	HTML 書き出しの作り替えで得た知見を、手順とテストのページに書き戻した
 2026-12-29 01:46	filing-back	貢献者ページの候補調べを記録した
 2026-12-29 01:42	filing-back	レポート一覧を読めないときの動きを、起動を止める形から 503 を返して読み直す形に変えた
 2026-12-29 01:41	filing-back	リリース前の監査を v5.0 の確認項目に入れ、Azure 手順のビルドを見る CI の PR を出した

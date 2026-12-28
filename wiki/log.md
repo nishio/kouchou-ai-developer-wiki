@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:46] filing-back | HTML 書き出しの作り替えで得た知見を、手順とテストのページに書き戻した
+
+- [[gotchas]]：デプロイ中の操作は失敗することがある。[[deployment]]：使わなくなったサービスは、止めて試してから消す。[[testing]]：ビルド時に埋め込まれた値は出力から読む
+- AGENTS.md：人に画面の操作を頼む時の書き方と、環境の変更は結果を確かめてから記録すること
+
 ## [2026-12-29 01:46] filing-back | 貢献者ページの候補調べを記録した
 
 - Slack の公開チャンネルと GitHub の候補を突き合わせ、漏れは 5 人だった。集める仕組みは作らない。[[contributor-candidates-survey-2026-12-29]]
