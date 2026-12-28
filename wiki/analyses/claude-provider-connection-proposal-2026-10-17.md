@@ -98,7 +98,6 @@ tokoroten の「Max の無料トークンを突っ込む」案を support 記事
 
 ## Open Questions
 
-- (C) を [#285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/285) / [#255](https://github.com/digitaldemocracy2030/kouchou-ai/issues/255) のどちらで追跡するか。embedding を別軸で扱う以上、「LLM を増やす（[#285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/285)）」と「OpenAI 不可ケアの provider 列（[#255](https://github.com/digitaldemocracy2030/kouchou-ai/issues/255)）」の両方に跨る。
 - embedding の既定を「ローカル無償」にするか「別社キー」にするか。精度（[[local-llm-extraction-faithfulness-2026-10-05]]）× コスト × 一貫性のトレードオフ。
 - Max API credit の weekly/monthly 枠と rate が、自治体スケール（数千〜数万コメント）の labelling に耐えるか（docs に rate 記載なし。SIWC と同じ未確認点）。
 - Anthropic の政治用途ポリシーが広聴AI の売り込み先（政党・自治体）と整合するか。
@@ -115,3 +114,4 @@ tokoroten の「Max の無料トークンを突っ込む」案を support 記事
 - 2026-10-17（実装・検討）: 両形式を具体実装し、key 無しで回る範囲を実行確認した。**結果・数値・再現手順・Anthropic 固有の確定事項は [[claude-provider-experiment-output-2026-10-17]] に集約**（コードは worktree branch `claude-provider-experiment` 98cf5677 未 push、artifact は `raw/experiments/claude-local-embed-opus-2026-10-17/`）。要点:
   - (ii) in-pipeline `provider="anthropic"` と (i) orchestrator harness を実装。実 `anthropic.types` mock test 3 件＋既存 47 件 green・ruff clean。kaito 997 件をローカル埋め込みで key 無し完走（L1 silhouette≈0.06、要同指標比較）。
   - **検討の結論**: 両形式とも成立、基盤（ローカル埋め込み）は共有。(ii)=配布可・Max credit 対象の WebUI/自治体向け、(i)=アドホック再分析が効く研究者向け。**律速はやはり embedding 品質**で provider 追加（容易）では解けない。前提作業は **embedding model の選択可能化（現状ハードコード）** と `factor_under_test = embedding provider` だけ変える clean experiment（[[experiment-methodology]]）。live labelling 品質は key 入手後に (i) の harness で測れる。
+- 2026-12-29: (C) は専用の Issue [#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042)（2026-10-20 起票、open）で追跡している。[#285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/285) は 2026-11-02 に close。どの Issue で追うかの問いを外した

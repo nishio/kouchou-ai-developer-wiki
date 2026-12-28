@@ -76,11 +76,8 @@ sources:
 - 2026-05-21: さらに `PR #848` が merge されて `#846` は close、`#707` も current main 非再現として close された。したがって 2026-05-19 snapshot における P1 群のうち、active な残論点は `#845` `#716` `#818` `#820` `#681` 側へ移っている
 - 2026-05-22: `PR #852` が merge され、`#716` も close された。したがってこの snapshot における P1 群の active 残論点は、主に `#818` `#820` `#681` 側へ寄っている。[[pr-852-error-log-visibility-observation-2026-05-22]]より
 - 2026-05-22: `PR #856` が merge され、`#740` も close された。legacy `report_status.json` に `slug` が無い場合でも status key から補完して一覧取得時の `ValidationError` を避ける current fix が入ったため、artifact/schema 論点のうち直接再現していた list 取得バグは 1 件減った。[[source-code]]より [[github-dev-docs]]より
-- `#707` `#681` `#473` を、provider / API 接続チェック統合の 1 本の問題として束ね直すべきか
-
-## Updates
-
 - 2026-05-19: 初版作成
 - 2026-10-21: 2026-05-22 の追記で残論点に挙げた [#818](https://github.com/digitaldemocracy2030/kouchou-ai/issues/818)・[#820](https://github.com/digitaldemocracy2030/kouchou-ai/issues/820) は、2026-05-21 に close 済みだった（[#820](https://github.com/digitaldemocracy2030/kouchou-ai/issues/820) は PR [#849](https://github.com/digitaldemocracy2030/kouchou-ai/issues/849) で close、[#818](https://github.com/digitaldemocracy2030/kouchou-ai/issues/818) も同日 close）。[[issue-820-current-state]] を参照
 
 - 2026-11-07: Open Questions から除去 — 「[#838](https://github.com/digitaldemocracy2030/kouchou-ai/issues/838) の output validation を runtime feature にするのか、test helper に留めるのか」。output validationはCLIから使える独立モジュールとして [#931](https://github.com/digitaldemocracy2030/kouchou-ai/issues/931) で実装された。（根拠: kouchou-ai 43c7819be；kouchou-ai upstream/main@085366779（2026-10-29） packages/analysis-core/src/analysis_core/validate_output.py:1）。
+- 2026-12-29: [#707](https://github.com/digitaldemocracy2030/kouchou-ai/issues/707)・[#681](https://github.com/digitaldemocracy2030/kouchou-ai/issues/681)・[#473](https://github.com/digitaldemocracy2030/kouchou-ai/issues/473) を 1 本に束ね直すかという問いを除いた。それぞれ 2026-05-21・05-22・09-08 に close した

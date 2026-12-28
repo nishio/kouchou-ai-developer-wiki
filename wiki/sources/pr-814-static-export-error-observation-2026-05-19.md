@@ -26,3 +26,4 @@ sources:
 ## Updates
 
 - 2026-05-19: 初版作成
+- 2026-12-29: PR [#814](https://github.com/digitaldemocracy2030/kouchou-ai/issues/814) は 2026-05-19 に merge された。同じ日に [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835) も merge され、`process.exit(1)` はエラーを投げる形に、`BUILD_SLUGS` の不一致は別の文言に変わった。

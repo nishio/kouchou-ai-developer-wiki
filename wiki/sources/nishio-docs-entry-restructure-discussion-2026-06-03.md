@@ -54,4 +54,4 @@ nishio から提示された入口構造:
 
 - [[kouchou-ai-docs-entry-restructure-2026-06-03]] が spine 再設計の analysis
 - [[experimental-features-catalog-proposal-2026-06-03]] が catalog の analysis
-- AI 側 memory `feedback_developer_label_caution` (「開発者」には組織内デモ役 / WebUI 開発者 / 分析者・研究者 の 3 サブ役割がある) という観点と整合する
+- 「開発者」という語には、組織内デモ役 / WebUI 開発者 / 分析者・研究者 の 3 つの役割が混ざっている、という観点と整合する

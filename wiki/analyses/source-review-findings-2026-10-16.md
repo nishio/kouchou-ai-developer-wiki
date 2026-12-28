@@ -1,7 +1,7 @@
 ---
 title: "ソースコードレビュー棚卸し 2026-10-16"
 type: analysis
-summary: "main eb38328d の freshest コードを多エージェント+敵対的検証でレビュー。確定 10 件のうち 9 件を PR 化（#1015 Gemini全断/#1016 指定カテゴリ再実行/#1017 複製時埋め込み+作成検証/#1018 Azure temperature/#1019 cluster_nums/#1020 slug検証/#1021 status atomic/#1022 ローカル埋め込み fail-fast）。H（散布図薄表示）は design 判断が要るため Issue #1023 で質問し両案を候補 PR #1024/#1025 で用意（択一）。確定 10 件すべてに対応着手済み"
+summary: "main eb38328d の freshest コードを多エージェント+敵対的検証でレビュー。確定 10 件のうち 9 件を PR 化（#1015 Gemini全断/#1016 指定カテゴリ再実行/#1017 複製時埋め込み+作成検証/#1018 Azure temperature/#1019 cluster_nums/#1020 slug検証/#1021 status atomic/#1022 ローカル埋め込み fail-fast）。H（散布図薄表示）は Issue #1023 で両案を比べ、2026-10-26 に #1024（薄くする）で決着。確定 10 件すべて main に反映済み"
 sources:
   - source-code.md
   - llm-grouping-supervised-classification.md
@@ -72,3 +72,4 @@ sources:
 
 - 2026-11-07: Open Questions から除去 — 「H（薄表示）は「そもそもラベルを薄くすべきか」の design 判断が残るため、Issue [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023) で質問し両案を候補 PR（[#1024](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1024) 薄くする / [#1025](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1025) 元の色維持, 択一）として用意した。D は nishio 指摘（部分失敗＝crash / 全失敗＝silent wrong-model）を受け、silent swap をやめ fail-fast 化する方針で [#1022](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1022) を出した。」。薄表示の選択は [#1024](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1024) が main 入りして決着。Dのfail-fastもmain入りしている。（根拠: kouchou-ai 2075de402（2026-10-26、[#1024](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1024)）；kouchou-ai 083593ba3（[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022)））。
 - 2026-11-07: Open Questions から除去 — 「PR 分割は [#450](https://github.com/digitaldemocracy2030/kouchou-ai/issues/450) 系（A・B）を [#1017](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1017) に同梱、C/E/F/G を個別化して出した（レビュー面を小さく保つため）。merge 順の希望があれば nishio 判断。」。挙げた独立PR群の merge は既存 Updates で完了として記録済み。（根拠: 0f2ebe6:wiki/analyses/source-review-findings-2026-10-16.md:74（既存 Updates）；0f2ebe6:wiki/analyses/source-review-findings-2026-10-16.md:76（既存 Updates））。
+- 2026-12-29: H は [#1024](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1024)（薄くする）を 2026-10-26 に merge して決着し、[#1025](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1025) と [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023) も同日 close。summary に反映

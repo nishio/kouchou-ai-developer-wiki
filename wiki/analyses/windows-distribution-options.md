@@ -61,13 +61,13 @@ sources:
 - kouchou-ai は分析系 Python 依存・ファイル入出力・長時間実行・場合により Ollama / GPU 利用も絡むので、署名・ウイルス対策誤検知・自動更新まで含めると保守コストが大きい。[[windows-distribution-gpt-brainstorm-2026-05-22]]より
 - 利点: ユーザーは Docker Desktop すら不要
 - 限界: kouchou-ai 本体を「ローカル単体実行しやすい構造」に再構築する必要があり、規模としては別プロジェクトになる
-- 現状: 着手意図なし
+- 現状: 試作の PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) は 2026-10-13 に merge せず close。続きの検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289)
 
 ### 段階 4a: Node runtime を消す前提 refactor
 
 2026-05-31 に tokoroten / nishio の Slack 断片から、段階 4 を「Python と Node を両方同梱する」問題としてではなく、**Node を build-time に閉じ込め、frontend を SPA/static assets として Python/FastAPI から配信する**問題として再評価する案が出た。[[slack-windows-single-exe-2026-05-31]]より
 
-current main の確認では、`apps/admin` の Node runtime 責務は server-side fetch、server actions、route handlers、CSP headers に寄っており、多くは既存 FastAPI endpoint への薄い wrapper と読める。`apps/static-site-builder` も Express で `pnpm run build:static` と zip を実行するだけなので、API そのものは Python に寄せられる。したがって、完全単体 exe の前提として **runtime Node なしで Web UI を動かす** issue `#885` を起票した。[[node-runtime-free-windows-exe-2026-05-31]]より
+2026-05-31 時点の main の確認では、`apps/admin` の Node runtime 責務は server-side fetch、server actions、route handlers、CSP headers に寄っており、多くは既存 FastAPI endpoint への薄い wrapper と読める。`apps/static-site-builder`（2026-12-29 に廃止）も Express で `pnpm run build:static` と zip を実行するだけなので、API そのものは Python に寄せられる。したがって、完全単体 exe の前提として **runtime Node なしで Web UI を動かす** issue `#885` を起票した。[[node-runtime-free-windows-exe-2026-05-31]]より
 
 ただしこれは段階 4 の難しさを消すものではない。`apps/public-viewer` の revalidate / OGP / live viewer、on-demand static zip 出力、`analysis-core` の `torch` / `numba` / `scipy` / `umap-learn` などを含む Python packaging は残る。MVP も外部 API route だけでなく、軽量モデル同梱や Foundry Local のような native local AI runtime で **API 契約不要で local 完結**する offline route を比較すべき、という整理に更新した。[[node-runtime-free-windows-exe-2026-05-31]]より
 
@@ -132,7 +132,6 @@ kouchou-ai の主要利用者層（自治体・政党・運用担当者）の中
 ## Open Questions
 
 - 非専門家向け Windows 体験のゴールを `setup_win.*` 系で打ち止めるか、段階 2 (ランチャー exe) へ進むかを正式に意思決定するタイミング
-- `#885` の Node runtime 排除 route を段階 4 の前提 refactor として進めるか、それとも段階 2 の Docker Desktop launcher route を優先するか
 - 短期の「見せる」導線を Azure 体験環境へ寄せた時、Windows standalone はどの user story (privacy / API 契約不要 / local LLM / offline pilot) を成功条件にするか
 - 段階 2 に進む場合の言語スタック (Go / Tauri / Electron / .NET) の選定。kouchou-ai 本体の保守者層と乖離しすぎないこと
 - Docker Desktop ライセンス前提のままで自治体・行政展開を続けられる範囲。回避策が必要になる場面の見極め
@@ -143,7 +142,8 @@ kouchou-ai の主要利用者層（自治体・政党・運用担当者）の中
 
 ## Updates
 
-- 2026-12-29: `#885` を閉じ、Windows 向けの配布の検討を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に戻した。Web の管理画面は Next.js のサーバー層を保ち（[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)）、Windows 版は別の配布物として考える。上の Open Questions の「`#885` を段階 4 の前提 refactor として進めるか」は、この形ではもう問わない。レポートの画面は Python だけで組み立てられるようになったが、管理画面にあたる操作をどう用意するかは未決。[[static-export-without-node-build-2026-12-29]]
+- 2026-12-29: 段階 4 の現状を「着手意図なし」から、試作 [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) の close と [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) での検討に改めた。`apps/static-site-builder` は PR [#1384](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1384) で廃止され、書き出しは API が行う。
+- 2026-12-29: `#885` を閉じ、Windows 向けの配布の検討を [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に戻した。Web の管理画面は Next.js のサーバー層を保ち（[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)）、Windows 版は別の配布物として考える。「`#885` を段階 4 の前提 refactor として進めるか」は、この形ではもう問わないので Open Questions から外した。レポートの画面は Python だけで組み立てられるようになったが、管理画面にあたる操作をどう用意するかは未決。[[static-export-without-node-build-2026-12-29]]
 - 2026-10-21: GitHub と main を照合し、段階 1 を「main に導入済み」に訂正（PR [#863](https://github.com/digitaldemocracy2030/kouchou-ai/issues/863) が 2026-06-01 に merge、[#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) は close）。docs のパスを `docs/self-hosting/windows-setup.md` に更新し、PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) の close（2026-10-13）を追記
 - 2026-10-06: [[slack-municipal-pc-wsl2-2026-10-05]] を反映。自治体内で流用可能な Windows 11 PC で、ルート B（WSL2 + `./start_linux.sh`、Docker Desktop なし）が動いたという大木の報告が出た。5 月時点では GPT のブレストしか根拠がなかったルート B に、初めて実機の成功例がついた。あわせて次を確認した
   - Docker Desktop の規約では、政府機関は組織規模に関係なく有料サブスクリプションが必須（無料は従業員 250 人未満かつ年間売上 1000 万ドル未満の組織などに限られる）。広聴AIの主要利用者である自治体は、そのまま有料の条件に当たる。「大企業 / 政府機関では有料になる場合がある」という上の書き方より強い

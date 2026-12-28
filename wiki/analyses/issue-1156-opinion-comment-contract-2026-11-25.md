@@ -11,7 +11,7 @@ sources:
 
 [Issue #1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) は、意見が複数の元回答を参照できることと、いつ同じ意見や回答を束ねるかを扱う。先に仕様をLeanで小さく定義し、その実行結果をPython・TSそれぞれの差分テストの基準にする案が合っている。
 
-2026-11-25に、Issue本文・コメント（0件）、関連open PR、および本体main `afde1cb9`、org版main `7a9c921` を確認した。Issue本文は起票時の旧serverlessの挙動を記述している。現在のorg版は [PR #2](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/2) 以降、本体と同じく、同一回答内で同文の意見をまとめ、別回答の同文は別に保持する。両方の公開JSONの `arguments[].comment_id` は単一値。新しい多対多は現状の再現ではなく設計変更になる。[[source-code]]、[[serverless-remaining-divergences-2026-11-24]]より。
+2026-11-25に、Issue本文・コメント（0件）、関連open PR、および本体main `afde1cb9`、org版main `7a9c921` を確認した。Issue本文は起票時の旧serverlessの挙動を記述している。現在のorg版は [PR #2](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/2) 以降、本体と同じく、同一回答内で同文の意見をまとめ、別回答の同文は別に保持する。両方の公開JSONの `arguments[].comment_id` は単一値（この確認の時点。同じ日に公開JSON v2で複数参照を持てるようになった。下の Updates）。新しい多対多は現状の再現ではなく設計変更になる。[[source-code]]、[[serverless-remaining-divergences-2026-11-24]]より。
 
 ## 仕様として先に決めること
 
@@ -37,7 +37,6 @@ sources:
 ## Open Questions
 
 - 最初の版で束ねるのは完全一致か、何らかの正規化後の一致か。本文が同じ別回答を投稿数としてどう表示するか。
-- 公開JSONの複数参照をどの形・バージョンで出すか。代表 `comment_id` と複数参照が矛盾する旧データや、安全な整数範囲を超えた数値の旧IDをどう扱うか。
 - 公開OFF時に参照IDと多重度をどこまで出すか。束ねた意見に異なる属性値が付く場合の絞り込み・表示をどうするか。
 
 ## Updates
@@ -72,3 +71,8 @@ sources:
 - [本体 #1246](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1246) の `b971387` で、LeanのJSON読込が `arguments[].comment_id` の数値リテラルを取得するようにした。整数表記は任意精度で保持し、小数・指数表記にはPython・TSと同じ倍精度と安全整数の条件を適用する。
 - [org版 #11](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/11) の `9963a56` で、同じ数値リテラルを生のJSONで3者に渡す回帰テストを追加した。`1e16` と `1E+16` は拒否し、`10000000000000000` は桁を保って受理する。安全な指数表記、端数、丸め境界、文字列IDも検査する。
 - ローカルの共通契約23件が成功し、旧Lean仕様では `1e16` の回帰テストが失敗することを確認した。org版の差分テストCIも成功し、CodeRabbitの3件のスレッドは解決済み。両PRは未マージ。
+
+### 2026-12-29 両PRのマージを反映
+
+- [本体 #1246](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1246) と [org版 #11](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/11) は、どちらも 2026-11-25 に main に入った。公開JSONの複数参照の形は決着した。v2で、`comment_id` は先頭の出典ID、`comment_ids` は出典が2件以上のときの全ID。両方あれば `comment_ids` を優先し、旧数値IDは桁を保って文字列にする（本体 `docs/development/public-result.md`）。
+- Issue [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) は open。残るのは束ね方、複数出典の属性の扱い、件数の表示。

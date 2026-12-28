@@ -25,7 +25,7 @@ sources:
 - mirror window: `2026-06-16T04:12:50.909454+00:00` 〜 `2026-06-30T04:12:50.909454+00:00`
 - messages read: channel meta + 6 messages
 
-発言者 ID は `U08J6JR5SNQ` だったが、local `work/slack-logs/mirror/users.json` からは名前解決できなかったため、この page では人名を断定しない。
+発言者 ID は `U08J6JR5SNQ` だったが、local `work/slack-logs/mirror/users.json` からは名前解決できなかったため、この page では人名を断定しない（その後の `users.json` では [[tokoroten]] と解決できる）。
 
 ## Observed thread
 
@@ -65,3 +65,4 @@ sources:
 ## Updates
 
 - 2026-06-30: 初回作成。`work/slack-logs/main@341cf8022d32` の mirror から、2026-06-29 の Spherical K-means / Faiss K-means 言及を source 化した。
+- 2026-12-29: 発言者 ID を、現在の slack-logs の `mirror/users.json` で [[tokoroten]] と確認した。

@@ -1,7 +1,7 @@
 ---
 title: Pythonとブラウザ版の共通契約を変異テストで検証 2026-11-24
 type: analysis
-summary: 共通契約テストはPythonとTSの各14変異中12件を検出。属性表の参照切れと上位クラスタの1群化が両方で生存し、属性表の変異はブラウザ版の全Vitestでも生存した
+summary: 共通契約テストはPythonとTSの各14変異中12件を検出。属性表の参照切れと上位クラスタの1群化が両方で生存し、属性表の変異はブラウザ版の全Vitestでも生存した。属性表の参照切れは同日の PR で検出できるようになった
 sources:
   - source-code.md
   - serverless-remaining-divergences-2026-11-24.md

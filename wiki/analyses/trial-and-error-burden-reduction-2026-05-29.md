@@ -19,7 +19,7 @@ sources:
 
 `#221` は単一の feature issue として実装するより、**初回実行前・実行中・失敗後・再実行時**の不安を減らす上位テーマとして扱う方がよい。Issue 本文は、準備工数の認識ギャップ、プロンプトやクラスタ数の調整、サンプリング確認、1 万件投入で長時間待つ問題、extraction / embedding 後の高速な再試行をまとめて挙げている。[[github-dev-docs]]より
 
-最初の具体 PR としては、`apps/admin/app/create/page.tsx` の送信前に **作成前確認パネル** を入れるのが一番筋がよい。ここに、入力件数、選択カラム、推奨/現在クラスタ数、概算時間、概算コスト帯、API 接続チェック結果を集める。既に CSV / spreadsheet / plugin のコメント配列は送信前に組み立てられており、現在も `comments.length < clusterLv2` の時だけ `window.confirm` で止めているため、差し込み点は明確である。[[source-code]]より
+最初の具体 PR としては、`apps/admin/app/create/page.tsx` の送信前に **作成前確認パネル** を入れるのが一番筋がよい。ここに、入力件数、選択カラム、推奨/現在クラスタ数、概算時間、概算コスト帯、API 接続チェック結果を集める。既に CSV / spreadsheet / plugin のコメント配列は送信前に組み立てられており、2026-05-29 時点では `comments.length < clusterLv2` の時だけ `window.confirm` で止めているため、差し込み点は明確である。[[source-code]]より
 
 ただし「精密なコスト予測」を最初から作るべきではない。`#79` の問題は、数円単位で当てることではなく、「想定外に高額だったら怖い」を処理開始前に下げること。したがって最初は「小 / 中 / 大」や「100 円未満 / 100〜1000 円 / 1000 円以上」程度の粗い帯でよい。[[github-dev-docs]]より
 
@@ -107,7 +107,6 @@ reuse は `docs/user-guide/reuse-report.md`、`/reuse/:slug`、`DuplicateReportD
 
 ## Open Questions
 
-- cost bucket は `円` で出すか、provider pricing に合わせて `USD` で出すか
 - 大規模 CSV の sample-first は UI だけにするか、実際に N 件サンプルを作って新規レポート化する機能まで含めるか
 - 再利用導線は作成前確認パネルに出すか、完了/失敗後のレポート一覧側に寄せるか
 
@@ -119,3 +118,4 @@ reuse は `docs/user-guide/reuse-report.md`、`/reuse/:slug`、`DuplicateReportD
 - 2026-05-29: 初版作成。open issue 再棚卸し後の `#221` 系について、current main の作成画面、API 接続チェック、token/cost 表示、再利用機能と照合して整理した。
 
 - 2026-11-07: Open Questions から除去 — 「API 接続チェック失敗時に、作成開始を完全 block するのか、警告付きで続行可能にするのか」。接続失敗時もエラー確認の文言を出した上で続行できる実装。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:152）。
+- 2026-12-29: 最初の具体 PR とした作成前確認パネルは実装され、[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08 に close。費用の目安も [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164)（2026-11-07 merge）で円の帯として入った。[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79)・[#292](https://github.com/digitaldemocracy2030/kouchou-ai/issues/292)・[#391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/391)・[#97](https://github.com/digitaldemocracy2030/kouchou-ai/issues/97) も close。残るのは、時間の目安の [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) と、sample-first・再利用の誘導（[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)、open）

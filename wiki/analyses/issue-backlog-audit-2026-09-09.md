@@ -61,7 +61,6 @@ sources:
 ## Open Questions
 
 - [#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921)の入口・重点投資・所有/移管をそれぞれどの利用観測で判断するか。今回のIssue整理は正式な方針決定ではない。
-- [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) / [#809](https://github.com/digitaldemocracy2030/kouchou-ai/issues/809)の再現性選択をどの比較実験で必要とするか。
 - 見積もりと元コメント公開の共通契約を、両版のどこまで同じにするか。
 
 ## Updates
@@ -98,3 +97,7 @@ sources:
 
 - 本ページが2026-09-09にGitHub反映（8件close・18件本文更新）を伴って行った棚卸しに対し、2026-10-12は読み取り調査に限定した全棚卸し [[issue-backlog-audit-2026-10-12]] を行った。open Issue総数105件を current main `c297bc97` に照合（95件を今回並列調査、10件は2026-10-11分を再利用）。
 - 今回はGitHubのclose・本文更新・assign・mergeはしていない（上流操作は範囲外）。close候補だが未closeが[#417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/417)/[#519](https://github.com/digitaldemocracy2030/kouchou-ai/issues/519)/[#573](https://github.com/digitaldemocracy2030/kouchou-ai/issues/573)/[#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871)。本ページの2026-09-09時点の判断は上書きしない。
+
+### Updates — 2026-12-29 再現性の選択
+
+- [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) / [#809](https://github.com/digitaldemocracy2030/kouchou-ai/issues/809) の問いを Open Questions から除いた。2026-11-25 に CLI の任意設定 `random_seed` が入り（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)）、2 件とも close した。既定は seed なし

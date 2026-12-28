@@ -1,7 +1,7 @@
 ---
 title: "PR #835 static build の fail-fast 観測 2026-05-19"
 type: source
-summary: "`PR #835` は `public-viewer` の static export 前提チェックを helper に整理し、公開レポート 0 件と `BUILD_SLUGS` 不一致を分けて fail-fast する draft PR"
+summary: "`PR #835` は `public-viewer` の static export 前提チェックを helper に整理し、公開レポート 0 件と `BUILD_SLUGS` 不一致を分けて fail-fast する PR（2026-05-19 に merge）"
 sources:
   - source-code.md
 ---
@@ -22,10 +22,10 @@ sources:
 
 ## Open Questions
 
-- `Reporter` 側の `API_BASEPATH` / `NEXT_PUBLIC_API_BASEPATH` 不整合まで同 PR で扱うべきか、それとも別件に分けるべきか
 - static build failure の文言を、CLI / static-site-builder 経由のユーザーにも十分分かりやすい表現へさらに調整する必要があるか
 
 ## Updates
 
 - 2026-05-19: 初版作成
 - 2026-05-21: current `main@5d591ef` で helper / test / route 共有の再確認を行い、Issue `#683` の旧 build error は current main では非再現、論点は no-report 時の期待挙動へ移ったと補記
+- 2026-12-29: PR [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835) は 2026-05-19 に merge された。Open Questions の `Reporter` の環境変数は、別の PR [#828](https://github.com/digitaldemocracy2030/kouchou-ai/issues/828)（2026-05-18 merge）で直っていたので外した。

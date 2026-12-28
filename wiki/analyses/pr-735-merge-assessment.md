@@ -43,9 +43,9 @@ PR [#735](https://github.com/digitaldemocracy2030/kouchou-ai/issues/735) は CSP
 ## Open Questions
 
 - self-host / 公開 IP の HTTP 直アクセスを project として正式サポートするのか
-- `crypto.randomUUID` について、polyfill を入れるのか、support browser / secure context 条件を docs で制約するのか
 
 ## Updates
 
 - 2026-05-19: 初版作成
 - 2026-05-19: 実運用としても `#833` を作成して `PR #735` を close し、「merge ではなく current tree への再実装」という整理を GitHub 上に反映した
+- 2026-12-29: 上の Findings 3 で残っていた 3 点は、2026-05-21 にすべて現行の `apps/*` で直った。UUID の代替処理（[#833](https://github.com/digitaldemocracy2030/kouchou-ai/issues/833)）、LocalLLM のモデル一覧の自動取得（[#845](https://github.com/digitaldemocracy2030/kouchou-ai/issues/845)）、CSP header（[#848](https://github.com/digitaldemocracy2030/kouchou-ai/pull/848)）。[#685](https://github.com/digitaldemocracy2030/kouchou-ai/issues/685) も同じ日に close

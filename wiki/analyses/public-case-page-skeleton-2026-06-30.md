@@ -150,8 +150,8 @@ website 側には [#208](https://github.com/digitaldemocracy2030/website/issues/
 
 ## Open Questions
 
-- 外部正本は DD2030 website の `kouchou-ai/case` でよいか、kouchou-ai docs 側にも mirror を置くか。
-- 最初の詳細事例は宇多津町、渋谷区、舞鶴2040、八代市のどれにするか。
+- 決着: 外部向けの事例は DD2030 website の `kouchou-ai/case` に載せる（2026-12-25）。
+- 決着: 詳細事例を 1 件選ぶ形ではなく、出典つきの一覧を 24 件に広げた（2026-12-25）。
 - 奈良市 official document case と奈良 #全員市長 viewer demo は、同じ地域名で混同されやすいので、公開ページ上でどう分けるか。
 - 大阪府のような広義 broad listening 公式 case、サイボウズ / アルティウスリンクのような企業・VOC case を、DD2030 website の `kouchou-ai/case` に入れるか、ブロードリスニング全体 / 応用領域の別 section に分けるか。
 - 初回説明 block は DD2030 website に置くか、自治体向け説明資料 / 動画を別 artifact として置くか。
@@ -162,6 +162,7 @@ website 側には [#208](https://github.com/digitaldemocracy2030/website/issues/
 
 ## Updates
 
+- 2026-12-29: 公開事例ページは DD2030 website で実現した。2026-12-25 に [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) で 24 件に広げ、データは直書きをやめて `src/_data/kouchouCases.yml` に日英で持つ。[#208](https://github.com/digitaldemocracy2030/website/issues/208)・[#125](https://github.com/digitaldemocracy2030/website/issues/125)・[#123](https://github.com/digitaldemocracy2030/website/issues/123) は対応済み、[#216](https://github.com/digitaldemocracy2030/website/issues/216) は対応しないとして、いずれも同じ日に閉じた。広聴AIの事例の現在の一覧は [[kouchou-ai-use-cases-2026-12-25]]、website の状態は [[website-kouchou-ai-case-live-2026-06-30]]。広島県と北見も広聴AIの事例として載っている。
 - 2026-06-30: [[website-kouchou-ai-case-live-2026-06-30]] の [#125](https://github.com/digitaldemocracy2030/website/issues/125) 再確認を反映し、GitHub issue / Slack に貼られた hosted viewer URL は canonical public artifact と掲載許諾確認まで公開実績リンクにしない方針を追記。
 - 2026-06-30: 18:13 JST の book 章確認を反映し、Code for Japan / 公明党 / litela / 富士通を公開ページへ載せる場合は implementation partner / adjacent practice として分類する方針を追記。
 - 2026-06-30: 17:30 JST の direct verification を反映し、大阪府、チームみらい、DirectVote、サイボウズ、アルティウスリンク、与謝野町を公開ページへ載せる場合は source strength と tool lineage で分けると追記。

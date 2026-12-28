@@ -13,9 +13,9 @@ sources:
 
 | 順序 | Issue | PR | 状態（2026-10-29） |
 |---|---|---|---|
-| 1. 賛否・新規性の属性ステップを CLI に | [#1158](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1158) | [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165) | CI green、未 merge（11-07 も未 merge） |
+| 1. 賛否・新規性の属性ステップを CLI に | [#1158](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1158) | [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165) | CI green、未 merge（2026-11-07 に merge） |
 | 2. 階層リストを詳細モードとして正式化 | [#1159](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1159) | [#1166](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1166) | CI green、未 merge（2026-11-07 に merge、`7253efcc`） |
-| 3. 全 view ギャラリー | [#1160](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1160) | [#1167](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1167) | CI 実行中、未 merge（2026-11-07: CI green、未 merge） |
+| 3. 全 view ギャラリー | [#1160](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1160) | [#1167](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1167) | CI 実行中、未 merge（2026-11-07 に merge） |
 
 3 件とも着手前に nishio を assignee に設定し、`work/kouchou-ai-<issue>` の worktree で実装した。merge は人間の判断。
 
@@ -117,3 +117,4 @@ nishio の方針「tokoroten の 2 手法は本体に取り込まず、docs か�
 - 2026-11-07（照合）: 1 節の [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165) は、CodeRabbit の指摘のうち軽い 3 件（docs の項目説明、入力検証で落ちたとき古い出力が残る 2 件）を 11-07 に直し（`9c8f0da9`、CI green、該当スレッドは解決済み）、設計判断の要る 2 件（無効化後の再集計、入力の同名属性の上書き）を Issue [#1186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1186) に切り出した。冒頭の表の状態列に 11-07 の状態を書き足した
 - 2026-11-07（査読を受けて）: 冒頭の表の 3 行目（[#1167](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1167)）に 11-07 の状態（CI green、未 merge）を、副産物の Dependabot の low 1 件に修正版がまだ無いことを書き足した
 - 2026-11-11: 4 節の位置づけを nishio の方針で改めた。「成熟していない関連研究」ではなく「まだ本体に取り込まれていない周辺の研究・実験」として紹介し、本体外の試みを奨励する。[#1174](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1174) のページ名・冒頭・PR の題と本文を書き換え、本体外で試すことを歓迎する節と nishio の可視化カタログのエントリを足した。4 節の「人間に確かめてほしい点」から「成熟していない」の位置づけの確認は外れる（[[open-decisions]] A14）
+- 2026-12-29: 残っていた PR も main に入っている。[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1165)・[#1167](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1167) は 2026-11-07、[#1174](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1174) は 11-11 に merge され、[#1158](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1158)〜[#1160](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1160)・[#1173](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1173) は close した

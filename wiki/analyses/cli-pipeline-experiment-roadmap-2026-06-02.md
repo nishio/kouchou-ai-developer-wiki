@@ -110,7 +110,7 @@ CLI は「上級者向けの同じ product」ではなく、分析者 / 研究�
 
 ### 3. ラベル生成入力
 
-次に、LLM に何を見せてラベルを作るかを固定する。current main では、API 経由は initial / merge とも最大 30 件、analysis-core の built-in plugin / compat config default は 10 件の seed なし random sample でラベル付けしている。大きな cluster では、ラベルが cluster 全体ではなく「当たった標本」を説明している可能性がある。[[source-code]]より [[label-coverage-policy-2026-05-29]]より
+次に、LLM に何を見せてラベルを作るかを固定する。current main では、API 経由は initial / merge とも最大 30 件、CLI の既定は 3 件（`PipelineOrchestrator.from_dict` 経由だけ 10 件）の seed なし random sample でラベル付けしている。大きな cluster では、ラベルが cluster 全体ではなく「当たった標本」を説明している可能性がある。[[source-code]]より [[label-coverage-policy-2026-05-29]]より
 
 最小 slice:
 
@@ -175,7 +175,7 @@ CLI は「上級者向けの同じ product」ではなく、分析者 / 研究�
 
 この順にすると、マンダラートや付箋ビューが「見た目の新機能」で終わらず、ラベル品質と evidence 設計の改善 loop に接続できる。
 
-2026-06-02 時点で 1 の first slice は `codex/experiment-storage` として実装中である。`analysis-core` CLI に `--experiment-root` / `--experiment-id` を足し、1 回の pipeline output を `raw/experiments/<experiment_id>/` 形式の `manifest.json`、dataset / tree / labelling JSONL、artifact copy に変換する。[[codex-log-experiment-archive-cli-2026-06-02]]より
+2026-06-02 時点で 1 の first slice は `codex/experiment-storage` として実装中だった（main には未採用。末尾の Updates）。`analysis-core` CLI に `--experiment-root` / `--experiment-id` を足し、1 回の pipeline output を `raw/experiments/<experiment_id>/` 形式の `manifest.json`、dataset / tree / labelling JSONL、artifact copy に変換する。[[codex-log-experiment-archive-cli-2026-06-02]]より
 
 同日、2 と 3 の初回版として、既存 LLM grouping 400 件実験を `raw/experiments/2026-06-02-llm-grouping-400-tree-label-corpus/` に登録し、`bundles/tree_label_matrix.md` / `.html` を作った。これで次の issue / PR slice は、judge / evidence contract の較正へ進める。具体的には、この corpus の 4 human observations を judge v1 が拾えるかを見る。[[llm-grouping-400-tree-label-corpus-2026-06-02]]より
 
@@ -201,6 +201,8 @@ CLI は「上級者向けの同じ product」ではなく、分析者 / 研究�
 
 ## Updates
 
+- 2026-12-29: `codex/experiment-storage` の実装は main に入っていない。branch も GitHub に無い（2026-12-29 に確認）。使うには、branch を持つ環境から push するか、作り直す必要がある。
+- 2026-12-29: ラベル生成の sampling の件数を訂正した。CLI の既定は `specs/hierarchical_specs.json` の 3 件で、10 件になるのは `PipelineOrchestrator.from_dict` 経由だけ（[[label-quality]]）。
 - 2026-10-05: lint で孤立していた nishio のラベル評価改善依頼 source への本文リンクを追加し、2026-06-03 の first slice の発端として辿れるようにした。
 - 2026-06-03: [[codex-log-label-preference-bundle-2026-06-03]] を追加。`scripts/build_label_preference_bundle.py` で 24 件の blind A/B questions と Markdown / HTML bundle を生成したことを反映した。
 - 2026-06-03: [[label-quality-human-preference-improvement-plan-2026-06-03]] を追加。次の implementation slice を、`hierarchical_8_40` 固定の blind A/B bundle と `human_preferences.jsonl` schema 作成として明確化した。

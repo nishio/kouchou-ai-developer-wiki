@@ -1,7 +1,7 @@
 ---
 title: "wiki公開基盤はQuartzを第一候補に"
 type: analysis
-summary: "developer-wiki の GitHub Pages 配信は、現状の MkDocs adapter より Quartz を第一候補にした方が wiki の記法と公開体験が揃いやすい"
+summary: "developer-wiki の GitHub Pages 配信は Quartz を使う。wiki の記法と公開体験が揃いやすいため、2026-05-21 に MkDocs から切り替えた"
 sources:
   - wiki-pages-tooling-observation-2026-05-21.md
   - wiki-maintenance-observation-2026-05-25.md
@@ -10,9 +10,9 @@ sources:
 
 この repo の `wiki/` は、普通の docs site というより **wikilink と相互参照を前提にした知識ベース** として育っている。したがって GitHub Pages 配信も「Markdown を HTML にするだけ」ではなく、**wiki 的なナビゲーションをどこまで自然に出せるか** で選ぶ方がよい。[[wiki-pages-tooling-observation-2026-05-21]]より
 
-## 現状の MkDocs 構成をどう見るか
+## 切替前の MkDocs 構成をどう見ていたか
 
-現状は `wiki/` をそのまま MkDocs に食わせているのではなく、`scripts/build_pages_docs.py` で `.pages/docs/` に変換コピーし、その後 `mkdocs build` している。つまり MkDocs は本質的には **後段 renderer** であり、authoring 体験は別途スクリプトで補正している。[[wiki-pages-tooling-observation-2026-05-21]]より
+2026-05-21 の切替前は `wiki/` をそのまま MkDocs に食わせているのではなく、`scripts/build_pages_docs.py` で `.pages/docs/` に変換コピーし、その後 `mkdocs build` していた。つまり MkDocs は本質的には **後段 renderer** であり、authoring 体験は別途スクリプトで補正している。[[wiki-pages-tooling-observation-2026-05-21]]より
 
 これは最低限の公開には十分だが、repo の運用が育つほど次のズレが目立つ。
 
@@ -81,3 +81,4 @@ Scrapbox から辿った旧 Gist は、任意の Obsidian Wiki を Quartz + GitH
 - 2026-05-28: Scrapbox / 旧 Gist の `wiki/ -> content/` 方式と、この repo の `wiki/` direct 方式の選び分けを追記し、新 Gist へ外部化した
 - 2026-11-07: Open Questions から除去 — 「Quartz 本体をこの repo に vendor するか、publish 用の別 repo / subtree に分けるか」。Quartz はこのrepoへのvendorとして実装済み。（根拠: 0f2ebe6:wiki/analyses/wiki-pages-publishing-stack.md:77（既存 Updates））。
 - 2026-11-11: 外からこの wiki にリンクするときの住所（org の github.io ではない）と、それで 404 になった例を追記
+- 2026-12-29: Quartz に切替済みであることを summary に、MkDocs の節が切替前の記録であることを見出しに反映

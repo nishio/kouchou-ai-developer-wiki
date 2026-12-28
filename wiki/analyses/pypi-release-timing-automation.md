@@ -32,7 +32,7 @@ current `main` は「version bump も tag 付けも人間、その先は自動�
 2. **release gate が package 内 test だけ**  
    現在の publish workflow の前段は `packages/analysis-core/` 内 `pytest` / `ruff` のみで、`apps/api` 互換まではカバーしていない。互換テストなしで自動 publish に倒すと壊れた wheel が出る経路がある。[[pypi-auto-release-requirements]]より
 3. **書籍リリース等で release 時期を握っておきたい**  
-   2026-09 ごろの DD2030 書籍リリースに合わせて v5.0.0 系統の release タイミングを意図的に揃えたい場面がある。merge と release を切り離して人間が制御できる状態は当面の運用上の価値が大きい。[[book-release-development-plan-2026-09]]より
+   DD2030 書籍リリース（この時点の見込みは 2026-09 ごろ。2026-12-25 時点で発売日は未定）に合わせて v5.0.0 系統の release タイミングを意図的に揃えたい場面がある。merge と release を切り離して人間が制御できる状態は当面の運用上の価値が大きい。[[book-release-development-plan-2026-09]]より
 
 つまり「tag を人が打つ」境界は、今は **コスト** ではなく **安全装置** として機能している。
 
@@ -58,8 +58,9 @@ current `main` は「version bump も tag 付けも人間、その先は自動�
 ## Open Questions
 
 - v5.0.0 GA 後、API が安定してから tag 付けまで自動化する基準（連続 N release で互換テスト緑、など）をどう置くか
-- 書籍リリース等の外部スケジュールに合わせる際、`workflow_dispatch` での hold/release ボタンを足すべきか
+- 書籍リリース等の外部スケジュールに合わせる際、tag を打つ以外の hold/release の仕組みが要るか（`workflow_dispatch` による手動実行は、今の publish workflow にある）
 
 ## Updates
 
 - 2026-05-21: 初回作成。`pypi-release-trigger` / `pypi-auto-release-requirements` の Open Questions を「自動化するか否か」という形に組み替えて整理
+- 2026-12-29: 書籍の発売日は 2026-12-25 時点で未定（[[v5-stable-release-readiness-2026-12-25]]）。tag を人が打つという結論は変わらない。publish workflow には手動実行（`workflow_dispatch`）もあることを Open Questions に反映。[[pypi-release-trigger]]

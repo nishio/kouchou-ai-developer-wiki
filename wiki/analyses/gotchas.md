@@ -133,20 +133,20 @@ Issue [#710](https://github.com/digitaldemocracy2030/kouchou-ai/issues/710)：`S
 
 また review 中に、tiny dataset では最初の実装が `2 -> [2, 4]` となって `n_clusters > n_samples` で落ちる穴が見つかった。最終 merge 版では `lv2 <= argument_count` に clamp して塞がれているが、**推奨値 rule は見栄えのよい典型例だけでなく最小ケースまで確認しないと壊れやすい**。
 
-なお cube-root rule には一層目 10 の上限があり（PR [#356](https://github.com/digitaldemocracy2030/kouchou-ai/issues/356) 由来）、858 件以上では常に `[10, 100]` になる。README の「8000 件: 20→400」はこの上限と食い違う。詳細は [[auto-cluster-defaults]]。
+なお cube-root rule には一層目 10 の上限があり（PR [#356](https://github.com/digitaldemocracy2030/kouchou-ai/issues/356) 由来）、858 件以上では常に `[10, 100]` になる。README と self-hosting quickstart にあった「8000 件: 20→400」はこの上限と食い違っていたが、[#1072](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1072)（2026-10-24 merge）で「10→100」に直った。詳細は [[auto-cluster-defaults]]。
 
 ### `extraction.skip: true` がない
 
 整形済みデータの再分析でも extraction が走り、コスト・時間の無駄。複数回希望されたが未実装（最新確認は議事メモ 2026-05-18 見出し）。
 
-### 既定パイプラインの UMAP / KMeans には seed が無く、再実行でクラスタが揺れる
+### 既定では UMAP / KMeans に seed が無く、再実行でクラスタが揺れる（CLI の `random_seed` で固定できる）
 
-既定の hierarchical パイプラインは、UMAP にも KMeans にも seed を渡さない（`hierarchical_clustering.py` が UMAP に渡すのは `n_components` と `n_neighbors`、KMeans に渡すのは `n_clusters` だけ）。以前は両方に `random_state=42` を固定していたが、PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829)（2026-05-19 merge。設定で切り替える案の PR [#810](https://github.com/digitaldemocracy2030/kouchou-ai/issues/810) は不採用）で外し、UMAP が並列で動けるようにした（背景は Issue [#809](https://github.com/digitaldemocracy2030/kouchou-ai/issues/809)）。そのため、seed を固定していた頃にテストで出ていた `umap-learn` の `n_jobs value 1 overridden ... Use no seed for parallelism.` という `UserWarning` はもう出ない。代わりに、同じ入力で再実行してもクラスタ番号・境界・散布図の座標が変わる。[[source-code]]より
+既定の hierarchical パイプラインは、UMAP にも KMeans にも seed を渡さない（設定 `hierarchical_clustering.random_seed` の既定は `null`）。CLI の設定でこの値に整数を書けば、UMAP の学習と KMeans の両方が固定される（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)、2026-11-25 merge）。LLM grouping にも `llm_grouping.random_seed` がある。管理画面には無い。以前は両方に `random_state=42` を固定していたが、PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829)（2026-05-19 merge。設定で切り替える案の PR [#810](https://github.com/digitaldemocracy2030/kouchou-ai/issues/810) は不採用）で外し、UMAP が並列で動けるようにした（背景は Issue [#809](https://github.com/digitaldemocracy2030/kouchou-ai/issues/809)）。そのため、seed を固定していた頃にテストで出ていた `umap-learn` の `n_jobs value 1 overridden ... Use no seed for parallelism.` という `UserWarning` はもう出ない。代わりに、同じ入力で再実行してもクラスタ番号・境界・散布図の座標が変わる。[[source-code]]より
 
 - ラベル生成用のサンプリング（`hierarchical_initial_labelling` / `hierarchical_merge_labelling` の `sample`）にも seed は無い。こちらは外したのではなく、もともと無い
 - LLM grouping（`llm_grouping`）のサンプリングは `seed=0` で固定している
-- 散布図の平面を揃えたいときは、`reuse_umap_model` で別レポートの UMAP を使い回せる（Issue [#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）。ただし KMeans には seed が無いので、クラスタ番号までは揃わない
-- 再現性を利用者が選べるようにするかは Issue [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513)（2026-10-21 時点で open）で扱っている。seed 固定の経緯は [[umap-seed-history]]
+- 散布図の平面を揃えたいときは、`reuse_umap_model` で別レポートの UMAP を使い回せる（Issue [#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）。ただし KMeans は既定で seed が無いので、クラスタ番号も揃えたいときは `random_seed` も指定する
+- 再現性を利用者が選べるようにする Issue [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) は、[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) で `random_seed` を入れて 2026-11-25 に close した。seed 固定の経緯は [[umap-seed-history]]
 
 ### 散布図の見た目とクラスタの妥当性を同一視しやすい
 
@@ -178,10 +178,10 @@ current `main` では `--without-html` は `default=False` に直ったが、`--
 
 ### CLI の `report.html` 経路は Web UI の実行では通らないので、壊れても気づきにくい
 
-Web UI（`report_launcher.py`）は常に `--without-html` で analysis-core を起動する。これは「CLI の観察用 HTML と Web の JSON viewer は artifact 契約が別」という意図どおりの設計だが、裏返すと **日常的に最も多く回っている Web 経路は、CLI の可視化ステップを一度も実行しない**。2026-10-07 時点の main `a12d68e` では、この経路に次の 2 つの不具合が気づかれずに残っていた。
+Web UI（`report_launcher.py`）は常に `--without-html` で analysis-core を起動する。これは「CLI の観察用 HTML と Web の JSON viewer は artifact 契約が別」という意図どおりの設計だが、裏返すと **日常的に最も多く回っている Web 経路は、CLI の可視化ステップを一度も実行しない**。2026-10-07 時点の main `a12d68e` では、この経路に次の 2 つの不具合が気づかれずに残っていた（どちらも解決済み）。
 
-- **既定の CLI 実行が最後で落ちる（[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) / PR [#955](https://github.com/digitaldemocracy2030/kouchou-ai/issues/955)）**: ワークフロー定義が、npm ビルド時代の名残の `${config.report_dir}` を参照していた。今の実装はこの値を読まないのに、エンジンは未定義キーをエラーにするので、`report_dir` を書かない普通の設定では可視化の段階で必ず失敗する。クイックスタートの手順どおりでも `report.html` が出ない
-- **原文リンク・タイトル設定が効かない（[#954](https://github.com/digitaldemocracy2030/kouchou-ai/issues/954)、方針未決）**: クイックスタートが案内するトップレベルの `report_url_pattern` は設定検証で弾かれる。`hierarchical_visualization` の中に書いても弾かれる。仮に通っても、エンジンはステップ定義に書かれた設定しかプラグインに渡さないので届かない
+- **既定の CLI 実行が最後で落ちた（解決済み。[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) / PR [#955](https://github.com/digitaldemocracy2030/kouchou-ai/issues/955)、2026-10-12）**: ワークフロー定義が、npm ビルド時代の名残の `${config.report_dir}` を参照していた。実装はこの値を読まないのに、エンジンは未定義キーをエラーにするので、`report_dir` を書かない普通の設定では可視化の段階で必ず失敗した。クイックスタートの手順どおりでも `report.html` が出なかった
+- **原文リンク・タイトル設定が効かなかった（解決済み。[#954](https://github.com/digitaldemocracy2030/kouchou-ai/issues/954) / PR [#1237](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1237)、2026-11-24）**: クイックスタートが案内していたトップレベルの `report_url_pattern` は設定検証で弾かれた。`hierarchical_visualization` の中に書いても弾かれた。仮に通っても、エンジンはステップ定義に書かれた設定しかプラグインに渡さないので届かなかった。今は `hierarchical_visualization` の中に `report_url_pattern` と `report_html_title` を書けば効く
 
 テストがすり抜けた理由も同じ形をしている。プラグインの単体テストは、プラグインが期待する形の設定を**直接**渡しているので通る。しかし実際にワークフローエンジンから渡る設定の形とは違う。プラグイン単体のテストだけでは「ワークフロー経由で設定が届くか」は検証されない。PR [#955](https://github.com/digitaldemocracy2030/kouchou-ai/issues/955) では、オーケストレーターから HTML 出力ありで可視化ステップを回す統合テストを足した。
 
@@ -191,9 +191,9 @@ Web UI（`report_launcher.py`）は常に `--without-html` で analysis-core を
 
 ハイフン／アンダースコアの食い違い。`pip install` と `import` で違う。
 
-### `analysis-core` pyproject.toml の Documentation URL が壊れている
+### `analysis-core` pyproject.toml の Documentation URL が壊れていた（解決済み）
 
-`Documentation = "...docs/CLI_QUICKSTART.md"` を指すが実体は `docs/user-guide/cli-quickstart.md`。
+`Documentation` が、実体の無い `docs/CLI_QUICKSTART.md` を指していた。[#1075](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1075)（2026-10-24 merge）で、公開 docs サイトの CLI クイックスタートの URL に直った。
 
 ### PyPI の analysis-core は lock なしで入るので、上流のメジャー更新を公開後に受ける
 
@@ -211,9 +211,9 @@ CI と Docker イメージは lock で入れるが、`pip install kouchou-ai-ana
 
 `validate_config`（`core/orchestration.py`）は LLM を使うステップの設定項目として `prompt`・`model`・`prompt_file` を受け付けるが、2026-11-24 の main（`a775d3d2`）で `prompt_file` を読むコードは無い。書いてもエラーにならず、既定のプロンプトのまま走る。プロンプトを差し替える時は `prompt` に本文を書く。PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) の作業中に気づいた（未対応）。
 
-### 意見分類のラベル ID はそのままビューアの属性名になり、同名の入力属性を上書きする
+### 意見分類のラベル ID はそのままビューアの属性名になる
 
-`opinion_classification` のラベル（PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) から利用者が定義できる）は、ID が `opinion_classifications.csv` の列名になり、集計で `arguments[].attributes` に `attributes.update(...)` で入る。そのため、(1) ビューアの属性フィルタには `name` ではなく ID が出る、(2) 入力 CSV に同じ名前の属性列があるとラベルの値で上書きされる。`stance_score`・`novelty_score` との衝突は設定検査で止めるが、入力の属性名との衝突は止めない（意見ごとのスコアの [#1186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1186) と同じ問題）。読み手に分かり、入力の列名と重ならない ID を付ける。
+`opinion_classification` のラベル（PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) から利用者が定義できる）は、ID が `opinion_classifications.csv` の列名になり、集計で `arguments[].attributes` に `attributes.update(...)` で入る。そのため、ビューアの属性フィルタには `name` ではなく ID が出る。入力 CSV に同じ名前の属性列（`attribute_<ラベル ID>`）がある場合、以前はラベルの値で黙って上書きされたが、[#1243](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1243)（[#1186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1186)、2026-11-25 merge）からはエラーで止まる。`stance_score`・`novelty_score` との衝突も設定検査で止める。読み手に分かり、入力の列名と重ならない ID を付ける。
 
 ## 共通運用の gotchas
 
@@ -255,13 +255,13 @@ PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では 
 
 ### 確認の step が緑でも、対象に触っていないことがある
 
-デプロイ前のストレージ確認は、`STORAGE_TYPE` が渡らず既定値の `local`（読み書きが何もしない実装）で動いていた。ログには例外も出ていたが、終了コードが 0 なので成功扱いだった（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) で修正中）。**確認の step は、成功の印だけでなく、ログで何に対して確かめたかを見る**。書く時は次の 3 つを満たす。
+デプロイ前のストレージ確認は、`STORAGE_TYPE` が渡らず既定値の `local`（読み書きが何もしない実装）で動いていた。ログには例外も出ていたが、終了コードが 0 なので成功扱いだった（直し方はこの節の最後）。**確認の step は、成功の印だけでなく、ログで何に対して確かめたかを見る**。書く時は次の 3 つを満たす。
 
 - 対象につながらない設定で動いたら、成功ではなく失敗にする
 - 「データが無い」を無条件に「新しい環境」とみなさない。関連するデータが残っていれば、欠落として失敗にする
 - 見逃していた失敗を止めるように直す PR では、merge の前に、その確認が本番の権限で通るかを確かめる。Azure では、リソースを管理するロールと、Blob の中身を読み書きするロールは別
 
-確認が、守りたいものと同じ ID・同じ経路で動くかも先に見る。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、デプロイ用の ID で読めても API が読める証明にならないと分かり、workflow から確認の step を外す形に変えた（2026-12-29、未 merge）。[[report-status-overwrite-risk-2026-12-29]]より
+確認が、守りたいものと同じ ID・同じ経路で動くかも先に見る。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、デプロイ用の ID で読めても API が読める証明にならないと分かり、workflow から確認の step を外す形に変えた。スクリプトは手動の確認用に残し、正しく失敗するように直す（2026-12-29 時点で未 merge）。一覧を失わないための修正は API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（同、未 merge）で行う。[[report-status-overwrite-risk-2026-12-29]]より
 
 ### デプロイの途中に管理画面を操作すると、失敗することがある
 
@@ -300,7 +300,7 @@ API は、起動処理が終わるまで `GET /` にも応答しない。Azure �
 
 `lefthook.yml` の Biome 系 3 コマンドは 2025-04 の導入時から `skip: true` のまま（2026-10-21 時点）なので、push 時には止まらない。CI にも長く Biome が無く（CI 化の Issue [#264](https://github.com/digitaldemocracy2030/kouchou-ai/issues/264) は実装なしで close）、2026-02 以降は main の lint が落ちたままで、PR は「触ったファイルだけ clean」で通していた（2026-10-09 時点で public-viewer 7 件、admin 7 件、dummy-server 9 件）。
 
-PR [#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963)（2026-10-12 merge）で 3 つともエラーを 0 にし、`client-build.yml`（`apps/public-viewer` と `utils/dummy-server`）と `client-admin-build.yml`（`apps/admin`）で `biome ci` を実行するようにした。この検査は、そのアプリや `biome.json`・`package.json`・`pnpm-lock.yaml` などを変えた PR と main への push で、アプリ全体に対して走る。「触ったファイルだけ clean」では通らない。ただし main のルールで必須なのは承認 1 件だけで、Biome は必須チェックではない。落ちるとジョブは赤くなるが merge は機械的には止まらないので、赤いまま merge しないよう気をつける。
+PR [#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963)（2026-10-12 merge）で 3 つともエラーを 0 にし、`client-build.yml`（`apps/public-viewer` と `utils/dummy-server`）と `client-admin-build.yml`（`apps/admin`）で `biome ci` を実行するようにした。この検査は、そのアプリや `biome.json`・`package.json`・`pnpm-lock.yaml` などを変えた PR と main への push で、アプリ全体に対して走る。「触ったファイルだけ clean」では通らない。2026-12-28 からは、動いた workflow がすべて成功したかを見る `merge-gate` が main の必須チェックなので、Biome が落ちると merge も止まる（admin merge は飛ばせる）。それより前は必須なのが承認 1 件だけで、Biome が赤くても merge できた。
 
 - 手元では CI と同じ `pnpm exec biome ci apps/public-viewer utils/dummy-server` / `pnpm exec biome ci apps/admin` で確かめる。整形はアプリ単位（例: `pnpm --filter @kouchou-ai/public-viewer format`）で行う
 - workflow のコメントは `pnpm run format` を案内しているが、root の `pnpm lint` / `pnpm run format` は repo 全体にかかり、CI の対象外（`test/e2e/`・`tests/`・`apps/api` 配下の JSON、手元にある `apps/api/.venv` など）まで検査・整形する。そこには Biome エラーが残っている（2026-10-21 の main で、git 管理下のファイルだけでも 23 件）ので、root の lint は通らず、format は無関係なファイルまで書き換える
@@ -319,11 +319,11 @@ Issue [#724](https://github.com/digitaldemocracy2030/kouchou-ai/issues/724)：�
 
 ### Dependabot の transitive 脆弱性は `pnpm update -r` でなく範囲 override で塞ぐ
 
-フロントエンド（pnpm workspace）の Dependabot alert が `express` → `proxy-addr` のような**深い transitive**の時、`pnpm update <pkg> -r` で直すと workspace 全体を再解決し、`@babel/runtime`・`acorn`・`@tsconfig/node10` 等 in-range の無関係 patch まで巻き込んで security PR の diff を汚す（`--filter` スコープでも起きる）。定石は root `package.json` の `pnpm.overrides` に **Dependabot の vulnerable range に合わせた範囲 pin** を足し（例 `"proxy-addr@>=1.1.0 <2.0.8": "2.0.8"`。既存の `js-yaml@...`・`body-parser@...`・`form-data@...` と同形式）、`pnpm install --lockfile-only` で反映する。surgical か確認したい時は、先に clean tree で `pnpm install --lockfile-only`（pure heal）が無変更であることを見ておくと、override 後の diff が対象だけになる。upstream に修正版が無い alert（`first_patched: null`）は override で無理に固定せず、依存保守 Issue [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) で upstream 公開待ちとして追跡する。PR [#1013](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1013)（proxy-addr 2.0.8 / source-map-js 1.2.2）で確立、既存 PR [#950](https://github.com/digitaldemocracy2030/kouchou-ai/pull/950) の pin と同形式。[[dependabot-alerts-2026-10-14]]より。
+フロントエンド（pnpm workspace）の Dependabot alert が `express` → `proxy-addr` のような**深い transitive**の時、`pnpm update <pkg> -r` で直すと workspace 全体を再解決し、`@babel/runtime`・`acorn`・`@tsconfig/node10` 等 in-range の無関係 patch まで巻き込んで security PR の diff を汚す（`--filter` スコープでも起きる）。定石は root `package.json` の `pnpm.overrides` に **Dependabot の vulnerable range に合わせた範囲 pin** を足し（例 `"proxy-addr@>=1.1.0 <2.0.8": "2.0.8"`。既存の `js-yaml@...`・`body-parser@...`・`form-data@...` と同形式）、`pnpm install --lockfile-only` で反映する。surgical か確認したい時は、先に clean tree で `pnpm install --lockfile-only`（pure heal）が無変更であることを見ておくと、override 後の diff が対象だけになる。upstream に修正版が無い alert（`first_patched: null`）は override で無理に固定せず、依存保守の Issue で upstream 公開待ちとして追跡する（[#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) は open の alert が 0 件になり 2026-12-28 に close。次に要るときの扱いは [[security-maintenance]]）。PR [#1013](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1013)（proxy-addr 2.0.8 / source-map-js 1.2.2）で確立、既存 PR [#950](https://github.com/digitaldemocracy2030/kouchou-ai/pull/950) の pin と同形式。[[dependabot-alerts-2026-10-14]]より。
 
 ### override を完全固定すると Dependabot の security update 自体が通らなくなる
 
-root `package.json` の `pnpm.overrides` で `"follow-redirects": "1.16.1"` のように**完全固定**すると、次の修正版（1.16.2、2026-10-25 公開）が出ても、Dependabot の `pnpm update follow-redirects@1.16.2 --lockfile-only` は override を書き換えられず、`security_update_not_possible`（latest-resolvable 1.16.1 / lowest-non-vulnerable 1.16.2）で止まる。main の「Dependabot Updates」workflow が 10-23 から毎回 failure になり、Actions の一覧が赤いままだった（Playwright の件と並走していたので気づきにくかった）。直すには人間が override を上げる（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）。このとき `pnpm install --lockfile-only` は現 main では pure heal にならず（next の snapshot 整理、playwright の peerDependencies 除去など無関係な差分が出る）、`pnpm update ... --lockfile-only` も transitive を巻き込むので、lockfile は該当 4 箇所（`overrides`・`packages` の resolution と integrity・`snapshots`・依存元 `http-proxy`）を手で書き換え、`pnpm install --frozen-lockfile` が通ることで整合を確かめた。integrity は `npm view <pkg>@<ver> dist.integrity` で取る。完全固定は修正版が出るたびに同じ手作業が要るので、上の範囲 override の定石に揃えるかは [[security-maintenance]] の Open Questions。
+root `package.json` の `pnpm.overrides` で `"follow-redirects": "1.16.1"` のように**完全固定**すると、次の修正版（1.16.2、2026-10-25 公開）が出ても、Dependabot の `pnpm update follow-redirects@1.16.2 --lockfile-only` は override を書き換えられず、`security_update_not_possible`（latest-resolvable 1.16.1 / lowest-non-vulnerable 1.16.2）で止まる。main の「Dependabot Updates」workflow が 10-23 から毎回 failure になり、Actions の一覧が赤いままだった（Playwright の件と並走していたので気づきにくかった）。直すには人間が override を上げる（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）。このとき `pnpm install --lockfile-only` は現 main では pure heal にならず（next の snapshot 整理、playwright の peerDependencies 除去など無関係な差分が出る）、`pnpm update ... --lockfile-only` も transitive を巻き込むので、lockfile は該当 4 箇所（`overrides`・`packages` の resolution と integrity・`snapshots`・依存元 `http-proxy`）を手で書き換え、`pnpm install --frozen-lockfile` が通ることで整合を確かめた。integrity は `npm view <pkg>@<ver> dist.integrity` で取る。完全固定は修正版が出るたびに同じ手作業が要る。範囲 override に揃えても、Dependabot は transitive 依存の security update を自力では出せないと 2026-12-04 に分かった（[[security-maintenance]] の Updates）。どちらの形でも、上げるのは人間になる。
 
 ### 完全固定 override の版だけ上げると、強制先の古い依存元が壊れる
 
@@ -337,9 +337,9 @@ root `package.json` の `pnpm.overrides` で `"follow-redirects": "1.16.1"` の�
 
 ### `docs/` の例が AI に伝播する
 
-`docs/user-guide/cli-quickstart.md` の `[3, 6]` が示す通り、**ドキュメント中の具体例は AI の de facto デフォルト** になる。例を書くときは「真似されたら困らないか」を意識する必要がある。
+以前 `docs/user-guide/cli-quickstart.md` にあった `[3, 6]` が示す通り、**ドキュメント中の具体例は AI の de facto デフォルト** になる。例を書くときは「真似されたら困らないか」を意識する必要がある。
 
-PR [#832](https://github.com/digitaldemocracy2030/kouchou-ai/issues/832)（[#830](https://github.com/digitaldemocracy2030/kouchou-ai/issues/830)）で cli-quickstart から外した `"cluster_nums": [3, 6]` が、2026-10-12 の PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）で足された §9「UMAP 平面を使い回す」の例に再び入った。これを外す PR [#1059](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1059) を出した（2026-10-21 時点で未 merge）。例を `reuse_umap_model` だけにし、「`cluster_nums` は省略でき、元レポートと粒度をそろえたいときだけ明示する」と添えている。新機能の docs の例に、省略すると自動で決まる項目（`cluster_nums` など）の具体値が入っていないかを、レビューで確かめる。
+PR [#832](https://github.com/digitaldemocracy2030/kouchou-ai/issues/832)（[#830](https://github.com/digitaldemocracy2030/kouchou-ai/issues/830)）で cli-quickstart から外した `"cluster_nums": [3, 6]` が、2026-10-12 の PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）で足された §9「UMAP 平面を使い回す」の例に再び入った。これは PR [#1059](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1059)（2026-10-24 merge）で外した。例を `reuse_umap_model` だけにし、「`cluster_nums` は省略でき、元レポートと粒度をそろえたいときだけ明示する」と添えた。新機能の docs の例に、省略すると自動で決まる項目（`cluster_nums` など）の具体値が入っていないかを、レビューで確かめる。
 
 ### mkdocs のアイコンショートコードは `pymdownx.emoji` が無いと生テキストになる
 
@@ -426,3 +426,5 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-29: 「確認の step が緑でも、対象に触っていないことがある」を追加（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) のレビューより）
 - 2026-12-29: 「`.env` の値と環境変数のどちらが勝つかは、経路で違う」と「workflow の `paths` に自分自身を入れないと、設定だけを変えた PR で CI が動かない」を追加（[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322)・[#1349](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1349)・[#1352](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1352) のレビューより）
 - 2026-12-29: 「起動処理で保存先を待つと、SDK の再試行だけで死活確認の制限を超える」と「API が一時的な失敗で 404 を返すと、公開画面のキャッシュ済みのページまで消える」を追加（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) の作業より）
+- 2026-12-29: 解決済みになった項目を過去形に改めた。README のクラスタ数の例（[#1072](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1072)）、`random_seed` の追加（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)、[#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) は close）、CLI の原文リンク・タイトル設定（[#1237](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1237)）、Documentation URL（[#1075](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1075)）、入力属性の上書き（[#1243](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1243)）、cli-quickstart の `cluster_nums` の例（[#1059](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1059)）
+- 2026-12-29: Biome が落ちると `merge-gate` 経由で merge が止まること、依存保守の Issue [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) が close したこと、範囲 override でも Dependabot は transitive 依存を上げられないこと、ストレージ確認の [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) の役割が変わったことを反映

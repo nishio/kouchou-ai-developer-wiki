@@ -1,7 +1,7 @@
 ---
 title: "analysis-coreのライセンス意図とAGPL表記訂正 2026-10-12"
 type: analysis
-summary: "西尾さんがAGPLを正と確認。analysis-coreのMIT表記を誤記として訂正するPR #970を作成し、独立配布の設計とライセンス表記を整理"
+summary: "西尾さんがAGPLを正と確認。analysis-coreのMIT表記は誤記として訂正し、2026-10-12 のうちに AGPL の 0.1.3 を PyPI に公開、旧 MIT 版は yank した。独立配布の設計とライセンス表記も整理"
 sources:
   - analysis-core-license-history-2026-10-12.md
   - analysis-core-and-web-ui.md
@@ -9,7 +9,7 @@ sources:
 
 ## Updates — 2026-10-12 調査後に方針確定
 
-**西尾さんから「AGPLが正しい、修正して」と明示されたため、MIT表記を誤記として訂正する。** [PR #970](https://github.com/digitaldemocracy2030/kouchou-ai/pull/970)でREADME・パッケージmetadata・LICENSE同梱を修正し、配布物ビルドと内容を検証した。未merge・PyPI未更新で、新版の公開が残る。[[analysis-core-license-history-2026-10-12]]より。
+**西尾さんから「AGPLが正しい、修正して」と明示されたため、MIT表記を誤記として訂正する。** [PR #970](https://github.com/digitaldemocracy2030/kouchou-ai/pull/970)でREADME・パッケージmetadata・LICENSE同梱を修正し、配布物ビルドと内容を検証した。この時点では未merge・PyPI未更新だったが、同日中に merge、0.1.3 の公開、旧 MIT 版の yank まで終わった（下の Updates）。[[analysis-core-license-history-2026-10-12]]より。
 
 以下はこの指示を受ける前の調査記録。「MIT化の意図・方針は未確認」という当時の留保は、今後の訂正方針については解消された。
 
@@ -47,3 +47,4 @@ sources:
 - 2026-11-07: Open Questions の現状を更新 — 「当時の人間の指示・判断としてMIT化を意図していたか。」。西尾は誤記と判断して AGPL 訂正を指示した。表記導入時の個々の指示履歴は別途未確認。（根拠: 0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:47（既存 Updates）；0f2ebe6:wiki/sources/analysis-core-license-history-2026-10-12.md:50（既存 Updates））。
 - 2026-11-07: Open Questions から除去 — 「誤記なら本体に合わせた表記修正と配布物への説明、意図的なら由来・許諾範囲とライセンス境界の明文化をどう進めるか。」。AGPL 訂正・0.1.3 公開・旧 MIT 版 yank の順序が決定され、完了が記録されている。（根拠: 0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:42（既存 Updates）；0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:43（既存 Updates）；0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:45（既存 Updates）；0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:46（既存 Updates））。
 - 2026-11-07: Open Questions から除去 — 「Slackの取得snapshot以降に回答・追加資料が出ているか。」。snapshot 後の西尾の回答と判定根拠が同日の Updates に追記されている。（根拠: 0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:47（既存 Updates））。
+- 2026-12-29: summary と冒頭に、訂正が 2026-10-12 のうちに完了したことを反映

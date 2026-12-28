@@ -50,7 +50,7 @@ AI が安くしたのは「観測された困りごとに応える」コスト�
 
 ### tokoroten さん：本体の外で、AI に丸ごと作らせる
 
-本体の PR が 0 本だった 7 月 17 日、[[tokoroten]] さんは Slack のアルゴリズム開発チャンネルに「Fable にぶん投げて、広聴AIをペライチのHTMLにして、OpenAIのAPIKeyを設定画面から差し込むだけで動くようにしました」と書いた。これがブラウザ版（`tokoroten/kouchou-ai-serverless`）の始まりだ。サーバーを立てずにブラウザだけで分析できる再実装を、AI に丸ごと書かせた。2 日後には、意見を賛成から反対の軸に並べる「賛否スペクトラム」が加わった。8 月には「ブラウザ版はメインストリームにしたい」と書き、11 月 24 日にブラウザ版は DD2030 の org に移った。[[serverless-implementation-2026-11-24]]
+本体の PR が 0 本だった 7 月 17 日、[[tokoroten]] さんは Slack のアルゴリズム開発チャンネルに「Fable にぶん投げて、広聴AIをペライチのHTMLにして、OpenAIのAPIKeyを設定画面から差し込むだけで動くようにしました」と書いた。これがブラウザ版（`tokoroten/kouchou-ai-serverless`）の始まりだ。サーバーを立てずにブラウザだけで分析できる再実装を、AI に丸ごと書かせた。2 日後には、意見を賛成から反対の軸に並べる「賛否スペクトラム」が加わった。8 月には「ブラウザ版はメインストリームにしたい」と書き、11 月 24 日に DD2030 の org に fork が置かれた（元の repo は tokoroten さんのまま）。[[serverless-implementation-2026-11-24]]
 
 対立の可視化は、2025 年の DivCon とセンチメント次元の付与から続いている。6 月にも Slack で「意見をクレームとタグに分け、タグは単発系と対立軸系で出す」という設計案を出している。本体には 11 月に、意見ごとの賛否スコア（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）と対立軸を表示する plugin（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)）が入った。[[retrospective-2026-10-28]]
 
@@ -165,3 +165,4 @@ nishio の返事は「OSS では人をアサインできない」だった。AI 
 ## Updates
 
 - 2026-12-11: 初回作成
+- 2026-12-29: ブラウザ版は「org に移った」のでなく、org に fork が置かれた、に直した（[[serverless-integration-options-2026-11-24]]）

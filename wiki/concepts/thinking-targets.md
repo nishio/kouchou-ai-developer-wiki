@@ -36,39 +36,27 @@ sources:
 
 ## 0. 2026-06-30 immediate thinking queue
 
-> この 0 章は 2026-06-30 時点の queue。2026-10-21 時点の状況は次のとおり（日付は GitHub の UTC 表記）。
-> - 0-1: 8/2（デジタル民主主義サミット2026）は日付を過ぎた。結果は wiki に未記録
-> - 0-2: [#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)（レポートの誤読防止。PR [#924](https://github.com/digitaldemocracy2030/kouchou-ai/issues/924) で読み方ガイドを表示、2026-09-08）と [#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542)（責任の所在。PR [#1004](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1004) で 2026-10-13 close。docs ページは PR [#1003](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1003)、英語・韓国語 README は PR [#1008](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1008)）は完了した。残る問いは [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページの置き場所だけ
-> - 0-3（docs-safe PR の順序）は決着した: [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)（Windows セットアップ、PR [#929](https://github.com/digitaldemocracy2030/kouchou-ai/issues/929)、2026-09-08）と [#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)（開発者向け導線、2026-10-13）が close し、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) 向けの Node runtime 依存インベントリ PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) も 2026-09-08 に merge された。[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) 本体は open のまま（[[issue-885-node-runtime-next-scope-2026-06-30]]）
-> - 0-4（作成前確認パネル）は決着した: [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は PR [#922](https://github.com/digitaldemocracy2030/kouchou-ai/issues/922)（2026-09-08）で完了し、[#97](https://github.com/digitaldemocracy2030/kouchou-ai/issues/97)（PR [#923](https://github.com/digitaldemocracy2030/kouchou-ai/issues/923)）と [#391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/391)（PR [#922](https://github.com/digitaldemocracy2030/kouchou-ai/issues/922) / [#926](https://github.com/digitaldemocracy2030/kouchou-ai/issues/926) の merge 後）も 2026-09-08 に close した。[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)・[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11)・[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79)・[#292](https://github.com/digitaldemocracy2030/kouchou-ai/issues/292) は open で、費用・所要時間の目安（[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) / [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11)）の残件は [[issue-backlog-audit-2026-09-09]] にある
-> - docs まわりの経緯は [[kouchou-ai-docs-policy-history]]、全体の現在地は [[current-status-2026-10-05]] を読む
+> この 0 章は 2026-06-30 時点の queue から、決着した問いを外したもの。2026-12-29 時点の状況は次のとおり。
+> - 0-1（8/2 の first demo）は、日付を過ぎたので外した。結果は wiki に未記録
+> - 0-2: 公開事例ページは公式サイトに置き、2026-12-25 に [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) で分野別・出典つきに広げた。README と docs からのリンクも [#1361](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1361) で足した。レポートの誤読防止（[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)）と責任の所在（[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542)）も完了した。残る問いは、使った後の経過の集め方
+> - 0-3（docs-safe PR の順序）は決着した。[#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)・[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876) に続き、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) も 2026-12-29 に close した。Windows 向けの配布の検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に引き継いだ
+> - 0-4（作成前確認パネル）は決着した。[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884)・[#97](https://github.com/digitaldemocracy2030/kouchou-ai/issues/97)・[#391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/391) は 2026-09-08、費用の目安の [#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) は 11-16、課金の案内の [#292](https://github.com/digitaldemocracy2030/kouchou-ai/issues/292) は 11-24 に close した。[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)（試行錯誤の負担を減らす）と [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11)（所要時間の目安）は open
+> - 0-5（Slack・議事録の読み方）は決着した。`oss_weekly_reporter` は 2026-10-22 に更新を止め、Slack の本文は [[slack-logs-repository]] の `raw/` に埋め戻した
+> - 0-7（企業や広義の事例を同じページに載せるか）は決着した。企業、派生ツール、広聴AI より前の事例も、分野を分けて同じ活用事例ページに載せている
+> - docs まわりの経緯は [[kouchou-ai-docs-policy-history]]、全体の現在地は [[current-status-2026-11-28]] と [[meeting-report-draft]] を読む
 
-6/30 の source refresh で、直近の「考えると進むもの」は 5/30 時点のラベル品質だけではなくなった。Slack / 議事録 / GitHub live state を合わせると、6/30 時点では **8/2 に何を見せるか / 誰が実践 lane を担うか**、**公開事例と trust layer をどこに置くか**、**[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) を次の code-safe slice にするか**、**docs-safe PR をどの順で切るか** が人間判断待ちだった（後ろの 2 つは上の注記のとおり決着した）。[[current-status-2026-06-30]]より
+6/30 の source refresh で、直近の「考えると進むもの」は 5/30 時点のラベル品質だけではなくなった。Slack / 議事録 / GitHub live state を合わせると、6/30 時点では **8/2 に何を見せるか / 誰が実践 lane を担うか**、**公開事例と trust layer をどこに置くか**、**[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) を次の code-safe slice にするか**、**docs-safe PR をどの順で切るか** が人間判断待ちだった（その後の結果は上の注記のとおり）。[[current-status-2026-06-30]]より
 
 Brand Compass は、この queue の外に別途置く議題というより、8/2 first demo、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564)/[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)/[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542)、docs-safe PR の選び方をふるいにかける上位フィルタとして扱う。議事録上では、stable v4 / M2、情報発信、外部向けの「聞く能力」ストーリー、自治体利用者課題調査、A/B/C/D 配布形態が同じ方向に接続している。[[meeting-brand-compass-information-strategy-2026-06-30]]より
 
 さらに、議事録からは「広聴AI / いどばた / Cartographer / Jigsaw Sensemaker / tttc-light-js」を全部 `ブロードリスニング` と呼ぶと、収集・深掘り・分析・可視化・LLM grouping（LLM 直接グルーピング）が混ざることが見えている。8/2 や [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) では tool ecosystem を出す前に、どの lane を広聴AI本体の約束とするかを決める必要がある。[[meeting-cartographer-idobata-boundary-2026-06-30]]より
 
-### 0-1. 8/2 の first demo を何にするか
+### 0-2. [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) 使った後にどう変わったかを、どう集めるか
 
-- 問い: 8/2 で、自治体公式 proof、viewer demo、deep case のどれを主 artifact にするか。さらに、実践 lane の主役・話者文脈を first demo と同じものにするか分けるか。奈良市 official PDF / 奈良 #全員市長 / 八代 / 舞鶴2040 / 北見 / 渋谷区 / 宇多津町 / 岩手県 / 東京都を同列に見せると、政治文脈、公式性、viewer 実演、Talk to the City 系譜が混ざる
-- 思考の最小単位: `公式性を示す 1 件`、`viewer 操作を見せる 1 件`、`深掘り case 1 件`、`実践 lane の話者候補 1 件` を人間が選ぶ。候補ごとに source strength、政治・選挙文脈、許諾・スクリーンショット可否、話者文脈を 1 行で見る。`#dd_prance_event2026` では奈良 / 舞鶴2040 が地方自治側の planning lead として再浮上したが、Slack-only lead は外部 proof にせず primary public source に戻す。Web book 付録由来の大阪府 / チームみらい / DirectVote / サイボウズ / アルティウスリンク / 与謝野町は 2026-06-30 17:30 JST に public source を確認済み、Code for Japan / 加古川市・品川区、公明党 We Connect、litela Recogra、富士通パブリックコメント AI は 18:13 JST に public source ありへ進めた。ただし first demo ではなく、`広義 broad listening` / `政党・政策形成` / `TTTC lineage` / `企業・VOC` / `AI 支援住民対話 adjacent` / `implementation partner` / `対面議論支援` / `LLM grouping adjacent` として別枠に置く。長崎県知事選は public report URL 未確認の候補に残す。Brand Compass 観点では、demo が `聞く能力` の story と A/B/C/D 配布形態のどこに当たるかも 1 行で添える
-- 決まれば動けること: 8/2 向けの公開スライド / docs / event page で、何を安全に見せるかが決まる
-- 関連: [[event-2026-08-02-broadlistening-readiness-2026-06-30]], [[event-2026-08-02-public-example-inventory-2026-06-30]], [[japan-broadlistening-use-case-map-2026-06-30]], [[slack-prance-event-broadlistening-session-2026-06-30]], [[broad-listening-book-public-case-appendix-2026-06-30]], [[meeting-brand-compass-information-strategy-2026-06-30]]
-
-### 0-2. [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページをどこに置くか
-
-- 問い: [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例リスト（と、そこから入る初回説明）を DD2030 website と kouchou-ai docs のどちらに置くか。レポートの読み方はレポート画面の読み方ガイド（[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)）、責任の所在と FAQ は kouchou-ai docs（[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542)、PR [#1003](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1003) / [#1004](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1004)）に置かれたので、事例ページからそれらへの導線もあわせて決める
-- 思考の最小単位: canonical copy を 1 つ決め、他の surface は短い導線にする。[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の本文に 2026-09-09 付けで足された案（事例の単位を「レポートが作れた」から「どの問いに使い、その後の対話・判断がどう変わったか」へ広げ、対象の問い / 収集方法と偏り / 利用した版・分析方法 / 元の声との照合 / 読者が取った次の行動 / うまくいかなかった点 / 出典と公開範囲をそろえる）に沿って、1 件目の事例でそろえる項目を決める。A/B/C/D 配布形態を public page に出す場合、D hosted trial は現状未提供として表現する（kouchou-ai docs も、誰かが運用する managed サービスは現状提供されていないと書いている）
-- 決まれば動けること: [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の case page first slice を切れる
-- 関連: [[public-case-page-skeleton-2026-06-30]], [[report-reading-guide-minimum-wording-2026-06-30]], [[issue-564-public-case-trust-layer-scope-2026-06-30]], [[meeting-brand-compass-information-strategy-2026-06-30]], [[kouchou-ai-docs-policy-history]]
-
-### 0-5. Slack / 議事録 source 運用の次の固定
-
-- 問い: `digitaldemocracy2030/slack-logs` を Slack raw 一次 source として定着させた後、既存の `oss_weekly_reporter` source をどこまで置き換えるか。また、議事録 `2026/06/29` 見出しが export に出た時、どの source / analysis を先に更新するか
-- 思考の最小単位: Slack は raw/mirror を一次、weekly reporter は GitHub activity と AI 要約の補助線、という役割を canonical docs にどこまで反映するか決める。2026-06-30 時点では、一括置換せず、直近 Slack は `mirror/`、古い Slack は `raw/`、週次流れは既存 `weekly-log-*` / `oss_weekly_reporter` を残す三分法に寄せた
-- 決まれば動けること: 今後の wiki ingest が「どのログを先に読むか」で迷わなくなる
-- 関連: [[slack-logs-repository]], [[current-status-2026-06-30]], [[wiki-driven-workflow]]
+- 問い: 公式サイトの[活用事例ページ](https://dd2030.org/kouchou-ai/case)の多くは「試して結果を公開した」ところまでを伝えている。その後の対話・判断・施策がどう変わったか、うまくいかなかった点は何かを、どう集めるか
+- 思考の最小単位: 1 件目として経過を追う事例を選び、そろえる項目を決める。[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の本文の案（対象の問い / 収集方法と偏り / 利用した版・分析方法 / 元の声との照合 / 読者が取った次の行動 / うまくいかなかった点 / 出典と公開範囲）を使う。載せるのは公開資料で確かめられた範囲にする
+- 決まれば動けること: 活用事例ページに「使った後」の情報を足せる
+- 関連: [[kouchou-ai-use-cases-2026-12-25]], [[public-case-page-skeleton-2026-06-30]], [[issue-564-public-case-trust-layer-scope-2026-06-30]]
 
 ### 0-6. 自治体利用者課題調査をどう切るか
 
@@ -76,13 +64,6 @@ Brand Compass は、この queue の外に別途置く議題というより、8/
 - 思考の最小単位: `広聴活動一般の探索` と `広聴AI適合ケースの探索` のどちらを先に聞くか決める。対象部署、役割、人数規模、sampling route、Cartographer / いどばた / 広聴AI のどれに解くべき課題かを 1 枚に分ける
 - 決まれば動けること: user research instrument を public case intake と混ぜずに作れる。[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の case intake は public artifact / 掲載許諾 / source strength、user research は roadmap 前提検証として分けられる
 - 関連: [[meeting-municipality-user-research-scope-2026-06-30]], [[meeting-brand-compass-information-strategy-2026-06-30]], [[public-case-page-skeleton-2026-06-30]]
-
-### 0-7. 企業 / VOC / 広義 broad listening を公開事例ページに入れるか
-
-- 問い: サイボウズ / アルティウスリンクのような企業・VOC case、大阪府のような広義 broad listening case、DirectVote / チームみらいのような政党・TTTC lineage case、Code for Japan / 公明党 / litela / 富士通のような implementation partner / adjacent AI case を、DD2030 website の `kouchou-ai/case` に同居させるか、ブロードリスニング全体 / 応用領域 / 系譜ページへ分けるか
-- 思考の最小単位: first page の読者を `自治体導入検討者` に固定するか、`国内 broad listening の広がりを知りたい人` まで広げるかを決める。前者なら first 3 は自治体公式 + viewer + deep case に絞り、企業/VOC、TTTC lineage、政党 AI、implementation partner verified、LLM grouping adjacent は後段または別ページに送る
-- 決まれば動けること: [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) public page の章立てと、Web book 付録由来候補の掲載基準を固定できる
-- 関連: [[public-web-broadlistening-japan-use-cases-2026-06-30]], [[japan-broadlistening-use-case-map-2026-06-30]], [[public-case-page-skeleton-2026-06-30]], [[broad-listening-book-public-case-appendix-2026-06-30]]
 
 ### 0-8. 広聴AI / いどばた / Cartographer / 外部の LLM grouping ツール（Jigsaw Sensemaker・tttc-light-js）の tool catalog をどこに置くか
 
@@ -208,3 +189,4 @@ Brand Compass は、この queue の外に別途置く議題というより、8/
 - 2026-05-30: 初版。「考えることをやりたい」という方針を受け、思考と判断が要る論点だけを 1 ページに集めるハブとして新設。ラベル品質仕切り直し 5 レイヤ、次の view 方向、pipeline 境界、公開・運用摩擦の 4 ブロックで構成
 - 2026-10-07: lint 注記。0 章の immediate queue は 2026-06-30 時点のもの。0-4 の [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08 に PR [#922](https://github.com/digitaldemocracy2030/kouchou-ai/issues/922) で CLOSED、0-3 の [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877) も 2026-09-08 に CLOSED（[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876) / [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は open）。0-1 の 8/2 event は日付を過ぎたが結果はこの wiki に未記録。現在地は [[current-status-2026-10-05]] を先に読む
 - 2026-10-21: GitHub と kouchou-ai main（b71e0b79）に照合して決着済みの論点を整理した。0 章冒頭の状況注記を 2026-10-21 時点に書き直し、決着した 0-3（docs-safe PR の順序）と 0-4（作成前確認パネル）を外して、0-2 を [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の置き場所に絞った。2-4（スマホ別ビュー、[#872](https://github.com/digitaldemocracy2030/kouchou-ai/issues/872)）は PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-09-08 UTC merge）で「幅 600px 以下は階層リストを初期表示し、専用画像は作らない」と決着したので外した（散布図そのものの課題 [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) / [#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266) は [[open-decisions]] A7、マンダラート [#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) は 2-1 の代替候補へ）。2-3 は 3-1 の決定（原則 3〜5 は別ツール）と食い違っていたので継続関与（原則 6）の問いに絞り、表札は管理画面で任意に編集できると訂正した。0-8 は LLM grouping（方法のカテゴリ）と外部ツール例を分け、広聴AI も `analysis_mode=llm_grouping` を持つ（PR [#866](https://github.com/digitaldemocracy2030/kouchou-ai/issues/866) で 2026-05-28 UTC に analysis-core へ merge、PR [#987](https://github.com/digitaldemocracy2030/kouchou-ai/issues/987) で 2026-10-12 から作成画面でも選べる）と明記した。1-2 の CLI 既定のラベル生成サンプル数を 10 件から 3 件に訂正した。2026-10-07 の行は、後日の出来事（[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876) の close）が書き足されていたので当日の文言に戻した。KJ 原則・公開 UI 要件の番号（3〜5、5・7）が無関係な広聴AI の Issue へのリンクになっていたのを外し、原則名・要件名を添えた
+- 2026-12-29: 0 章の状況注記を今の状態に直した。日付を過ぎた 0-1 と、決着した 0-5・0-7 を外し、0-2 を [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の置き場所から「使った後の経過の集め方」に替えた

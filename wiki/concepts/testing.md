@@ -19,7 +19,7 @@ sources:
 |---|---|---|
 | API unit | `cd apps/api && ADMIN_API_KEY=dummy PUBLIC_API_KEY=dummy OPENAI_API_KEY=dummy pytest tests/`（rye の venv なら `rye run pytest tests/`）。先に下の「API テストの前提」を済ませる | 前提をそろえれば CI の `server-pytest.yml` と同じ条件 |
 | analysis-core unit | `cd packages/analysis-core && pytest tests/`（hatchling パッケージで rye 管理外。CI は `pip install -e ".[dev,clustering]"` 相当の環境で素の `pytest`。UMAP 系テストは `[clustering]` extra が必要） | `tests/test_pipeline_paths_integration.py` でパイプライン統合 |
-| analysis-core E2E (実 LLM) | `cd packages/analysis-core && OPENAI_API_KEY=… pytest tests/e2e/ -v`（unit と同じ環境で素の `pytest`） | **約 $0.01/run（gpt-4o-mini）**。`pyproject.toml` の `norecursedirs` で既定除外、**CI 非実行**。キーが無いと全件 skip で終わる（成功したわけではない） |
+| analysis-core E2E (実 LLM) | `cd packages/analysis-core && OPENAI_API_KEY=… pytest tests/e2e/ -v`（unit と同じ環境で素の `pytest`） | 使うモデルは `gpt-5.6-luna`（**約 $0.01/run** は以前の gpt-4o-mini での値で、今の費用は測っていない）。`pyproject.toml` の `norecursedirs` で既定除外、**CI 非実行**。キーが無いと全件 skip で終わる（成功したわけではない） |
 | API -> subprocess -> analysis-core 手元 smoke | `cd apps/api && ADMIN_API_KEY=dummy PUBLIC_API_KEY=dummy OPENAI_API_KEY=dummy rye run pytest tests/manual/report_launcher_subprocess_smoke.py -q -s` | `tests/manual/report_launcher_subprocess_smoke.py`。`execute_aggregation()` の再集約 smoke に加えて、`launch_report_generation()` から **通常フロー全体** を本物の subprocess で起動し、`hierarchical_result.json` / `hierarchical_status.json` / `report_status.json` 更新まで確認する。full flow 側は local provider と OpenAI 互換の偽 LLM で extraction / embedding / clustering / overview まで踏む。既定収集の対象外で、明示実行専用。前提は下の「API テストの前提」の 3。[[source-code]]より |
 | Frontend unit (Jest) | `apps/public-viewer/` と `apps/admin/` で `pnpm test` | |
 | Browser E2E (Playwright) | `cd test/e2e && pnpm test`（UI: `pnpm run test:ui`） | 画面を dummy-server につなぐ。設定詳細は `test/e2e/CLAUDE.md` |
@@ -28,7 +28,7 @@ sources:
 ### API テストの前提
 
 1. **analysis-core を API の環境に入れる**: API のテストの一部（`tests/services/test_llm.py` / `test_parse_json_list.py`）はファイル先頭で `analysis_core` を import する。analysis-core は API の依存に入っていないので、入れないとテストの収集の段階で止まる。CI と同じにするなら `cd apps/api && pip install -r requirements-dev.lock && pip install -e ../../packages/analysis-core`（extras は不要）。rye の venv なら、`rye sync` のあとに `rye run python -m ensurepip --upgrade && rye run python -m pip install -e ../../packages/analysis-core`（rye の venv には pip が無い）
-2. **必須キーを渡す**: `tests/conftest.py` が `src.config` を読み込むので、`ADMIN_API_KEY` / `PUBLIC_API_KEY` / `OPENAI_API_KEY` が環境変数か `apps/api/.env` に無いと conftest の読み込みで落ちる。CI はダミー値を export している（上の表のコマンドと同じ）。同梱の `apps/api/.env.test` を `ENV_FILE=.env.test pytest tests/` で読ませてもよい。リポジトリ直下の `.env` は `apps/api` からは読まれない（[[local-dev-setup]]）
+2. **必須キーを渡す**: `tests/conftest.py` が `src.config` を読み込むので、`ADMIN_API_KEY` / `PUBLIC_API_KEY` が環境変数か `apps/api/.env` に無いと conftest の読み込みで落ちる。`OPENAI_API_KEY` は無くても読み込める（PR [#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)、2026-10-21）。CI は 3 つともダミー値を export している（上の表のコマンドと同じ）。同梱の `apps/api/.env.test` を `ENV_FILE=.env.test pytest tests/` で読ませてもよい。リポジトリ直下の `.env` は `apps/api` からは読まれない（[[local-dev-setup]]）
 3. **手元 smoke はさらに 2 つ**: (a) 子プロセスは PR [#995](https://github.com/digitaldemocracy2030/kouchou-ai/issues/995)（2026-10-13）以降 `sys.executable`、つまり pytest を動かしている API 側のインタプリタで起動されるので、そのインタプリタに analysis-core を `[clustering]` 付きで入れる。(b) テストは最初に `packages/analysis-core/.venv/bin/python` で `python -m analysis_core --version` が通るかを確かめ、通らないと 2 件とも skip して exit 0 で終わる（何も検証されない）。テスト冒頭の docstring にある「子プロセスは `.venv` の python を使う」は、この変更より前の挙動の説明
 4. **`make test/api` は別の条件**: API コンテナの中で `pytest tests/` を回す（`docker compose run --rm api pytest tests/`）。イメージに焼き込んだ analysis-core（ビルド時点のコピー）を使うので、analysis-core を変えたら `docker compose build api` が要る。pytest は `ENVIRONMENT=development` でビルドしたイメージにしか入らない。この経路は CI では回していないので、CI と同じ条件で確かめるときは 1・2 のネイティブ手順を使う
 
@@ -41,20 +41,20 @@ sources:
 
 ## CI ワークフロー
 
-`.github/workflows/` 配下は 2026-10-18 時点で 22 本（2026-11-07 追記: 23 本。10-26 に [#1132](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1132) で `infra-checks.yml` が増えた。Docker のビルドコンテキストの除外設定と、コメントコマンドの権限条件をスクリプトで検査する）。テスト・lint 系の主なもの:
+`.github/workflows/` 配下は 2026-12-29 時点で 27 本。10-26 に [#1132](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1132) で入った `infra-checks.yml` は、Docker のビルドコンテキストの除外設定と、コメントコマンドの権限条件をスクリプトで検査する。テスト・lint 系の主なもの:
 
 - Python: `server-pytest.yml`（apps/api）、`analysis-core-ci.yml`（analysis-core の pytest + coverage）、`ruff-check.yml`、`api-docker-dependency-smoke.yml`
 - フロント: `client-jest.yml` / `client-admin-jest.yml`（Jest。2026-11-07 追記: `client-jest.yml`（name: Client Tests）は Jest の後に Playwright の Chromium を入れ、`playwright.viewer-states.config.ts` で API なしの viewer states も確かめる。そのため Playwright のインストール失敗でも落ちる）、`client-build.yml` / `client-admin-build.yml`（build + `biome ci`）
 - E2E: `e2e-tests.yml`（Playwright）、`windows-setup-script.yml` / `windows-real-machine-e2e.yml`、`setup-scripts-env.yml`（setup スクリプトと `.env.example` の整合）
 - その他: `codeql.yml`、`docs.yml`、`publish-analysis-core.yml`、`azure-deploy.yml`、Issue/assign 系 bot
 
-本体の `docs/testing.md` は 2026-10-18 時点でも workflow 5 本・`rye run pytest` 前提の記述のままで、実態とずれている（docs PR 候補）。（static-site-builder は 2026-12-29 に廃止した。[[static-export-without-node-build-2026-12-29]]）
+本体の `docs/testing.md` は、2026-12-29 時点で workflow の表に 5 本しか載っておらず、実態とずれている（docs PR 候補）。テストの実行方法は、CI と同じ `requirements-dev.lock` と素の `pytest` に直っている。（static-site-builder は 2026-12-29 に廃止した。[[static-export-without-node-build-2026-12-29]]）
 
 ## main に入れる前の必須チェック `merge-gate`（2026-12-28 から）
 
 [#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) で通しの E2E と `merge-gate` を足し、main の ruleset で `merge-gate` を必須にした。それまで必須チェックは無く、CI が赤でも merge できた。
 
-- **通しの E2E が見るもの**: CSV を選ぶ → 分析 → 公開 → 公開画面で読む → 非公開に戻す、を本物の API・分析・管理画面・公開画面で通す。それまでのブラウザ E2E は dummy-server が相手なので、API・分析・画面のつなぎ目が壊れても気づけなかった
+- **通しの E2E が見るもの**: CSV を選ぶ → 分析 → 公開 → 公開画面で読む → HTML に書き出して読む → 非公開に戻す、を本物の API・分析・管理画面・公開画面で通す。それまでのブラウザ E2E は dummy-server が相手なので、API・分析・画面のつなぎ目が壊れても気づけなかった
 - **`merge-gate` が見るもの**: 通しの E2E と、同じ commit で動いたほかの PR の workflow がすべて成功したか。テストの workflow は `paths` で絞ってあり、それぞれを必須にすると、動かなかった PR が待ち続ける。必須にするのは `merge-gate` 1 つにし、これ自体は `paths` で絞らない。文書だけの PR では通しの E2E を省く
 - **赤くなることの確認**: 非公開のレポートも API が返す、分析に渡す設定の項目名を変える、管理画面が進み具合の確認をやめる、の 3 種類に壊すと、どれも狙った所で落ちた
 - **見つかった不具合**: 分析の開始直後に AI の応答を複数のスレッドが同時に受け取ると、本文が失われ、分析全体が止まることがあった。30 並列の処理を 100 回ずつ動かし、修正前は 26 回、修正後は 0 回。同じ PR で直した
@@ -66,7 +66,7 @@ sources:
 - Organization の admin は必須チェックも迂回できる。承認なしの admin merge をするときは、先に `merge-gate` が緑かを見る（[[gotchas]]）
 - merge queue は使っていない。別々に緑だった PR どうしの組み合わせで壊れた場合は、merge 後の main の CI で分かる
 
-見ていないもの: AI の答えの質、OpenAI 以外の接続先、LLM 直接グルーピング、スプレッドシート・Polis・プラグインからの入力、静的な書き出し、Azure。
+見ていないもの: AI の答えの質、OpenAI 以外の接続先、LLM 直接グルーピング、スプレッドシート・Polis・プラグインからの入力、Azure。
 
 ## Playwright + Next.js のコツ
 
@@ -84,7 +84,7 @@ sources:
 
 ## 現在の運用判断
 
-- `analysis-core` の `hierarchical_clustering` は、PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829)（2026-05-19 merge）以降、UMAP / KMeans に seed を渡さない。そのため、seed を固定していた頃にテストで出ていた `umap-learn` の `UserWarning`（`random_state` 固定で並列性が制限される旨。2026-05-17 時点では既知として許容していた）は、今の main では出ない。代わりに、同じ入力でも再実行するとクラスタ番号・境界・散布図の座標が変わる。[[gotchas]] / [[seed-reproducibility-history]] / [[umap-seed-history]]より
+- `analysis-core` の `hierarchical_clustering` は、PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829)（2026-05-19 merge）以降、既定では UMAP / KMeans に seed を渡さない。そのため、seed を固定していた頃にテストで出ていた `umap-learn` の `UserWarning`（`random_state` 固定で並列性が制限される旨。2026-05-17 時点では既知として許容していた）は、既定の設定では出ない。代わりに、同じ入力でも再実行するとクラスタ番号・境界・散布図の座標が変わる。結果をそろえて比べたい時は、CLI の設定 `hierarchical_clustering.random_seed`（LLM 直接グルーピングの散布図は `llm_grouping.random_seed`）で固定できる（PR [#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)、2026-11-25）。[[gotchas]] / [[seed-reproducibility-history]] / [[umap-seed-history]]より
 
 ## v5 移行期のテスト責務
 
@@ -100,6 +100,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: 次を今の main に合わせた。workflow は 27 本。通しの E2E は HTML の書き出しと、書き出した HTML の表示も見る（[#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377)）。API のテストに `OPENAI_API_KEY` は必須でない（[#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)）。必要な Node は 26 以上（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)）。乱数シードは CLI の設定で固定できる（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)）。実 LLM の E2E のモデルは `gpt-5.6-luna`。本体の `docs/testing.md` は rye 前提でなくなった
 - 2026-12-29: `static-site-builder` とその CI（`static-site-builder-build.yml`）は廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）。下の 12-24 の節は当時の記録。HTML 書き出しは、通しの E2E が管理画面での操作から表示までを確かめている。[[static-export-without-node-build-2026-12-29]]より
 - 2026-12-28: 通しの E2E と、必須チェック `merge-gate` の節を足した（[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367)）
 - 2026-11-08: Playwright の件のその後。[#1185](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1185)（Playwright 1.64.1）が 11-07 に merge（main `0fb5a408`）され、11-07 の merge 以降の main の Client Tests は 26.04 で green。[#1184](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1184)（24.04 固定）は conflict して不要になり、11-08 に close
@@ -122,7 +123,7 @@ sources:
 - fixtureによるブラウザ試験は操作と値の受け渡し、実routerと一時ファイルの統合試験は保存・再取得を担う。設定画面では他項目の保持、不正値の拒否、取得失敗時に既定値で上書きしないことも確認する。
 - Jest成功だけでは型検査成功を保証しない。[#946](https://github.com/digitaldemocracy2030/kouchou-ai/issues/946)ではChakra Textのlabel属性がビルド時に失敗し、asChildとnative labelで修正した。CI成功・自動レビュー完了・実サービス接続成功・ブラウザエラー不存在も、それぞれ別の確認結果として報告する。
 
-上のOpen Questionsにある「E2EはCI非実行」は、ブラウザE2E全般の現在の説明としては使わない。9月9日の[#943](https://github.com/digitaldemocracy2030/kouchou-ai/issues/943)では全体86件、[#946](https://github.com/digitaldemocracy2030/kouchou-ai/issues/946)では81件のブラウザE2EがCIで成功している。実LLMを使うanalysis-core E2Eとは対象を区別する。
+当時の Open Questions にあった「E2EはCI非実行」（2026-11-07 に除去）は、ブラウザE2E全般の現在の説明としては使わない。9月9日の[#943](https://github.com/digitaldemocracy2030/kouchou-ai/issues/943)では全体86件、[#946](https://github.com/digitaldemocracy2030/kouchou-ai/issues/946)では81件のブラウザE2EがCIで成功している。実LLMを使うanalysis-core E2Eとは対象を区別する。
 
 - 2026-11-07: Open Questions から除去 — 「E2E は CI 非実行のため、回帰検知はローカル運用次第。ステージング環境ベースの代替戦略の合意は未確認」。E2EはPRとscheduleでCI実行するworkflowがある。「CI非実行」という前提は解消。ステージングでの代替保証は主張しない。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） .github/workflows/e2e-tests.yml:4）。
 - 2026-11-07: Open Questions から除去 — 「Biome の CI ゲーティングは PR [#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963) で導入済み（2026-10-09 時点の「無い」は解消）」。[#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963)で導入済みと問い自体に回答が残っている。（根拠: 0f2ebe6:wiki/concepts/testing.md:88（既存 Updates）；kouchou-ai 2b0079a1d）。
@@ -179,7 +180,7 @@ sources:
 
 [[pr-conflict-resolution-2026-11-26]]で 3 本の PR に main をマージし、手元で検証した時に踏んだこと。
 
-- **フロントエンドは `packageManager` の版の pnpm と Node 22 以上で回す**。本体の `package.json` は `pnpm@9.15.4`、engines は `node >=22`。手元の既定が Node 20 / pnpm 7 だと、`pnpm install --frozen-lockfile` が lockfile の形式違い（`ERR_PNPM_LOCKFILE_BREAKING_CHANGE`）で失敗する。nvm なら Node 24 の bin を PATH の先頭に置くと pnpm 9.15.4 が使える
+- **フロントエンドは `packageManager` の版の pnpm と、`engines` を満たす Node で回す**。本体の `package.json` は `pnpm@9.15.4`、engines は `node >=26.0.0`（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)、2026-12-21 merge。それまでは `>=22`）。手元の既定が Node 20 / pnpm 7 だと、`pnpm install --frozen-lockfile` が lockfile の形式違い（`ERR_PNPM_LOCKFILE_BREAKING_CHANGE`）で失敗する。nvm なら、engines を満たす Node の bin を PATH の先頭に置く（11-26 当時は Node 24 で pnpm 9.15.4 が使えた）
 - **`npx biome` / `npx jest` ではなく `pnpm exec` を使う**。依存の install が失敗した状態で `npx biome check` を実行すると、npm から無関係な `biome` パッケージ（環境変数を管理する別のツール。Biome 本体は `@biomejs/biome`）を取ってきて実行してしまう。この時は空の `~/.biome` フォルダを作っただけで済んだが、install の失敗に気づかないまま「lint が通った」と読み違える。`pnpm exec` ならプロジェクトに入っている版しか使わない
 - **api のテストを `uv run` で回す時は、openai の版を `requirements-dev.lock` に合わせる**。`apps/api/uv.lock` は gitignore されていて、`uv run` がその場で最新の openai（11-26 時点で 3.60.0）を解決する。CI は `requirements-dev.lock` の `openai==1.77.0`。版が違うと、`/admin/environment/verify` で残高不足（insufficient_quota）をレート制限と分類するテストが 1 件落ちる（例外のメッセージの形が変わるため）。`uv run --with "$(grep -i '^openai==' requirements-dev.lock)" --with pytest --with pytest-asyncio --with-editable ../../packages/analysis-core python -m pytest tests` で、CI と同じ 600 件が通った
 

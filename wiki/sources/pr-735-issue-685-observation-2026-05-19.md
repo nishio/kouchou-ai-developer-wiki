@@ -29,10 +29,10 @@ sources:
 
 ## Open Questions
 
-- `crypto.randomUUID` 問題は、現行ブラウザ support policy 上どこまで polyfill で拾うべきか、それとも HTTP/non-secure access 自体を制限すべきか
 - CSP は公開 IP 直アクセスを恒久サポートする設計にするのか、dev / self-host 向けの限定対応に留めるのか
 
 ## Updates
 
 - 2026-05-19: 初版作成
 - 2026-05-19: 後続 issue として `#833` (`Issue #685 follow-up: reimplement remote HTTP/CSP/UUID fixes on current apps/* tree`) を作成し、`PR #735` はその issue へ誘導して close した
+- 2026-12-29: 上の Current Main Gaps の 3 点は 2026-05-21 に解消し（[#833](https://github.com/digitaldemocracy2030/kouchou-ai/issues/833)・[#845](https://github.com/digitaldemocracy2030/kouchou-ai/issues/845)・[#848](https://github.com/digitaldemocracy2030/kouchou-ai/pull/848)）、[#685](https://github.com/digitaldemocracy2030/kouchou-ai/issues/685) も close。`crypto.randomUUID` が無い環境では別の方法で UUID を作る（`apps/admin/app/utils/uuid.ts`）

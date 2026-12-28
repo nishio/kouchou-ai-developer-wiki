@@ -49,13 +49,14 @@ sources:
 - 上記調査後、西尾さんから「AGPLが正しい、修正して」と明示指示を受領。独立パッケージのMIT表記を誤記として訂正する方針が確定した。上のOpen Questionsにある今後のライセンス方針は、この指示により解決。表記が入った際のAI/人間の具体的な指示履歴は引き続き未確認。
 - 本体main `c297bc9` を起点に `fix/analysis-core-agpl-license` / commit `5513855` / [PR #970](https://github.com/digitaldemocracy2030/kouchou-ai/pull/970)を作成。README、pyproject.tomlのlicense/classifierをAGPL-3.0に訂正し、rootと同一のLICENSE本文をpackageに追加。READMEに旧PyPI 0.1.0 / 0.1.2のMIT表記の訂正を明記し、配布チェックリストにも同梱確認を追加した。
 - `python -m build`でsdistを生成し、そのsdistからwheelをビルド（hatchling 1.32.4）。両配布物のAGPL metadata/classifier、LICENSE全文のrootとのバイト一致、`twine check`成功を確認。Python実装変更はなく、ローカルで解析処理・実APIテストは行っていない。
-- 状態はPR作成済み・未merge。公開済みPyPIファイルは未更新で、新版リリースが残る。Slack返信は未実施。
+- この時点の状態はPR作成済み・未merge。公開済みPyPIファイルは未更新で、新版リリースが残る（同日中に完了。末尾の追記）。Slack返信は未実施。
 
 ## Updates — 2026-10-12 利用者向け解説とCLI出力へ修正範囲を拡張
 
 - 西尾さんの追加指示で、[PR #970](https://github.com/digitaldemocracy2030/kouchou-ai/pull/970)にcommit `d09976e`を追加。`docs/user-guide/license.md`と各入口へのリンク、CLI出力HTMLのライセンス全文・表示ソースZIP自動同梱を実装した。先の「Python実装変更はない」は `5513855` 時点の説明で、今回から生成処理の変更を含む。
 - HTML生成16テスト、ZIPから隔離Pythonで同一HTMLを再生成、ローカル改造ソース保存、wheel単体の生成、sdist/wheelライセンス一致、twine・Ruff・docs strict buildを確認。案内を利用者が手で作らずに済む方針と制限は [[agpl-output-and-plugin-boundaries-2026-10-12]]より。
-- 未merge・PyPI未更新。リリースチェックリストではライセンス検証をタグpushより前へ移した。
+- この時点では未merge・PyPI未更新。リリースチェックリストではライセンス検証をタグpushより前へ移した。
 
 - 2026-11-07: Open Questions の現状を更新 — 「MIT表記が人間の明示指示に基づくものか、雛形生成時の誤記か。commitのAI共同著者記録だけでは原因を確定できない。」。西尾はうっかりミスと判定し AGPL 訂正を指示済み。表記導入時の全指示履歴はなお未確認。（根拠: 0f2ebe6:wiki/sources/analysis-core-license-history-2026-10-12.md:50（既存 Updates）；0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:47（既存 Updates））。
 - 2026-11-07: Open Questions から除去 — 「今後どのライセンス表記へ統一するか、既存PyPI配布への説明をどうするか。」。AGPLへの統一・配布案内・0.1.3公開・旧版yankまで完了として追記されている。（根拠: 0f2ebe6:wiki/sources/analysis-core-license-history-2026-10-12.md:50（既存 Updates）；0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:45（既存 Updates）；0f2ebe6:wiki/analyses/analysis-core-license-intent-2026-10-12.md:46（既存 Updates）；kouchou-ai bbc10c947 / 055b8824a）。
+- 2026-12-29: [#970](https://github.com/digitaldemocracy2030/kouchou-ai/pull/970) の merge、AGPL の 0.1.3 の公開、旧 MIT 版の yank は 2026-10-12 のうちに完了し、[#979](https://github.com/digitaldemocracy2030/kouchou-ai/issues/979) も close。[[analysis-core-license-intent-2026-10-12]]

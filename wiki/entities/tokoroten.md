@@ -13,7 +13,7 @@ sources:
 
 ## kouchou-ai での主な貢献
 
-- **LocalLLM (Ollama / LM Studio) 統合** — PR [#422](https://github.com/digitaldemocracy2030/kouchou-ai/issues/422) (2025-05-07)。「OpenAI API key が無くても使える」ことを目的化
+- **LocalLLM (Ollama / LM Studio) 統合** — PR [#422](https://github.com/digitaldemocracy2030/kouchou-ai/issues/422)（Devin が作成、2025-05-08 merge）。「OpenAI API key が無くても使える」ことを目的化
 - **属性フィルタ** — PR [#531](https://github.com/digitaldemocracy2030/kouchou-ai/issues/531)。年齢・地域などのメタデータでクラスタを絞る
 - **技術解説スライド／動画** — `docs.docswell.com` の 1h40min プレゼン、YouTube `SpOI-JuJv5o`。新規コントリビュータが kouchou-ai のアルゴリズム全体像を掴むのに有用
 - **sentiment-weighted UMAP 実験** — 賛否を埋め込みに重み付けして反対派／賛成派を分離する prototype（メインリポジトリ外）
@@ -34,3 +34,4 @@ sources:
 - 2026-10-21: 書籍の扱いを 2026-05-21 からの方針（本文は開発向け source、スコープ外は運営面だけ）に合わせた
 - 2026-11-24: ブラウザ版（kouchou-ai-serverless）の項を追加
 - 2026-12-12: 2026 年の動きを [[kouchou-ai-2026-year-in-review]] の 2 節にまとめた。ブラウザ版は 2026-07-17 に Slack `#2_開発_広聴ai_アルゴリズム開発` で「Fable にぶん投げて」作ったと紹介され、2 日後に賛否スペクトラムが加わった。12-05 に、DD2030 の活動ではないが関連する試作 `tokoroten/voice-policy-gap`（相談などの声を制度・施策の文書と照らしてズレを見つける手順書と道具の一式。言語的なズレと内容的なズレを分け、件数で選ぶと落ちる小さな声を拾い直す。利用者は AI エージェントでフォルダを開き、エージェントが手順書に従って作業する）を公開した（README 版 0.2、2026-12-12 に確認）
+- 2026-12-29: [#422](https://github.com/digitaldemocracy2030/kouchou-ai/issues/422) の日付を、merge された 2025-05-08（JST）に直した

@@ -46,7 +46,7 @@ sources:
 
 ## Open Questions
 
-- `external web` 131 件を、自治体事例 / 報道 / 個人メモ / AI 生成物などにもう一段分解するべきか
+- `external web` 138 件を、自治体事例 / 報道 / 個人メモ / AI 生成物などにもう一段分解するべきか
 - `broad-listening-book` 系を自動でスコープ外タグ付けし、広聴AI本体のリンクだけ別出力にするべきか
 
 ## Updates
@@ -54,3 +54,4 @@ sources:
 - 2026-05-25: `raw/meeting_minutes.html` を取得し、`scripts/extract_meeting_minutes_urls.py` で URL 531 件を抽出。`raw/meeting_minutes_urls.tsv` と `raw/meeting_minutes_urls_summary.md` を生成
 - 2026-06-01: 最新 HTML export で URL 棚卸しを再生成し、550 unique URLs / 93 domains へ更新。2026-06-01 回の `PR #887`、Azure Deployment run、Dependabot、High Priority / Good First Issue query へのリンクが追加された
 - 2026-06-30: 最新 HTML export で URL 棚卸しを再生成し、551 unique URLs / 93 domains へ更新。2026-06-22 回の High Priority / Good First Issue query、運用ポリシー、8/2 イベントタイムライン spreadsheet へのリンクが追加された
+- 2026-12-29: Open Questions の `external web` の件数を、今の集計に合わせて 131 から 138 に直した

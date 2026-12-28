@@ -36,7 +36,7 @@ TTTC は CLI ツール。チームあんのが SaaS 風のプレビュー／共�
 ## 設計面での示唆
 
 - **Turbo の挫折** → kouchou-ai は customization を JSON/YAML config に寄せる方針（[[plugin-system]]）
-- **tttc-light-js が散布図を捨てた** → 一方 kouchou-ai では散布図維持／削除が議論されており、[[nishio]] は「少なくとも 2026-09 書籍版リリース時点までは温存し、より良い可視化が見つかれば併用→デフォルト切替もあり得る」というスタンス（詳細は [[open-decisions]] A1）
+- **tttc-light-js が散布図を捨てた** → 一方 kouchou-ai では散布図維持／削除が議論されており、2026-05 時点で [[nishio]] は「少なくとも 2026-09 書籍版リリース時点までは温存し、より良い可視化が見つかれば併用→デフォルト切替もあり得る」というスタンスだった（2026-09 は当時の発売見込み。2026-12-25 時点で発売日は未定。詳細は [[open-decisions]] A1）
 - **同じ TTTC lineage でも成果物が違う** → TTTC Scatter / kouchou-ai は地図・scatter・drill-down の reader experience を持つ。tttc-light-js / Turbo / Sensemaker 的な route は LLM 直接分類や固定 pipeline に寄るため、公開説明では「TTTC 系譜」と「kouchou-ai の current UI」を同一視しない。
 
 ## Updates
@@ -45,3 +45,4 @@ TTTC は CLI ツール。チームあんのが SaaS 風のプレビュー／共�
 - 2026-06-30: [[meeting-cartographer-idobata-boundary-2026-06-30]] を反映し、tttc-light-js は現行上流だが scatter なし、Sensemaker とは data fit が異なるという切り分けを追記。
 - 2026-05-17: 初回作成
 - 2026-05-25: 散布図維持側を「顧客がいる」から、[[nishio]] 本人の時間軸ベースのスタンス（書籍版までは温存／良い代替が出れば併用→切替）に表現を訂正
+- 2026-12-29: 散布図を温存する期限の「2026-09 書籍版リリース」は、2026-05 時点の見込みだと明記した。発売日は 2026-12-25 時点で未定（[[v5-stable-release-readiness-2026-12-25]]）

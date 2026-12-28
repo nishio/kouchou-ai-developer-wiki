@@ -1,7 +1,7 @@
 ---
 title: "ラベル品質の人間選好に基づく改善計画 2026-06-03"
 type: analysis
-summary: "ラベル品質改善の次の実務計画。既存 LLM grouping 400 件 corpus を探索材料に、`hierarchical_8_40` tree などを固定して label variants を作り、algorithm 由来を隠した A/B bundle で human preference を集め、その preference を再現する judge を較正してから evidence / labelling / tree の clean experiment へ進む。2026-06-03 に 7 件回した時点で、prompt few-shot 由来のテンプレ冗長度が confound と判明し、prompt 修正からやり直しに reset"
+summary: "ラベル品質改善の次の実務計画。既存 LLM grouping 400 件 corpus を探索材料に、`hierarchical_8_40` tree などを固定して label variants を作り、algorithm 由来を隠した A/B bundle で human preference を集め、その preference を再現する judge を較正してから evidence / labelling / tree の clean experiment へ進む。2026-06-03 に 7 件回して仕切り直した。当初は勝因を「テンプレ冗長度の交絡」と見たが、2026-06-09 に撤回した。結果は setwise（上位ラベルを並べて見直す方式）が 7 件すべてで勝ち。並べて見る効果と冗長さを削る効果は分けられていない"
 sources:
   - labelling-prompt-few-shot-template-confound-2026-06-03.md
   - codex-log-label-preference-bundle-2026-06-03.md
@@ -18,6 +18,8 @@ sources:
 ---
 
 > **Status (2026-06-03)**: この実験は仕切り直し。label_only 7 件を回した時点で、勝因が `labelling_process` ではなく labelling prompt few-shot 由来のテンプレ冗長度差だと判明した。詳細と次の方針は [[labelling-prompt-few-shot-template-confound-2026-06-03]] を参照。本ページの Plan セクションはアーカイブとして残す
+>
+> **2026-06-09 の訂正**: 上の「冗長度差が勝因」という解釈は撤回した。`setwise` が 7/7 で勝っていて、sibling-awareness の効果と冗長さを削る効果は分けられていない
 
 ## 結論
 
@@ -154,7 +156,7 @@ full UI は最後に統合確認として扱う。最初の clean A/B には入�
 
 - HTML bundle は小さな回答フォーム付きになったが、複数 evaluator の回答をどの粒度で分けて merge するか。
 - 最初の comparison unit は top-level 8 cluster で生成済みだが、次は sibling label set 全体の 1 question 形式も必要か。
-- `#881` tracking issue にこの plan を first slice として接続するか、新しい issue に切るか。
+- この plan をどの Issue で追うか（候補だった [#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) は 2026-11-16 に close）。
 - `label_with_representatives` は現時点では cluster CSV の先頭 3 件なので、representative artifact 作成後に再生成するか。
 
 ## Updates

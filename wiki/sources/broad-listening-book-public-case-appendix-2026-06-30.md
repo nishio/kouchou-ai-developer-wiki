@@ -59,7 +59,7 @@ Docswell の広聴AI技術解説は、Talk to the City から広聴AIへ至る�
 
 ## Implication
 
-[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページや 8/2 event material では、この付録を「事例数を増やす根拠」に使うだけでは危ない。むしろ、次の 4 分類を public page schema に入れる根拠として使う。
+[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページや 8/2 event material では、この付録を「事例数を増やす根拠」に使うだけでは危ない。むしろ、次の 6 分類を public page schema に入れる根拠として使う。
 
 | category | examples | handling |
 |---|---|---|
@@ -81,6 +81,7 @@ Docswell の広聴AI技術解説は、Talk to the City から広聴AIへ至る�
 
 ## Updates
 
+- 2026-12-29: 分類の数を、表の行数に合わせて 4 から 6 に訂正。
 - 2026-06-30: 18:13 JST に `work/broad-listening-book/main@9c22db6` の Code for Japan / Democracy X / litela / 公明党 / 富士通章を読み、Code for Japan と公明党 / 富士通 / litela の source strength を更新。長崎県知事選は public report URL 未確認なので candidate のまま。
 - 2026-06-30: 18:05 JST の軽い再検索で、Web book 「本書の読みかた」に見える Code for Japan / 加古川市、Democracy X / 長崎県知事選、litela / 田原本町・富岡市、富士通のパブリックコメント AI を candidate queue に追加。primary direct verification 前なので confirmed case には昇格しない。
 - 2026-06-30: 17:30 JST の direct verification で、大阪府、チームみらい、DirectVote、サイボウズ、アルティウスリンク、与謝野町を `book appendix candidate` から source strength 付きの分類へ進めた。

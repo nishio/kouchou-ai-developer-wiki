@@ -1,7 +1,7 @@
 ---
 title: 管理画面の API キーは脅威か、Windows 版の都合を Web に持ち込むか 2026-11-11
 type: analysis
-summary: "#547（管理画面の API キーをサーバー側に隠す）と #885（Node をなくしてブラウザから FastAPI を直接呼ぶ）の衝突を #1197 で 1 つの選択として立てたが、nishio の指摘で前提を見直した。キーを見られるのは Basic 認証を通った人だけでできることも増えないので脅威と呼ぶほどではなく、Windows 版は Web の管理画面とは別の配布物として考える。#885 で 10-22 から返答待ちの (a)/(b) の確認には、この整理から (a)（Route Handler を残す）が導ける"
+summary: "#547（管理画面の API キーをサーバー側に隠す）と #885（Node をなくしてブラウザから FastAPI を直接呼ぶ）の衝突を #1197 で 1 つの選択として立てたが、nishio の指摘で前提を見直した。キーを見られるのは Basic 認証を通った人だけでできることも増えないので脅威と呼ぶほどではなく、Windows 版は Web の管理画面とは別の配布物として考える。#885 の書き出しの経路も (a)（Route Handler を残す）と答えた。2026-12-29 までに 3 件とも決着し、残りは旧名の環境変数を v5.0 でなくす #1310 だけ"
 sources:
   - source-code.md
 ---
@@ -49,7 +49,7 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 
 これまでの整理（[[node-runtime-free-windows-exe-2026-05-31]]、[[windows-distribution-options]] の段階 4a）は、Web の管理画面そのものから Node をなくす前提だった。この結論は、その前提を「Windows 版は別の配布物」に置き換える。
 
-## [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の進行中の作業への影響
+## [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の作業への影響（2026-11-14 時点）
 
 [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は yasumorishima が 2026-10-22 から担当し、同日に次の計画を出して方針の確認を求めている。2026-11-14 時点で返答はない。
 
@@ -83,6 +83,7 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 - 2026-12-22: 旧名をなくす段階 3 を、v5.0 のマイルストーン M5 に Issue [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310) として入れた。リリースする人が M5 の残りで気づけるようにするため。消す場所（28 ファイル）とリリースノートの 1 行をチェックリストにしてある
 - 2026-12-28: [#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) を閉じ、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の確認には「(a) サーバー経由」と[返信した](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885#issuecomment-8126793163)。[[issue-triage-2026-12-28]]
 - 2026-12-29: [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じた。Open Questions の「完了条件を変える場合、shell ビルドと Node 依存一覧は Web 側の改善として残るのか」は、残ると決着した。shell ビルドは Web 版の HTML 書き出しに使われ、一覧は廃止前の記録つきで docs に残る。Windows 版の検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289)
+- 2026-12-29: 3 件の Issue はすべて決着した（[#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) は 2026-12-24、[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) は 2026-12-28、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-12-29）。「次の手」も実施済み。残りは [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)。
 
 ## 関連
 

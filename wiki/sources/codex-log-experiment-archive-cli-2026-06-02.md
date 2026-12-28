@@ -47,3 +47,7 @@ git diff --check
 - この branch を PR 化する時、CLI option 名を `--experiment-root` のままにするか、`--archive-root` / `--experiment-archive-root` のようにするか。
 - `human_observations.jsonl` と `judge_runs.jsonl` への追記コマンドを同じ CLI に足すか、別 script にするか。
 - 既存 LLM grouping 400 件実験の過去 artifact を、この schema に手動移行するか、まずは新規実行だけを対象にするか。
+
+## Updates
+
+- 2026-12-29: `codex/experiment-storage` の実装は main に入っていない。branch も GitHub に無い（2026-12-29 に確認）。使うには、branch を持つ環境から push するか、作り直す必要がある。

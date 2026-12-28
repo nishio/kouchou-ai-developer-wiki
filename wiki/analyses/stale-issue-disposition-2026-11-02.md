@@ -204,7 +204,7 @@ nishio の「古い Issue は何か月か」「1 か月以上だと何件か」�
 
 ## Open Questions
 
-- not planned での一括 close（21 件）をコミュニティがどう受け取るか。起票者への配慮として、close コメントで reopen 歓迎を明記し、要望が wiki に残ることを示すので足りるか
+- not planned での一括 close（18 件）をコミュニティがどう受け取るか。起票者への配慮として、close コメントで reopen 歓迎を明記し、要望が wiki に残ることを示すので足りるか
 - D の期限 2 週間が適切か。年末に向けて反応が遅い可能性がある
 - [#516](https://github.com/digitaldemocracy2030/kouchou-ai/issues/516) の take365 の外部結果ページは未読で、所見は issue コメントだけが根拠
 - GitHub Project の Cold List に現在どの issue が入っているかは未確認（token に `read:project` がない）。ルール案は Project のステータスではなく issue の更新日を基準にしている
@@ -223,3 +223,4 @@ nishio の「古い Issue は何か月か」「1 か月以上だと何件か」�
 - 2026-11-20: [#1217](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1217)・[#1218](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1218) は CI 全件成功・指摘なしで、nishio が手元で admin merge（main `fca1d407`・`e43911b7`）。[#337](https://github.com/digitaldemocracy2030/kouchou-ai/issues/337)・[#643](https://github.com/digitaldemocracy2030/kouchou-ai/issues/643) も close された
 - 2026-11-20: 本人判断の 3 件を nishio の「全部おすすめどおりで go」で処理した。[#370](https://github.com/digitaldemocracy2030/kouchou-ai/issues/370) は not planned で close（データは 2025-06 に届き、分析は 2025-07-01 の note 記事と技術レポートに。2025-08-20 に追加の開示請求はしないと決めていた）、経緯は親 [#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345) に転記。[#879](https://github.com/digitaldemocracy2030/kouchou-ai/issues/879) は not planned で close し、本体外の試作（話題の流れ・議論の楽譜）と、時間の軸の論点を [#1214](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1214) に引き継いだ。[#994](https://github.com/digitaldemocracy2030/kouchou-ai/issues/994) は実際の LLM で end-to-end を回し、見つかった不具合（LLM 直接グルーピングの段が `gpt-4o-mini` に固定）を PR [#1219](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1219) で直した。[#1219](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1219) の merge で [#994](https://github.com/digitaldemocracy2030/kouchou-ai/issues/994) が閉じる。11-02 の棚卸しで残っていた個別の判断はこれで全部
 - 2026-11-20: PR [#1219](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1219) を main に merge し（`600479b7`）、[#994](https://github.com/digitaldemocracy2030/kouchou-ai/issues/994) も close した。11-02 の棚卸しで扱いを決めた Issue は、これで全件処理が終わった
+- 2026-12-29: 11-20 の時点で、[#454](https://github.com/digitaldemocracy2030/kouchou-ai/issues/454) と [#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250) はまだ open だった。[#454](https://github.com/digitaldemocracy2030/kouchou-ai/issues/454) は [#1177](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1177) の merge（11-11）の後も閉じ忘れていて 12-28 に、[#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250) は [#1258](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1258) の merge で 11-25 に close した。not planned で閉じた件数は 21 件でなく 18 件（A の 3 件、B の 12 件、C の 3 件）

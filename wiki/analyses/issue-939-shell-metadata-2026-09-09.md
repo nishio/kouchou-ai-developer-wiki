@@ -32,7 +32,7 @@ sources:
 
 ## Open Questions
 
-- [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885)の配布経路に組立関数を接続するタイミング。
+- OGP の生成は [#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385)（open）で扱う
 
 ## Updates — 2026-09-09 17:40 CI結果
 
@@ -43,3 +43,4 @@ sources:
 ユーザー指示で[#940](https://github.com/digitaldemocracy2030/kouchou-ai/issues/940)を`751e2c8`としてマージ、[#939](https://github.com/digitaldemocracy2030/kouchou-ai/issues/939)のCLOSEDを確認。[[pr-937-940-review-2026-09-09]]より。配布経路への接続は引き続き[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885)の後続作業。
 
 - 2026-11-07: Open Questions から除去 — 「[#940](https://github.com/digitaldemocracy2030/kouchou-ai/issues/940)のCI結果とマージ判断。ローカルではshellに絞ったE2Eを実行し、通常の全体E2EはCIで確認する。」。全体CI成功と [#940](https://github.com/digitaldemocracy2030/kouchou-ai/issues/940) merge、[#939](https://github.com/digitaldemocracy2030/kouchou-ai/issues/939) close が同ページに追記済み。（根拠: 0f2ebe6:wiki/analyses/issue-939-shell-metadata-2026-09-09.md:40（既存 Updates）；0f2ebe6:wiki/analyses/issue-939-shell-metadata-2026-09-09.md:44（既存 Updates）；kouchou-ai 751e2c8）。
+- 2026-12-29: 配布経路への接続は済んだ。管理画面の HTML 書き出しは API が組み立てる形になり（[#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377)・[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、2026-12-28〜29 merge）、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は close。範囲外だった OGP は [#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385)（open）。[[static-export-without-node-build-2026-12-29]]

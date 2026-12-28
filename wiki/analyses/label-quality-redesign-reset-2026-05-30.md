@@ -60,7 +60,7 @@ label refinement 実験から始まった一連の調査は、現行 `hierarchic
 今回見つかった低コスト改善候補は、refinement より先に試す価値がある。
 
 - ラベル生成時の `sampling_num` を十分大きくして全件入力に近づける
-- UI / judge 用 rep args を `典型例 2 + 幅 2 + 境界 1` のように固定し、配列先頭依存をやめる
+- UI / judge 用 rep args を `典型例 2 + 幅 2 + 境界 1` のように固定し、配列先頭依存をやめる（今の方針は境界例を主入力に入れない「典型例 + 幅」。[[label-quality]]）
 - judge 入力も同じ rep args artifact を使い、human review と同じ材料を見るようにする
 - rubric judge には「材料にない軸」と「見える重要軸の欠落」をもっと厳しく採点させる
 

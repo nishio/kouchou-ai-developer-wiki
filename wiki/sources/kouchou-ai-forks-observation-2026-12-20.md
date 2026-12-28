@@ -69,7 +69,7 @@ fork の main は、ほとんどが本体から数百コミット遅れている
 - **マルチテナント**: API はリクエストのテナントでレポートを絞り込み、別のテナントのレポートへの操作を拒否する。テナントは、ロードバランサーの OIDC 認証が付けるヘッダーの利用者 ID から、DynamoDB の所属表を引いて決める（`apps/api/src/tenant.py`）。テナントが空だと全テナントの記録が見える、とコメントに書いて閉じる側に倒している
 - **S3**: `STORAGE_TYPE=s3` を足した。状態ファイルを失ったら S3 上のレポートから作り直し、分析の失敗ログも S3 に置く
 - **LLM**: Bedrock と LiteLLM を足し、モデルの選択を整理した（`apps/api/src/services/model_catalog.py`）。本体では Bedrock は Issue [#1169](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1169)・[#1170](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1170)・[#1190](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1190) が open のまま
-- **API キーをブラウザに出さない**: `NEXT_PUBLIC_*_API_KEY` をやめ、admin の API 呼び出しはサーバー側でヘッダーを付ける。本体では Issue [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) が同じ問題を挙げて open のまま（[[admin-api-key-threat-model-2026-11-11]]）。101ta28 も同じ方向の変更をしている
+- **API キーをブラウザに出さない**: `NEXT_PUBLIC_*_API_KEY` をやめ、admin の API 呼び出しはサーバー側でヘッダーを付ける。本体では Issue [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) が同じ問題を挙げていた（2026-12-24 に close。[[admin-api-key-threat-model-2026-11-11]]）。101ta28 も同じ方向の変更をしている
 - **外部の案件管理からの受け渡し**: 案件管理が admin の新規作成画面を新しいタブで開き、`postMessage` で CSV・タイトル・説明・列の対応を渡す。admin は送り元を `platform.` のサブドメインに限り、CSV を選んだのと同じ状態にするだけで、作成は管理者が押す（`apps/admin/app/create/hooks/usePlatformHandoff.ts`）。閲覧画面には「みんなの声に戻る」リンクを付け、テナントとログアウトの表示は管理者にだけ出す
 - 使っていない pytorch をイメージから外した（本体は analysis-core の依存に `torch` を持ち、Dockerfile で CPU 版を入れている）
 
@@ -106,7 +106,7 @@ repo の説明は「広聴AIをBirdXplorerにインテグレーション」。ma
 ### 7. fork どうし・本体と別々に解いている問題
 
 - **複数の利用者・組織で 1 つの広聴AIを共有する**: 101ta28 は Supabase で利用者と組織、KKA-KBS は OIDC と DynamoDB でテナント。どちらも、レポートを持ち主で絞り込み、他人のレポートの操作を拒否する同じ形に行き着いている。本体は 1 組織・1 管理者が前提のまま
-- **管理キーをブラウザに渡さない**: 101ta28・KKA-KBS。本体は Issue [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547)（2025-05、open）
+- **管理キーをブラウザに渡さない**: 101ta28・KKA-KBS。本体は Issue [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547)（2025-05 起票、2026-12-24 close）
 - **AWS で動かす**: KKA-KBS（Bedrock・LiteLLM・S3）と BirdXplorer（ECS・ECR）。本体の Bedrock は Issue のまま
 - **どの設定・プロンプト・モデルで分析したかを後から示す**: 101ta28 の監査記録。本体は生成バージョンと日時の記録を足したところ（[#1290](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1290)・[#1291](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1291)）。いどばたの kasseika も、使ったプロンプトとモデルを透明性ページで見せている（[[idobata-forks-observation-2026-12-20]]）
 - **時間の変化を追う**: BirdXplorer の週ごとの比較。本体は UMAP の平面の使い回し（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）と、議論を時系列で見たいという [#1214](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1214)
@@ -125,4 +125,4 @@ repo の説明は「広聴AIをBirdXplorerにインテグレーション」。ma
 - 2026-12-20: 初回作成
 - 2026-12-20: §3 の監査記録を掘り下げ、本体が受け取れる部分と取り込みにくい部分を [[audit-records-lessons-from-101ta28-2026-12-20]] に分けた
 - 2026-12-22: §7 の「管理キーをブラウザに渡さない」は、本体でも同じ方向で実装した。PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（未 merge）で、キーをサーバー側の `ADMIN_API_KEY` だけで読む。旧名をなくす段階は v5.0 のマイルストーンに [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)。本体が進めた理由は fork と違い、安全ではなく運用の整理（[[admin-api-key-threat-model-2026-11-11]]）。fork のコードは取り込んでいない
-- 2026-12-24: 上の PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を merge した
+- 2026-12-24: 上の PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を merge し、Issue [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) も close した。旧名をなくす作業は [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)（open）に残る

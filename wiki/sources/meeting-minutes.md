@@ -4,8 +4,8 @@ name: meeting-minutes
 summary: "Google Doc 議事メモ — weekly kouchou-ai dev meeting minutes (2025-03 〜 2026-07, ~7700 lines, JP)"
 type: source
 url: https://docs.google.com/document/d/1plggszRTxEEYUcZuCLiHkPrBsMtxr3RQpctKtZe5y4M/edit
-last_checked: 2026-11-26
-coverage: "2025-03-26頃〜2026-07-27。11月26日はtxtを再取得し先頭見出しを確認。htmlの再取得は行っていない"
+last_checked: 2026-11-28
+coverage: "2025-03-26頃〜2026-07-27。11月28日にtxtを再取得し先頭見出しを確認。htmlの再取得は行っていない"
 sources:
   - meeting_minutes.txt
   - nishio-source-freshness-criterion-2026-06-02.md
@@ -13,7 +13,7 @@ sources:
 
 ## What it is
 
-[[kouchou-ai]] の週次開発会議「議事メモ」。Google Doc 1 本に reverse-chronological で全週分が追記され続けている。2026-06-30取得時点の先頭見出しは **2026/06/22**、最古は 2025/03/26 付近。各週のフォーマットは概ね統一されている：
+[[kouchou-ai]] の週次開発会議「議事メモ」。Google Doc 1 本に reverse-chronological で全週分が追記され続けている。2026-11-28 取得時点の先頭見出しは **2026/07/27**、最古は 2025/03/26 付近。各週のフォーマットは概ね統一されている：
 
 ```
 YYYY/MM/DD（次回分）
@@ -24,9 +24,11 @@ YYYY/MM/DD（次回分）
 
 ## Freshness marker
 
-この source の鮮度基準は、**2026-06-30 19:04 JST に Google Doc export から `raw/meeting_minutes.txt` / `raw/meeting_minutes.html` を再取得した時点**。その時点の先頭見出しは `2026/06/22`、`2026/06/29` / `2026/06/30` 見出しは未検出、txt は 7703 行、HTML 由来の URL 棚卸しは unique 551 件だった。[[nishio-source-freshness-criterion-2026-06-02]]より
+この source の鮮度基準は、**2026-11-28 03:55 JST に `raw/meeting_minutes.txt` を再取得した時点**。先頭見出しは `2026/07/27` で、その次は `2026/06/22`。
 
-2026-06-22 より後の議事録内容を根拠にする場合は、まず `raw/meeting_minutes.txt` を再取得し、URL やリンク先が論点なら `raw/meeting_minutes.html` も更新する。HTML export は minified されることがあり、`wc -l` の行数は空/少数に見えてもファイルサイズと URL 抽出結果で確認する。
+`raw/meeting_minutes.html` も含む URL 棚卸しの記録は、**2026-06-30 19:04 JST に Google Doc export から `raw/meeting_minutes.txt` / `raw/meeting_minutes.html` を再取得した時点**。その時点の先頭見出しは `2026/06/22`、`2026/06/29` / `2026/06/30` 見出しは未検出、txt は 7703 行、HTML 由来の URL 棚卸しは unique 551 件だった。[[nishio-source-freshness-criterion-2026-06-02]]より
+
+2026-07-27 より後の議事録内容を根拠にする場合は、まず `raw/meeting_minutes.txt` を再取得し、URL やリンク先が論点なら `raw/meeting_minutes.html` も更新する。HTML export は minified されることがあり、`wc -l` の行数は空/少数に見えてもファイルサイズと URL 抽出結果で確認する。
 
 ## Refresh protocol
 
@@ -102,3 +104,7 @@ Google Doc の見出しは「次回分」を先に立てていることがある
 ## Updates — 2026-11-26
 
 - 16:10 JST にGoogle Docのtxtを再取得し、11月25日取得分とバイト単位で一致した。先頭は2026/07/27（「集合はなし、最近の状況を記録しておく」）、次は2026/06/22。今回はhtmlを再取得していない。11月の開発状況は [[current-status-2026-11-26]] に記録した。
+
+## Updates — 2026-12-29
+
+- 鮮度の基準を、最新の取得（2026-11-28 03:55 JST、txt のみ。前回と同じ内容）に合わせた（[[current-status-2026-11-28]]）

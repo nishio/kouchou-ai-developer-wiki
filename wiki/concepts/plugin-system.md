@@ -24,7 +24,7 @@ sources:
 ## 3 つの plugin 軸（docs 上の整理）
 
 1. **入力 (input) plugin** — `apps/api/src/plugins/`。サンプルとして YouTube plugin (`youtube.py`) が同梱。`ENABLE_{ID}_INPUT_PLUGIN=true` env で有効化。`pkgutil.iter_modules` で auto-import → `@PluginRegistry.register` で class-level 登録
-2. **解析 (analysis) plugin** — `packages/analysis-core/src/analysis_core/plugins/builtin/` の `register_all` が **10 個の builtin**（extraction, opinion_classification, embedding, hierarchical_clustering, llm_grouping, hierarchical_initial_labelling / merge_labelling / overview / aggregation / visualization）を登録。既存ステップ関数を `legacy_config` を再構築して呼び出す薄いラッパー。なお `hierarchical_layout_generation.py` は 11 個目のモジュールとして存在するが `register_all` は登録しない（実験用の dormant。判断は [[pipeline-step-default-policy-decision-2026-05-28]]）
+2. **解析 (analysis) plugin** — `packages/analysis-core/src/analysis_core/plugins/builtin/` の `register_all` が **12 個の builtin**（extraction, opinion_classification, opinion_stance, embedding, opinion_novelty, hierarchical_clustering, llm_grouping, hierarchical_initial_labelling / merge_labelling / overview / aggregation / visualization）を登録。既存ステップ関数を `legacy_config` を再構築して呼び出す薄いラッパー。なお `hierarchical_layout_generation.py` は 13 個目のモジュールとして存在するが `register_all` は登録しない（実験用の dormant。判断は [[pipeline-step-default-policy-decision-2026-05-28]]）
 3. **可視化 (visualization) plugin** — `why-plugin-system.md` で第 3 軸として語られるが、**バックエンド側に Python plugin システムは無い**。一方でフロント側には `apps/public-viewer/components/charts/plugins/` があり、`registry.ts`, `types.ts`, `validation.ts` と built-in の `scatter` / `treemap` / `hierarchy-list` / `opposition`（対立軸ビュー。公開結果に `opposition_axes` を添付したレポートだけで使える）plugin が実装済み
 
 ## 採用理由
@@ -63,7 +63,7 @@ sources:
 
 ## production パスとの繋がり：作成時（2026-05-17）は dormant、2026-05-21 以降は default 経路
 
-> **2026-10-07 lint 注記**: 以下の「dormant」「呼ばれていない」は作成時の観測。PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840)（2026-05-21 merge）以降、current `main`（`a12d68e`）では `PipelineOrchestrator.run_default()` が `run_workflow()` を呼び、CLI（`analysis_core/__main__.py`）もこれを使う。`run()` は deprecated 警告つきの legacy 経路。現状は [[refactoring-status]]（Phase 3b 完了）と [[workflow-defaultization-blockers]] を正とする。[[source-code]]より
+> **2026-10-07 lint 注記**: 以下の「dormant」「呼ばれていない」は作成時の観測。PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840)（2026-05-21 merge）以降、current `main`（`a12d68e`）では `PipelineOrchestrator.run_default()` が `run_workflow()` を呼び、CLI（`analysis_core/__main__.py`）もこれを使う。`run()` は当時 deprecated 警告つきの legacy 経路で、2026-11-25 に削除された（[#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)）。現状は [[refactoring-status]]（Phase 3b 完了）と [[workflow-defaultization-blockers]] を正とする。[[source-code]]より
 
 作成時の観測: 実装は存在するが **default 実行パスは plugin dispatch を通らない**：
 
@@ -120,11 +120,12 @@ YouTube plugin はこの形で壊れていた。`google-api-python-client` は `
 
 ## Open Questions
 
-- v5.0 のリリース時期。2026-06 目標だったが、2026-11-03 時点で最新タグは v4.2.0（2026-10-26）で、v5.0 は未リリース（[[versioning-strategy]]）
+- v5.0 のリリース時期。2026-06 目標だったが、2026-12-29 時点で最新タグは v4.2.1（2026-12-25）で、v5.0 は未リリース（[[versioning-strategy]]）
 - `pnpm-workspace.yaml` の `plugins/*` glob と実体ディレクトリ不在のギャップ
 
 ## Updates
 
+- 2026-12-29: `register_all` が登録する builtin を 10 個から 12 個に直した。[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)（2026-11-07 merge）で `opinion_stance` と `opinion_novelty` が増えた。`run()` の削除（[#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)）と、最新タグ v4.2.1 を反映した
 - 2026-12-24: 組み込みの可視化に `opposition` を追記（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)、2026-11-25 merge）。表示の一覧と既定値は管理画面と公開ビューアで別々に定義されていて、可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える。修正は [#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)。plugin を足す時は、管理画面の選択肢・ビューアの既定・本体 docs（プラグインガイド、ビューのギャラリー、レポートの読み方）を一緒に確かめる。本体 docs の追従は [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)
 - 2026-11-25: 既存サービスで公開結果を表示する手順と図ごとの入力条件を [[embedding-public-results]] にまとめた。
 - 2026-11-25: 組み込み可視化の ID の一意性と、レポートが有効にした利用可能なモードだけを描画する契約を [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) に実装した。Lean の対象は選択規則で、各ビューの追加データ・フィルター・出典・操作は実装とテストで確認する。既存 PR の競合と対立軸の採点内訳は [[optional-visualization-plugins-2026-11-25]] を参照。

@@ -34,18 +34,17 @@ sources:
 
 ## 副次的に分かったこと
 
-- **修正前の表示更新の受け口は、事実上開いていた。** public-viewer の `/api/revalidate` は `secret !== process.env.REVALIDATE_SECRET` で弾く。変数が未定義だと、`secret` を含まないリクエストは `undefined === undefined` で通る。修正後は固定値 `revalidate-secret` になるので、修正前よりは閉じる。ただし CodeRabbit は「固定値ではなくスクリプトでランダム生成すべき」と指摘した（Minor、2026-10-07）。影響はキャッシュを無効化できるだけで、データの読み書きはできない
+- **修正前の表示更新の受け口は、事実上開いていた。** public-viewer の `/api/revalidate` は `secret !== process.env.REVALIDATE_SECRET` で弾く。変数が未定義だと、`secret` を含まないリクエストは `undefined === undefined` で通る。修正後は固定値 `revalidate-secret` になるので、修正前よりは閉じる（[#1132](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1132)、2026-10-26 merge からは、セットアップのたびにランダムに生成する）。ただし CodeRabbit は「固定値ではなくスクリプトでランダム生成すべき」と指摘した（Minor、2026-10-07）。影響はキャッシュを無効化できるだけで、データの読み書きはできない
 - **同梱サンプル `example-hierarchical-polis` は、そのままでは静的版に出力できない。** 公開状態として登録すると、描画中に `toLocaleString` の TypeError が出た。`comment_num` を補っても直らなかった。古い形式の結果を静的版に出せない別の問題がありそうだが、追っていない
 - 検証では、ローカルで 8000 番が使用中だった。compose の `ports` は override ファイルで消せない（compose v2.15 には `!override` がない）ので、ポートを書き換えた compose ファイルを repo 直下に一時的に置いた。build context が compose ファイルのあるディレクトリ基準で解決されるので、scratch 側には置けない
 
 ## Open Questions
 
-- `REVALIDATE_SECRET` を CodeRabbit の指摘どおりスクリプトでランダム生成するか（2026-10-09: nishio の判断で PR [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957) では見送り、別途検討。理由を PR のレビュースレッドに返信済み）。生成すると、Mac / Linux では `openssl` の有無、Windows では PowerShell での乱数生成と、3 スクリプトそれぞれの実装と CI チェックが要る。固定値でも修正前よりは閉じている
-- すでにスクリプトで入れた環境で、`.env` に 3 行を追記して `start_*` を実行するだけで直るか。`CLIENT_STATIC_BUILD_BASEPATH` は admin の build ARG でもある。実行時の `env_file` が image の ENV を上書きするはずだが、未確認（検証はイメージの再ビルドで行った）
 - 大木が実機で見た「うまく動かなかった」症状が、このバグと同じか
 - 古い形式のレポートを静的版に出力できない問題を issue にするか
 
 ## Updates
 
+- 2026-12-29: [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957) は 2026-10-12 に merge。`REVALIDATE_SECRET` は [#1132](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1132) でスクリプトが生成するようになった。`CLIENT_STATIC_BUILD_BASEPATH` は static-site-builder の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、2026-12-29 merge）で使わなくなった
 - 2026-10-09: CodeRabbit の秘密固定値の指摘は Minor として PR [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957) では対応しない判断。修正前より閉じていること、影響がキャッシュ無効化に限られることを PR に返信した
-- 2026-10-07: 初版。[#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956) 起票、PR [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957) 作成（CI 全通過、未 merge）。CodeRabbit の Minor 指摘（秘密の固定値）を受け、修正前は受け口が開いていた点とあわせて Open Question 化した
+- 2026-10-07: 初版。[#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956) 起票、PR [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957) 作成（CI 全通過。2026-10-12 に merge）。CodeRabbit の Minor 指摘（秘密の固定値）を受け、修正前は受け口が開いていた点とあわせて Open Question 化した

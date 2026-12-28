@@ -145,7 +145,7 @@ Wiki 価値: 「main / open PR / issue だけでは security alert を拾えな�
 
 ## Open Questions
 
-- 計画ページ ([[public-viewer-build-serve-split-refactor-plan-2026-06-01]]) の Phase 4 (Azure deploy readiness) と Phase 5 (memory 2Gi → 1Gi 再評価) は未実施。これらが完了したらこのエピソードページにも追記するか、別エピソードとして切るか
+- 計画ページ ([[public-viewer-build-serve-split-refactor-plan-2026-06-01]]) の Phase 5 (memory 2Gi → 1Gi 再評価) を行ったかは未確認。完了したらこのエピソードページにも追記するか、別エピソードとして切るか
 - このエピソードを外部発信用に書き直すとき、公開 wiki の境界 (resource 値・revision 名・実環境 URL なし) で十分に伝わるか
 - 「Wiki なしだと難しい」の節は、Wiki 運用を持たない読者にとって本当に説得力があるか。具体的な「Wiki なしで同じ調査を再現したらどれくらいかかるか」の対比を入れた方がよいか
 
@@ -154,3 +154,4 @@ Wiki 価値: 「main / open PR / issue だけでは security alert を拾えな�
 - 2026-06-01: 初版作成。PR [#887](https://github.com/digitaldemocracy2030/kouchou-ai/issues/887) deploy success false positive 観測から、runtime build archeology、計画作成、PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888) 実装と CodeRabbit 反映、deploy 再観測、PR [#889](https://github.com/digitaldemocracy2030/kouchou-ai/issues/889) draft 着手までを Wiki つき Coding Agent 視点で記録。
 - 2026-06-01: ストーリー版を [[deploy-success-but-nothing-changed-story-2026-06-01]] に分離。こちらは PR 番号・検証コマンド込みの資料寄りページとして維持。
 - 2026-10-12: 公開境界 sanitize。本文に残っていた具体的 revision ID・replica health JSON・コンテナログ・resource サイズを除去し、設計の教訓を残す形へ訂正。総括の「公開 wiki にはサニタイズ版だけを残せる」という事実に反する記述も訂正。verbatim は `raw/deploy-detail-preservation/`（local）に退避、一次置き場は Google Drive「広聴AI-Azureデモ環境」。[[wiki-self-audit-2026-10-12]]
+- 2026-12-29: Open Questions から Phase 4 (Azure deploy readiness) を外した。最新の版が Ready になるまで待つ確認、script 側の時間切れ、代表レポートの表示確認は、2026-06-02 の commit `272459bf` で本体の workflow に入った。

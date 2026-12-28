@@ -205,7 +205,7 @@ extraction
 - `label_refinement` は、将来的に `merge_labelling` へ吸収するのか、`semantic_presentation` のような広い step に改名するのか。
 - 大規模データで boundary / bridge をどこまで自動抽出できるか。小規模 LLM pairwise と同じ品質を期待すべきではない。
 - [#874](https://github.com/digitaldemocracy2030/kouchou-ai/issues/874) の layout_generation は標準パイプラインへ追加せず、register_all の登録対象外で merge された。実験経路での config / analysis mode / workflow variant の選択は未決。
-- 2026-05 の「8 steps 固定」判断の後、PR [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975) の opinion_classification により既定は 9 ステップへ変わった。既定ステップ列のどこまでを互換契約として固定するかは未決。
+- 2026-05 の「8 steps 固定」判断の後、PR [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975) の opinion_classification と [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)（2026-11-07 merge）の opinion_stance・opinion_novelty により、既定は 11 ステップになった（この 3 つは既定では無効の任意ステップ）。既定ステップ列のどこまでを互換契約として固定するかは未決。
 - named layout artifact が入った場合、将来の `interpretation_artifacts` も `hierarchical_result.json` に入れるのか、別 artifact にするのか。`layouts` は result JSON 内で自然だが、boundary / bridge reason は肥大化しやすい。
 
 ## Updates
@@ -216,3 +216,4 @@ extraction
 
 - 2026-11-07: Open Questions の現状を更新 — 「`#874` の `hierarchical_layout_generation` を明示有効化する単位は、config、analysis mode、workflow variant のどれがよいか。」。layout_generation は標準外・register_all 対象外として [#874](https://github.com/digitaldemocracy2030/kouchou-ai/issues/874) を merge。今後どの実験経路で有効化するかは残る。（根拠: 0f2ebe6:wiki/analyses/pipeline-step-default-policy-decision-2026-05-28.md:118（既存 Updates））。
 - 2026-11-07: Open Questions の現状を更新 — 「8 steps 固定テストをどこまで標準パイプライン contract として明文化するか。」。8 steps固定という当時の既定は後続の opinion_classification で9に変わった。今後の契約の固定範囲は残る。（根拠: 0f2ebe6:wiki/concepts/pipeline.md:132（既存 Updates）；kouchou-ai 1e7fdae5a（[#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975)））。
+- 2026-12-29: 既定のステップ数を 9 から 11 に改めた（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165) で opinion_stance と opinion_novelty が加わった）。[[pipeline]]

@@ -43,9 +43,9 @@ sources:
 2025-07 以降は、「前段が非決定的なのに後段だけ seed 固定しても得るものが薄い」「そのわりに UMAP の並列性を失っている」という見方が強くなる。  
 PR [#810](https://github.com/digitaldemocracy2030/kouchou-ai/issues/810) の案は、この再評価を受けて **再現性を default から opt-in に落とす** ものだった。[[seed-reproducibility-history]]より
 
-ただし 2026-05-18 の定例では、opt-in の切り替えも要らないと判断された。seed 固定は研究者向けの機能で、WebUI に切り替えを入れる手間に見合わない、という理由である。この PR は merge されずに close され、UMAP / KMeans の `random_state=42` を外すだけの PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829)（2026-05-19 merge）に置き換わった。現在は再現性を選ぶオプションも無く、常に seed なしで動く。[[seed-reproducibility-history]]より
+ただし 2026-05-18 の定例では、opt-in の切り替えも要らないと判断された。seed 固定は研究者向けの機能で、WebUI に切り替えを入れる手間に見合わない、という理由である。この PR は merge されずに close され、UMAP / KMeans の `random_state=42` を外すだけの PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829)（2026-05-19 merge）に置き換わった。既定は今も seed なしで動く。2026-11-25 からは、CLI の任意設定 `random_seed` で固定できる（PR [#1254](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1254)）。[[seed-reproducibility-history]]より
 
-ここで重要なのは、再現性要求そのものを消したわけではない点である。比較のために何を固定・記録するかは Issue [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513)（open）で扱い、別レポートの UMAP 平面を使い回す比較可能性は、PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)（2026-10-12 merge）の `reuse_umap_model`（CLI）で実現した。  
+ここで重要なのは、再現性要求そのものを消したわけではない点である。比較のために何を固定・記録するかは Issue [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513)（2026-11-25 完了）で扱い、別レポートの UMAP 平面を使い回す比較可能性は、PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)（2026-10-12 merge）の `reuse_umap_model`（CLI）で実現した。  
 つまり判断は「再現性は不要」ではなく、**seed 固定は既定の経路に置くほど強い要件ではなく、比較可能性は別の仕組みで満たす** へ変わった。
 
 ## 5. 新規コントリビュータ向けには、「seed 固定はアルゴリズムの正しさの証拠ではない」と理解した方がよい
@@ -59,15 +59,15 @@ PR [#810](https://github.com/digitaldemocracy2030/kouchou-ai/issues/810) の案�
 
 という **現実的な折衷の痕跡** である。[[source-code]] / [[seed-reproducibility-history]]より
 
-この理解を持つと、`PR #810` の方向転換と、最終的に固定そのものを外した PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829) の判断も自然に読める。seed が無い現在の落とし穴（再実行でクラスタ番号・境界・散布図の配置が揺れること）は [[gotchas]] にある。
+この理解を持つと、`PR #810` の方向転換と、最終的に固定そのものを外した PR [#829](https://github.com/digitaldemocracy2030/kouchou-ai/issues/829) の判断も自然に読める。seed を固定しない既定の動きの落とし穴（再実行でクラスタ番号・境界・散布図の配置が揺れること）は [[gotchas]] にある。
 
 ## Open Questions
 
-- 比較可能性を本当に欲しいなら、seed 固定より UMAP モデル再利用や別の座標安定化手法の方が本筋ではないか（UMAP モデル再利用は 2026-10-12 に CLI の `reuse_umap_model` で実装済み。WebUI 対応は Issue [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989)）
-- 再現性オプションと並列性オプションを UI / API 上でどう表現するのが利用者に誤解を与えにくいか（2026-05-18 の定例では、seed 固定の切り替えは WebUI に入れない判断。比較のために何を固定・記録するかは Issue [#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) に残っている）
+- 比較可能性を本当に欲しいなら、seed 固定より UMAP モデル再利用や別の座標安定化手法の方が本筋ではないか（UMAP モデル再利用は 2026-10-12 に CLI の `reuse_umap_model` で実装済み。WebUI 対応の Issue [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) は、CLI 専用と決めて 2026-12-28 に見送り）
 
 ## Updates
 
+- 2026-12-29: 4 節と Open Questions を今の状態に直した。既定は seed なしで、CLI の `hierarchical_clustering.random_seed` / `llm_grouping.random_seed` で固定できる。再現性の選び方の問いは、WebUI に出さず CLI の設定にする形で決着した。[#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) と [#809](https://github.com/digitaldemocracy2030/kouchou-ai/issues/809) は完了、[#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) は見送り。
 - 2026-11-25 11:09 JST、[PR #1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) を `main` に反映（`14ff24ce`）。GitHub CI が成功し、旧設定辞書を `PipelineOrchestrator` に直接渡す回帰テスト2件もローカルで成功した。省略可能な設定を未定義キーで停止するワークフロー補間に追加すると、設定ファイルの読み込みや `from_dict` のテストが通っても、既存の Python 呼び出しが止まる。設定を追加するときは既定値の補完を経ない入口も検証する。
 
 - 2026-11-25 の修正。[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) に `b5bfbfd2` を反映した。組み込みプラグインが任意の `random_seed` を設定から直接読むことで、シードを含まない設定辞書でもワークフローが実行できる。階層クラスタリングと LLM 直接グルーピングの両方で、修正前に失敗し、修正後に保存済み30意見からクラスタCSVが出ることを回帰テストで確認した。analysis-core の全テストは998件成功、1件スキップ。

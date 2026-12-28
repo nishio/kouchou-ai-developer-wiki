@@ -155,7 +155,6 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 
 ## Open Questions
 
-- 試し実行の中で、本体の `issue-review.yml` workflow が何もしないまま成功している可能性が挙がった。まだ確かめていない
 - 会話をまたいでメモを覚えているか（確認の F1・F2）は、まだ試していない
 - 練習用のリポジトリで、PR を出す作法（確認の C・D）も、まだ試していない
 - 「頼む」に置かれたままの制約を、ソフトウェアの強制に移せるか。例えば、Devin の App の権限を 2 つのリポジトリに絞ると、ほかの Devin の作業も止まる
@@ -167,3 +166,4 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 - 2026-12-24 18:16：「2027 年の進め方の議論の一部として意見を集める」の節を足した。版を `27a3379` に更新
 - 2026-12-21 01:37：「健康の診断で貢献を数え損ねた」「Devin から Kami に話しかける入口」の節を足した。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を merge したことと、CodeRabbit の待ち時間を記録した。版を `8a98665` に更新
 - 2026-12-28：main の ruleset に、1 件の approve に加えて必須チェック `merge-gate` を足した。admin が迂回できることは変わらない。[[testing]]
+- 2026-12-29：本体の `issue-review.yml` が何もしないまま成功していた件は、2026-10-28 の棚卸しで確認済み（API キーが空で、38 回続けて「成功」になっていた。[[issue-backlog-audit-2026-10-28]]）。workflow は [#1353](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1353)（2026-12-28 merge）で削除された

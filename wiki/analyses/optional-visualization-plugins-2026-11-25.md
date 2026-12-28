@@ -49,7 +49,7 @@ sources:
 
 - [基盤 PR #1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) は組み込みの ID 衝突を拒否し、描画先を登録済み・レポートで有効・利用可能なモードに制限する。選べるモードがなければ案内を表示し、表示設定は操作できる。Lean で選択の優先順位と候補外を選ばない性質を証明し、TypeScript と 480 ケースを照合した。ローカルの公開ビューア Jest 345 件が成功し、GitHub CI の Lean／TypeScript チェック・公開ビューアのビルド・E2E も通過した。
 - [対立軸 #1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は、添付元に個別 ID のない「該当なし」と「未採点」が混在すると内訳を誤る。架空の 3 件で採点あり・該当なし・未採点の `1 / 1 / 1` が、閲覧側の分類で `1 / 0 / 2` になった。添付処理では混在する軸を拒否するか、添付元で両方の ID を保存する必要がある。選んだ軸は全画面に切り替えると初期値に戻るため、切替前後の状態も確認する。
-- [階層図の密度絞り込み #1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244) と #1249 は公開ビューアの表示制御で競合する。マンダラート・付箋の `codex/optional-report-views` はローカル枝で、#1249 と登録や画面の切替が競合する。基盤を先に取り込み、残りの差分を共通の選択ロジックに合わせてから確認する。[Polis #1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) は管理画面での取込と参加者表示を扱い、#1249 との試験マージに競合はなかった。
+- [階層図の密度絞り込み #1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244) と [#1249](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1249) は公開ビューアの表示制御で競合する。マンダラート・付箋の `codex/optional-report-views` はローカル枝で、[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1249) と登録や画面の切替が競合する。基盤を先に取り込み、残りの差分を共通の選択ロジックに合わせてから確認する。[Polis #1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) は管理画面での取込と参加者表示を扱い、[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1249) との試験マージに競合はなかった。
 
 - ローカル統合枝 `codex/visualization-plugin-integration-check` の `202f66ca` で、基盤・階層図・対立軸・マンダラート・付箋の競合を解消した。公開ビューア Jest 358 件と管理画面の表示設定 Jest 13 件が成功し、同じレポートにビューが共存して全画面の往復でも選んだ対立軸を維持することを確認した。添付処理は混在する軸を拒否し、どちらか片方だけを含む軸は受理することを架空入力 3 件で確認した。統合枝は未 push。既存の各 PR に反映後、統合状態でブラウザ検証する。
 
@@ -61,7 +61,7 @@ sources:
 
 ### 2026-12-24 その後の状態
 
-- [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250)・[#1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244)・[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は、いずれも 2026-11-25 に本体 main に入った。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）は draft のまま
+- [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250)・[#1244](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1244)・[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は、いずれも 2026-11-25 に本体 main に入った。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）はこの時点で draft（2026-12-25 に merge）
 - マンダラートと付箋の本体への組み込みは未公開の試作のままで、PR はない。[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) に試作の所在と、決まっていない点を書いた
 - 「管理画面と公開ビューアで食い違わないようにしたい」と書いた境界で、実際に食い違いが見つかった。可視化設定を初めて保存すると、公開画面から「詳細クラスタ」「リスト」「対立」が消える（[#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)）
 

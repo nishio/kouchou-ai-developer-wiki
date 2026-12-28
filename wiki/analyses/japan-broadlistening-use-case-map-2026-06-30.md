@@ -75,7 +75,7 @@ Slack `#dd_prance_event2026` の 8/2 実践セッション計画は、奈良 / �
 5. 収集・熟議 platform: 東京都AI戦略いどばた会議、すぎなみブロードリスニング、中央区みんなでアップデート会議。広聴AI事例ではなく、いどばた / broad listening platform の実践として分ける。
 6. 実装支援者 / platform integration: Code for Japan / 加古川市・品川区 Decidim、株式会社ブーツ、Democracy X 八代市。自治体公式 proof と実装支援者 source を分ける。
 7. 企業 / VOC / civic discussion / adjacent AI: サイボウズ、アルティウスリンク、litela Recogra、富士通パブリックコメント AI。自治体向け first demo とは分け、応用領域として出す。
-8. 候補と追加確認リスト: 北見、中野駅新北口、与謝野町、東大阪市、太田市、田原本町、富岡市、長崎県知事選、相模原市の需要シグナル、企業・メディア系。与謝野町は AI 支援住民対話 adjacent、相模原市は公式 PDF 上の提案・回答であり実施済み case ではない。他は primary confirmation queue。
+8. 候補と追加確認リスト: 北見（viewer は確認済み。実施主体と公開許諾が未確認）、中野駅新北口、与謝野町、東大阪市、太田市、田原本町、富岡市、長崎県知事選、相模原市の需要シグナル、企業・メディア系。与謝野町は AI 支援住民対話 adjacent、相模原市は公式 PDF 上の提案・回答であり実施済み case ではない。他は primary confirmation queue。
 
 ## Open Questions
 
@@ -94,6 +94,7 @@ Slack `#dd_prance_event2026` の 8/2 実践セッション計画は、奈良 / �
 
 ## Updates
 
+- 2026-12-29: 追加確認リストの北見に、viewer は確認済みで、残る確認は実施主体と公開許諾だと添えた。その後の北見の事例は [[kouchou-ai-use-cases-2026-12-25]] にある。
 - 2026-12-25: 広聴AIを使った事例に絞り、公開資料を確かめ直した一覧を [[kouchou-ai-use-cases-2026-12-25]] に作った。このページは、ほかのツールを含む国内事例の 6 月時点の分類として残す。
 - 2026-06-30 19:39 JST: 追加公開Web検索で DD2030 公式広聴AIページと西尾 note を確認し、TTTC direct / pre-kouchou lineage と広聴AI confirmed case を分ける根拠として [[public-web-kouchouai-tttc-lineage-2026-06-30]] を追加。
 - 2026-06-30 19:04 JST: `#dd_prance_event2026` の 8/2 実践セッション計画を反映し、奈良 / 舞鶴2040は地方自治側の優先確認候補、国会側は国会・国政選挙・政党・選挙報道の claim 分離が必要だと追記。

@@ -55,7 +55,7 @@ README、deprecated README、refactoring docs が「まだ legacy `.run()` / `hi
 
 次は **Phase 3b 完了を止める理由にはしない** 方がよい。
 
-### `completed_jobs[].duration` が workflow path で実測値でない
+### `completed_jobs[].duration` が workflow path で実測値でない（2026-11-11 に解決）
 
 perf 分析には効くが、canonical path 切替の blocker ではない。[[hierarchical-status-semantics]]より
 
@@ -75,7 +75,7 @@ parse 契約ではなく表示用途が中心で、workflow path の step 名付
 
 ### 1. status semantics の追加整備
 
-- `duration` の実測化
+- `duration` の実測化（[#1198](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1198)、2026-11-11 merge で完了）
 - progress callback の正式導入
 - `estimated_cost` の再導入有無
 
@@ -107,3 +107,4 @@ Phase 3b 完了は「workflow を標準にした」段階であって、「legac
 - 2026-10-07: lint 注記。PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840) は 2026-05-21 に merge され、[[refactoring-status]] で Phase 3b は完了扱いになった。本ページの open PR 前提の記述は当時の判断材料として読む
 
 - 2026-11-07: Open Questions から除去 — 「完了宣言を出すタイミングを PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840) merge 時点に置くか、その直後の small follow-up を 1 本入れてからにするか」。Phase 3b は [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840) merge 後に完了扱いとなり、同ページ Updates に明記済み。（根拠: 0f2ebe6:wiki/analyses/phase3b-exit-criteria.md:108（既存 Updates）；wiki git 472da6e（2026-05-21））。
+- 2026-12-29: 許容差分のうち `completed_jobs[].duration` は、[#1198](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1198)（2026-11-11 merge）で実測の秒数になった。[[hierarchical-status-semantics]]

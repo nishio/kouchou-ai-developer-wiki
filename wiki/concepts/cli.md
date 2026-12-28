@@ -30,9 +30,9 @@ PyPI 上の **パッケージ名は `kouchou-ai-analysis-core`（ハイフン）
 
 ### PyPI 版は main より遅れる
 
-2026-11-03 時点で PyPI の最新は 0.3.0（2026-10-29 公開。タグ `analysis-core-v0.3.0` = `08536677`、PR [#1172](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1172)）。0.1.3 の後に 0.2.0（2026-10-26、ユーザー API キーの件の修正版）と 0.3.0（lock なしで入れると集計で失敗する 0.2.0 の修正版）が出ており、2026-10-21 時点で「PyPI 版に無い」と書いていた UMAP 平面の使い回し `reuse_umap_model`（PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)）、意見ラベル付与の `opinion_classification`（PR [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975)）、指定カテゴリ分類の `predefined_groups`（PR [#996](https://github.com/digitaldemocracy2030/kouchou-ai/issues/996)、[[llm-grouping-supervised-classification]]）と、その頃までの analysis-core の修正は 0.3.0 に入っている。
+2026-12-29 時点で PyPI の最新は 0.4.0（2026-12-25 公開。タグ `analysis-core-v0.4.0`）。0.1.3 の後に 0.2.0（2026-10-26、ユーザー API キーの件の修正版）、0.3.0（2026-10-29、lock なしで入れると集計で失敗する 0.2.0 の修正版）、0.4.0 が出ており、2026-10-21 時点で「PyPI 版に無い」と書いていた UMAP 平面の使い回し `reuse_umap_model`（PR [#988](https://github.com/digitaldemocracy2030/kouchou-ai/issues/988)）、意見ラベル付与の `opinion_classification`（PR [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975)）、指定カテゴリ分類の `predefined_groups`（PR [#996](https://github.com/digitaldemocracy2030/kouchou-ai/issues/996)、[[llm-grouping-supervised-classification]]）と、その頃までの analysis-core の修正は 0.3.0 に入っている。
 
-それでも PyPI 版は main より遅れる。0.3.0 のタグより後に main に入った analysis-core の変更（2026-11-03 時点では公開用 artifact `public_result.json` を書く PR [#1179](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1179)）は PyPI 版に無い。main の version 表記も 0.3.0 のままなので、`kouchou-analyze --version` では PyPI 版か main 版かを区別できない。新しい機能を使うときは本体を clone し、`packages/analysis-core` で `pip install -e ".[embeddings,clustering]"` を実行する（extras は PyPI 版の推奨と同じ。Gemini を使うなら `gemini`、テストも回すなら `dev` を足す。`packages/analysis-core/README.md` の「開発」節も参照）。PyPI への公開は `analysis-core-v*` タグの push で起き、merge だけでは起きない（[[pypi-release-trigger]]）。
+それでも PyPI 版は main より遅れる。0.4.0 のタグより後に main に入った analysis-core の変更（例: 抽出の `timeout_seconds` が CLI で無視される不具合の修正 [#1380](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1380)）は PyPI 版に無い。main の version 表記も 0.4.0 のままなので、`kouchou-analyze --version` では PyPI 版か main 版かを区別できない。新しい機能を使うときは本体を clone し、`packages/analysis-core` で `pip install -e ".[embeddings,clustering]"` を実行する（extras は PyPI 版の推奨と同じ。Gemini を使うなら `gemini`、テストも回すなら `dev` を足す。`packages/analysis-core/README.md` の「開発」節も参照）。PyPI への公開は `analysis-core-v*` タグの push で起き、merge だけでは起きない（[[pypi-release-trigger]]）。
 
 ## フラグ
 
@@ -42,7 +42,7 @@ PyPI 上の **パッケージ名は `kouchou-ai-analysis-core`（ハイフン）
 |---|---|
 | `--config / -c PATH` | 設定 JSON（必須） |
 | `--force / -f` | 完了済みステップも強制再実行。`--only` と一緒に使うと、そのステップだけを再実行する |
-| `--only / -o STEP` | 特定ステップのみ実行。値は `analysis_mode` ごとの spec のステップ名（hierarchical なら 9 個。例: `hierarchical_clustering`、`hierarchical_aggregation`）で、workflow 側の短い名前（`clustering` など）は使えない。存在しない名前や、実行されないステップ（無効にした `opinion_classification`、`--without-html` のときの `hierarchical_visualization`）を指定すると exit 1 |
+| `--only / -o STEP` | 特定ステップのみ実行。値は `analysis_mode` ごとの spec のステップ名（hierarchical なら 11 個。例: `hierarchical_clustering`、`hierarchical_aggregation`）で、workflow 側の短い名前（`clustering` など）は使えない。存在しない名前や、実行されないステップ（無効にした `opinion_classification`・`opinion_stance`・`opinion_novelty`、`--without-html` のときの `hierarchical_visualization`）を指定すると exit 1 |
 | `--output-dir PATH` | 出力ベースディレクトリ（既定 `outputs`） |
 | `--input-dir PATH` | 入力ベースディレクトリ（既定 `inputs`） |
 | `--reuse-from SRC` | 別ジョブの出力（パス、または `--output-dir` の下のジョブ名）から、完了済みステップの中間成果物をコピーし、その段を skip できるようにする。`hierarchical_aggregation` / `hierarchical_visualization` は再利用せず毎回やり直す。出力先に `hierarchical_status.json` が既にあればコピーしない（別の複製元を指定していれば警告を出す）。config JSON の `reuse_from` でも指定できる |
@@ -82,10 +82,7 @@ result = orchestrator.run_default()
 - `PipelineConfig`, `PipelineResult`, `StepResult`
 - `__version__`
 
-実行モードは 2 系統（[[pipeline]] 参照）：
-
-- `orchestrator.run_default()` → `run_workflow()` — canonical な実行経路。CLI（`__main__.py`）はこれを呼ぶ（[[plugin-system]] 経由の workflow 実行）
-- `orchestrator.run()` — レガシーの `run_step` ループ。`DeprecationWarning` つきの互換用で、新規は `run_default()` を使う
+実行の入口は `orchestrator.run_default()`。`run_workflow()` で workflow を実行する（[[plugin-system]]）。CLI（`__main__.py`）もこれを呼ぶ。旧経路の `orchestrator.run()` は 2026-11-25 に削除された（PR [#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)、[[pipeline]] 参照）。
 
 ただし 2026-05-20 時点の open PR `#840` では、`run_workflow()` 側に初期 `comments` artifact、status 永続化、rerun artifact 再利用まで段階的に持ち込み中であり、CLI default 化に向けた地ならしは進んでいる。[[pr-840-workflow-defaultization-observation-2026-05-20]]より
 
@@ -106,23 +103,24 @@ cmd = [sys.executable, "-m", "analysis_core",
 - 呼び出し元は `launch_report_generation` と `launch_report_generation_from_config`（どちらも `--only` なし）、ラベル編集後の再集計 `execute_aggregation`（`only="hierarchical_aggregation"`）
 - インタプリタに `sys.executable`（API を動かしているのと同じ Python）を使うのは、PATH 上の別の `python`（analysis_core の入っていない Python など）を拾わないため。Issue [#992](https://github.com/digitaldemocracy2030/kouchou-ai/issues/992) を PR [#995](https://github.com/digitaldemocracy2030/kouchou-ai/issues/995)（2026-10-13 merge）で直した。教訓は [[gotchas]]
 
-パイプラインの実行はこの subprocess を境界にしている。依存は API→core の一方向で、analysis-core 側は API を import しない。ただし次の 2 か所では、API が `analysis_core.services.llm` を関数内で直接 import する。
+パイプラインの実行はこの subprocess を境界にしている。依存は API→core の一方向で、analysis-core 側は API を import しない。ただし API にも、`analysis_core` を関数内で直接 import する箇所がある。全部は `git grep analysis_core apps/api/src` で分かる。主なもの:
 
-- 接続確認 `GET /admin/environment/verify`: `request_to_chat_ai`（`apps/api/src/routers/admin_report.py`）
-- ローカル LLM のモデル一覧 `GET /admin/models`（provider が local のとき）: `resolve_local_llm_base_url`（`apps/api/src/services/llm_models.py`。PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038) 以降）
+- 公開レポートの取得 `GET /reports/{slug}`: `build_public_result`（`apps/api/src/routers/report.py`）
+- レポートの複製で、抽出をやり直すかの判定: `initialization`・`plan_runs_step`（`apps/api/src/services/report_duplicate.py`）
+- 接続確認 `GET /admin/environment/verify`: `request_to_chat_ai`・`redact_secrets`・`DEFAULT_CHAT_MODEL`（`apps/api/src/routers/admin_report.py`）
+- ローカル LLM のモデル一覧 `GET /admin/models`（provider が local のとき）: `resolve_local_llm_base_url`・`resolve_local_llm_api_key`（`apps/api/src/services/llm_models.py`。PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038) 以降）
 
-この 2 関数の名前・引数・戻り値の形（接続確認は `response[0]` を応答文として読む）・投げる例外の型とメッセージ（接続確認のエラー分類に使う）を変えると、API 側も壊れる。API のテストは `request_to_chat_ai` を mock して使うので、引数・戻り値・例外の変化は API の CI では捕まらない。変えるときは `apps/api` も grep すること。import は関数内なので analysis-core が無くても API 自体は起動するが、これらのエンドポイントは 500 になり、レポート生成の subprocess も `No module named analysis_core` で失敗する。したがって API の実行環境（ネイティブ起動や API の pytest を含む）には analysis-core のインストールが必要（Docker イメージと CI では同梱・インストール済み。手順は [[local-dev-setup]] / [[testing]]）。[[source-code]]より
+これらの関数の名前・引数・戻り値の形（接続確認は `response[0]` を応答文として読む）・投げる例外の型とメッセージ（接続確認のエラー分類に使う）を変えると、API 側も壊れる。API のテストは `request_to_chat_ai` を mock して使うので、この関数の引数・戻り値・例外の変化は API の CI では捕まらない。変えるときは `apps/api` も grep すること。import は関数内なので analysis-core が無くても API 自体は起動するが、公開レポートの取得を含むこれらの処理は失敗し、レポート生成の subprocess も `No module named analysis_core` で失敗する。したがって API の実行環境（ネイティブ起動や API の pytest を含む）には analysis-core のインストールが必要（Docker イメージと CI では同梱・インストール済み。手順は [[local-dev-setup]] / [[testing]]）。[[source-code]]より
 
-なお CLI 既定で出る `report.html` は **CLI / 手動実行向けの観察用HTML** であり、Web の主経路を置き換えるものではない。current `apps/api/src/routers/report.py` は `hierarchical_result.json` を返し、`apps/public-viewer` はその JSON を fetch して描画する。`apps/api/src/services/report_launcher.py` が subprocess 起動時に `--without-html` を付けているのも、現行 Web 経路では HTML が配信対象ではないから、と読むのが自然。[[pr-825-standalone-html-observation-2026-05-19]]より
+なお CLI 既定で出る `report.html` は **CLI / 手動実行向けの観察用HTML** であり、Web の主経路を置き換えるものではない。current `apps/api/src/routers/report.py` は、正本の `hierarchical_result.json` から公開してよい項目だけに絞った JSON を作って返し、`apps/public-viewer` はそれを fetch して描画する（[[embedding-public-results]]）。`apps/api/src/services/report_launcher.py` が subprocess 起動時に `--without-html` を付けているのも、現行 Web 経路では HTML が配信対象ではないから、と読むのが自然。[[pr-825-standalone-html-observation-2026-05-19]]より
 
 2026-05-23 の maintainer 判断でも、この `report.html` は Web canonical にしない。したがって CLI の観察用HTMLと Web の JSON viewer は、「あとで統一されるはずの半端状態」ではなく、現在の artifact 契約として分けて読む。[[report-html-non-web-canonical-decision-2026-05-23]]より
 
-新しい読者向けには、ここを **「CLI 既定と API 挙動が食い違っている未解決問題」ではなく、「利用モードごとに artifact 契約を分けている」** と明記しておく方が混乱が少ない。CLI は手元で完結して読める `report.html` を重視し、Web は `hierarchical_result.json` + `public-viewer` を canonical path としている。判断の全体像は [[analysis-core-and-web-ui]]。[[usage-modes]]より
+新しい読者向けには、ここを **「CLI 既定と API 挙動が食い違っている未解決問題」ではなく、「利用モードごとに artifact 契約を分けている」** と明記しておく方が混乱が少ない。CLI は手元で完結して読める `report.html` を重視し、Web は `hierarchical_result.json` から作る公開用の JSON + `public-viewer` を canonical path としている。判断の全体像は [[analysis-core-and-web-ui]]。[[usage-modes]]より
 
 ## 関連ドキュメント
 
 - `docs/user-guide/cli-quickstart.md` — 公式 quickstart。`config.json` 例とトラブルシューティング（`Job already running` → `rm -rf outputs/config`）
-- なお `pyproject.toml` の `Documentation` URL は古い `docs/CLI_QUICKSTART.md` を指していて壊れている（実体は `docs/user-guide/cli-quickstart.md`）
 
 ## クラスタ数デフォルト
 
@@ -141,6 +139,7 @@ cmd = [sys.executable, "-m", "analysis_core",
 
 ## Updates
 
+- 2026-12-29: PyPI の最新を 0.4.0 に、既定のステップ数を 11 個に（PR [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）直した。実行の入口は `run_default()` だけ（PR [#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)）。公開 API が返すのは公開用に絞った JSON で（PR [#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）、API が `analysis_core` を直接 import する箇所は公開レポートの取得や複製にもある。`pyproject.toml` の `Documentation` の URL は PR [#1075](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1075) で公開 docs を指すようになったので、壊れているという記述を外した
 - 2026-12-25: PyPI の最新は 0.4.0（タグ `analysis-core-v0.4.0` = `90a320e7`、[#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)）。「PyPI 版は main より遅れる」の 0.3.0 は 2026-11-03 時点の記録。`public_result.json`（[#1179](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1179)）、賛否・新規性のスコアも入り、モデルを省略した時の既定は `gpt-5.6-luna` になった。分析には `[clustering]` が要る（付けずに入れると、`--version` は動くが、クラスタリングや LLM 直接グルーピングの段で止まる）
 - 2026-11-07: 「PyPI 版は main より遅れる」の「main の version 表記も 0.1.3」は 2026-10-21 時点の記録。保存済み main は 2026-10-26 に 0.2.0、2026-10-29 に 0.3.0 へ上がり、`analysis-core-v0.3.0` タグも存在する。PyPI の公開成功・現在の最新版は今回のローカル照合では確認していない（根拠: kouchou-ai commits `b180c145b`（[#1146](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1146)）/ `085366779`（[#1172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1172)）、後者の `packages/analysis-core/pyproject.toml`:3・`src/analysis_core/__init__.py`:22）。
 - 2026-10-21: main `b71e0b79` と照合。フラグ表に `--reuse-from`・`--validate-config`・`--validate-input` を足し、`--only` / `--force` / `--dry-run` の説明を PR [#1033](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1033) 後の挙動に合わせた。API 起動のコード例を `sys.executable` に直し（PR [#995](https://github.com/digitaldemocracy2030/kouchou-ai/issues/995)）、「API は `analysis_core` を import しない」を訂正（接続確認とローカル LLM のモデル一覧では直接 import する）。PyPI 0.1.3 が main より遅れている点を追記。PR [#1043](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1043) が 2026-10-21 に merge されたことを反映

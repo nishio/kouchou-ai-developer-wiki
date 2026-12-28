@@ -15,7 +15,7 @@ sources:
 
 ## 結論
 
-広聴AIの現在の設計は、**Web UI を本体として肥大化させる** 方向ではなく、**`analysis-core` を共通の解析本体として切り出し、Web UI はその consumer として使う** 方向で整理されている。さらに表示契約は、Web では `hierarchical_result.json` を `public-viewer` が描画し、CLI では同じ解析結果を人間が手元で観察しやすいよう自己完結型 `report.html` を補助的に出す、という役割分担で読むのが正確である。[[analysis-core-web-ui-separation-decision-2026-05-23]]より [[source-code]]より
+広聴AIの現在の設計は、**Web UI を本体として肥大化させる** 方向ではなく、**`analysis-core` を共通の解析本体として切り出し、Web UI はその consumer として使う** 方向で整理されている。さらに表示契約は、Web では API が `hierarchical_result.json` から作る公開用の JSON を `public-viewer` が描画し、CLI では同じ解析結果を人間が手元で観察しやすいよう自己完結型 `report.html` を補助的に出す、という役割分担で読むのが正確である。[[analysis-core-web-ui-separation-decision-2026-05-23]]より [[source-code]]より
 
 ## 1. なぜ最初に Web UI が必要だったか
 
@@ -29,7 +29,7 @@ Web 化は非専門家向けには正しかったが、逆に研究者・デー�
 
 ## 3. なぜ Web は JSON で、CLI は `report.html` を持つのか
 
-Web UI 側の canonical な表示経路は `hierarchical_result.json` + `public-viewer` である。ブラウザ側では React UI と公開・共有の UX が主役なので、core の結果を JSON で受け取り、それを画面上で描画する方が自然である。`apps/api` が `--without-html` を固定しているのも、この契約に沿った振る舞いである。[[pr-825-standalone-html-observation-2026-05-19]]より [[report-html-non-web-canonical-decision-2026-05-23]]より
+Web UI 側の canonical な表示経路は、`hierarchical_result.json` から API が公開してよい項目だけに絞った JSON + `public-viewer` である。ブラウザ側では React UI と公開・共有の UX が主役なので、core の結果を JSON で受け取り、それを画面上で描画する方が自然である。`apps/api` が `--without-html` を固定しているのも、この契約に沿った振る舞いである。[[pr-825-standalone-html-observation-2026-05-19]]より [[report-html-non-web-canonical-decision-2026-05-23]]より
 
 一方 CLI では、`hierarchical_result.json` だけを出されても人間が手元で眺めるにはつらく、観察のためだけに別途サーバを立てるのも重い。そこで `PR #825` で、自己完結型 `report.html` を **CLI 向け観察用HTML** として出す実装が入った。これは Web canonical を置き換えるためではなく、**ローカル観察を軽くするための補助出力** である。[[analysis-core-web-ui-separation-decision-2026-05-23]]より [[pr-825-standalone-html-observation-2026-05-19]]より
 
@@ -63,3 +63,4 @@ Web UI 側の canonical な表示経路は `hierarchical_result.json` + `public-
 [[agpl-output-and-plugin-boundaries-2026-10-12]]より、CLIの `report.html` をそのまま公開する利用者に、毎回ライセンス表示や対応ソースを用意させない。CLI側で短い案内・AGPL本文リンク・表示ソースZIPを自動付与し、利用者は案内を残して公開する。長いライセンス全文は画面へ表示せず、本文リンクとZIP内の写しで提供する。PR [#970](https://github.com/digitaldemocracy2030/kouchou-ai/issues/970)は2026-10-12にmain反映済み。これはCLI出力の公開負担を減らす判断であり、Webの正規表示経路を変更するものではない。通常の同梱資源が欠けるフォールバックや、生成後のコード直接改変は別確認が必要。
 
 - 2026-11-07: Open Questions の現状を更新 — 「A/B/C/D のうち D（hosted demo）を実際にどう提供するか」。Dのデモ提供と任意入力を扱うmanagedserviceは区別され、後者は現状なしと回答済み。（根拠: 0f2ebe6:wiki/analyses/kouchou-ai-docs-entry-restructure-2026-06-03.md:92（既存 Updates）；0f2ebe6:wiki/analyses/azure-demo-public-visibility-proposal-2026-06-04.md:110（既存 Updates））。
+- 2026-12-29: 公開 API が返すのは `hierarchical_result.json` そのものではなく、公開用に絞った JSON だと改めた（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)、2026-11-08 merge）

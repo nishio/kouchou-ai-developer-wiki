@@ -1,7 +1,7 @@
 ---
 title: "PR #840 run_workflow() default 化の観測 2026-05-20"
 type: source
-summary: "draft PR #840 は `run_workflow()` default 化に向けて、初期 artifact・status 永続化・rerun artifact 再利用に加え、CLI/API 入口と duplicate/reuse rerun plan の integration 確認まで段階的に進めている"
+summary: "2026-05-20 時点の draft PR #840（2026-05-21 に merge 済み）は `run_workflow()` default 化に向けて、初期 artifact・status 永続化・rerun artifact 再利用に加え、CLI/API 入口と duplicate/reuse rerun plan の integration 確認まで段階的に進めている"
 sources:
   - source-code.md
   - github-dev-docs.md
@@ -122,3 +122,4 @@ workflow defaultization branch の push を止めていた legacy `apps/api/broa
 - 2026-05-20: 追加 5 commit (`3737642`, `1e3ec9e`, `6f940fc`, `d43a07b`, `b163ba2`) を反映し、failure semantics と duplicate/reuse rerun plan の確認がさらに進んだことを追記
 - 2026-05-21: 追加 2 commit (`2565b07`, `8e54904`) を反映し、real workflow rerun e2e と workflow failure step status API の確認まで進んだと追記
 - 2026-05-21: 追加 1 commit (`04a8e97`) を反映し、refactoring docs と deprecated README も merge 後前提の canonical path へ更新されたと追記
+- 2026-12-29: PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840) は 2026-05-21、PR [#841](https://github.com/digitaldemocracy2030/kouchou-ai/issues/841) は 2026-05-20 に merge 済み。[[phase3b-exit-criteria]]

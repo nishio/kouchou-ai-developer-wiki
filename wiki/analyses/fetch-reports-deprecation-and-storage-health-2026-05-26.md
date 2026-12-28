@@ -49,7 +49,7 @@ sources:
 
 ## Open Questions
 
-- storage health check の導入は完了。status / report artifact の read-back と判断理由の docs は [#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871) の残件として [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) に分離されており、その完了は未確認。
+- storage health check の導入は完了。status / report artifact の read-back と判断理由の docs は [#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871) の残件として [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) に分離された。[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の目的は「更新・再起動でレポートの一覧を失わない」に書き直され、API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（2026-12-29 時点で未 merge）で直す。[[report-status-overwrite-risk-2026-12-29]]
 - storage を canonical と言い切るなら、deploy 前 backup の発想そのものを docs から外し、「起動時 restore が通ること」を保証対象に切り替えるべきか
 
 ## Updates
@@ -61,3 +61,4 @@ sources:
 - 2026-11-07: Open Questions の現状を更新 — 「health check は `apps/api/scripts/test_storage.py` の upload 確認だけで足りるか、それとも status / report artifact の read-back まで確認すべきか」。storage health check自体は導入済み。status/artifact read-backと理由のdocsは [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) に分離された。（根拠: wiki git 2e116be:wiki/log.md:14（2026-10-12 18:45、[#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871) closeと [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) 切出し））。
 - 2026-12-29: 導入済みの health check は、`STORAGE_TYPE` が渡らず `local` で動き、例外が出ても終了コード 0 だったので、Blob Storage を確かめていなかった。[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の read-back と合わせて [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) で直す（未 merge）。一覧（`report_status.json`）が無い時は、レポートの出力も無い場合だけ新しい環境とみなす
 - 2026-12-29: 「デプロイ前の health check で守る」という方針そのものを見直す案を書いた。API が一覧を読めないまま起動すると、次の保存で保存先の一覧を上書きすることを再現した。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) では防げない。直し方は未決。[[report-status-overwrite-risk-2026-12-29]]
+- 2026-12-29: 直し方が決まった。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は手動の確認用のスクリプトの修正に縮め、デプロイの workflow からは確認の step を外す。一覧の上書きは API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) で防ぐ（どちらも未 merge）。[[report-status-overwrite-risk-2026-12-29]]

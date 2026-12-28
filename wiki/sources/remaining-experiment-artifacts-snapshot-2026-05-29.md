@@ -34,8 +34,9 @@ sources:
 ## Open Questions
 
 - Next.js 生成差分 3 ファイルのうち、`utils/dummy-server/tsconfig.json` の `jsx: react-jsx` や `.next/dev/types` 取り込みは、将来の実装修正として意味があるのか、単なる実験副作用なのかは未整理
-- LLM grouping 系実験 artifact を長期保存したいなら、branch snapshot のままにせず、将来的には `raw/` または別 repo / release artifact に切り出すべきか
 
 ## Updates
 
 - 2026-05-29: 初版作成。dirty clone の退避先 branch と clean 化後の `main` commit を記録
+- 2026-12-29: Open Questions から「長期保存の置き場所」を外した。一次の置き場は `raw/experiments/` に決まり、この実験も 2026-06-02 に台帳にした。[[llm-grouping-400-tree-label-corpus-2026-06-02]]
+- 2026-12-29: 出力の置き場所の実名は、保存先の branch `codex/remaining-experiment-artifacts-2026-05-29` では `jigsaw_sample_comments_400_*`（設定ファイルも同じ）。このページの `llm_grouping_sample_comments_400_*` は、同じものを一般名で書き直した表記。

@@ -115,10 +115,10 @@ UI 上は「代表例 3 件」だけより、`典型例 2 + 幅 2 + 境界 1` �
 - UI / judge に渡す rep args を `典型例 / 幅を見せる例 / 境界例` に分ける場合、それぞれ何件ずつ出すのがよいか。まずは `典型例 2 + 幅 2 + 境界 1` のような少数構成で十分か
 - 「上位 2〜3 軸まで」というカバレッジ方針を product として明文化する場所はどこか (refinement prompt? UI 仕様? guidelines?)
 - 候補を UI で人間に選ばせる UX (案 3) はどのフェーズに位置付けるか (作成時の admin UX? 公開後のレビュー UX?)
-- `全体傾向把握` と `少数重要論点発見` を別 mode として扱うなら、label / description / rep args / judge rubric のどこを共通化し、どこを分けるべきか
 
 ## Updates
 
+- 2026-12-29: Open Questions から「2 つの mode の共通化」を外した。2026-05-30 に「全体傾向把握」一本に決まり、少数重要論点の発見は並列の mode として置かない。[[label-quality-redesign-reset-2026-05-30]]
 - 2026-10-21: 訂正。本文の sampling の節と 2026-05-30・2026-05-29 の Updates にある「analysis-core CLI / config default / builtin plugin default は 10 件」は、当時（main `0c294da`）から CLI については誤りだった。CLI（`kouchou-analyze` / `python -m analysis_core`）は `from_config` → `initialization()` を通り、`specs/hierarchical_specs.json` の既定 `sampling_num: 3` が未指定のキーに入る。そのため CLI の既定は 3 件で、クラスタの意見が 4 件以上あると取りこぼしが起きる。10 件になるのは `PipelineOrchestrator.from_dict`（`normalize_config`）経由だけ。管理画面/API 経路の 30 件は正しい（[[label-quality]]）。summary の件数も 3 件に直した
 - 2026-05-30: ユーザー提供の Slack ログを source 化し、ohki-shingo の「全体傾向把握か、少数だが重要な論点発見かで処理・評価が変わる」という指摘を追記。次の実験では use-case contract を run metadata / judge prompt に明示する必要がある
 - 2026-05-30: nishio の指摘を受け、centroid 近傍や label embedding 類似度だけで rep args を選ぶと、クラスタ内の散らばりを過小に見せるリスクがあると追記。rep args は `典型例 / 幅を見せる例 / 境界例` を分けて設計する方針がよい

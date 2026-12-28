@@ -76,7 +76,7 @@ adopt-or-explain は、提言を採り入れるか、採らない理由を公表
 
 ### 3. 投稿者が、自分の声の行き先を確かめて直せるようにする（Pack 1・4）
 
-perspective receipts は、投稿者が自分の言葉の扱われ方を見つけ、「そういう意味ではない」と言える控えである。広聴AI には材料がある。元コメントと意見の対応、レポート内の意見の検索、意見が取り出されなかった回答を理由つきで残す PR（[#1362](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1362)、未 merge）である。
+perspective receipts は、投稿者が自分の言葉の扱われ方を見つけ、「そういう意味ではない」と言える控えである。広聴AI には材料がある。元コメントと意見の対応、レポート内の意見の検索、意見が取り出されなかった回答を理由つきで残す PR（[#1362](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1362)、2026-12-28 に merge）である。
 
 まず CLI で、受付番号ごとに「取り出された意見・入ったまとまり・取り出されなかった理由」を出す形を試す。発行者が本人に返す使い方を想定する。受付番号から投稿者が分かる場合があるので、一覧をそのまま公開しない。
 
@@ -127,3 +127,4 @@ civic.ai に広聴AI の名前は無い。ただしサイト全体では、安�
 - 2026-12-28：意見グループの名前と説明の編集も画面で確かめた。第 1・第 2 階層とも、[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376) の修正ありでは約 6 秒で公開画面に反映され、修正なしでは 90 秒開き続けても古いままだった
 - 2026-12-28：[#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（調査概要のひな形）と [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376)（集計後のキャッシュ消去）が main に入った
 - 2026-12-29：[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1376) は手元の環境で確かめたところまで。クラウドのように結果の保存に時間がかかる環境での反映は未確認で、確認は保留にした。手元での確かめ方と注意は [[testing]] に書いた
+- 2026-12-29：意見が取り出されなかった回答を理由つきで残す [#1362](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1362) は 2026-12-28 に main に入った

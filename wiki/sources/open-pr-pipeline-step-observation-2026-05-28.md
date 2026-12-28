@@ -112,3 +112,4 @@ open PR を踏まえると、昨日の結論は少し具体化できる。
 
 - 2026-05-28: 初回作成。open PR 6 本のうち、step 追加判断に関係する `#866` / `#867` / `#874` を観測し、特に `#874` の named layout artifact と CI failure を整理した。
 - 2026-05-28: PR head `27b3be6` の source code を直接確認し、`#874` が optional 実験ではなく標準 workflow / specs / orchestrator / tests を 9 step 前提へ変える実装であることを追記した。
+- 2026-12-29: `#866`・`#867`・`#874` は、3 本とも 2026-05-29 01:26 JST に merge された。semantic island layout は main にコードがあるが、標準の workflow には入っていない。標準に入れない判断は [[pipeline-step-default-policy-decision-2026-05-28]]

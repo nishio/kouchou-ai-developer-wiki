@@ -57,7 +57,7 @@ MST + bridge edge 提案は、これらを **同じ図の中で別チャネル�
 | アプローチ | 2D 幾何の起点 | 意味的クラスタリングの居場所 |
 | --- | --- | --- |
 | 広聴AI 現状 | UMAP 2D | UMAP 後 KMeans |
-| TTTC | UMAP 2D（小さい `n_neighbors`） | UMAP 後 SpectralClustering |
+| TTTC | UMAP 2D | UMAP 後 SpectralClustering |
 | TMAP / 本提案 | graph layout（MST + kNN + cluster separation） | embedding / LLM affinity から graph 構築 |
 
 つまり「`UMAP -> k-means` を spectral に変える」だけでなく、「UMAP を使わない」という選択肢が研究上は妥当に存在する。[[clustering-deep-research-findings-2026-05-25]]より
@@ -127,3 +127,4 @@ bridge usefulness は従来 UMAP 評価には出てこない指標であり、�
 
 - 2026-05-25: nishio ↔ GPT の MST + bridge 提案を、niizuma 批判への visualization 側の答え／tokoroten 読みと違う方向／2 段階 layout の妥当性／current への移植経路、として整理
 - 2026-06-02: `oss_weekly_reporter` の 2026-05-20_to_2026-05-27 週次 dump で、MST + bridge 案の Slack 上の seed 発言を確認し、[[weekly-log-2026-05-20]] を source に追加
+- 2026-12-29: 表の TTTC の行から「小さい `n_neighbors`」を外した。TTTC のコードで 10 を指定しているのは SpectralClustering の近傍グラフで、UMAP には指定が無い（[[tokoroten-spectral-clustering-reading]] の 2026-11-07 の訂正と同じ）

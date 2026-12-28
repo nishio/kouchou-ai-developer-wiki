@@ -77,4 +77,4 @@ sources:
 
 - 2026-11-25: [本体 PR #1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) を作成。4 クラスタ・12 軸の確認結果と手動のデータ添付手順を本文に記載し、利用ガイドにも閲覧操作を追加した。
 
-- 2026-12-24: [#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は 2026-11-25 に main に入った。本体 docs の追従は [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)。
+- 2026-12-24: [#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) は 2026-11-25 に main に入った。本体 docs の追従は [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)。本体に入ったのは**計算済みの対立軸を表示するビュー**だけで、軸の発見と採点（DivCon の分析）は本体の外のまま。[[open-decisions]] A14 の方針は、分析の部分については変わっていない。

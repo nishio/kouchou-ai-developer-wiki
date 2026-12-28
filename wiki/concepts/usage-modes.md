@@ -44,7 +44,7 @@ sources:
 
 - `apps/admin/` でレポート作成
 - `apps/api/` が `analysis-core` を subprocess 実行
-- `apps/public-viewer/` が `/reports/{slug}` から `hierarchical_result.json` を fetch して描画
+- `apps/api/` の `/reports/{slug}` が、正本の `hierarchical_result.json` から公開してよい項目だけに絞った JSON を返し、`apps/public-viewer/` がそれを描画
 
 関心事:
 
@@ -156,6 +156,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: 公開 API が返すのは `hierarchical_result.json` そのものではなく、公開用に絞った JSON だと改めた（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)、2026-11-08 merge）
 - 2026-11-25: [本体 PR #1269](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1269) が main にマージされた。[公式「始め方の選び方」](https://digitaldemocracy2030.github.io/kouchou-ai/user-guide/choosing-how-to-start.html)で、「まず、何をしたいか」直前の図と原寸画像へのリンクをPC・スマホ幅で確認。
 - 2026-11-25: 公式ドキュメント「始め方の選び方」の「まず、何をしたいか」直前へ同じ図を追加する [本体 PR #1269](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1269) を提出。
 - 2026-11-25: CLI版・サーバー版・ブラウザ完結版の関係を図解。各版の利用場面と、設定・分析・保存をどこで行うかを冒頭に追加。

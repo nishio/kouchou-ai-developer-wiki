@@ -31,7 +31,7 @@ sources:
 
 ## データフロー
 
-分析パイプラインは API プロセスの中では実行せず、`apps/api/src/services/report_launcher.py` が **`sys.executable -m analysis_core` で CLI を subprocess として起動** する。ただし接続確認（`/admin/environment/verify`）とローカル LLM のモデル一覧（`/admin/models`）では、API が `analysis_core.services.llm` を関数内で直接 import するので、API の実行環境にも analysis-core が要る（詳細は [[cli]]）。依存方向は `apps/api/` → `packages/analysis-core/` の一方向。
+分析パイプラインは API プロセスの中では実行せず、`apps/api/src/services/report_launcher.py` が **`sys.executable -m analysis_core` で CLI を subprocess として起動** する。ただし公開レポートの取得（`/reports/{slug}`）、レポートの複製、接続確認（`/admin/environment/verify`）、ローカル LLM のモデル一覧（`/admin/models`）などでは、API が `analysis_core` を関数内で直接 import するので、API の実行環境にも analysis-core が要る（詳細は [[cli]]）。依存方向は `apps/api/` → `packages/analysis-core/` の一方向。
 
 ```
 CSV アップロード (admin UI)        ┐
@@ -44,7 +44,9 @@ CSV アップロード (admin UI)        ┐
                   packages/analysis-core/src/analysis_core/
                           orchestrator.PipelineOrchestrator.run_default()
                           順に: extraction → (opinion_classification)
+                              → (opinion_stance)
                               → embedding
+                              → (opinion_novelty)
                               → hierarchical_clustering
                               → hierarchical_initial_labelling
                               → hierarchical_merge_labelling
@@ -57,13 +59,17 @@ CSV アップロード (admin UI)        ┐
                   （= apps/api/broadlistening/pipeline/outputs/）
                   - args.csv, embeddings.pkl
                   - hierarchical_clusters.csv
-                  - hierarchical_result.json
+                  - hierarchical_result.json（正本）
+                  - public_result.json（公開用）
+                                        │
+                                        ▼
+              api が正本から公開用の項目だけの JSON を作って返す
                                         │
                                         ▼
                             public-viewer が fetch して描画
 ```
 
-上の列は既定（`analysis_mode=hierarchical`）の経路。`run_default()` は `analysis_mode` で workflow を切り替え、LLM grouping（管理画面の「LLM直接グルーピング」）では `extraction → embedding → llm_grouping → hierarchical_overview → hierarchical_aggregation → hierarchical_visualization` になる（`opinion_classification` は無い）。成果物のファイル名は同じ。詳細は [[pipeline]]。
+上の列は既定（`analysis_mode=hierarchical`）の経路。かっこ付きの 3 つは、設定で有効にした時だけ動く。`run_default()` は `analysis_mode` で workflow を切り替え、LLM grouping（管理画面の「LLM直接グルーピング」）では `extraction → embedding → llm_grouping → hierarchical_overview → hierarchical_aggregation → hierarchical_visualization` になる（かっこ付きの 3 つは無い）。成果物のファイル名は同じ。詳細は [[pipeline]]。
 
 `apps/api/broadlistening/pipeline/` にあった旧 Python 実装は legacy cleanup（PR [#865](https://github.com/digitaldemocracy2030/kouchou-ai/issues/865)）で除去済み（[[refactoring-status]]）。ディレクトリ自体は現役の API 実行時データ置き場で、`configs/`・`inputs/`・`outputs/` がそれぞれ `settings.CONFIG_DIR`・`INPUT_DIR`・`REPORT_DIR`（`apps/api/src/config.py`）にあたる。レポートを作るたびに設定 JSON・入力 CSV・成果物がここに書き込まれ、git 管理されているのはサンプルだけ（`apps/api/broadlistening/.gitignore`）。docker compose は `./apps/api` をコンテナの `/app` にマウントするので、成果物はホストの同じ場所に残る。詳細は [[pipeline]]。
 
@@ -76,7 +82,7 @@ CSV アップロード (admin UI)        ┐
 - **CLI モード**:
   `kouchou-analyze` / `python -m analysis_core` → ローカル成果物
 
-両者は `packages/analysis-core/` を共有するが、表示経路は別。`public-viewer` は `hierarchical_result.json` を描画し、CLI 側では必要に応じて standalone `report.html` も使える。
+両者は `packages/analysis-core/` を共有するが、表示経路は別。`public-viewer` は、API が `hierarchical_result.json` から作る公開用の JSON を描画し、CLI 側では必要に応じて standalone `report.html` も使える。
 この分離の設計判断を説明するページとしては [[analysis-core-and-web-ui]] が近い。
 
 ## 主要ライブラリ・依存
@@ -97,6 +103,7 @@ CSV アップロード (admin UI)        ┐
 
 ## Updates
 
+- 2026-12-29: データフロー図に、既定では無効の `opinion_stance`・`opinion_novelty`（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）と、公開用の `public_result.json` を足した。公開 API が返すのは公開用に絞った JSON（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）。API が `analysis_core` を直接 import する箇所に、公開レポートの取得と複製を足した
 - 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）を反映し、4 サービスの構成に改めた。README の図に載っていないという Open Question も、対象がなくなったので外した。[[static-export-without-node-build-2026-12-29]]より
 - 2026-12-25（lint）: `apps/shared/` には CSP ヘルパのほかに、可視化の表示一覧 `reportCharts.ts` も入った（[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314)、2026-12-24 merge）。管理画面の選択肢・初期値と、公開ビューアの既定をここから作る。[[plugin-system]]より
 - 2026-10-21: main `b71e0b79` と照合し、次を訂正。API はパイプラインを subprocess（`sys.executable -m analysis_core`）で起動するが、接続確認とローカル LLM のモデル一覧では `analysis_core` を直接 import する（「import しない」は誤り）。`apps/api/broadlistening/pipeline/` を「旧・sample のみ」から「API の実行時データ置き場（git 管理はサンプルのみ）」に。ollama は NVIDIA GPU 必須、dummy-server は Next.js 16・port 8002、`apps/shared/` はサービスでなく CSP ヘルパ。データフロー図は既定経路で、LLM grouping は別経路と注記

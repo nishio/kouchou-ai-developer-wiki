@@ -27,7 +27,7 @@ sources:
 
 | モデル | 通常処理の単価 | Flex の単価 | 49 行の費用（通常処理） | 49 行の費用（Flex） | 4o-mini 比 |
 |---|---|---|---:|---:|---:|
-| gpt-4o-mini（既定） | $0.15 / $0.60 | Flex 非対応 | $0.0090 | — | 1.0 |
+| gpt-4o-mini（当時の既定） | $0.15 / $0.60 | Flex 非対応 | $0.0090 | — | 1.0 |
 | gpt-5.6-luna | $0.20 / $1.20 | $0.10 / $0.60 | $0.0152 | $0.0076 | 1.7（Flex なら 0.84） |
 | gpt-5.6-terra | $2.00 / $12.00 | $1.00 / $6.00 | $0.144 | $0.072 | 16.0（Flex なら 8.0） |
 | gpt-4o | $2.50 / $10.00 | Flex 非対応 | $0.149 | — | 16.6 |
@@ -62,7 +62,11 @@ sources:
 
 ## Open Questions
 
-- Luna の精度（出力の質）は未測定。gpt-4o-mini から乗り換える判断の根拠はまだ無い
+- Luna の精度（出力の質）は未測定。2026-12-25 に既定のモデルは Luna に替わったが、理由は GPT-4 系の提供終了で、品質を比べた結果ではない（[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303)）
 - 実 API が今 `flex_unavailable` と `resource_unavailable` のどちらを返すかは未確認（混雑を手元で起こせない）。両方を受け付けるので切り替えは動く
 - Flex は縮小予定。公式ガイドの冒頭に、ベータを縮小すること、GPT-6.2 Astra / Sol では使えず今後のモデルにも付けないことがある。終了日は 2026-12-21 時点で未発表。発表されたら `_should_use_openai_flex` の対象を見直す
 - 実際の処理区分・推論 token・請求額と推定額の照合は [#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)（2026-12-24 時点で open、コメント 0 件）
+
+## Updates
+
+- 2026-12-29: OpenAI の既定のモデルは、2026-12-25 に gpt-4o-mini から gpt-5.6-luna に替わった（[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303)）。GPT-4 系の提供が 2027-01-14 に終わるため。精度は未測定のまま。[[v5-stable-release-readiness-2026-12-25]]

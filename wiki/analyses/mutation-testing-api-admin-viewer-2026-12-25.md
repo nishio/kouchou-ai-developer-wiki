@@ -21,7 +21,7 @@ sources:
 | 管理画面 | 6,389 | 2,546（39.9%） | 4,377（68.5%） | [#1327](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1327) |
 | 公開ビューア | 6,577 | 2,825（43%）以上 | 3,895（59%）以上 | [#1328](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1328) |
 
-- PR は 3 本とも未 merge で、テストだけを足している。追加後の数は、足したテストを流して新しく気づけた数を元の数に加えたもの
+- PR は 3 本ともテストだけを足している（2026-12-25 に 3 本とも merge）。追加後の数は、足したテストを流して新しく気づけた数を元の数に加えたもの
 - 公開ビューアは、判定を保留した 1,099 か所を気づけた数に入れていないので、下限の値
 - UI の土台（`components/ui`・テーマ・アイコン）、`ChartCore.tsx`、`ClientProvider.tsx`、JSX 属性の文字列は対象外
 
@@ -53,7 +53,6 @@ sources:
 
 ## Open Questions
 
-- 見つかった不具合をどの単位で Issue にし、どれから直すか
 - API の `shell_export`（書き出し時の noindex、重複 slug の検出など）に、塞ぐ価値のある穴が残っている
 - MCP のテストは `FastMCP` を偽物に差し替えている。実物の `mcp` パッケージとの結合は未確認
 
@@ -83,3 +82,4 @@ sources:
 - 2026-12-26: `extraction.categories` も同じ箇所でエラーになるので、始める前に止めて `opinion_classification` を案内する PR [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を出した（未 merge）。分類の処理は 2025-07-27 に消えていて、設定とガイドだけが残っていた。分類済みの古いレポートの再集計には要るので、設定項目は残した
 - 2026-12-27: [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（`c435a871`）と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346)（`a128a77a`）を merge し、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) が閉じた。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は、設定を改名するかが未決なので open のまま
   - merge 後の main（`a128a77a`）の CI はデプロイまですべて通った。ただし PyPI の最新版 analysis-core 0.4.0（2026-12-25）は 2 件の修正より前なので、PyPI から入れた CLI では `hidden_properties` を指定した分析がまだ最後の集計でエラーになる。`hidden_properties` は CLI の設定でしか使えないので、届けるには analysis-core の次の版が要る（出すかは未定）
+- 2026-12-29: `hidden_properties` は [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347)（2026-12-27 merge）で `hide_original_comments_where` に改名し、旧名も使える。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は同じ日に close

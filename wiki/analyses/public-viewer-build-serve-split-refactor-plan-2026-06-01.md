@@ -211,7 +211,6 @@ docker run --rm -p 3000:3000 \
 ## Open Questions
 
 - `connection()` と `revalidate = 300` の組み合わせで、期待どおり API response が更新されるか。
-- representative report smoke の slug は固定 fixture にするか、本番 API から ready report を選ぶか。後者の具体値は公開 wiki に置かない。
 
 ## Updates
 
@@ -220,3 +219,4 @@ docker run --rm -p 3000:3000 \
 - 2026-06-01: デプロイ詳細は公開 wiki に書かない方針に合わせ、timeout / resource / revision / log の具体値を非公開運用側へ寄せる表現へ更新。
 
 - 2026-11-07: Open Questions から除去 — 「dynamic hosting でも metadata を API 由来にしたい場合、`generateMetadata()` を request-time に安全に寄せられるか。」。dynamicはrequest時のgenerateMetadata、shellは空metadataに分岐する実装がある。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/public-viewer/app/[slug]/page.tsx:61）。
+- 2026-12-29: Phase 4 は実装済み。最新の版が Ready になるまで待つ確認、script 側の時間切れ、代表レポートの表示確認は、2026-06-02 の commit `272459bf` で本体の workflow に入った。Open Questions の「代表レポートの選び方」も決着し、API の一覧から公開中で ready のレポートを 1 件選ぶ形になった。

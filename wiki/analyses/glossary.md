@@ -60,7 +60,8 @@ sources:
 | Biome | TS/JS lint+format（ESLint+Prettier 代替） |
 | lefthook | Git hook マネージャ |
 | LOCAL LLM | Ollama / LM Studio など自己ホスト LLM の一括カテゴリ名 |
-| ELYZA-JP | 既定 Ollama モデル `Llama-3-ELYZA-JP-8B-GGUF` |
+| gemma4:e4b | Ollama の既定モデル（2026-11-11 から、[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)） |
+| ELYZA-JP | 以前の Ollama の既定モデル `Llama-3-ELYZA-JP-8B-GGUF`。プロンプトの例文が出力に混ざることがあり、本体 docs は勧めていない |
 | Azure OpenAI | env は `AZURE_CHATCOMPLETION_*`（`AZURE_OPENAI_*` ではない、[[gotchas]]） |
 | OpenRouter | 多モデル中継 API |
 
@@ -94,6 +95,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: Ollama の既定モデルを ELYZA-JP から gemma4:e4b に訂正（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)、2026-11-11 merge）
 - 2026-12-29: static-site-builder を廃止済みに改め、shell を追加（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）
 - 2026-05-17: 初回作成
 - 2026-05-21: 書籍を「Wiki スコープ外」から「開発向け source」表記へ更新

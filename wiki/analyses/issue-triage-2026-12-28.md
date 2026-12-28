@@ -66,8 +66,8 @@ nishio が決めたのは次の範囲。
 まだ実装していない。異論があれば、着手の前に Issue へ。
 
 - [#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921)：Docker の版とブラウザ版の両方をメンテし、ブラウザ版は一人で試す入口、サーバ版はチームでの継続利用とする。**定例で確かめるまで決定としない**
-- [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)：散布図の下に、点と距離の読み方を一行で常に出す
-- [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)：パブコメ向けの設定は、CSV を出す設定と分ける
+- [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)：散布図の下に、点と距離の読み方を一行で常に出す（2026-12-28 に [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で main 済み）
+- [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)：パブコメ向けの設定は、CSV を出す設定と分ける（2026-12-28 に、設定 `purpose` を足す [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) が main 済み。Issue は公表用の表などが残り open）
 - [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156)・[#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345)：同じ文面の回答は、完全に一致するものだけを束ね、意見の数と回答の数の両方を持つ
 - [#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)：無作為に選ぶ設定を CLI に作る
 - [#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042)：Anthropic はチャット専用・CLI から・任意の依存として入れる
@@ -98,7 +98,7 @@ nishio が決めたのは次の範囲。
 
 ## Updates
 
-- 2026-12-28: [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212) の一行を [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で実装した（未 merge）。起票者の「1 人が操作する画面を大画面に映して見ていた」という返答から、全画面でも出す形にした
+- 2026-12-28: [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212) の一行を [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で実装した（同日に main 済み）。起票者の「1 人が操作する画面を大画面に映して見ていた」という返答から、全画面でも出す形にした
 - 2026-12-28: 未着手だった 5 件の設計と順番を [[remaining-five-issues-design-2026-12-28]] にまとめた
 - 2026-12-29: 出した 13 本のうち 12 本（[#1353](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1353)〜[#1364](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1364)）が main に入った。残りは [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（ドラフト）
 - 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) のレビューで、`report_status.json` が無いだけで「新しい環境」とみなして成功する点を直した。レポートの出力があるのに一覧が無ければ失敗にする。模擬サーバー（Azurite）とテストで確かめた。本物の Azure では未確認。merge は環境側の準備の後
@@ -106,3 +106,4 @@ nishio が決めたのは次の範囲。
 - 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、merge より先に、そもそも採るかを決める。一覧を失う経路が API の側にあり、この PR では防げないと分かった。[[report-status-overwrite-risk-2026-12-29]]
 - 2026-12-29: 上の Gemini 3.8 Flash の単価は [#1392](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1392) で直した（main 済み）。次の単価を `next_price` に書いておくと、`valid_until` の翌日から切り替わる。いつ merge しても正しい単価になる。切り替わった後に `next_price` の内容を `price` へ移す片付けが残る
 - 2026-12-29: 新しい単価の表示の確認と、`next_price` の片付けを [#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396) にした（2027-01-01 以降に着手）
+- 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365) の扱いが決まった。閉じずに、手動の確認用のスクリプトを直すだけに縮めた。デプロイの workflow からは確認を外すので、デプロイ用の権限の確認は要らなくなった。一覧を失わないための API 側の修正は [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1391) で行う。どちらもドラフト（[[report-status-overwrite-risk-2026-12-29]]）

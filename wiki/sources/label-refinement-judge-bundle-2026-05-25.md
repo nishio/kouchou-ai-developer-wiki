@@ -352,3 +352,4 @@ sibling 差分を前半に出し、短くしつつ意味差を残す prompt vari
 ## Updates
 
 - 2026-05-25: 初版作成。`none / setwise / contrast / balanced` の 4 候補を同一フォーマットで並べ、Claude Code judge と人間 judge がそのまま使える比較 bundle を追加
+- 2026-12-29: 出力の置き場所の実名は、保存先の branch `codex/remaining-experiment-artifacts-2026-05-29` では `jigsaw_sample_comments_400_*`（設定ファイルも同じ）。このページの `llm_grouping_sample_comments_400_*` は、同じものを一般名で書き直した表記。

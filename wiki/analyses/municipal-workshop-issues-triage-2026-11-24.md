@@ -1,7 +1,7 @@
 ---
 title: 自治体の研究会で出た要望 14 件の振り分け 2026-11-24
 type: analysis
-summary: "大木さんが自治体の研究会から起こした Issue #1203〜#1216 を、2026-11-24 の main と照らし合わせて振り分けた。閲覧画面の 4 件（一括展開・検索で一致した枝を開く・件数の単位・散布図の見方）は PR #1221〜#1224 に。管理画面の「再利用」は入力データも引き継ぐため新しいデータにプロンプトを当てる手段は無い、意見ごとのラベル付けは決められた 2 種類だけで利用者定義のラベルが無い、という 2 つの穴が見つかった。会議の分析の 5 件は本体の外の試作を先にする案"
+summary: "大木さんが自治体の研究会から起こした Issue #1203〜#1216 を、2026-11-24 の main と照らし合わせて振り分けた。閲覧画面の 4 件（一括展開・検索で一致した枝を開く・件数の単位・散布図の見方）は PR #1221〜#1224 に。管理画面の「再利用」は入力データも引き継ぐため新しいデータにプロンプトを当てる手段は無い、意見ごとのラベル付けは決められた 2 種類だけで利用者定義のラベルが無い、という 2 つの穴が見つかった（どちらも 2026-11 中に main で解消）。会議の分析は、会議に固有の見せ方を本体の外で試作すると 2026-12-01 に決めた"
 sources:
   - slack-municipal-workshop-issues-2026-11-18.md
   - source-code.md
@@ -44,9 +44,7 @@ sources:
 
 ## Open Questions
 
-- 会議の分析（[#1208](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1208)〜[#1210](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1210)、[#1214](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1214)〜[#1216](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1216)）を本体でどこまで受けるか。今回のコメントは「既存の機能で試せる範囲は本体、新しい見せ方は本体の外で試作」という案で書いた。nishio の判断はまだ
-- 利用者定義のラベル（穴 2）を Issue として起こすか。[#1210](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1210)・[#1213](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1213) の両方に効き、CLI の任意ステップとして小さく作れる
-- 大木さんへの確認待ち：ワークショップで使った版、[#1207](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1207) の画面、[#1205](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1205)・[#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212) の説明に気づけたか、会議データのサンプル、[#1203](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1203) の (a)(b)
+- [#1208](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1208) の実験に使える、公開できる会議データがあるか（大木さんに確認中）
 
 ## Updates
 
@@ -58,3 +56,4 @@ sources:
 - 2026-11-24: PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) を nishio が手元で admin merge した（`a775d3d2`）。[#1210](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1210)・[#1213](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1213) に新しい書き方の設定例をコメントし、[#1225](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1225) には入ったものと残件（ビューアでのラベル名、入力の同名属性の上書き）を書いて open のまま残した
 - 2026-11-28: 11-26〜27 に研究会の運営者が各 Issue の質問に答えた。レポートは 1 人が操作する画面を大きなモニタに映して皆で見ていた（[#1211](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1211)・[#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)。読み方の説明に気づいたかは不明）。フィルタのアイコンからの検索には運営者自身も気づけなかった（[#1205](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1205)）。[#1203](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1203) は「既存のレポートからプロンプトを読み込む」案で足り（PR [#1272](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1272)）、[#1207](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1207) は点クリックからリストを開く流れで当面足りる（PR [#1273](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1273)）。[#1204](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1204) には録音から CSV までの実際の手順が書かれ、手間取ったのは文字起こしサービス側の NG ワードだった。[#1226](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1226) の既定の案には賛成で、現場で試す時は職員自身が使える形を、という意見が付いた。まとめは [[current-status-2026-11-28]]
 - 2026-12-01: [#1226](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1226)（会議の分析を本体でどこまで扱うか）を既定の案で決め、close した。運営者の「違和感ない」という回答と nishio の了承により、期限の 12-08 を待たずに決めた。会議に固有の見せ方（[#1214](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1214)〜[#1216](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1216)）は本体の外で試作し、[#1208](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1208)・[#1209](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1209) はデータが揃うまで本体のアルゴリズムを変えない。運営者の意見のうち「職員自身が使える形」と「発言の前後関係の分析」は、本体の外の試作で扱うと Issue に書いた
+- 2026-12-29: 決着した問いを Open Questions から除いた。穴 1（新しいデータに調整済みのプロンプトを当てる）は [#1272](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1272)（11-30 merge）で、穴 2（利用者が定義するラベル）は [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1232)（11-24 merge）で埋まった。ラベル名の表示も入り、[#1225](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1225) は 12-28 に close。検索欄の [#1270](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1270) は 11-27 に merge され、[#1205](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1205) も 12-28 に close

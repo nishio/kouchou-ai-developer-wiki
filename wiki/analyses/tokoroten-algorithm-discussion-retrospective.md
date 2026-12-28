@@ -42,7 +42,7 @@ tokoroten とのアルゴリズム議論を振り返ると、表面上は `UMAP`
 tokoroten の 2026-Q1 spectral clustering メモは、TTTC が `UMAP` 後に `SpectralClustering` している点を見ている。  
 ただし彼の読みは、「高次元で正しく clustering している」ではなく、`UMAP` の `n_neighbors` を小さくして分離しやすい形を作り、それを spectral で切っているのではないか、というものだった。[[slack-tokoroten-spectral-clustering-notes-2026-q1]]より
 
-後で historical code を見ると、TTTC が `UMAP -> SpectralClustering` をしており、`n_neighbors` 上限が 10 であることは確認できた。  
+後で historical code を見ると、TTTC が `UMAP -> SpectralClustering` をしており、`SpectralClustering` の近傍グラフの `n_neighbors` 上限が 10 であることは確認できた。`UMAP` には `n_neighbors` の指定が無い。  
 一方で、「紐状構造を意図的に作って切るのが方針」という部分は依然 inference である。[[tttc-spectral-clustering-code-observation-2026-05-25]]より
 
 この線引きから分かるのは、TTTC 的 spectral clustering も「散布図の外に出る正解」ではなかった可能性が高い、ということだ。  
@@ -95,3 +95,4 @@ tokoroten はそこを早い段階から突いていた。
 ## Updates
 
 - 2026-05-25: tokoroten とのアルゴリズム議論を、散布図 product と分析・説明責務の分離として振り返った
+- 2026-12-29: TTTC の `n_neighbors` の上限 10 は `SpectralClustering` の設定で、`UMAP` の設定ではないと明記した。広聴AI の 15 は `UMAP` の設定なので、2 つの値は比べられない（[[tttc-spectral-clustering-code-observation-2026-05-25]]）

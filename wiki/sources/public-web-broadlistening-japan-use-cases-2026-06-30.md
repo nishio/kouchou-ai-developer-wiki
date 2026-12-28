@@ -181,6 +181,7 @@ M-1 グランプリ 2024 の分析記事は、Talk-to-the-City から派生し�
 
 ## Updates
 
+- 2026-12-29: 広聴AIの事例の現在の一覧は [[kouchou-ai-use-cases-2026-12-25]]。広島県は、このページでは広義の broad listening としたが、その後、県の資料などで確かめて広聴AIの事例に載せた。北見は、市が公開した授業での意見収集の資料をもとに載せた（市の資料にツール名はなく、広聴AIを使ったことは Slack の投稿による）。
 - 2026-06-30: 19:39 JST の追加検索で、DD2030 公式広聴AIページと西尾 note を確認し、[[public-web-kouchouai-tttc-lineage-2026-06-30]] として TTTC direct / pre-kouchou lineage と広聴AI confirmed case の分類根拠を固定した。
 - 2026-06-30: 18:46 JST の追加検索で、東京都AI戦略いどばた会議、中央区みんなでアップデート会議、すぎなみブロードリスニング、相模原市意見募集結果 PDF を確認し、広聴AI実績ではなく `collect / deepen / deliberate` 側の public practice / demand signal として分類した。
 - 2026-06-30: 18:13 JST に `work/broad-listening-book/main@9c22db6` の Code for Japan / Democracy X / litela / 公明党 / 富士通章を確認し、Code for Japan / 加古川市・品川区、公明党 We Connect、litela Recogra、富士通パブリックコメント AI を source strength 付きで追記。長崎県知事選は public report URL 未確認なので candidate のまま。

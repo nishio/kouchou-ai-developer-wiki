@@ -87,7 +87,7 @@ DD2030 website は外向け canonical として自然だが、2026-06-30 時点�
 
 - この tool catalog の正本は DD2030 website か、kouchou-ai docs か、8/2 event material か。
 - Cartographer を外向け資料で固有名詞として出すか、`追加質問・理解補助のプロトタイプ` と一般化するか。
-- `tool_lineage` の値は public case page の field として固定するか、内部整理だけに留めるか。
+- 決着: `tool_lineage` は website の事例データの項目にせず、ページの見出しで分けた（2026-12-25）。
 - 対立軸発見を LLM grouping の future capability として説明する場合、どの程度まで公開 roadmap に出すか。
 
 ## Updates
@@ -95,3 +95,4 @@ DD2030 website は外向け canonical として自然だが、2026-06-30 時点�
 - 2026-06-30: 初回作成。[[meeting-cartographer-idobata-boundary-2026-06-30]] を [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) 公開事例ページと 8/2 技術・ツール資料に転用するため、外向け tool catalog draft と drop-in copy に落とした。
 - 2026-06-30: [[website-kouchou-ai-case-live-2026-06-30]] を反映し、DD2030 website は短期 canonical 候補だが、現状は `case.vto` 直書きで、長期は [#123](https://github.com/digitaldemocracy2030/website/issues/123) の横断 case-news list と分けると追記。
 - 2026-10-21: 補足。classify 行の LLM grouping は方法のカテゴリで、外部ツール（Jigsaw Sensemaker・tttc-light-js）だけでなく広聴AI 自身も持つ。`analysis_mode=llm_grouping`（LLM 直接グルーピング）は PR [#866](https://github.com/digitaldemocracy2030/kouchou-ai/issues/866)（2026-05-28 UTC merge）で analysis-core に入り、PR [#987](https://github.com/digitaldemocracy2030/kouchou-ai/issues/987)（2026-10-12 merge）から管理画面の作成フローで選べる
+- 2026-12-29: website の活用事例ページは 2026-12-25 に [website PR #237](https://github.com/digitaldemocracy2030/website/pull/237) で 24 件に広がり、`case.vto` への直書きをやめて `src/_data/kouchouCases.yml` で持つ形になった。使ったツールの違いは項目にせず、見出しで分けている。[#208](https://github.com/digitaldemocracy2030/website/issues/208)・[#125](https://github.com/digitaldemocracy2030/website/issues/125)・[#123](https://github.com/digitaldemocracy2030/website/issues/123)・[#216](https://github.com/digitaldemocracy2030/website/issues/216) は同じ日に閉じた。[[website-kouchou-ai-case-live-2026-06-30]]

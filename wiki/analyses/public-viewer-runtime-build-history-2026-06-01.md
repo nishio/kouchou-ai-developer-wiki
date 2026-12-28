@@ -19,6 +19,8 @@ sources:
 
 ## 結論
 
+（この構成は、同じ日の PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888) で撤去済み。以下は撤去前の記録。）
+
 `public-viewer` が container 起動後に `next build` する構成は、2025-03 の初期 Docker 化から入っている。最初の理由は `client` が `generateStaticParams()` / `generateMetadata()` / page render の中で API を fetch しており、**build 時に API server が起動している必要がある**と見なされたことだった。`entrypoint.sh` には「build時にAPIサーバーを参照するため、APIサーバーの起動を待ってからbuildを行う」というコメントが追加されている。[[source-code]]より
 
 その後、2026-01 の monorepo / pnpm workspace 移行と 2026-02 の Azure app 名移行により、runtime build は「API を待つため」だけでなく、「runner image に workspace root metadata / shared package / hoisted node_modules が揃っているか」にも依存する構成になった。問題が起きるたびに Dockerfile の copy 対象や `turbopack.root`、health check retry を足して延命しており、**runtime build をやめる方向の設計見直しはまだ入っていない**。[[github-dev-docs]]より [[source-code]]より
@@ -268,3 +270,4 @@ export default async function Page() {
 
 - 2026-11-07: Open Questions から除去 — 「dynamic hosting では `generateStaticParams()` を完全に空化 / dynamic 化し、static export だけが API から slug list を取る、という分岐に寄せられるか。」。dynamic は空配列、static はAPI、shellは固定slugという分岐が実装されている。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/public-viewer/app/[slug]/page.tsx:32）。
 - 2026-11-07: Open Questions から除去 — 「Docker image build 時に production API を叩くことを許容するか。許容するなら「現在の API state を image に焼き込む」ことの意味を整理する必要がある。」。通常buildはAPI不要、static exportだけbuild時APIを使う分岐にした。runtime build撤去 [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888) の実装判断。（根拠: kouchou-ai f36a204b（[#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888)）；kouchou-ai upstream/main@085366779（2026-10-29） apps/public-viewer/app/[slug]/page.tsx:32）。
+- 2026-12-29: 起動時の build は 2026-06-01 の PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888) で撤去され、`entrypoint.sh` は `pnpm run start` だけになった。推奨順序の 2・3（Ready の待機と代表レポートの確認）も 2026-06-02 の commit `272459bf` で入った。

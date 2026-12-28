@@ -27,7 +27,7 @@ nishio「今回の経緯について LLM Wiki にまとめる」を受けた振�
 | 日付 | 出来事 | 詳細 |
 |---|---|---|
 | 10-16 | ソースコードレビュー棚卸し（main `eb38328d`）。多エージェントで洗い出し、1 件ずつ反証して確定 10 件。[#1015](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1015)〜[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1022) を PR 化。散布図ラベルの薄表示だけは設計判断が要るので [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023) で a/b を質問 | [[source-review-findings-2026-10-16]] |
-| 10-17 | 独立した 8 PR を nishio の明示指示で admin merge。同日、Claude 接続の 2 形式を実験（後述のドリルダウンはここで生まれた） | [[claude-provider-experiment-output-2026-10-17]] |
+| 10-16〜17 | 10-16 の夜に、独立した 8 PR を nishio の明示指示で admin merge。10-17 に、Claude 接続の 2 形式を実験（後述のドリルダウンはここで生まれた） | [[claude-provider-experiment-output-2026-10-17]] |
 | 10-18 | 健全性レビュー（main `083593ba`）。改善 5 件を [#1027](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1027)〜[#1031](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1031) に。**この調査でユーザー API キーの漏洩を発見**し、再現・修正を作った上で関係者に先行連絡。約 1 週間の猶予期間に入る | [[code-health-review-2026-10-18]] / [[user-api-key-leak-2026-10]] |
 | 10-19 | 本格レビュー。8 領域＋横断フロー追跡で 36 件を確定し、10 グループに分けて [#1032](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1032)〜[#1041](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1041)。CI 通過後に 15 本を admin merge | [[deep-code-review-2026-10-19]] |
 | 10-19〜21 | 第 3 弾（main `fca42699`）。merge 後の回帰 6 件を [#1043](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1043)〜[#1047](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1047)、途中終了した調査の候補 11 件を [#1048](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1048)〜[#1058](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1058) で修正して merge。Wiki の古い記述約 70 件を訂正、Issue 16 件を現状追記、[#211](https://github.com/digitaldemocracy2030/kouchou-ai/issues/211)・[#295](https://github.com/digitaldemocracy2030/kouchou-ai/issues/295) を close。利用上限に何度も当たり、洗い出し 5 観点と未検証 43 件が残った | [[code-review-r3-continuation-2026-10-23]] |
@@ -140,9 +140,9 @@ nishio「今回の経緯について LLM Wiki にまとめる」を受けた振�
 
 ## Open Questions
 
-- 2-a の階層リストを「詳細モード」の正式な view にするかどうか。する場合、[#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250)・[#60](https://github.com/digitaldemocracy2030/kouchou-ai/issues/60)・[#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) をその改修として束ねるか
-- 2 つの可視化の最初の置き場（CLI の standalone HTML か、公開ビューアの plugin か、Kozaneba 側か）
-- tokoroten の 2 手法を本体に入れるかどうか自体と、入れるなら主担当
+- 決着: 2-a の階層リストは「全部読む」詳細モードとして正式な view にした（[#1166](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1166)、2026-11-07 に main）。[#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250)・[#60](https://github.com/digitaldemocracy2030/kouchou-ai/issues/60) は 11-25 に close、マンダラートの [#880](https://github.com/digitaldemocracy2030/kouchou-ai/issues/880) は open
+- 付箋表示を本体に入れるか。当面は nishio の個人 repo で試してから決める方針（2026-11-07、[[open-decisions]] A13）
+- 決着: tokoroten の 2 手法は当面本体に入れず、本体の docs で「まだ本体に取り込まれていない周辺の研究・実験」として紹介する（[#1174](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1174)、2026-11-11 に main。[[open-decisions]] A14）
 - 第 3 弾レビューで確定したが設計判断待ちの指摘（結果 JSON 全体の HTML 埋め込み、静的書き出しの全件再生成、LLM 直接グルーピングの逐次割当、抽出 1 件の失敗で全体停止、論理削除など）の扱い。2-a・2-b の置き場の判断と絡む
 - 猶予期間の運用（先行連絡 → 1 週間 → 同日公開）を次回も同じにするか。今回は影響ユーザが限られていたので成立した
 
@@ -152,3 +152,4 @@ nishio「今回の経緯について LLM Wiki にまとめる」を受けた振�
 - 2026-10-28: ここで挙げた論点を踏まえた「何がどうなるとよいか」の考察を [[post-review-product-direction-2026-10-28]] に分けた
 - 2026-10-28: nishio の指摘で 2-a を書き直した。ドリルダウンのツリー表示は Claude 実験ではなく、2025 年参院選のチームみらい（policy-pr-hub）で作った階層 bullet list で、2026-01 に公開ビューアの可視化 plugin「階層リスト」として移植済み。farbrain の要素（自分の投稿のハイライト、新規性スコア）を 3 節に追記
 - 2026-12-11: 3 節の賛否スコアと対立軸の表示（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)・[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)）、2-a の階層リストの「全部読む」表示（[#1166](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1166)）は 11 月に main に入った。1 節のレビューを AI 開発の 1 年の中で読み直したものは [[kouchou-ai-2026-year-in-review]]
+- 2026-12-29: Open Questions に、階層リスト・可視化の置き場・tokoroten の 2 手法の決定を反映した（[[open-decisions]] A13・A14）。8 PR の admin merge の日付を 10-17 から 10-16 に直した（[#1015](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1015)〜[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1022) の merge は 10-16 21:26 JST）

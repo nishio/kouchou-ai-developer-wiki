@@ -1,7 +1,7 @@
 ---
 title: サーバ版広聴AIの管理 API と MCP の段階導入案 2026-11-25
 type: analysis
-summary: サーバ版の既存 FastAPI から一覧・進捗を外部連携向けに安定化し、同じ読み取り操作を任意の MCP で試す。レポート生成の自動化は受付・再送時の契約を定めてから扱う案。
+summary: サーバ版の既存 FastAPI から一覧・進捗を外部連携向けに安定化し、同じ読み取り操作を任意の MCP で試す案。読み取り API と MCP は 2026-11-25 に本体 main に入った。レポート生成の自動化は、受付・再送時の契約を定めてから扱う。
 sources:
   - source-code.md
   - idobata-and-idobata-bot-repos-2026-12-11.md
@@ -13,7 +13,7 @@ sources:
 
 - 一覧は状態と公開範囲を返し、進捗 API からは工程と推定コストを取得できる場合がある。進捗 API は内部ファイルを読むポーリング用で、エラー時には診断ログの抜粋やパスも返す。外部向けには必要な項目を選び、状態・失敗分類・未取得時の意味を定める。[管理 API の実装](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9a19cb8471fc353b54ae07a4710336299/apps/api/src/routers/admin_report.py#L282-L328)
 - 作成・複製は処理を起動し、完了は後から確認する。現在はルート宣言では `202` だが、成功時の実レスポンスは `200`。外部契約として文書化する際には、まず現行仕様と期待する応答を照合する。[作成・複製の実装](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9a19cb8471fc353b54ae07a4710336299/apps/api/src/routers/admin_report.py#L96-L179)・[現行テスト](https://github.com/digitaldemocracy2030/kouchou-ai/blob/afde1cb9a19cb8471fc353b54ae07a4710336299/apps/api/tests/routers/test_admin_report.py#L579-L593)
-- 既存の認証は単一の管理キーで、参照と公開設定変更・削除に同じ権限が使われる。管理画面内でのキーの扱いは既存の議論に委ね、外部連携に渡す権限は新たに定義する。[[admin-api-key-threat-model-2026-11-11]]・[Issue #1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)
+- 既存の認証は単一の管理キーで、参照と公開設定変更・削除に同じ権限が使われる。管理画面内でのキーの扱いは既存の議論に委ね、外部連携に渡す権限は新たに定義する。[[admin-api-key-threat-model-2026-11-11]]・[Issue #1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)（2026-12-28 に close）
 
 ## 提案
 
@@ -43,3 +43,7 @@ sources:
 
 - 提案 2 の「リモート接続を提供する段階で、利用者・クライアントごとの認証と権限を設計する」の参考に、[[idobata-bot]] の remote MCP がある。外部 IdP を OAuth 2.1 の認可サーバーにし、MCP サーバーはリソースサーバーとして token の署名・種類（`at+jwt`）・宛先（`aud` が自分の `/mcp`）を確かめる。ツールは Web API と同じ関数と権限確認を呼ぶ。詳細は [[idobata-and-idobata-bot-repos-2026-12-11]]
 - 広聴AIの管理キーは利用者を区別しないので、この形にするには利用者を持つ IdP が要る。そこは idobata-bot と前提が違う
+
+### 2026-12-29 本体への反映
+
+- [PR #1253](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1253) は 2026-11-25 に main に入った。`GET /admin/v1/reports` と `GET /admin/v1/reports/{slug}/status` は、専用キーを設定すると使える。

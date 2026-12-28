@@ -90,7 +90,7 @@ Google Doc 上の `[a]〜[k]` のインラインコメント 11 件は export �
 
 - 2025-07 時点ですでに **「キーインサイト発見まで」と「政策反映・伴走」を分けて、後者をパートナーに任せる**という役割分担の議論があり、その後 [[kensuzuki-broad-listening-insight-types-2025-11-29]] ブログ → [[kouchou-ai-direction-2025-12-06]] の方向性議論 → 現在の [[plugin-system]] / [[versioning-strategy]] へと続く文脈の **マーケ側起点**になっている
 - 「広聴AI で成果を出す」の最終評価軸として **市民への最終価値提供（キーインサイト → 政策反映 → 満足度向上）** を置く論点は、その後の [[analysis-stance]] / [[broadlistening]] と整合的
-- 当時の論点のうち **API key SaaS 化**は実装に進んでおり、`(P0) サービス化` の方向は維持されている
+- 当時の論点のうち **API key 登録**は、管理画面の入力フォームとして実装された（PR [#660](https://github.com/digitaldemocracy2030/kouchou-ai/pull/660)、2025-08-13 merge）。`(P0) サービス化`、つまり誰でもデータを入れて試せるサービスの提供は、2026-10-14 時点で「現状なし」
 
 ## Open Questions
 
@@ -101,3 +101,4 @@ Google Doc 上の `[a]〜[k]` のインラインコメント 11 件は export �
 ## Updates
 
 - 2026-06-03: Slack で 小野（moai, コミュマネ）が共有したのを契機に Google Doc export から `raw/marketing-strategy-mtg-2025-07-16.txt` / `.html` を取得して初回 ingest
+- 2026-12-29: サービス化の現状を直した。nishio は 2026-10-14 に、誰かが建てたサーバを使う形（managed service）は現状なし、提供する人が現れる余地は残す、と答えている。[[kouchou-ai-docs-entry-restructure-2026-06-03]]より

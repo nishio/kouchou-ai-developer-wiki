@@ -52,8 +52,6 @@ issue [#741](https://github.com/digitaldemocracy2030/kouchou-ai/issues/741) は 
 ## Open Questions
 
 - [#629](https://github.com/digitaldemocracy2030/kouchou-ai/issues/629) は [#870](https://github.com/digitaldemocracy2030/kouchou-ai/issues/870)（migration / 緊急救済専用化）と [#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871)（storage health check）へ分割済み。後継課題の充足範囲と残件をそれぞれ確認する。
-- `#741` の flaky deploy は直近の GitHub Actions run を追えば実質 close できるのか、それとも retry/caching/serial build の修正 issue として残すべきか
-- `#478` `#283` `#121` は current UI を browser で再観測すると、どこまで既に改善済みか
 
 ## Updates
 
@@ -63,3 +61,4 @@ issue [#741](https://github.com/digitaldemocracy2030/kouchou-ai/issues/741) は 
 
 - 2026-11-07: Open Questions の現状を更新 — 「`#629` は public endpoint でなく admin endpoint から backup すべきか、それとも backup 専用 endpoint / script を別に設けるべきか」。[#629](https://github.com/digitaldemocracy2030/kouchou-ai/issues/629) は閉じられ、migration 専用化 [#870](https://github.com/digitaldemocracy2030/kouchou-ai/issues/870) と storage health check [#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871) に分割された。（根拠: 0f2ebe6:wiki/analyses/fetch-reports-deprecation-and-storage-health-2026-05-26.md:59（既存 Updates））。
 - 2026-11-07: Open Questions から除去 — 「[#477](https://github.com/digitaldemocracy2030/kouchou-ai/issues/477) は「Azure では model 選択を無効化する」軽い解決でよいか、それとも deployment 一覧取得までやるか」。Azure はサーバー側モデル設定を使う単一選択にする軽い案が [#911](https://github.com/digitaldemocracy2030/kouchou-ai/issues/911) で実装・merge 済み。（根拠: kouchou-ai 6105ff0a5（2026-09-08、[#911](https://github.com/digitaldemocracy2030/kouchou-ai/issues/911)）；kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:106）。
+- 2026-12-29: 決着した問いを Open Questions から除いた。[#741](https://github.com/digitaldemocracy2030/kouchou-ai/issues/741) はデプロイを順番待ちにする修正（[#873](https://github.com/digitaldemocracy2030/kouchou-ai/issues/873)）で 2026-05-28 に close（[[issue-741-current-state-2026-05-26]]）。[#478](https://github.com/digitaldemocracy2030/kouchou-ai/issues/478)・[#283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/283) は PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933) で 2026-09-09 に、[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) は PR [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1252) で 2026-12-01 に close

@@ -1,7 +1,7 @@
 ---
 title: "Issue #885 Node runtime の次の進め方 2026-06-30"
 type: analysis
-summary: "PR #903 の Node runtime inventory 後に issue #885 をどう分割して進めるかの整理。#903 は #885 の第1完了条件の一部であり、次は inventory 精度、admin export prototype、static-site-builder runtime build 判断を分ける"
+summary: "PR #903 の Node runtime inventory 後に issue #885 をどう分割して進めるかの整理。#903 は #885 の第1完了条件の一部であり、次は inventory 精度、admin export prototype、static-site-builder runtime build 判断を分ける、とした当時の計画。その後、HTML 書き出しは API が組み立てる形になり、static-site-builder は廃止、#885 は 2026-12-29 に close"
 sources:
   - github-issue-885-pr-903-live-2026-06-30.md
   - source-code.md
@@ -14,6 +14,8 @@ sources:
 ---
 
 ## Conclusion
+
+（2026-06-30 時点の計画。[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-12-29 に close し、static-site-builder は廃止された。結果は [[static-export-without-node-build-2026-12-29]]）
 
 PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) は [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の完了条件のうち「Web UI の runtime Node 依存一覧」を前進させる docs PR であり、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) 全体の closure ではない。[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) が merge されても、admin static assets serving の方針、static-site-builder の runtime build 排除、FastAPI static serving、Windows packaging / offline route 比較は残る。[[github-issue-885-pr-903-live-2026-06-30]]より
 
@@ -70,10 +72,9 @@ Windows packaging spike は、external API route と offline route を分けて�
 
 - admin の hosted mode も client direct fetch に寄せるか、local desktop / export mode だけ分岐するか。
 - `ADMIN_API_KEY` を local desktop の browser client に載せてよい threat model をどう書くか。
-- static zip 出力は [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の local desktop MVP に必須か、それとも hosted / build service 側へ残してよいか。
-- Local Box route は [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の comment に留めるか、別 issue として hardware / support boundary を切るか。
 
 ## Updates
 
 - 2026-06-30: PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) を [[github-pr-891-live-2026-06-30]] / [[pr-891-standalone-packaging-scope-2026-06-30]] として接続し、FastAPI static serving と packaging/offline route の prototype evidence だが readiness risk が残ると追記。
 - 2026-06-30: 初回作成。issue [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) / PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) live state と current main の Node runtime touchpoint をもとに、[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) 後の next scope を inventory accuracy、admin export prototype、static-site-builder decision、FastAPI static serving、packaging/offline route に分解した。
+- 2026-12-29: [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-12-29 に close。[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) は 2026-09-08 に merge、[#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) は 2026-10-13 に merge せず close した。HTML 書き出しは API が組み立てる方式になり（[#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377)・[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、12-28〜29 merge）、static-site-builder は廃止された。上の選択肢では 2 つ目（Python/FastAPI 側で生成する）に当たる。[[static-export-without-node-build-2026-12-29]]。Windows の配布は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) で続ける。[[windows-distribution-options]]

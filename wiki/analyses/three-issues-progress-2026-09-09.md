@@ -1,7 +1,7 @@
 ---
 title: "未担当3 issueの着手と進捗 2026-09-09"
 type: analysis
-summary: "未担当の#130・#518・#395を選び、貢献ガイド#941・静的artifact#942・エラー復帰E2E#943を作成。未マージ、残件を区別して記録"
+summary: "未担当の#130・#518・#395を選び、貢献ガイド#941・静的artifact#942・エラー復帰E2E#943を作成。3件とも2026-10-05にmerge済み。残件を区別して記録"
 sources:
   - https://github.com/digitaldemocracy2030/kouchou-ai/issues/130
   - https://github.com/digitaldemocracy2030/kouchou-ai/issues/518
@@ -32,7 +32,6 @@ sources:
 ## Open Questions
 
 - 通常 production build で観測した React #418 は PR [#1143](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1143) で修正済み。[#518](https://github.com/digitaldemocracy2030/kouchou-ai/issues/518) の常設公開が現在も利用できるかは別途確認が必要。
-- [#395](https://github.com/digitaldemocracy2030/kouchou-ai/issues/395)のSpreadsheetの取得・列選択、AI設定の最終送信内容の検証。
 
 ## Updates — 2026-09-09 18:26 CI完了
 
@@ -40,3 +39,4 @@ sources:
 
 - 2026-11-07: Open Questions から除去 — 「[#943](https://github.com/digitaldemocracy2030/kouchou-ai/issues/943) の CI 結果と 3 PR のマージ判断（マージはレビュー後の判断として保留）。」。[#941](https://github.com/digitaldemocracy2030/kouchou-ai/issues/941)–[#943](https://github.com/digitaldemocracy2030/kouchou-ai/issues/943) は current local main の履歴に merge 済み。CIだけで完了とはしていない。（根拠: kouchou-ai upstream/main git log: [#941](https://github.com/digitaldemocracy2030/kouchou-ai/issues/941) / [#942](https://github.com/digitaldemocracy2030/kouchou-ai/issues/942) / [#943](https://github.com/digitaldemocracy2030/kouchou-ai/issues/943)（2026-10-05）；0f2ebe6:wiki/analyses/three-issues-progress-2026-09-09.md:40（既存 Updates））。
 - 2026-11-07: Open Questions の現状を更新 — 「[#518](https://github.com/digitaldemocracy2030/kouchou-ai/issues/518)の常設公開と、通常staticで観測したReact #418の追加調査。」。通常 production build の hydration #418 は [#1143](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1143) で対応済み。常設の公開状態の確認は別途必要。（根拠: kouchou-ai c15e3a51d（2026-10-26、[#1143](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1143)））。
+- 2026-12-29: summary の「未マージ」を直した。[#941](https://github.com/digitaldemocracy2030/kouchou-ai/issues/941)〜[#943](https://github.com/digitaldemocracy2030/kouchou-ai/issues/943) は 2026-10-05 に merge 済み。[#395](https://github.com/digitaldemocracy2030/kouchou-ai/issues/395) の残り（Spreadsheet の取り込みと AI 設定の送信内容の検証）は [#1242](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1242) で入り、2026-11-25 に close したので、Open Questions から除いた

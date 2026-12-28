@@ -19,7 +19,7 @@ sources:
 | Azure OpenAI | `AZURE_CHATCOMPLETION_*`, `AZURE_EMBEDDING_*` | **`AZURE_OPENAI_*` ではない** ([[gotchas]]) |
 | Gemini | `GEMINI_API_KEY` | AkioPonkotu さんの PR 由来、継続改善（例: 思考トークンを出力トークンとして計上。PR [#1037](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1037)） |
 | OpenRouter | `OPENROUTER_API_KEY` | 他社モデルへのルーティング |
-| LocalLLM (Ollama) | `--profile ollama` | 既定モデル `hf.co/elyza/Llama-3-ELYZA-JP-8B-GGUF` |
+| LocalLLM (Ollama) | `--profile ollama` | 既定でダウンロードされるモデルは `gemma4:e4b`（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)、2026-11-11 merge）。思考型なので、`.env` に `LOCAL_LLM_REASONING_EFFORT=none` を入れて思考を止める。以前の既定 ELYZA-JP-8B は、プロンプトの入出力例を出力に写すことがあり、本体の docs は勧めていない（[[team-mirai-local-llm-quality-2026-11-10]]） |
 | LM Studio 等 | "LOCAL LLM" 扱い | PR [#422](https://github.com/digitaldemocracy2030/kouchou-ai/issues/422) で [[tokoroten]] が一般化 |
 
 ## Local provider の次候補 (未実装)
@@ -87,6 +87,7 @@ OpenAI の **Sign in with ChatGPT (SIWC)** は、OSS / local-hosted アプリが
 - Foundry Local を `provider="local"` の単なる endpoint として扱うか、first-class provider として model download/cache/progress UI まで持つか
 
 ## Updates
+- 2026-12-29: Ollama の既定モデルを ELYZA-JP-8B から `gemma4:e4b` に直した（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)）
 - 2026-11-10: Azure OpenAI で推論を国内に収めるにはデプロイ種別を Standard（リージョン単位）か Regional Provisioned にする必要があり（Global は任意のリージョン、Data Zone の APAC は国外を含む）、Japan East の従量課金で使えるチャットモデルは gpt-4o（2024-11-20）と gpt-4.1-mini だけで 2027-04-14 に廃止予定、と公式で確認。本体の Gemini 対応（Developer API）は地域を指定できない。国内完結の選択肢の比較 → [[domestic-data-residency-options-2026-11-10]]、Issue [#1190](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1190)
 - 2026-12-24（lint）: OpenAI を直接使う場合、gpt-5.6-terra / luna などの対応モデルは、既定で自動的に Flex（安いが遅い処理区分）に送られる。混雑時は標準処理に切り替わる（混雑のエラーコードの判定は PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) で修正、2026-12-21 merge）。実際に Flex で処理されたかと請求額は、2026-12-21 時点で未照合（[#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)）。経緯は [[meeting-report-draft]] と [[pr-934-flex-review-2026-09-09]]
 

@@ -23,14 +23,15 @@ Actions limits docs では、limit 到達時は workflow / job が cancel され
 
 ## Relevance To Kouchou-AI
 
-`kouchou-ai` の Azure Deployment workflow は repository 側で `jobs.deploy.timeout-minutes: 20` を明示している。GitHub Actions の platform default / maximum より、この workflow 固有の 20 分が先に効く。
+`kouchou-ai` の Azure Deployment workflow は repository 側で `jobs.deploy.timeout-minutes: 20` を明示している（2026-06-02 に 30 へ変更）。GitHub Actions の platform default / maximum より、この workflow 固有の 20 分が先に効く。
 
 したがって latest revision readiness poll を追加する場合は、GitHub Actions の job timeout で突然 cancel される前に、workflow script 自身が readiness timeout を検出して revision status / logs を出して fail する設計にするのがよい。
 
 ## Open Questions
 
-- Azure Deployment workflow の job timeout は、現在の build / push / update 時間と readiness SLO を足して 25〜30 分程度へ引き上げるべきか。
+- 決着: Azure Deployment workflow の job timeout は 30 分に引き上げた（2026-06-02）。
 
 ## Updates
 
 - 2026-06-01: 初版作成。public-viewer deploy readiness poll の timeout 設計に使うため、GitHub Actions timeout docs を要約。
+- 2026-12-29: job timeout は 2026-06-02 の本体 commit `272459bf` で 20 分から 30 分に変わり、今の main も 30 分。Open Question を決着とした。

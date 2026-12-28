@@ -86,7 +86,7 @@ main への commit 数（committer date、月別）と merge された PR 数。
 |---|---|
 | GitHub | stars 175、forks 64、Discussions 無効 |
 | PyPI 月別ダウンロード（2026） | 05: 155、06: 88、07: 33、08: 12、09: 21、10: 357（10 月は自分たちの検証を含む） |
-| 公開事例（wiki で確認済み） | 広島県、宇多津町、奈良市（導入議論）、横浜市、チームみらい、韓国日報（[#1175](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1175) で docs 事例化） |
+| 公開事例（wiki で確認済み） | 広島県、宇多津町、奈良市（市民の意見を分析し、結果を市が公開）、チームみらい、韓国日報（[#1175](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1175) で docs 事例化） |
 | 派生製品 | Maniken「聴くAI」。広聴AI を基に議案の要約・投稿前の文面確認・階層表示などを足したもので、2026-11-01 に大木が Slack で発見し田川市で実証中と紹介。ページには「コード一式を GitHub 公開」とあるが repo は未確認 |
 | ブラウザ版 `tokoroten/kouchou-ai-serverless` | 最終 push 2026-10-30（依存更新）、stars 0 |
 
@@ -258,6 +258,7 @@ AI エージェントが進められるのは、PR・RC・docs・RFC・計測の
   - **ずれ 4：この wiki 自体が個人アカウント（nishio.github.io）で公開され、raw/ と work/ は手元にしかない**。成功の定義 (iii)「再開時に AI が wiki から文脈を復元できる」が一人のアカウントに依存している。org に移すかは未決の問い
   - **次の 3 か月の優先順の案**：(1) 書籍と切り離して v5.0.0-rc1 を切り、stable として約束する範囲を docs に書く。(2) 事業者に渡せる「導入の材料」を本体 docs の 1 ページにまとめる（[#1202](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1202) の PC の目安と GPU なし構成、[#1191](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1191) の Bedrock 構成例が部品）。(3) チームみらいデータと [#1198](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1198) で、新しいモデルを人手なしで測り直す流れを作る。(4) 戦略会議を待たず、決めることを「既定の案＋期限」で Issue に出す（例：v5.0 を書籍と切り離すか、Discussions を有効にするか）。やらないことは 4 節のまま
 - 2026-12-24: nishio が 2026-12-23 に、2027 年の進め方についての自分の意見を idobata-bot の「広聴AI2027」に載せた（決定ではない）。このページは AI の叩き台なので、nishio の意見はそちらを見る。[[kami-of-kouchou-ai-charter-2026-12-20]]
+- 2026-12-29: 1-3 の公開事例を訂正。横浜市は、市民の声の「収集」手法を中心にした実証の募集で、広聴AI の利用を確かめた資料がないため外した（[[slack-yokohama-hack-2026-06-26]]）。奈良市は「導入議論」ではなく、アンケートの意見 1,361 件などを広聴AI で分析した結果を市が PDF で公開している。事例の現在の一覧は [[kouchou-ai-use-cases-2026-12-25]]
 
 ### 2026-11-25 利用者が根拠を確かめて説明できるところまで通す
 

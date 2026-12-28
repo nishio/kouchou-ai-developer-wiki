@@ -88,7 +88,7 @@ sources:
 ### Ingest（ソース取り込み）
 0. ソースコード由来の更新なら `work/kouchou-ai/` を `git fetch origin && git pull --ff-only` で最新化し、参照 commit をメモする
 0. 議事メモ由来の更新なら Google Doc の export (`https://docs.google.com/document/d/<id>/export?format=txt`) から `raw/meeting_minutes.txt` を最新化する。`txt` は検索用であり、Google Doc 内リンクや貼り付け URL は落ちうるので、リンク先確認が要る時は `export?format=html` も保存して併読する
-0. Slack log 由来の更新なら、まず `digitaldemocracy2030/slack-logs` の local clone (`work/slack-logs/`) を最新化し、直近14日は `mirror/`、古い public channel log は `raw/` を一次参照する。2026-10-21 週までの週次 AI 要約や GitHub activity と合わせて見る必要がある場合は `oss_weekly_reporter` の過去データも確認する（2026-10-22 に更新停止。2026-10-21 週までの過去分のみ。Slack 本文は全期間 slack-logs の `raw/` に埋め戻し済み）
+0. Slack log 由来の更新なら、まず `digitaldemocracy2030/slack-logs` の local clone (`work/slack-logs/`) を最新化し、直近は `mirror/`（75 日窓。期間は `mirror/sync.json` の `window_oldest` で確かめる）、それより古い public channel log は `raw/` を一次参照する。2026-10-21 週までの週次 AI 要約や GitHub activity と合わせて見る必要がある場合は `oss_weekly_reporter` の過去データも確認する（2026-10-22 に更新停止。2026-10-21 週までの過去分のみ。Slack 本文は全期間 slack-logs の `raw/` に埋め戻し済み）
 0. GitHub の現在進行形の状態を扱うなら open PR も確認する（例: `gh pr list -R digitaldemocracy2030/kouchou-ai --state open`）。security / dependency 系の話題では GitHub Security の Dependabot alerts (`https://github.com/digitaldemocracy2030/kouchou-ai/security/dependabot`) も確認対象に含めるが、alert の具体的な脆弱性詳細は公開 wiki に転記しない
 1. raw/の新ファイルを読む（a.txtのような名前なら適切にリネーム）
 2. 既存wikiページと照合

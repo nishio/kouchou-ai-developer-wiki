@@ -1,7 +1,7 @@
 ---
 title: "Codex ログ: ラベル選好 A/B バンドル生成 2026-06-03"
 type: source
-summary: "Codex が既存 LLM grouping 400 件 corpus から blind A/B label preference bundle を生成した作業ログ。`hierarchical_8_40` tree を固定し、`none` vs `setwise` の label variants を 24 questions にして `human_preference_questions.jsonl` と Markdown / HTML bundle を作った"
+summary: "Codex が既存 LLM grouping 400 件 corpus から blind A/B label preference bundle を生成した作業ログ。`hierarchical_8_40` tree を固定し、`none` vs `setwise`（v1。後に `setwise` vs `short` の v2 へ組み替え）の label variants を 24 questions にして `human_preference_questions.jsonl` と Markdown / HTML bundle を作った"
 sources:
   - label-quality-human-preference-improvement-plan-2026-06-03.md
   - llm-grouping-400-tree-label-corpus-2026-06-02.md

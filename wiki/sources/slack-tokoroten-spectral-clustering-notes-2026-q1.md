@@ -76,9 +76,10 @@ tokoroten は TTTC と広聴AIのコード位置を貼り、
 ## Open Questions
 
 - tokoroten の「TTTC の方針っぽい」という読みが、TTTC 側の設計意図とどこまで一致しているかは、この Slack source 単体からは断定できない
-- `n_neighbors=10` と `15` の差が実運用でどの程度大きいかは、別途実験観測が必要
+- TTTC と広聴AIの構成の差が実運用でどの程度大きいかは、別途実験観測が必要（`n_neighbors` の 10 と 15 は別の段の設定で、値だけでは比べられない）
 - spectral clustering を current `kouchou-ai` へ戻す場合、scatter-first な利点と hierarchy loss をどう扱うかは未整理
 
 ## Updates
 
 - 2026-05-25: tokoroten の spectral clustering メモを独立 source 化
+- 2026-12-29: `n_neighbors` の比較に注記した。TTTC の 10 は `SpectralClustering` の近傍グラフ、広聴AIの 15 は `UMAP` の設定で、同じ段の値ではない。Slack の発言の記録はそのまま残した。[[tttc-spectral-clustering-code-observation-2026-05-25]]

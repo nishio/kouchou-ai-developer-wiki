@@ -1,7 +1,7 @@
 ---
 title: merge 済みの PR 56 本をまとめて見直した結果と、いつやるべきか（2026-12-28）
 type: analysis
-summary: "2 週間分の merge 済み PR 56 本を AI がまとめて監査し、不具合 2 件を見つけて直した記録。merge のたびの監査は見合わず、リリース前に 1 回まとめて行うほうが合うという見立てと、その根拠・未確認の範囲"
+summary: "2026-12-19〜12-27 の merge 済み PR 56 本を AI がまとめて監査し、不具合 2 件を見つけて直した記録。merge のたびの監査は見合わず、リリース前に 1 回まとめて行うほうが合うという見立てと、その根拠・未確認の範囲"
 sources:
   - source-code.md
 ---
@@ -56,3 +56,4 @@ Starley の開発記事「[repair after merge](https://blog.starley.co.jp/repair
   - リリース前の監査を v5.0 の確認項目に入れる。項目は [[v5-stable-release-readiness-2026-12-25]] の Updates にある
   - Makefile の Azure の手順は、ビルドの部分を CI で確かめる。PR [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。Azure への push とデプロイは CI では見ない
 - 2026-12-29: 「確かめていないこと」のうち、**linux/amd64 向けのビルドは通ることを確かめた**。[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）の CI で、`make azure-build` の 3 つのイメージ（4 分 40 秒）と `make azure-fix-admin`（43 秒）を本物の Docker でビルドした。[#1369](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1369) の壊れ方に戻すと、同じエラーで落ちることも手元で見た。Azure への push とデプロイは、引き続き [#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383) の報告待ち
+- 2026-12-29: summary の対象期間を、本文と同じ 12-19〜12-27 に直した

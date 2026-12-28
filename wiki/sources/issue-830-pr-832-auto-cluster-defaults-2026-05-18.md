@@ -73,7 +73,7 @@ sources:
 - 二層目では `n / lv2 ≒ n^(1/3)`
 - さらに「一層目クラスタ 1 個あたりの二層目クラスタ数」は `lv2 / lv1 = lv1`
 
-となり、**各段階で 1 クラスタあたりの下位要素数や分岐数を極端に暴れさせず、等比的に増やす** ためのルールとして読める。`400` 件では `cuberoot(400) ≒ 7.37` を丸めて `7` とし、`[7, 49]` になるので、README などの「7→50」表記は厳密な式ではなく説明用の丸めた目安と読んだ方がよい。[[source-code]] / [[github-dev-docs]]より
+となり、**各段階で 1 クラスタあたりの下位要素数や分岐数を極端に暴れさせず、等比的に増やす** ためのルールとして読める。`400` 件では `cuberoot(400) ≒ 7.37` を丸めて `7` とし、`[7, 49]` になるので、当時の README などの「7→50」表記は厳密な式ではなく説明用の丸めた目安と読んだ方がよい。[[source-code]] / [[github-dev-docs]]より
 
 ### silhouette-score ベースの自動選択は別系統の過去実験
 
@@ -92,3 +92,4 @@ sources:
 - 2026-10-21: 本文の式（`lv1 = round(cuberoot(argument_count))`、`lv2 = lv1^2`）は docstring の記述で、実装には上限がある。PR [#832](https://github.com/digitaldemocracy2030/kouchou-ai/issues/832) の最初のコミットから一層目は `max(2, min(10, round(∛n)))`、二層目は上限 1000 で、merge 前の補修で意見数 n でも頭打ちになった（`lv2 = max(2, min(1000, n, lv1²))`）。そのため 858 件以上は常に `[10, 100]` になる。上限 10 の経緯（PR [#335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/335) / [#356](https://github.com/digitaldemocracy2030/kouchou-ai/issues/356)）と、README の「8000 件: 20→400」との食い違いは [[auto-cluster-defaults]] を参照
 
 - 2026-11-07: Open Questions の現状を更新 — 「`argument_count` が小さいケースで `lv2 > argument_count` になりうることを、UX / validation 上どう扱うか」。2/3件に対する推奨数は [#832](https://github.com/digitaldemocracy2030/kouchou-ai/issues/832) 内で補修済み。Webの事前警告と、少数意見での明示停止も入った。抽出後の件数との差は別途扱う。（根拠: 0f2ebe6:wiki/sources/issue-830-pr-832-auto-cluster-defaults-2026-05-18.md:91（既存 Updates）；kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:110；kouchou-ai a9a378465（[#1099](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1099)））。
+- 2026-12-29: README と self-hosting quickstart の例は、PR [#1072](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1072)（2026-10-24）で「400 件: 7→49」「8000 件: 10→100」に直り、実装との食い違いは無くなった。

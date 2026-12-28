@@ -66,11 +66,9 @@ sources:
 
 ## Open Questions
 
-- [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104) の収集項目・opt-out 既定・説明文を、どの利用観測で決めるか（人間判断）。
 - 元コメント本文の公開は [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) でレポート単位の opt-in（既定 off）として実装された。per-comment の再頒布可否フラグを入力 schema に持たせるかは未決。
-- [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) の 1:1 lock と縦長の余白/可読性 tradeoff をどう両立するか。
 - 次 batch 候補（古い順の続き）: [#170](https://github.com/digitaldemocracy2030/kouchou-ai/issues/170), [#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172), [#173](https://github.com/digitaldemocracy2030/kouchou-ai/issues/173), [#176](https://github.com/digitaldemocracy2030/kouchou-ai/issues/176), [#186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/186)。本依頼は自動着手しない。
-- [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) / [#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) の「粗い帯」を [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) first PR に含めるか、後続 slice にするか（[[issue-884-pre-create-review-contract-2026-06-30]] は first PR scope 外に置いていた）。（2026-11-07 現状更新: first PR は「目安なし」で出荷したが、後続 slice にするかは未決。Updates 参照）
+- [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) の所要時間の目安を、作成前確認にどう出すか。
 
 ## Updates
 
@@ -85,3 +83,4 @@ sources:
 
 - 2026-11-07: Open Questions の現状を更新 — 「[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) / [#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) の「粗い帯」を [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) first PR に含めるか、後続 slice にするか（[[issue-884-pre-create-review-contract-2026-06-30]] は first PR scope 外に置いていた）。」。[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) の first PR では費用・時間は目安なしに留め、粗い見積もりは後続として残した。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:142）。 ／ Claude の検証（2026-11-07、OQ-0750）で「閉じる」から戻した: first PR は「目安なし」で出荷したが、後続 slice にするかは未決。問いは Open Questions に残す
 - 2026-11-07: Open Questions の現状を更新 — 「[#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56) の per-comment 再頒布可否フラグを入力 schema に持たせるか。」。公開制御はper-commentのフラグではなくreport単位のopt-inで実装。per-commentの必要性はなお未決。（根拠: kouchou-ai 8e95ceb1d（[#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155)）；kouchou-ai upstream/main@085366779（2026-10-29） packages/analysis-core/src/analysis_core/steps/hierarchical_aggregation.py:134）。
+- 2026-12-29: 決着した問いを Open Questions から除いた。[#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104) は 2026-10-12 に not planned で close した。[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) は PR [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1252)（2026-12-01 merge）で close した。縦横比を 1:1 に固定せず、狭い画面での図の高さとラベルの初期値を変えた。費用の目安は PR [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1164)（2026-11-07 merge）で作成前確認に入り、[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) は 11-16 に close した。所要時間は今も「目安なし」で、[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) は open

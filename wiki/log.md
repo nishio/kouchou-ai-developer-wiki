@@ -8,6 +8,12 @@
 - [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)（main `c6c0f571`）の全チェックとデプロイの成功を確かめ、[[static-export-without-node-build-2026-12-29]] の「まだ」に残る確認を書いた。AGENTS.md に、worktree を消す前の注意を足した
 - 次：デモ環境で書き出した HTML と、SNS での表示を見る（任意）
 
+## [2026-12-29 01:54] filing-back | 今の main や Issue の状態と食い違う記述を、Wiki 全体で直した
+
+- 主な訂正：Ollama の既定は `gemma4:e4b`、CLI の `random_seed` で乱数を固定できる、LLM 直接グルーピングのサンプルは既定 200 件、既定のワークフローは 11 ステップ、最新の版は v4.2.1。merge・close 済みなのに未完了と書いていた箇所と、決着した Open Questions も直した
+- [[llm-providers]]・[[pipeline]]・[[label-quality]]・[[gotchas]]・[[versioning-strategy]]・[[meeting-report-draft]] など。Slack の `mirror/` は 75 日分だと `AGENTS.md` に反映
+- 次：[[issue-backlog-audit-2026-10-28]] を [[issue-triage-2026-12-28]] で置き換え済みとするかの判断
+
 ## [2026-12-29 01:53] filing-back | Azure 手順のビルドが linux/amd64 で通ったことと、その確かめ方を記録した
 
 - [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。[[testing]] に検査スクリプトの使い方と限界を、[[merged-pr-audit-2026-12-28]] に結果を足した。[[meeting-report-draft]] を更新

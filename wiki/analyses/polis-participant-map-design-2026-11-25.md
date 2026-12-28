@@ -1,7 +1,7 @@
 ---
 title: "Polisの参加者地図で「近い」の根拠をどう見せるか 2026-11-25"
 type: analysis
-summary: "2人の共通回答と賛否の内訳を地図から確かめられるようにし、十分な根拠がない人には名簿と位置保留の理由を残す。CLI先行で検証する表示案"
+summary: "2人の共通回答と賛否の内訳を地図から確かめられるようにし、十分な根拠がない人には名簿と位置保留の理由を残す。CLI先行で検証した表示案で、共通回答の表示は 2026-12-25 に本体の管理画面に入った。位置の保留は入っていない"
 sources:
   - polis-vote-map-experiment-2026-11-25.md
   - polis-export-input-2026-11-25.md
@@ -19,7 +19,7 @@ sources:
 - **配置の根拠が薄い参加者を名簿に残す。** 試しに共通回答5件以上の相手が15人以上いることを条件にすると、UBIの配置は234人中183人、シアトルは339人中165人。保留者も全員選択でき、共通回答が少ない場合と対象コメントへの票が0件の場合を分けて案内する。図を読むときに、保留者を含む元の人数がいつでも分かるようにする。
 - **塊を意見グループと名付ける前に票を読む。** 投影に使わなかったコメントの賛否を近傍から推測すると、PCAと平均補完UMAPの順位が会話間で逆転した。同じ対象者でもUMAPは乱数シードによって近傍が変わる。二次元上の空白や塊の大きさを合意の強さや陣営の数として読むには、具体的な投票による裏付けが要る。[[polis-vote-map-experiment-2026-11-25]]より。[UMAPのクラスタ解釈上の注意](https://umap-learn.readthedocs.io/en/latest/clustering.html)
 
-上記は最終票から作った探索用の比較画面。現行のローカルCLI試作 `codex/polis-cli` はPCAであり、サーバ版はドラフト [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)。[[polis-export-input-2026-11-25]]より。
+上記は最終票から作った探索用の比較画面。現行のローカルCLI試作 `codex/polis-cli` はPCAであり、サーバ版は [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（当時はドラフト、2026-12-25 に merge 済み）。[[polis-export-input-2026-11-25]]より。
 
 ## Open Questions
 

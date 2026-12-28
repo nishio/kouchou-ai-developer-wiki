@@ -1,7 +1,7 @@
 ---
 title: "開発日報 2026-10-12"
 type: analysis
-summary: "2026-10-12 の作業まとめ。広聴AI open Issue 全105件の棚卸しを並列ワークフローで実施→現行 main@c297bc97 基準で分類。nishio 判断で4件 close(#573/#519/#417/#871)＋残件を#973へ切り出し。要件再確認14件を処理: #308/#213/#289 を対話で判断、残り11件(#104/#227/#255/#464/#471/#474/#517/#529/#577/#898/#921)を機械処理バッチで整理→6件に事実整理コメント投稿・5件は人間必須で方針待ち。#577 は close 相当と判定（同日 close）。さらに未解決53件を再検証し偽陰性2件(#953/#956=現行main a3c198e9で解決済み)を検出、残51件は前回判定妥当・close確定は#953/#956のみ。"
+summary: "2026-10-12 の作業まとめ。広聴AI open Issue 全105件の棚卸しを並列ワークフローで実施→現行 main@c297bc97 基準で分類。nishio 判断で4件 close(#573/#519/#417/#871)＋残件を#973へ切り出し。要件再確認14件を処理: #308/#213/#289 を対話で判断、残り11件(#104/#227/#255/#464/#471/#474/#517/#529/#577/#898/#921)を機械処理バッチで整理→6件に事実整理コメント投稿・5件は人間必須で方針待ち。#577 は close 相当と判定（同日 close）。さらに未解決53件を再検証し偽陰性3件(#953/#956/#964=現行main a3c198e9で解決済み)を検出、残50件は前回判定妥当。"
 sources:
   - issue-audit-2026-10-12-full.md
   - issue-audit-2026-10-12-sweep.md
@@ -71,7 +71,7 @@ sources:
 
 ### 当日の open PR 一斉処理（計 10 件 merge）
 
-当初 open 12 件を順にレビューし、以下 **10 件を admin squash merge**（CI green 確認後）。残りは Draft の [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) のみ。
+当初 open 12 件を順にレビューし、以下 **10 件を admin squash merge**（CI green 確認後）。残りは Draft の [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) と、同日夕方に出た [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975)（10-13 に merge）。
 
 - **小粒・低リスク（diff + main 照合レビュー）**: [#955](https://github.com/digitaldemocracy2030/kouchou-ai/issues/955)（CLI `report_dir` 未定義エラー・回帰テスト付き）/ [#965](https://github.com/digitaldemocracy2030/kouchou-ai/issues/965)（抽出プロンプト例「すべき」→「必要がある」）/ [#967](https://github.com/digitaldemocracy2030/kouchou-ai/issues/967)（抽出プロンプト実測調整例を docs 追加）/ [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957)（setup `.env` 3キー欠落 + `check_setup_env.py` CI ガード）。
 - **外部 PR**: [#968](https://github.com/digitaldemocracy2030/kouchou-ai/issues/968)（shingo-ohki、[#966](https://github.com/digitaldemocracy2030/kouchou-ai/issues/966) 英語化で切れた README 直リンクを日本語デフォルト復帰で当座復旧）。root cause（README 見出し直リンク依存）は **Issue [#977](https://github.com/digitaldemocracy2030/kouchou-ai/issues/977)** へ。
@@ -90,11 +90,11 @@ sources:
 
 ## 5. 未解決53件の潰し込み（再検証）
 
-棚卸しで「未解決」とした53件を、9 つに分けて独立に現行 main と file:line で再照合し、偽陰性（実は解決済み）を洗い直した。基準は固定 checkout `c297bc97`（観測日 2026-10-12）だが、now-resolved 2件は固定版が本日マージの修正より古かっただけで、**現行 remote main `a3c198e9`** では解決済みと確認。根拠 source は [[issue-audit-2026-10-12-sweep]]。
+棚卸しで「未解決」とした53件を、9 つに分けて独立に現行 main と file:line で再照合し、偽陰性（実は解決済み）を洗い直した。基準は固定 checkout `c297bc97`（観測日 2026-10-12）だが、now-resolved 3件は固定版が本日マージの修正より古かっただけで、**現行 remote main `a3c198e9`** では解決済みと確認。根拠 source は [[issue-audit-2026-10-12-sweep]]。
 
-**内訳（53件）**: still-unresolved **44** / human-required **7** / now-resolved **2** / partial **0** / duplicate **0**。
+**内訳（53件）**: still-unresolved **43** / human-required **7** / now-resolved **3** / partial **0** / duplicate **0**。
 
-→ 偽陰性は 2件（[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) [#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956)）のみ。残り51件は前回判定（未解決 or 人間必須）が妥当と再確認、偽陰性なし。
+→ 偽陰性は 3件（[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) [#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956) [#964](https://github.com/digitaldemocracy2030/kouchou-ai/issues/964)）。残り50件は前回判定（未解決 or 人間必須）が妥当と再確認、偽陰性なし。
 
 ### close 確定（偽陰性＝現行 main で解決済み）
 
@@ -102,22 +102,23 @@ sources:
 |---|---|---|
 | [#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) | CLI の HTML 出力で可視化が `report_dir` 未定義で失敗 | PR [#955](https://github.com/digitaldemocracy2030/kouchou-ai/issues/955)（merge `a4028c7e`）が `hierarchical_default.py:98-106` から `${config.report_dir}` 参照を削除、`hierarchical_visualization.py:53-56` は `ctx.output_dir` 使用、回帰テスト `test_pipeline_paths_integration.py:474-525` 追加。固定 checkout `c297bc97` はこの merge 前の版。 |
 | [#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956) | セットアップ生成 .env に必須環境変数が欠落し静的版DL/キャッシュ更新が失敗 | PR [#957](https://github.com/digitaldemocracy2030/kouchou-ai/issues/957)（merge = 現 HEAD `a3c198e9`）が `setup_linux.sh` / `setup_mac.sh` / `setup_win.ps1` 3スクリプト全てに `CLIENT_STATIC_BUILD_BASEPATH` / `REVALIDATE_SECRET` / `REVALIDATE_URL` を追加＋CI検出(`scripts/check_setup_env.py` ほか)。.env.example 丸コピー方式は不採用。 |
+| [#964](https://github.com/digitaldemocracy2030/kouchou-ai/issues/964) | 抽出プロンプトの入出力例が「必要がある」を「すべき」に言い直している | PR [#965](https://github.com/digitaldemocracy2030/kouchou-ai/issues/965)（merge `3dd79d6f`）が例文を「〜する必要がある」に直した。docs の [#967](https://github.com/digitaldemocracy2030/kouchou-ai/issues/967) も同時に merge。どちらも `a3c198e9` に含まれる。 |
 
-※ 2 件とも 2026-10-12 17:55 JST に close 済み。
+※ 3 件とも 2026-10-12 17:55 JST に close 済み。
 
 ### partial / duplicate 再分類で注目すべきもの
 
 今回の再分類で partial・duplicate カテゴリへ移したものは**0件**（still-unresolved は中核要件が未充足のため格下げせず）。ただし上流更新時に「隣接要件が既に解決済み」と注記すべきものがある:
 
 - **[#366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/366) 複数の公開リスト**: 中核（リストを複数作成しレポート登録）は未実装で未解決のまま。ただし隣接の**限定公開/unlisted は `ReportVisibility` enum＋PR [#500](https://github.com/digitaldemocracy2030/kouchou-ai/issues/500)(MERGED) で実装済み**。別利用経路なので混同しないが、上流更新案に「限定公開は別要件として解決済み」と注記すべき。
-- **[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) / [#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956)**: still-unresolved と見えていたのは固定 checkout が本日マージより古かっただけの偽陰性。now-resolved に是正。
+- **[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) / [#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956) / [#964](https://github.com/digitaldemocracy2030/kouchou-ai/issues/964)**: still-unresolved と見えていたのは固定 checkout が本日マージより古かっただけの偽陰性。now-resolved に是正。
 - **[#507](https://github.com/digitaldemocracy2030/kouchou-ai/issues/507) 互換コード削除**: 互換コードは**意図的に残存中**。削除は `ver2.0→ver3.0` という未到来マイルストーン待ちで、現時点では着手不可（未解決だが前進不能）。
 - **[#869](https://github.com/digitaldemocracy2030/kouchou-ai/issues/869) label refinement 残作業整理**: トラッキング issue。前提 PR [#866](https://github.com/digitaldemocracy2030/kouchou-ai/issues/866)/[#867](https://github.com/digitaldemocracy2030/kouchou-ai/issues/867)/[#868](https://github.com/digitaldemocracy2030/kouchou-ai/issues/868) は merged だが label refinement 本体は未 merge。merge 済み前提 PR との混同に注意。
 - **[#954](https://github.com/digitaldemocracy2030/kouchou-ai/issues/954) CLI の report_url_pattern / report_html_title**: [#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) の PR [#955](https://github.com/digitaldemocracy2030/kouchou-ai/issues/955) は 954 を**未カバー**（`orchestration.py` の `valid_fields`・specs 未変更）。設定仕様(案A/案B)の決定が残り未解決。
 
 ### 修正が in-flight（OPEN 未 merge PR あり）
 
-実装着手済みで merge 待ちのため「未解決」だが、close は PR merge 次第: **[#960](https://github.com/digitaldemocracy2030/kouchou-ai/issues/960)**(PR [#961](https://github.com/digitaldemocracy2030/kouchou-ai/issues/961)) / **[#962](https://github.com/digitaldemocracy2030/kouchou-ai/issues/962)**(PR [#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963)) / **[#964](https://github.com/digitaldemocracy2030/kouchou-ai/issues/964)**(PR [#965](https://github.com/digitaldemocracy2030/kouchou-ai/issues/965), docs [#967](https://github.com/digitaldemocracy2030/kouchou-ai/issues/967)) / **[#971](https://github.com/digitaldemocracy2030/kouchou-ai/issues/971)**(PR [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975)) / **[#972](https://github.com/digitaldemocracy2030/kouchou-ai/issues/972)**(PR [#976](https://github.com/digitaldemocracy2030/kouchou-ai/issues/976))。
+実装着手済みで merge 待ちのため「未解決」だが、close は PR merge 次第（再検証の時点。同日 18:11 JST に [#961](https://github.com/digitaldemocracy2030/kouchou-ai/issues/961)・[#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963) は merge、[#976](https://github.com/digitaldemocracy2030/kouchou-ai/issues/976) は merge せず close。[#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975) は 10-13 に merge）: **[#960](https://github.com/digitaldemocracy2030/kouchou-ai/issues/960)**(PR [#961](https://github.com/digitaldemocracy2030/kouchou-ai/issues/961)) / **[#962](https://github.com/digitaldemocracy2030/kouchou-ai/issues/962)**(PR [#963](https://github.com/digitaldemocracy2030/kouchou-ai/issues/963)) / **[#971](https://github.com/digitaldemocracy2030/kouchou-ai/issues/971)**(PR [#975](https://github.com/digitaldemocracy2030/kouchou-ai/issues/975)) / **[#972](https://github.com/digitaldemocracy2030/kouchou-ai/issues/972)**(PR [#976](https://github.com/digitaldemocracy2030/kouchou-ai/issues/976))。
 
 ### human-required 7件（実 API 課金・外部成果物・組織判断が必須）
 
@@ -125,5 +126,6 @@ sources:
 
 ## Updates
 
+- 2026-12-29: 再検証の偽陰性を 2 件から 3 件に直した。[#964](https://github.com/digitaldemocracy2030/kouchou-ai/issues/964) も、基準の `a3c198e9` に含まれる PR [#965](https://github.com/digitaldemocracy2030/kouchou-ai/issues/965) で解決済みだった。§5 の「in-flight」に、当日中の merge・close を書き足した
 - 2026-11-07: [#507](https://github.com/digitaldemocracy2030/kouchou-ai/issues/507) の「ver3.0 は未到来なので着手不可」は誤り。広聴AI 本体には 2025-05-29 の `v3.0.0` タグがあり、analysis-core / package.json の 0.1.x とは別の版である。互換コードは残っているが、削除を保留する理由を版の未到達には置けない（根拠: kouchou-ai `v3.0.0` = `9b2d8d88c`、保存済み main `085366779` の `apps/api/src/services/report_status.py`:29–37、[[code-health-review-2026-10-18]]:56）。
 - 2026-10-21: 確定版とした。[#577](https://github.com/digitaldemocracy2030/kouchou-ai/issues/577) は 2026-10-12 17:42 JST に、[#953](https://github.com/digitaldemocracy2030/kouchou-ai/issues/953) / [#956](https://github.com/digitaldemocracy2030/kouchou-ai/issues/956) は同日 17:55 JST に close 済みで、Open Questions の [#577](https://github.com/digitaldemocracy2030/kouchou-ai/issues/577) の項はこのページの最終編集より前に解消していた（本文もそれに合わせた）。時系列の参照先を、7 日分だけを残す log.md から log.txt に変えた

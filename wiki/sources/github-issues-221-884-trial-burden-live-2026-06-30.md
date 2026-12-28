@@ -61,7 +61,7 @@ spreadsheet path に既存 warning がない点は、[#884](https://github.com/d
 
 ## Open Questions
 
-- 粗い費用帯 / 時間帯の bucket を、comment count、文字数、model、provider のどこまでで切るか。
+- 粗い時間帯の bucket を、comment count、文字数、model、provider のどこまでで切るか。
 - 大規模入力時に sample-first を勧めるだけにするか、実際に sample report を作る UI まで first slice に含めるか。
 
 ## Updates
@@ -73,3 +73,4 @@ spreadsheet path に既存 warning がない点は、[#884](https://github.com/d
 
 - 2026-11-07: Open Questions から除去 — 「API check が `authentication_error` / `insufficient_quota` の時、submit を hard block するか、警告付きで続行可能にするか。」。接続エラーを表示し、ユーザーが確認して続行できる実装。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:152）。
 - 2026-11-07: Open Questions から除去 — 「rate_limit_error は一時的な状態なので、hard block と retry guidance のどちらに寄せるか。」。rate limitは時間を置く案内と警告付き続行を採用。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:30；kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:152）。
+- 2026-12-29: 費用の問いを Open Questions から除いた。費用の目安は PR [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1164)（2026-11-07 merge）で作成前確認に入り、[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) は 11-16 に close した。所要時間は今も「目安なし」で、[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) は open

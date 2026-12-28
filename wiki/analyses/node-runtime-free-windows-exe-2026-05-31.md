@@ -31,11 +31,11 @@ sources:
 
 `apps/public-viewer` は `NEXT_PUBLIC_OUTPUT_MODE=export` で static export できる経路を既に持つ。一方、通常 runtime では page の server-side fetch と `revalidateTag` route を使っており、Next.js の server/cache runtime に依存する部分がある。Node runtime を消すなら、live viewer を static assets + client fetch へ寄せるか、local desktop MVP では admin からの閲覧と static zip 出力の扱いを別途決める必要がある。[[source-code]]より [[nextjs-static-export-docs-2026-05-31]]より
 
-`apps/static-site-builder` は Express で `/build` を受け、`pnpm run build:static` を実行して `apps/public-viewer/out` を zip するだけである。この API 自体は Python/FastAPI に移せる。ただし runtime に `pnpm run build:static` を残すなら Node runtime 同梱問題が戻るため、本当に単一 exe を狙うなら「事前ビルド済み public-viewer assets で足りるか」「Python で静的レポート zip を生成するか」を切る必要がある。[[source-code]]より
+（`apps/static-site-builder` は 2026-12-29 に廃止。以下は 2026-05-31 時点）`apps/static-site-builder` は Express で `/build` を受け、`pnpm run build:static` を実行して `apps/public-viewer/out` を zip するだけである。この API 自体は Python/FastAPI に移せる。ただし runtime に `pnpm run build:static` を残すなら Node runtime 同梱問題が戻るため、本当に単一 exe を狙うなら「事前ビルド済み public-viewer assets で足りるか」「Python で静的レポート zip を生成するか」を切る必要がある。[[source-code]]より
 
 ## 実装の切り方
 
-第一段階は `apps/admin` の SPA/static assets 化。server actions を client fetch に移し、`app/page.tsx` の初期一覧 fetch も client 側に寄せる。`/api/admin/reports/[slug]/config` は既に FastAPI に `/admin/reports/{slug}/config` があるため、Next route handler を経由しない形にできる。`/api/download` だけは static export の設計判断が必要なので別 slice に分ける。[[source-code]]より
+（この第一段階は Web 版では採らなかった。末尾の Updates を参照）第一段階は `apps/admin` の SPA/static assets 化。server actions を client fetch に移し、`app/page.tsx` の初期一覧 fetch も client 側に寄せる。`/api/admin/reports/[slug]/config` は既に FastAPI に `/admin/reports/{slug}/config` があるため、Next route handler を経由しない形にできる。`/api/download` だけは static export の設計判断が必要なので別 slice に分ける。[[source-code]]より
 
 第二段階は FastAPI に static serving を持たせること。prebuilt admin assets と public-viewer assets を FastAPI が配信し、API と UI を 1 port に寄せる。これにより CORS と base path の問題を単純化できるが、CSP headers は Next `headers()` から Python 側へ移す必要がある。[[source-code]]より [[nextjs-static-export-docs-2026-05-31]]より
 
@@ -67,7 +67,6 @@ user share の rough estimate では、Chrome Prompt API は一般 desktop な�
 
 ## Open Questions
 
-- static zip 出力を Node build なしで維持するのか、local desktop MVP では一旦 scope 外にするのか
 - admin API key を static client に載せる local desktop threat model をどう明文化するか
 - public-viewer の OGP / revalidate / ISR 相当を static fallback に倒してよいか
 - PyInstaller / Nuitka のどちらを packaging spike の first try にするか
@@ -81,6 +80,7 @@ user share の rough estimate では、Chrome Prompt API は一般 desktop な�
 
 ## Updates
 
+- 2026-12-29: Open Questions から「static zip 出力を Node build なしで維持するか」を外した。PR [#1384](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1384) で、事前にビルドした画面とレポートのデータを API が組み立てて zip にする方式へ一本化した。
 - 2026-12-29: `#885` は、書き出しのたびに Node のビルドを動かすのをやめたところで閉じた。Web の管理画面は Next.js のサーバー層を保つことになったので（[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)）、このページの「Web UI 全体から runtime Node をなくす」案は Web 版では採らない。単一実行ファイルの目的は残っていて、2 つの route の比較・モデルの配り方・Local Box を別にするかの検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に引き継いだ。[[static-export-without-node-build-2026-12-29]]
 - 2026-05-31: hardware 調達込み route を追加。担当者 PC を高性能化するより、認定済み local box を 1 台置いて browser から使わせる方が support boundary を切りやすい
 - 2026-05-31: Chrome / Foundry Local / Phi Silica route の user share estimate を追加。Foundry Local + small model は first spike 候補、Chrome Prompt API は補助用途、Phi Silica / Copilot+ は future option と整理

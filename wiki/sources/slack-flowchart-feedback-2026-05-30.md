@@ -16,7 +16,7 @@ sources:
 ## 試作 B への指摘
 
 - **「だいぶ違う」**: nishio から全否定気味。理由は試作 B が暗黙に置いていた前提が広聴AI の実際の動作環境と合っていなかった
-- **「AI も正しいフローチャートをかけないくらい把握できてない」**: つまり wiki に必要な platform 知識が積まれていない。AI = 私はそれを抽出できなかった
+- **「AI も正しいフローチャートをかけないくらい把握できてない」**: つまり wiki に必要な platform 知識が積まれていない。試作 B を書いた AI はそれを抽出できなかった
 - **Mac だから Docker Desktop インストール可能、は飛躍**: Docker Desktop のライセンスは個人 / 組織で違うので、OS が Mac であることは Docker Desktop 利用可能を意味しない (組織問題)。tokoroten も指摘
 - **Linux が一番安定 (CI 実証)**: GitHub Actions の CI が Linux で回って tests を pass している以上、理屈上は生 Linux が最も動作実証されている platform
 - **Mac も大差ない (開発実証)**: nishio は Mac で開発して push しているので、Mac は CI の Linux と大差ないことが実証されている
@@ -26,7 +26,7 @@ sources:
 
 ## 含意 (wiki への追記)
 
-私 (= Claude) が試作 B を書く時に拾えなかった知識を、wiki の追記対象として明示する:
+試作 B に反映できていなかった知識を、wiki の追記対象として明示する:
 
 - **platform 安定性ティア**: Linux (CI 実証) > Mac (nishio 開発実証) > Windows (実機検証薄い)。これは [[local-dev-setup]] / [[architecture-overview]] / [[docker-desktop-license-2026-05-29]] のどこにも明示されていない
 - **Docker Desktop ライセンスの decision-flow 上の重み**: [[docker-desktop-license-2026-05-29]] は条文確認の source だが、「個人 / 自治体 / 大企業」を flowchart 上の最初の分岐として扱う観点が抜けていた

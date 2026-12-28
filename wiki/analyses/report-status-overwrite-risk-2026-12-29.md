@@ -8,7 +8,7 @@ sources:
 
 ## このページの位置づけ
 
-[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（デプロイ前のストレージ確認を直す PR、ドラフト）に要る権限を調べていて、nishio の「これなんで必要なんだっけ？」という問いから見つかった。AI（Claude Code）の調査と提案で、直し方はまだ決まっていない。コードは main の `f9e3bcdb` 時点で、再現はその 1 つ前の commit で行った（差は `CLA.md` だけ）。
+[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（デプロイ前のストレージ確認を直す PR、ドラフト）に要る権限を調べていて、nishio の「これなんで必要なんだっけ？」という問いから見つかった。AI（Claude Code）の調査と提案。直し方は決まり、[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（2026-12-29 時点で未 merge）で実装している（下の Updates）。コードは main の `f9e3bcdb` 時点で、再現はその 1 つ前の commit で行った（差は `CLA.md` だけ）。
 
 ## 結論
 
@@ -77,7 +77,6 @@ sources:
 
 - 再試行の長さ。起動中は `GET /` に応答しないので、死活確認で落とされるまでの時間より短くする必要がある
 - デプロイで新旧の API が重なる間に、古い側が書いた変更を新しい側が上書きしないか。コードからは起こりうるが、試していない。起きるなら B が要る
-- [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365) と [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の扱い。A を採るなら [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365) は閉じ、[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) は目的を「更新・再起動で一覧を失わない」に書き直す。何も確かめていない今の確認の step も消す
 - 「一覧」を 1 つのファイルにまとめ、全体を上書きする作りのままでよいか。レポートごとに分ければ、1 回の失敗で全部を失うことはなくなる。大きな作り替えなので、A と C の後で考える
 
 ## 次の一歩（案）

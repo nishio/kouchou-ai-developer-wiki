@@ -12,7 +12,7 @@ sources:
 
 ## Azure（デモ環境・本番運用）
 
-Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は、Google Drive の **「広聴AI-Azureデモ環境」** を一次置き場にする。アクセス権は大木・西尾・小野(moai)。`CLAUDE.md` より
+Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は、Google Drive の **「広聴AI-Azureデモ環境」** を一次置き場にする。アクセス権は大木・西尾・小野(moai)。`AGENTS.md` より
 
 公開 wiki に残すのは次の粒度に限定する。
 
@@ -21,7 +21,7 @@ Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL�
 - どの未解決課題を次に見るべきか
 - 非公開詳細を参照すべき場合の置き場
 
-2026-06-01 の `PR #887` 本番反映では、デプロイ成功判定と実際の反映状態にズレが出うること、また `public-viewer` の起動時 build が運用リスクになることが共有された。公開 wiki では詳細ログや実環境値は扱わず、恒久策として build / serve の責務分離と deploy readiness smoke を検討する、という課題粒度だけ残す。[[pr-887-production-deploy-observation-2026-06-01]]より [[meeting-minutes]]より
+2026-06-01 の `PR #887` 本番反映では、デプロイ成功判定と実際の反映状態にズレが出うること、また `public-viewer` の起動時 build が運用リスクになることが共有された。公開 wiki では詳細ログや実環境値は扱わず、恒久策の要点だけを残す。build / serve の責務分離（[#888](https://github.com/digitaldemocracy2030/kouchou-ai/pull/888)）と、デプロイ後に新しい版の準備完了と画面の表示を確かめる検査（commit `272459bf`、2026-06-02）は、どちらも実装済み。[[pr-887-production-deploy-observation-2026-06-01]]より [[meeting-minutes]]より
 
 2026-06-05 に viewer 公開 + admin 共用への動線拡張方針が [[azure-demo-public-visibility-proposal-2026-06-04]] / [[azure-demo-visibility-thread-resolution-2026-06-05]] で着地した。実施前提として、デモ環境の API キーの扱いを、利用者が自分のキーを入れて使う形にそろえる必要がある（現在のキー構成やその挙動は公開 wiki には書かず、Google Drive「広聴AI-Azureデモ環境」で扱う）。公開時の明示文言は「共用環境」「個人情報・未公開情報・機微情報を入れない」「データ保存や継続稼働は保証しない」の 3 点。
 
@@ -62,7 +62,7 @@ make client-build-static
 ## CLI からの静的 HTML 出力（2026-05 〜）
 
 PR [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) で Python が直接自己完結型 `report.html` を吐けるようになり、**AI コーディングエージェントから「サーバ無しで広聴 AI で分析」が可能に** なった。  
-ただしこれは CLI 向けの観察用HTMLであり、現行の Web 配信主経路はなお `hierarchical_result.json` を API 経由で `public-viewer` が描画する構成。詳細は [[pipeline]] の「軽量化と CLI 静的出力」節と [[analysis-core-and-web-ui]]。
+ただしこれは CLI 向けの観察用HTMLであり、現行の Web 配信主経路はなお、API が `hierarchical_result.json` から作る公開用の JSON を `public-viewer` が描画する構成。詳細は [[pipeline]] の「軽量化と CLI 静的出力」節と [[analysis-core-and-web-ui]]。
 
 つまり deployment を考えるときは、[[usage-modes]] のうち **Web UI モードの配信** と **CLI モードの成果物持ち運び** を分けて考える方が事故が少ない。
 
@@ -91,6 +91,7 @@ PR [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) で Pyt
 
 ## Updates
 
+- 2026-12-29: デプロイ後の準備完了の検査は 2026-06-02 に実装済み（`272459bf`）なので、「検討する」という記述を改めた。公開 API が返すのは公開用に絞った JSON（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）。運用ルールの正本の名前を `AGENTS.md` に直した
 - 2026-12-29: 管理画面の HTML 書き出しが API に一本化され、`static-site-builder` が廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）ことを「静的サイト書き出し」に反映
 - 2026-12-25（lint）: Makefile から Azure に公開する時、管理キーなどが初期値か空、または Basic 認証が空なら、始める前に止まるようになった（[#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)、2026-12-24 merge）。GitHub Actions のデプロイには影響しない。確かめたのは docker を身代わりにしたテストだけで、実際の Azure では試していない。[[meeting-report-draft]]より
 - 2026-10-21: 2026-06-05 の行に残っていたデモ環境のキー構成の具体（設定項目・設定場所）を外し、本文とあわせて「現在のキー構成は公開 wiki に書かない」抽象度にそろえた

@@ -1,7 +1,7 @@
 ---
 title: "v4凍結・v5 plugin化のリリース戦略"
 name: versioning-strategy
-summary: "2025-12-13 に決めた v4 凍結 / v5 plugin 化のリリース戦略（書籍出版とのリスク調整）と、その後の実際。リファクタは main 上で段階的に進み、v4.1.0 を 2026-10-13、v4.2.0 を 2026-10-26 に main から発行、v5 は 2026-11-03 時点で未リリース"
+summary: "2025-12-13 に決めた v4 凍結 / v5 plugin 化のリリース戦略（書籍出版とのリスク調整）と、その後の実際。リファクタは main 上で段階的に進み、v4.1.0 を 2026-10-13、v4.2.0 を 2026-10-26 に main から、修正だけを足した v4.2.1 を 2026-12-25 に保守用の枝から発行した。v5.0 は書籍の発売に合わせて出す予定で、2026-12-29 時点で未リリース"
 type: analysis
 sources:
   - meeting-minutes.md
@@ -38,12 +38,12 @@ sources:
 
 2026-10-13 に [[nishio]] が main の `6ad727ee`（PR [#1001](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1001) の merge commit）にタグを打ち、release を公開した。v4.0.0 以降の約 160 PR をまとめたマイナーリリースで、v4 用の保守ブランチではなく main から直接切っている。内容は [[kouchou-ai-v4-1-0-release-2026-10]]、版の切り方を決めた経緯は [[kouchou-ai-docs-improvement-roadmap-2026-10-13]] の Updates（バージョン方針の項）を参照。本体は `vMAJOR.MINOR.PATCH` の release tag で版を切り、`analysis-core` は `analysis-core-vX.Y.Z` の別系統で版を切る。[[github-dev-docs]]より
 
-## その後の実際（2026-11-03 時点）
+## その後の実際（2026-12-29 時点）
 
 - v4.0.0 は「書籍出版時の main」ではなく、2025-12 末の main に打たれた
 - 2026-01-19 の時点では、大リファクタ（`packages/analysis-core` の切り出し、PyPI 登録など）は refactoring ブランチ上で進んでおり、PR [#746](https://github.com/digitaldemocracy2030/kouchou-ai/issues/746) で 2026-01-23 に main に入った。Web UI を壊さないまま CLI 版を並行させる段階移行で、2026-05-20 に Web UI も analysis-core を使う形に切り替え、2026-05-23 の旧コード掃除を経て 2026-05-24 に完了した。[[meeting-minutes]]より [[refactoring-status]]より
-- v4.1.0 はこのリファクタを含めて main から発行された。v4 用の保守ブランチは無い
-- v5.0 は未リリースで、最新タグは v4.2.0（2026-10-26、セキュリティ修正を含む。2026-11-03 に `gh release list` で確認）。[[github-dev-docs]]より
+- v4.1.0 はこのリファクタを含めて main から発行された。v4.2.0 までは v4 用の保守ブランチは無く、v4.2.1 を出す時に v4.2.0 から `release/4.2` を切った
+- v5.0 は未リリースで、最新の版は v4.2.1（2026-12-25、`release/4.2` から。2026-12-29 に `gh release list` で確認）。[[github-dev-docs]]より
 
 ## v5.0 の中身（想定）
 
@@ -68,8 +68,8 @@ sources:
 
 ## Open Questions
 
-- v5 をいつ・どの条件で切るかは未定。2026-06 の目標は達成されず、2026-11-03 時点の最新タグは v4.2.0
-- v4.x はこれまで main から直接タグを打っており、保守ブランチは無い。v5 で main を分岐させる場合に、v4 系へのバックポートをどう扱うか
+- v5.0 をどの条件で切るかは未定。時期は、書籍の発売に合わせると決まっている（2026-12-01）。条件の案は [[v5-stable-release-readiness-2026-12-25]]
+- v4.2.1 は `release/4.2` に修正を足して出した。v5.0 を出した後、v4 系へのバックポートをいつまで続けるか
 - マイナー / メジャーの切り方の基準は明文化されていない（[[kouchou-ai-v4-1-0-release-2026-10]] の Open Questions と同じ論点）
 
 書籍リリースを 2026-09 ごろと見込んだ場合の具体的な開発優先順位案は [[book-release-development-plan-2026-09]] に整理した。[[meeting-minutes]]より [[refactoring-status]]より
@@ -96,3 +96,4 @@ sources:
   - 仮のタグ名は `next-release-draft`（git のタグは無い）。公開する時に、タグ名・タイトル・末尾の比較リンク（今は `v4.2.1...main`）を直す
   - 下書きを API で更新する時は、本文だけでなく `tag_name`・`target_commitish`・`draft` も送る。本文だけを送ったら、タグ名が `untagged-…` に変わった。下書きの URL は更新で変わることがあるので、リンクを控えず Releases の一覧から開く
   - 後から入った修正で、前に書いた説明が古くなることがある（[#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) の「エラーで止まることがある」は [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) で不要になった）。足すだけでなく、関係する項目を読み直す
+- 2026-12-29: v4.2.1 の公開を反映した。2026-10-28 の「v4.2.1 は出さない」という決定は、GPT-4 系の提供終了（2027-01-14）に v5.0 を待たず対応するため、2026-12-25 に nishio が変えた。同じ日に `release/4.2` から公開している。[[v5-stable-release-readiness-2026-12-25]]より

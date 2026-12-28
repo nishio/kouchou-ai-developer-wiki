@@ -61,9 +61,9 @@ merge された `PR #832` は高度な自動探索を復活させたわけでは
 - `1000 -> [10, 100]`
 - `8000 -> [10, 100]`
 
-になる。125 件と 1000 件はちょうどきれいに出る。一方 `400` では実装上は `[7, 49]` になるので、README などの「7→50」は説明用の見やすい丸めと理解すべきで、**docs の数値例と厳密な実装値は常に 1:1 ではない**。[[issue-830-pr-832-auto-cluster-defaults-2026-05-18]]より
+になる。125 件と 1000 件はちょうどきれいに出る。一方 `400` では実装上は `[7, 49]` になるので、当時の README などの「7→50」は説明用の見やすい丸めと理解すべきで（2026-10-24 に「7→49」へ直った）、**docs の数値例と厳密な実装値は常に 1:1 ではない**。[[issue-830-pr-832-auto-cluster-defaults-2026-05-18]]より
 
-ただし README（日本語・英語・韓国語の 3 版）と self-hosting quickstart にある「8000 件: 20→400」は丸めの差ではなく、上限と食い違う例である（実装では `[10, 100]`）。README の 3 版は「デフォルト設定は上記に基づいて設定されます」とも書いている。20→400 は 2025-04-07 に README へ入った例で、実装と一致していたのは一層目の上限が 20 だった 2025-04-09〜04-22 の間だけだった。[[source-code]]より
+ただし、2026-10-24 まで README（日本語・英語・韓国語の 3 版）と self-hosting quickstart にあった「8000 件: 20→400」は丸めの差ではなく、上限と食い違う例だった（実装では `[10, 100]`）。README の 3 版は「デフォルト設定は上記に基づいて設定されます」とも書いていた。今は「10→100」に直っている（PR [#1072](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1072)）。20→400 は 2025-04-07 に README へ入った例で、実装と一致していたのは一層目の上限が 20 だった 2025-04-09〜04-22 の間だけだった。[[source-code]]より
 
 ## 5. それでも「comment count」から「argument count」への微妙なズレは新たに生まれている
 
@@ -84,10 +84,11 @@ merge された `PR #832` は高度な自動探索を復活させたわけでは
 
 - Admin docs も `argument` 数ベースに寄せるのか、それとも Web UX 上はコメント数ベースの説明を残すのか
 - CLI / Web で同一ルールに寄せた後、将来的に silhouette-score などより高度な自動選択へ戻る余地をどう残すか
-- README（3 言語版）と self-hosting quickstart の「8000 件: 20→400」の例と、`calculate_recommended_cluster_nums` の docstring（上限の無い式）を実装に合わせて直すか（PR [#356](https://github.com/digitaldemocracy2030/kouchou-ai/issues/356) の上限 10 を保つ場合）、それとも上限 10 そのものを見直すか。[[broad-listening-book-extractions]] の「実務では 40-50 クラスタで詳細を見たがる」も判断材料になる。上限に当たる件数（858 件以上）を確かめるテストは無い（テストは 1000 / 125 / 400 / 2 / 3 件の例だけ）
+- `calculate_recommended_cluster_nums` の docstring（上限の無い式）を実装に合わせて直すか（PR [#356](https://github.com/digitaldemocracy2030/kouchou-ai/issues/356) の上限 10 を保つ場合）、それとも上限 10 そのものを見直すか。[[broad-listening-book-extractions]] の「実務では 40-50 クラスタで詳細を見たがる」も判断材料になる。上限に当たる件数（858 件以上）を確かめるテストは無い（テストは 1000 / 125 / 400 / 2 / 3 件の例だけ）
 
 ## Updates
 
 - 2026-05-18: 初版作成
 - 2026-05-19: `PR #832` merged と、tiny dataset review fix の含意を追記
 - 2026-10-21: main と照合し、推奨クラスタ数の式に上限（一層目 10）を補って 858 件以上は常に `[10, 100]` になることを明記。上限の経緯（PR [#335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/335) / [#356](https://github.com/digitaldemocracy2030/kouchou-ai/issues/356)）と README・self-hosting quickstart の 8000 件の例との食い違いを追記し、docs のパス名を更新
+- 2026-12-29: README（3 言語版）と self-hosting quickstart の例は、PR [#1072](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1072)（2026-10-24）で「400 件: 7→49」「8000 件: 10→100」に直った。Open Question は docstring と上限 10 の是非だけに絞った。

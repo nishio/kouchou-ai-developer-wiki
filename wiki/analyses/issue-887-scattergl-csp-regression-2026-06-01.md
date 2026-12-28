@@ -67,7 +67,7 @@ static hosting については、`http-server` で素の static file を出す�
 `PR #887` は merge されたが、その後のデプロイ確認では、GitHub Actions 上の success とユーザに見える実反映状態が一時的にズレていた。公開 wiki では実環境 URL、run ID、revision 名、ログ断片、resource 値は扱わず、次の構造だけを残す。[[pr-887-production-deploy-observation-2026-06-01]]より
 
 - 現行の deploy confirmation は、公開 URL が HTTP 200 を返すことに寄りすぎており、新しく作られた revision が Ready になったことを十分に確認していなかった。
-- `public-viewer` は container 起動後に production build を実行する構成だったため、build failure / 長時間化が deploy readiness と混ざり、success 判定を誤読しやすい。
+- `public-viewer` は container 起動後に production build を実行する構成だったため（同じ日の PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888) で廃止）、build failure / 長時間化が deploy readiness と混ざり、success 判定を誤読しやすい。
 - `PR #887` の CSP 修正そのものが deploy confirmation を壊したのではなく、既存の readiness 確認不足と runtime build 構成のリスクが露出したケースとして扱うのが妥当である。
 
 恒久対応は、公開 URL の 200 だけでなく latest revision readiness と代表 report smoke を見ること、さらに `public-viewer` の build と serve を分離して container 起動時 build をなくすことに寄せる。2026-06-01 定例でも、この論点は「デプロイ成功判定の甘さ」と「起動時 build の運用リスク」の二層として共有された。[[meeting-minutes]]より
@@ -77,7 +77,6 @@ static hosting については、`http-server` で素の static file を出す�
 - `unsafe-eval` は `unsafe-inline` と組み合わさると CSP の XSS 抑止を弱める。`scattergl` を使う viewer だけに限定する現在の `#887` 方針でよいか、将来 `scattergl` をやめる / fallback を持つ方向も追うか。
 - production dynamic smoke test は通常 PR に常時入れるか、CSP / public-viewer chart 関連変更時だけ走らせる path-filtered test にするか。
 - static hosting CSP test は docs examples を source of truth にするか、実際の header fixture を別に持つか。
-- runtime build が deploy readiness と混ざるリスクは残る。resource 調整で暫定回避するか、runtime build をやめて image build 時に `.next` を作る修正へ進むか。
 
 ## Updates
 
@@ -87,3 +86,4 @@ static hosting については、`http-server` で素の static file を出す�
 - 2026-06-01: 実環境ログから runtime build が readiness に影響することを確認したが、公開 wiki では revision / run / resource / log details を削除。
 - 2026-06-01: CI が new revision readiness を十分に待たない点と、起動時 build が deploy readiness と混ざる点を公開可能な説明として整理。
 - 2026-06-01: 定例議事録での扱いを反映し、恒久策は deploy CI / readiness / representative report smoke の改善と build / serve 分離と整理。
+- 2026-12-29: 起動時の build は、同じ 2026-06-01 に merge した PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888) で無くなった。`.next` は image の build で作り、起動時は `pnpm run start` だけを動かす。[[pr-887-pr-888-runtime-build-removal-episode-2026-06-01]]

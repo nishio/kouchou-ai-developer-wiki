@@ -16,7 +16,7 @@ sources:
 - **Docker / docker compose**（常に必要）
 - **Git**
 - **OpenAI API key**（または Gemini / OpenRouter / Azure OpenAI / ローカル Ollama のいずれか — [[llm-providers]]）
-- ネイティブ開発時：**Python 3.12 + Rye**（バックエンド）、**Node + pnpm 9.15.4 (corepack)**（フロント）。**npm は非対応**（[[npm-vs-pnpm]]）
+- ネイティブ開発時：**Python 3.12 + Rye**（バックエンド）、**Node 26 以上 + pnpm 9.15.4 (corepack)**（フロント）。**npm は非対応**（[[npm-vs-pnpm]]）
 
 ## 最短：Docker
 
@@ -88,8 +88,8 @@ rye run python -m pip install -e "../../packages/analysis-core[clustering]"
 ENV_FILE=../../.env rye run uvicorn src.main:app --reload --port 8000
 ```
 
-- API が読むのは環境変数と、実行ディレクトリから見た `.env`（既定では `apps/api/.env`。`ENV_FILE` で変えられる）だけ（`apps/api/src/config.py`）。リポジトリ直下の `.env` は自動では読まれず、必須の `ADMIN_API_KEY` / `PUBLIC_API_KEY` / `OPENAI_API_KEY` が見つからないと起動時の設定検証で落ちる。上の例では `ENV_FILE` でルートの `.env` を指している
-- analysis-core は API の依存（`pyproject.toml` / `requirements*.lock`）に入っておらず、`rye sync` では入らない。入れないと、レポート生成（API と同じインタプリタで `python -m analysis_core` を起動する）、接続確認（`/admin/environment/verify`）、ローカル LLM のモデル一覧が `No module named analysis_core` で失敗する（境界の詳細は [[cli]]）。extras なしだとクラスタリングが optional 依存のエラーで止まるので、最低でも `[clustering]` を付ける。ローカル埋め込みも使う場合や Docker イメージと揃える場合は `[full]`（torch と sentence-transformers を含む）
+- API が読むのは環境変数と、実行ディレクトリから見た `.env`（既定では `apps/api/.env`。`ENV_FILE` で変えられる）だけ（`apps/api/src/config.py`）。リポジトリ直下の `.env` は自動では読まれず、必須の `ADMIN_API_KEY` / `PUBLIC_API_KEY` が見つからないと起動時の設定検証で落ちる。`OPENAI_API_KEY` は無くても起動し、OpenAI を使う時だけ要る。上の例では `ENV_FILE` でルートの `.env` を指している
+- analysis-core は API の依存（`pyproject.toml` / `requirements*.lock`）に入っておらず、`rye sync` では入らない。入れないと、レポート生成（API と同じインタプリタで `python -m analysis_core` を起動する）、公開レポートの取得（`/reports/{slug}`）、接続確認（`/admin/environment/verify`）、ローカル LLM のモデル一覧が `No module named analysis_core` で失敗する（境界の詳細は [[cli]]）。extras なしだとクラスタリングが optional 依存のエラーで止まるので、最低でも `[clustering]` を付ける。ローカル埋め込みも使う場合や Docker イメージと揃える場合は `[full]`（torch と sentence-transformers を含む）
 - `rye sync` をやり直すと、lock に無い analysis-core が外れうる。やり直した後は pip install も再実行する
 - ルートの `.env` の `REVALIDATE_URL` は Docker のホスト名（`public-viewer`）を指すので、ネイティブの API からは届かない（失敗してもログが出るだけ）。viewer も手元で動かすなら、起動コマンドの前に `REVALIDATE_URL=http://localhost:3000/api/revalidate` を付けて上書きする（ルートの `.env` を書き換えると、Docker で動かす API から届かなくなる）
 - 本体の `docs/self-hosting/quickstart.md` にも「ローカル開発（Dockerを使わずに起動）」節がある。ただし同節がコピー元に挙げる `apps/api/.env.example` は 2026-10-21 時点でリポジトリに無く、analysis-core の install にも extras が付いていない
@@ -139,6 +139,7 @@ AI コーディングエージェントの長期運用では、host machine full
 
 ## Updates
 
+- 2026-12-29: 必要な Node を 26 以上と明記した（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)、2026-12-21 merge）。`OPENAI_API_KEY` は API の起動に必須でなくなった（[#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)、2026-10-21 merge）。analysis-core が無いと失敗する処理に、公開レポートの取得を足した（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）
 - 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）に合わせ、HTML 書き出しの説明を改めた。以前の版から更新した環境では、`docker compose up -d --build --remove-orphans` で古いコンテナを消せる
 - 2026-12-25（lint）: 「サービス間認証ペア」のうち管理キーは、[#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（2026-12-24 merge）で `ADMIN_API_KEY` が正になった。`NEXT_PUBLIC_ADMIN_API_KEY` は移行期間の予備として読まれるだけで、v5.0 でなくす予定（[#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)）。[[admin-api-key-threat-model-2026-11-11]]より
 - 2026-11-07: 「Docker / docker compose（常に必要）」は Compose で起動する場合の前提。本文の `make client-setup` / `make client-dev` は pnpm で動き、API をネイティブで起動する経路もあるため、ローカル開発全体の必須条件ではない（根拠: kouchou-ai 保存済み main `085366779` の `Makefile`:146–167、本ページ「API をネイティブで」:80–95）。

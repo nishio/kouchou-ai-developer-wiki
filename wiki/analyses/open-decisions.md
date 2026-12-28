@@ -46,7 +46,9 @@ sources:
 
 ## 2026-06-30 current overlay
 
-このページ本体は 2026-05 の棚卸しを含むため、下の件数や分類だけで現在地を判断しない。2026-06-30 19:15 JST の `work/kouchou-ai/main@d5c9ece`、GitHub live state、議事録、`work/slack-logs/main@7c17dd3` を合わせた最新の短期未決は次の 6 つである。[[current-status-2026-06-30]]より
+> 2026-06-30 の記録。その後、1 の公開事例ページの置き場所は公式サイトに決まり（2026-12-25 に公開）、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)・[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) も close した。3 の 8/2 は日付を過ぎた。4 の [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08、5 の [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)・[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)・[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-09-08・10-13・12-29 に close した。いまの判断待ちは [[meeting-report-draft]] の議題候補を見る。
+
+このページ本体は 2026-05 の棚卸しを含むため、下の件数や分類だけで現在地を判断しない。2026-06-30 19:15 JST の `work/kouchou-ai/main@d5c9ece`、GitHub live state、議事録、`work/slack-logs/main@7c17dd3` を合わせると、当時の短期未決は次の 6 つだった。[[current-status-2026-06-30]]より
 
 1. **公開事例と trust layer の placement**: [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページ、basic explainer / FAQ、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696) の誤読防止、[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) の責任所在は、別々の docs issue ではなく「初回説明 + 公開事例リスト + レポートの読み方 + 何を保証しないか」のセットとして扱う必要がある。最小文言案は [[report-reading-guide-minimum-wording-2026-06-30]] にあり、未決なのは canonical copy の置き場所と承認者。
 2. **tool catalog の canonical placement**: 広聴AI / いどばた / Cartographer / Jigsaw Sensemaker / tttc-light-js を `collect / deepen / analyze / show / classify / read-and-act` に分ける draft はできたが、DD2030 website、kouchou-ai docs、8/2 event material、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) case page のどこを正本にするかは未決。website は自然な外部正本候補だが、現状は `src/kouchou-ai/case.vto` 直書きで、長期は cross-product case-news list 化の issue もある。[[public-tool-catalog-draft-2026-06-30]]より [[website-kouchou-ai-case-live-2026-06-30]]より
@@ -66,7 +68,7 @@ sources:
 [[meeting-minutes]] 2025-10-08, 2025-10-01：
 
 - ken-san：「散布図を見て満足する時代ではない、インサイト発見を中心にせよ」
-- [[nishio]]：少なくとも 2026-09 の書籍版リリース時点までは現行の散布図を温存する。より良い可視化が見つかれば、まずは併用し、最終的にデフォルトをそちらへ移すこともあり得る、というスタンス。
+- [[nishio]]（2026-05 時点。当時の書籍の発売見込みは 2026-09 で、2026-12-25 時点では発売日は未定）：少なくとも書籍版リリース時点までは現行の散布図を温存する。より良い可視化が見つかれば、まずは併用し、最終的にデフォルトをそちらへ移すこともあり得る、というスタンス。
 
 技術的にも UMAP→クラスタリングは精度トレードオフを抱えており（[[pipeline]]）、代替を [[plugin-system|解析 plugin]] で実装するのか／散布図そのものを縮退させるのか **未決**。
 
@@ -122,7 +124,9 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 
 ### A-共通コア
 
-### A10. 可視化 plugin の Python 化
+### A10. 可視化 plugin の Python 化（2026-10-14 に前提が変わった）
+
+バックエンド側の Python plugin system は `analysis-core` に実装済みで、下の「存在しない」は 2026-05 時点の記述。残る論点は、散布図を持たない分析方法での可視化の契約（Updates の 2026-10-14 を参照）。
 
 [[plugin-system]]：`docs/development/why-plugin-system.md` は「3 軸目」として可視化を挙げるが、**バックエンド側に Python plugin システムは存在しない**。フロント側 `apps/public-viewer/` の ChartType extensible 化（commit `05b6c11`）が先行している。バックエンド／フロントどちらで提供するかの設計判断は未決。
 
@@ -145,6 +149,7 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 - 2026-11-11: nishio の方針の確認。**可視化を試すたびに本体（公開契約やビューア）を直すのでは、個人 repo に切り分けた意味がない**。試作は今の契約の中で描く。題材の列は変換スクリプトで `arguments[].attributes`（自由形式）に入れ、どの属性が何か（同じ投稿を束ねる・日時など）は URL 引数で渡す。足りない項目は、本体に入れると決めたときの材料として個人 repo の README に残し、試作の段階では契約の変更を提案しない。AI が [[new-visualization-axes-2026-11-11]] のあとに、属性の型と役割を宣言するキー（`attribute_meta` の案）と、[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165) の公開設定の許可リストに賛否の対象などを足す小さな PR を判断に上げたことへの答え。同日、散布図が描いていない軸の可視化 4 つを、契約を変えずに公開した
 - 2026-10-29: 付箋表示の置き場について nishio の暫定の意向は **「CLI の standalone HTML と、Web（公開ビューア）の可視化 plugin の両方」**（Kozaneba 側には置かない）。同じ結果 JSON から描く前提なので、先に決めるのは結果 JSON からの書き出し契約（意見・座標・クラスタの経路・表札）で、描画は canvas 試作の知見を両方で使う。確定の判断と着手順は未定（[[post-review-product-direction-2026-10-28]] の順序 4）
 - 2026-12-25（lint）: 付箋とマンダラートを公開ビューアの表示として足した試作が、本体の公開ブランチ `codex/optional-report-views` にある（2026-11-25 の試作、2026-12-24 に公開）。本体に取り込むかは未判断。取得と起動の手順は [[optional-visualization-plugins-2026-11-25]]
+- 2026-11-25: 階層表示系の残作業に挙げた [#60](https://github.com/digitaldemocracy2030/kouchou-ai/issues/60)（最下層を濃いクラスタに絞る）と [#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250)（末端で原文を見せる）は、どちらも close した
 
 ### A14. tokoroten の賛否分離 2 手法（センチメント次元の付与・DivCon）の取り込み
 
@@ -226,7 +231,9 @@ CodeRabbit は 2025-05 から PR を自動レビューしており、設定は *
 
 [[coding-agents]]：Devin / Copilot Agent の PR をどこまで人間が引き取るかの線引きは PR テンプレ以上に明文化されていない。draft 扱い＋ CLA 範囲は決まっているが、**マージ判断者の責任範囲は曖昧**。
 
-### B14. LLM grouping 系 LLM 分類の互換枝
+### B14. LLM grouping 系 LLM 分類の互換枝（2026-10-14 に前提が変わった）
+
+LLM 直接グルーピングは `analysis-core` に実装済みで、管理画面からも選べる。下の「実装は見えない」「実装未着手」は 2026-05 時点の記述（Updates の 2026-10-14 を参照）。
 
 [[slack-dev-kouchouai-2026-q1]] 2026-02-11, 2026-02-25：**まずは `extraction, embedding` の後ろで LLM クラスタリングに分岐する** 方針が語られている。理由は、既存のパイプラインや可視化との両立を保ったまま分析プロセス切り替え部分を検証したいから。
 
@@ -320,3 +327,4 @@ PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038)（202
 - 2026-11-07: A13 に、可視化を個人 repo のカタログで試してから本体への昇格を判断する方針と、共通データ [[team-mirai-2025-open-dataset]] を追記
 - 2026-11-08: A14 に、DivCon を個人 repo のカタログで試した結果と `public_result.json` に足りない項目を追記（方針は不変）
 - 2026-11-11: A13 に、試作は今の契約の中で描き、試作の段階では本体の契約の変更を提案しないという nishio の方針の確認を追記
+- 2026-12-29: 冒頭の 2026-06-30 の短期未決に、決着した項目を書き足した。A10・B14 の見出しに前提の変化を示し、A13 に [#60](https://github.com/digitaldemocracy2030/kouchou-ai/issues/60)・[#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250) の close を追記。A1 の書籍の発売見込みに時点を付けた

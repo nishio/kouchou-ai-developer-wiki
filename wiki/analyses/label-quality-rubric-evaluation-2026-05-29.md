@@ -51,6 +51,8 @@ sources:
 }
 ```
 
+（例の `max_score` 75 は、下の v0 の表と合わない。表の正の配点の合計は 80。）
+
 採点は `score_rate` だけでなく、`fatal_flags` を見る。たとえば「材料にない軸を label が主張している」は、平均点が高くても UI 上の信頼を壊すので gate 条件にする。
 
 ## Cluster-Level Criteria v0
@@ -123,6 +125,7 @@ criteria 実行は、初期実験では 1 cluster 1 call で全 criteria を JSO
 
 ## Updates
 
+- 2026-12-29: 出力の置き場所の実名は、保存先の branch `codex/remaining-experiment-artifacts-2026-05-29` では `jigsaw_sample_comments_400_*`（設定ファイルも同じ）。このページの `llm_grouping_sample_comments_400_*` は、同じものを一般名で書き直した表記。
 - 2026-10-21: 訂正。本文の「どちらも `sampling_num=10` default」は誤りで、CLI の既定は `specs/hierarchical_specs.json` の 3 件、管理画面/API 経路は 30 件。10 件になるのは `PipelineOrchestrator.from_dict` 経由だけ（[[label-quality]]）
 - 2026-05-30: 実装済み rubric judge を、退避済み過去出力 `llm_grouping_sample_comments_400_hierarchical_8_40_refine_{none,setwise,contrast,balanced}` の level 1 に対して `gpt-4o-mini` / `sample-mode all` で再評価した。合計 token は input 145,652 / output 29,187 / total 174,839、OpenAI 公開単価ベースの概算費用は $0.03936。結果は `none=1.0`, `setwise=1.0`, `balanced=1.0`, `contrast=0.9766` で fatal flag は 0 件だったため、v0 rubric は「過去の human / Claude judge が見つけた cluster 3/5 のズレ」を十分に検出できておらず、criteria の厳格化または evidence 抽出の前段化が必要だと分かった
 - 2026-05-29: `codex/remaining-experiment-wip` に実験実装を追加。`experiments/evaluation_report/src/evaluation_label_rubric_llm.py` を新設し、`run_evaluation.py --judge rubric` から cluster-level / label-set の rubric judge を実行できるようにした。出力は `inputs/{dataset}/evaluation_label_rubric_level{level}.json`、prompt-only は `outputs/{dataset}/label_rubric_prompt_level{level}.txt`。CSV / HTML レポートにも `rubric_score_rate` / fatal flags / comment を表示する。さらに過去出力を直接再評価できるよう、`--dataset-path /path/to/past-output` と `--output-dir` も追加

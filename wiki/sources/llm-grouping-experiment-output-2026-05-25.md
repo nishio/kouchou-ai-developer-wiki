@@ -193,7 +193,7 @@ sources:
 
 ## Label Refinement Prompt Variants
 
-上の結果を受けて、`setwise_refine` 系の prompt を 2 本追加で試した。比較対象は `setwise`（既存）, `contrast`（sibling 差分を前半に出す）, `balanced`（短さより領域保持を優先する）である。出力は `..._refine_setwise/`, `..._refine_contrast/`, `..._refine_balanced/` にある。[[source-code]]より
+上の結果を受けて、`setwise_refine` 系の prompt を 2 本追加で試した。比較対象は `setwise`（既存）, `contrast`（sibling 差分を前半に出す）, `balanced`（18 文字以内に短くしつつ、領域名か用途を 1 つ残す）である。出力は `..._refine_setwise/`, `..._refine_contrast/`, `..._refine_balanced/` にある。[[source-code]]より
 
 ### Cost And Label Length
 
@@ -235,3 +235,5 @@ sources:
 - 2026-05-25: `hierarchical_label_refinement` の 3 mode 比較を追記。cluster 平均点では baseline `none` が `87.0` で最上位だったが、ラベル集合全体の direct judge は `setwise_refine` を 1 位とし、top-level label set の最適化では「個別品質」と「一覧 readability」を分けて見る必要があることが再確認できた
 - 2026-05-25: `setwise_refine` の prompt variation 比較を追記。cluster 平均点では `contrast` が `85.0` で最上位、direct judge は `balanced` を 1 位とし、読みやすさと情報密度のトレードオフがさらに明確になった
 - 2026-05-25: ここまでの judge が OpenAI/GPT ベースで、生成側も同系統 LLM であることを明示した。cluster 平均点と direct judge で winner が繰り返し割れているため、judge を信じて refinement mode を増やし続ける前に、[[label-judge-mechanism-2026-05-25]] で評価器の仕組みと限界を説明し、[[label-refinement-judge-bundle-2026-05-25]] を出して Claude / 人間 judge で較正する段階へ移る。[[source-code]]より
+- 2026-12-29: `balanced` の説明を訂正した。「短さより領域保持を優先する」と書いていたが、保存された prompt は `setwise_refine_short`・18 文字以内で、短さが主、領域名を残すのは補助の条件だった。
+- 2026-12-29: 出力の置き場所の実名は、保存先の branch `codex/remaining-experiment-artifacts-2026-05-29` では `jigsaw_sample_comments_400_*`（設定ファイルも同じ）。このページの `llm_grouping_sample_comments_400_*` は、同じものを一般名で書き直した表記。

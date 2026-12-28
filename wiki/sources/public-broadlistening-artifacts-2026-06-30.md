@@ -69,5 +69,6 @@ sources:
 
 ## Updates
 
+- 2026-12-29: 広聴AIの事例の現在の一覧は [[kouchou-ai-use-cases-2026-12-25]]。確認待ちとしていた広島県も、公開ページと年次報告書を出典に載っている。
 - 2026-06-30: [[public-web-broadlistening-japan-use-cases-2026-06-30]] / [[japan-broadlistening-use-case-map-2026-06-30]] を追加し、公開Web検索で確認した宇多津町 / 舞鶴2040 / 広島県 / 国民民主党などを confirmed / candidate に分けて接続した。
 - 2026-06-30: 初回作成。8/2 イベント向けの公開事例候補として、奈良 #全員市長、渋谷区、八代市の公開 artifact を確認し、広島県 / 朝日新聞 / 企業系は確認待ち候補として分けた。

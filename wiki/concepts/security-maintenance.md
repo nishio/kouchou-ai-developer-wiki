@@ -51,7 +51,7 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - **優先度判断**（なぜ急ぐ / 待つか、build-time 依存か runtime の公開露出かといった、具体値を伴わない判断）
 - **担当**（home issue の assignee）
 
-具体値を含む一次証跡は gitignored な `raw/` や権限管理された保存先に固定し、公開 wiki には pointer だけを残す。根拠は、この wiki repo の `CLAUDE.md` の「公開境界」と、[[wiki-driven-workflow]] の「公開 wiki に書かない情報」。
+具体値を含む一次証跡は gitignored な `raw/` や権限管理された保存先に固定し、公開 wiki には pointer だけを残す。根拠は、この wiki repo の `AGENTS.md` の「公開境界」と、[[wiki-driven-workflow]] の「公開 wiki に書かない情報」。
 
 ## 関連ページ
 
@@ -68,8 +68,8 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 
 - Dependabot alerts の確認頻度と担当を、週次の定期確認として固定するか
 - CodeQL action runtime（node バージョン等）の deprecation 保守を、誰がいつ見るかの運用化
-- `pnpm.overrides` の完全固定（例 `"follow-redirects": "1.16.1"`）は、次の修正版が出るたびに Dependabot の security update が `security_update_not_possible` で失敗し、人間が手で上げるまで main の Actions に赤が残る（2026-10-23〜11-07 に実際に起きた）。vulnerable range に合わせた範囲 override（[[gotchas]] の定石）に揃えれば Dependabot が自力で lockfile を上げられるのかは未検証。どちらに寄せるかは未決（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）
-  - 2026-12-04: 下の Updates（12-04 の 2 つ目）で答えが出た。範囲 override に揃えても、Dependabot は transitive 依存の security update を出せない（override の形では解決しない）。[[gotchas]] の「override を完全固定すると Dependabot の security update 自体が通らなくなる」の末尾は、この問いを未決として指したまま
+- `pnpm.overrides` の完全固定（例 `"follow-redirects": "1.16.1"`）は、次の修正版が出るたびに Dependabot の security update が `security_update_not_possible` で失敗し、人間が手で上げるまで main の Actions に赤が残る（2026-10-23〜11-07 に実際に起きた）。vulnerable range に合わせた範囲 override（[[gotchas]] の定石）に揃えれば Dependabot が自力で lockfile を上げられるのか、を問いにしていた（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）
+  - 決着（2026-12-04）: 範囲 override に揃えても、Dependabot は transitive 依存の security update を出せない（override の形では解決しない）。根拠は下の Updates の 12-04 の 2 つ目
 
 ## Updates
 
@@ -94,3 +94,4 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - 2026-12-20: 同じ団体のいどばた本体（npm workspaces）の alert をまとめて解消した記録を [[idobata-dependabot-fix-2026-12-20]] に置いた。npm では override を足しても lockfile の既存の版が残り、エントリを消して入れ直すと子の依存が lockfile から黙って欠けることがある。依存のメジャー更新は、main と並べて同じ確認を流して比べた
 - 2026-12-28: open の alert が 0 件になり、home issue の [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) を閉じた。[[issue-triage-2026-12-28]]
 - 2026-12-29: workflow の権限を明記した [#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) と、非公開 repo が Owner から隠せないことを [[github-permission-narrowing-2026-12-29]] にまとめた。workflow を足す時は、書き込みが要るジョブに権限を明記する
+- 2026-12-29: 公開境界の根拠の参照先を `AGENTS.md` に直した（運用ルールの正本は 2026-11-27 に `CLAUDE.md` から移った）。`pnpm.overrides` の Open Question を決着とした

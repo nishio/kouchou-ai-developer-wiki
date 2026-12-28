@@ -1,7 +1,7 @@
 ---
 title: 広聴AIを使う人向けのSkills案
 type: analysis
-summary: AIエージェントに自由記述の分析を任せるCLI Skillを先に試し、結果を根拠つきで読む手順をサーバ版でも使う案。
+summary: AIエージェントに自由記述の分析を任せるCLI Skillを先に試し、結果を根拠つきで読む手順をサーバ版でも使う案。CLI Skill（`skills/kouchou-ai-analyze`）は 2026-11-25 に本体 main に入った。
 sources:
   - github-dev-docs.md
   - source-code.md
@@ -31,3 +31,4 @@ sources:
 - 夜間の避難情報が届かないという1件は、ごみ収集関連の大分類に入った。抽出意見には問題の記述が残り、元コメントにあった文字・振動での通知案は落ちた。少数の論点と具体策を拾うため、クラスタの下を調べ、抽出済みの意見からも元コメントに戻る手順をSkillに入れた。
 - 入力・設定・実行出力・所見は `raw/experiments/kouchou-ai-cli-skill-sample-2026-11-25/` に固定した。`manifest.json` の SHA-256 は `b26ee971f32d56bc2e20179883f2c629f578e7ffbed737233fc03a68d2ba4294`。
 - 2026-11-25 に本体の [PR #1251](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1251) を作成した。本文に架空CSVの実機検証と、避難情報の通知方法を元回答から確認できた例を記載した。
+- 2026-12-29: [PR #1251](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1251) は 2026-11-25 に main に入った。`skills/kouchou-ai-analyze/` にある

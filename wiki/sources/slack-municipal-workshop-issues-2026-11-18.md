@@ -49,7 +49,7 @@ main（`45f941f5`）では、公開側の散布図に凸包の表示を切り替
 
 - 11-11：FAISS の中の k-means が、より良い「e-means」に置き換わったという話（nishio と tokoroten が同時に貼った）
 - 11-12：UMAP も改善されたという作者の投稿を nishio が貼り、「UMAP は新しくした方が良さそう」。main の `packages/analysis-core/pyproject.toml` は `umap-learn>=0.5.7` の下限だけで、上限は無い。どの版の何が変わったかは、まだ確かめていない
-- 11-10〜11：チームみらいのデータセットは、抽出プログラムのバグで、最初の 1,105 件だけ PR の本文から、残り 8,557 件はタイトルだけから抽出されていた。比べ直しても gemma-4-31B が当時の gpt-4o に勝つ向きは変わらない（詳細は [[team-mirai-local-llm-quality-2026-11-10]]、版と DOI は [[team-mirai-2025-open-dataset]]）
+- 11-10〜11：チームみらいのデータセットは、抽出プログラムのバグで、最初の 1,105 件だけ PR の本文から、残り 8,583 件は本文なし（タイトル・コメント・コミットメッセージ）で抽出されていた。比べ直しても gemma-4-31B が当時の gpt-4o に勝つ向きは変わらない（詳細は [[team-mirai-local-llm-quality-2026-11-10]]、版と DOI は [[team-mirai-2025-open-dataset]]）
 
 ## AI が政策案を出す機能の歪みと「あとから確かめられる状態」（11-17〜18、#7_雑談）
 
@@ -68,8 +68,6 @@ main（`45f941f5`）では、公開側の散布図に凸包の表示を切り替
 
 ## Open Questions
 
-- 研究会で出た 14 件のうち、会議の分析のアイデア（[#1214](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1214)〜[#1216](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1216)）や会議データ向けの抽出（[#1209](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1209)・[#1210](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1210)）を広聴AI の範囲に入れるか、別の道具に任せるか
-- クラスタの輪郭：既定で表示のままにするか、重ならない描き方にするか、既定で消すか
 - UMAP・FAISS の新しい版で、配置やクラスタがどれだけ変わるか（変わるなら、過去のレポートと見比べる時に注意が要る）
 - 「あとから確かめられる状態」のために、レポートに何を残すか（モデル・プロンプト・入力・各段の出力）
 
@@ -79,3 +77,5 @@ main（`45f941f5`）では、公開側の散布図に凸包の表示を切り替
 - 2026-11-24: 14 件を main と照らし合わせて振り分け、全件にコメントとラベルを付けた。閲覧画面の 4 件は PR [#1221](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1221)〜[#1224](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1224)（未 merge）。輪郭の重なりは [#1224](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1224) の散布図の見方で扱った。詳細は [[municipal-workshop-issues-triage-2026-11-24]]
 - 2026-11-25: [#1224](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1224) は main 済み。散布図を開くと輪郭が表示される挙動が残っていたため [#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) を起票した。[本体 PR #1260](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1260) と [ブラウザ版 PR #14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) では通常レポートの輪郭を初期表示で隠し、必要なときに既存の設定でオンにする。Chromium で本体は輪郭が交差する合成データ、ブラウザ版は同梱サンプルを使い、初期表示と切り替えを確認した。両 PR とも進行中。
 - 2026-11-25: 初期表示で輪郭を隠す案は取り下げ。点の所属と位置を保ち、輪郭を描いたまま交差を解消する方針を [[scatter-cluster-contours-2026-11-25]] で考察した。
+- 2026-12-29: 決着した問いを Open Questions から除いた。会議に固有の見せ方は本体の外で試作すると 12-01 に決めた（[#1226](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1226)、[[municipal-workshop-issues-triage-2026-11-24]]）。輪郭は表示したまま、重なる部分を分けて描く形にした（[#1271](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1271)、11-27 merge。[#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) は 12-04 に close）。初期表示で隠す [#1260](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1260) は merge せず close
+- 2026-12-29: チームみらいのデータで本文なしだった件数を、8,557 件から 8,583 件に直した。8,557 件は後から本文を戻せた件数（[[team-mirai-2025-open-dataset]]）

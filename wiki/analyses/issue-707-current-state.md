@@ -24,9 +24,9 @@ sources:
 
 `apps/admin/app/create/components/AISettingsSection.tsx` には `TODO: azure の場合は別の方法が必要そうなので別途対応する` が残っており、Azure では user API key 入力欄を出していない。また `EnvironmentCheckDialog/verifyApiKey.ts` には current `/admin/environment/verify` 実装とは別に、未使用に見える旧 `verify-chatgpt` 呼び出し関数も残っている。したがって current risk は backend の provider 固定 bug そのものより、**Azure path の UI/テスト整理不足** にある。[[source-code]]より
 
-### テストは OpenAI / Gemini のみで、Azure verify regression を直接は塞げていない
+### 2026-05 時点のテストは OpenAI / Gemini のみで、Azure verify regression を直接は塞げていなかった（その後追加）
 
-`apps/api/tests/routers/test_admin_report.py` には `provider=openai` と `provider=gemini` の verify test はあるが、Azure 用の verify test は見当たらない。そのため、実装が provider-aware になっていても、`#707` 型 regression を CI で防げているとはまだ言い切れない。[[source-code]]より
+`apps/api/tests/routers/test_admin_report.py` には `provider=openai` と `provider=gemini` の verify test はあるが、Azure 用の verify test は見当たらない（2026-05-21 時点。今は Azure・OpenRouter・LocalLLM の test がある）。そのため、実装が provider-aware になっていても、`#707` 型 regression を CI で防げているとはまだ言い切れない。[[source-code]]より
 
 ### 優先度整理としては「provider / API 接続チェック統合問題」の一部という旧判断は still useful だが、個別 issue としてはクローズ済み
 
@@ -35,7 +35,6 @@ sources:
 ## Open Questions
 
 - Azure 環境で admin UI の「API接続チェック」ボタンを実際に押した end-to-end 再現は、2026-05-21 時点でまだ取れていない
-- Azure verify regression test を別 issue に切るべきか、それとも `#681` など既存の provider UX issue に吸収すべきか
 
 ## Updates
 
@@ -43,3 +42,4 @@ sources:
 - 2026-05-21: current `main` で provider 取り違えが非再現だったことを受け、GitHub 上で `#707` が close されたことを反映
 
 - 2026-11-07: Open Questions から除去 — 「旧 verify-chatgpt 呼び出し関数が本当に dead code なら削除すべきか、それとも別 UI からまだ参照されるのか」。未使用の verifyChatGptApiKeyWithProvider は [#1140](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1140) で削除された。（根拠: kouchou-ai 109049ad3（2026-10-26、削除理由と25行削除をgit showで確認））。
+- 2026-12-29: Azure・OpenRouter・LocalLLM の接続確認のテストが `apps/api/tests/routers/test_admin_report.py` に入っている。残る論点としていた [#681](https://github.com/digitaldemocracy2030/kouchou-ai/issues/681) は 2026-05-22、[#473](https://github.com/digitaldemocracy2030/kouchou-ai/issues/473) は 2026-09-08 に close

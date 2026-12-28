@@ -67,7 +67,7 @@ sources:
 ## 受け入れ条件に忠実性を入れる
 
 - **完走を成功条件にしない。** 地図が出たことではなく、少量の原文照合を通ったことを受け入れ条件にする。
-- **ローカル完結ルートの品質保証。** API 契約なしでローカル LLM を使うルート（[[llm-providers]] / [[hardware-procurement-local-ai-route-2026-05-31]]）では、「動くか」だけでなく「意味を保つか」と「JSON 文法制約が効くか」を受け入れ条件に入れる。既定モデル（ELYZA 8B）での日本語入力の挙動は未検証。
+- **ローカル完結ルートの品質保証。** API 契約なしでローカル LLM を使うルート（[[llm-providers]] / [[hardware-procurement-local-ai-route-2026-05-31]]）では、「動くか」だけでなく「意味を保つか」と「JSON 文法制約が効くか」を受け入れ条件に入れる。Ollama の既定モデルは `gemma4:e4b`（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)、2026-11-11 merge）。以前の既定だった ELYZA-JP-8B は、日本語の意見の抽出で、プロンプトの入出力例をそのまま返すことがあった（最初の比較で 200 件中 2 件、長い入力の比較で 66 件中 9 件）。主体の逆転に絞った発生率は、どちらも測っていない。[[team-mirai-local-llm-quality-2026-11-10]]より
 - **原文照合の導線。** 抽出意見と元の回答は、意見 ID `A{回答ID}_{連番}` と出力の `relations.csv`（意見 ID と回答 ID の対応）でたどれる。パブコメモードでは管理画面の CSV ダウンロードに原文と抽出意見が並び、入力に URL 列があれば出典リンク（`enable_source_link`）で元の投稿を開ける（公開レポート画面に元の回答を出す機能は、2026-10-29 に PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155) で入った。レポート作成時に `enable_original_comments` を明示的に ON にしたレポートだけ、散布図のホバーと階層リストに元コメント本文が出る。既定は OFF。[#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56) は 2026-11-02 に close、[[issue-56-original-comments-opt-in-2026-10-29]]）。これらで少量照合 → 全件へ広げる。抽出が空・失敗になった回答だけは、原文付き診断 `diagnostics/<レポートID>-extraction.jsonl` に記録される。置き場所は出力先ディレクトリと同じ階層の別ディレクトリ（標準構成では公開出力 `outputs/` の隣）で、ファイルは実行ユーザーだけが読める権限で作られる（PR [#928](https://github.com/digitaldemocracy2030/kouchou-ai/issues/928)）。診断は自動では消えない。抽出ステップを再実行したときに上書きされるだけで、管理画面でレポートを削除しても残る。調査が済んだら手で削除する（kouchou-ai の `docs/development/extraction-diagnostics.md`）。
 - **自動検査は「要確認」の印であって合否の門にしない。** 空・入出力例との一致・原文との重なりの機械検査と、LLM judge（judge にも「先に原文の真意を書かせる」形）で、まれな書き換えを人の確認に回す。judge 自体の較正が要る。
 - **言語をまたぐ抽出は条件が厳しい。** 他言語の原文 → 日本語の意見では俗語・固有名詞・文脈不足が重なる。翻訳を別段に分けるより、規則つきプロンプトで書き換えを減らす方が副作用が小さい場合がある（実測は [[extraction-faithfulness-public-models-2026-10-08]]）。
@@ -76,7 +76,7 @@ sources:
 
 ## Open Questions
 
-- 既定の ELYZA 8B など、日本語入力の小型モデルで主体の逆転はどの程度起きるか
+- 既定の `gemma4:e4b` など、小型モデルに日本語を入力した時、主体の逆転はどの程度起きるか
 - 常識の要る皮肉（規則で半分しか直らない）を、別系統モデルの判定で補えるか
 - 実際の公聴データ（崩れた短文が多い）での書き換え発生率。公開データは整った文が多く発生率が低い
 - UMAP を通す本体のクラスタリングで、極性の逆転がどこまで反対側に数えられるか
@@ -90,3 +90,4 @@ sources:
 - 2026-11-03: 「公開レポート画面に元の回答を表示する機能は未実装（[#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56)）」を、PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155)（2026-10-29 merge）でレポート単位の opt-in（`enable_original_comments`、既定 OFF）として入ったことに更新（main の `apps/api/src/schemas/report_config.py` ほかで確認）
 - 2026-12-24（lint）: 質問の扱いの実測は [[pubcom-table-trial-2026-12-20]] にある。gemma-4-31B と既定のプロンプトで、苫小牧市が公表したパブコメの意見のうち疑問文 18 件を見ると、3 件が欠落し、11 件が「〜すべき」などに書き換わった。質問を残すことなどを求めるパブコメ用の指示を足すと、18 件とも疑問の形で残った（探索的な試行）。なお、このページの「パブコメモード」は今の csv出力モード（`is_pubcom`）を指す。プロンプトまで切り替える「パブコメモード」の案（[#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)）とは別
 - 2026-12-28: 既定の抽出プロンプトと gemma-4-31B-it で、政策提案 16 件の本文から意見を取り出すと、16 件とも賛否の向きが残った（1 回だけの試行、読んだのは Claude）。[[takeaway-grounding-prototype-2026-12-28]]
+- 2026-12-29: ローカル LLM の既定モデルを ELYZA-JP-8B から `gemma4:e4b` に直し（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)）、ELYZA-JP-8B の日本語での測定結果（[[team-mirai-local-llm-quality-2026-11-10]]）を足した

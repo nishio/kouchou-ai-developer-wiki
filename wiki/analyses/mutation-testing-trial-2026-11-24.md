@@ -17,7 +17,7 @@ sources:
 - ツール: mutmut 3.8.1（Python）、analysis-core の通常のテスト（873 件、e2e を除く）
 - 対象は、外部 API を呼ばずに単体で試しやすい 4 モジュールに絞った:
   - `services/rate_limit.py`（429 を受けた時の待ち・送り直し・同時実行数の自動調整）
-  - `workflow/engine.py`（工程を順に実行する本体。CLI の `PipelineOrchestrator.run()` から `run_workflow()` 経由で使われる）
+  - `workflow/engine.py`（工程を順に実行する本体。CLI の `PipelineOrchestrator.run_default()` から `run_workflow()` 経由で使われる）
   - `workflow/resolver.py`（工程の依存関係の並べ替え、実行条件の判定）
   - `public_result.py`（公開用の結果ファイル）
 - 全体を対象にしなかったのは時間のため。素のテスト一式に約 2 分 15 秒かかり、770 変異でも 7 分 20 秒（8 並列）かかった
@@ -107,3 +107,4 @@ process_isolation = "forkserver"
 - 2026-11-24: [#1220](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1220) の CI（Pytest・Ruff・CodeQL・CodeRabbit ほか）は全件 pass。merge 判断の時に見る点: 429 の配線を確かめる 1 本目は、制御側に渡す名前の並び（`rate_limited` / `ok` / `error`）を直接固定しており、実装寄りのテストになっている。特に `error` は制御側がどの分岐でも参照しないので、名前が変わっても振る舞いは変わらない（その部分だけ外す選択肢もある）。振る舞いで確かめる 2 本目（制限が下がってから送り直し、成功で外れる）は `rate_limited` と `ok` を別途 kill している
 - 2026-11-24: nishio の指示で [#1220](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1220) を admin merge（squash、main `2a924af6`）。merge 前に CI 全件 pass・CodeRabbit の指摘なしを確認し、merge 後の main で Analysis Core CI・Server Tests・CodeQL ほか全件 success。名前の並びを固定する 1 本目のテストはそのまま入れた
 - 2026-11-24: 対象を `core/orchestration.py` と `steps/hierarchical_aggregation.py` に広げた（2,832 変異、kill 率 71.5%）。管理画面の再集約・config の検証・期限切れロックなど本番の穴が多く見つかった。結果は [[mutation-testing-orchestration-aggregation-2026-11-24]]
+- 2026-12-29: `workflow/engine.py` の呼び出し元を `run()` から `run_default()` に訂正。CLI は `run_default()` → `run_workflow()` を通る

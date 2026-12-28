@@ -40,7 +40,6 @@ Issue 初期には Google Maps embed のような「ワンクリックで操作�
 
 ## Open Questions
 
-- この議論で好感触だった「ホワイトオーバーレイ + 短いフェード + カーソル切替」は、現行 `apps/public-viewer` でもまだ最有力案なのか
 - いまなら preview 環境や static build の共有導線が増えており、2025-06 当時より UI レビューしやすくなっているのか
 - スマホではそもそも同じ誤操作がどの程度起きるのか。PC の wheel UX 問題を別の形で捉え直す必要があるのか
 
@@ -48,3 +47,4 @@ Issue 初期には Google Maps embed のような「ワンクリックで操作�
 
 - 2026-05-18: 初版作成
 - 2026-05-18: この議論がほぼ PC 画面前提で、スマホ操作は未整理であることを追記
+- 2026-12-29: この議論で好感触だった案に近い形（白い半透明の覆い、ホイールが止まって 600ms 後に解除）が [#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162)（2026-11-11 merge）で入り、[#493](https://github.com/digitaldemocracy2030/kouchou-ai/issues/493) は 2026-11-16 に close。[[chart-scroll-ux-decision]]

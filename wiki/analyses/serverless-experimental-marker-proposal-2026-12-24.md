@@ -1,7 +1,7 @@
 ---
 title: ブラウザ版の実験的な出力に付ける印の案 2026-12-24
 type: analysis
-summary: "ブラウザ版の実験的な出力に付ける印の案。公開 JSON の形を変えない実験には印を付けない。項目を足すだけなら experimental という 1 か所にまとめ、サーバ版はそこを無視する。既存の項目の意味を変えるなら別形式で包み、サーバ版が読み込みを断るようにする。旗を立てるだけの方式では、サーバ版が意味の変わった値を黙って読むことを両版のコードで確かめた"
+summary: "ブラウザ版の実験的な出力に付ける印の案（2026-12-24 に採用し、両版の docs に反映済み）。公開 JSON の形を変えない実験には印を付けない。項目を足すだけなら experimental という 1 か所にまとめ、サーバ版はそこを無視する。既存の項目の意味を変えるなら別形式で包み、サーバ版が読み込みを断るようにする。旗を立てるだけの方式では、サーバ版が意味の変わった値を黙って読むことを両版のコードで確かめた"
 sources:
   - source-code.md
   - serverless-read-compatibility-contract-2026-11-26.md
@@ -127,7 +127,6 @@ sources:
 
 ## Open Questions
 
-- この案でよいか。特に、項目の印とファイルの印を分けること
 - tokoroten が自分の実験をこの 3 つの問いで迷わず分けられるか。ブラウザ版の作者が使いにくいなら、案のほうを直す
 - 正式な機能にする判断を誰がするか
 - 使われなくなった実験をいつ消すか。[[experimental-features-catalog-proposal-2026-06-03]] の「最終確認日」を登録の一覧にも付ける方法がある
@@ -143,3 +142,4 @@ sources:
   - tokoroten の意見で書き方が変わる時は、上の README と本体の docs を合わせて直す
 - 2026-12-24（続き 2）: [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) と [#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19) を merge した（ブラウザ版 main `142ec5f`）。実験を足す時の手順は、ブラウザ版の README「実験的な機能の足し方」が正本になった。本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) は未 merge
 - 2026-12-25: 本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge した（main `5fac5c58`）。これで案の反映は終わり。残りは tokoroten の意見を聞くことと、最初の実験を足す時に公開用の変換を作ること
+- 2026-12-29: Open Questions から「この案でよいか」を外した。西尾が 2026-12-24 にこの案で進めると決め、2026-12-25 までに両版へ反映した。

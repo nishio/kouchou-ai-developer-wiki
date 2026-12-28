@@ -36,14 +36,13 @@ design review 上は、終盤の `dentaro` 提案が最も通っていた。こ�
 ## Practical Read
 
 - ScatterChart UX を再検討する時は、`PR #597` のコードより `Issue #493` の議論を先に読む価値がある
-- 再実装するなら、click-to-enable ではなく「自動解除される一時ロック」を第一候補に置くのが当時の文脈に合う
+- PC のホイール誤操作は、click-to-enable ではなく「自動解除される一時ロック」で実装された（[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162)、2026-11-11 merge）。ホイールはまずページのスクロールに使い、止まって 600ms 後に図の拡大縮小へ切り替える。その間は白い半透明の覆いを出す
 - UI の操作感を詰める作業は、コードレビューだけで完結させず preview 導線を最初に確保した方がよい
 - ただし上の結論は PC 前提であり、スマホ UX は別トラックで考えた方がよい
-- モバイルの既定は、幅 600px 以下で階層リストを入口にする形で決着した（PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)、専用画像は作らない）。散布図そのものの縦長表示・ラベル重なり（[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) / [#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)）は別の課題
+- モバイルの既定は、幅 600px 以下で階層リストを入口にする形で決着した（PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)、専用画像は作らない）。散布図そのものの縦長表示（[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121)、2026-12-01 close）とラベル重なり（[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)、open）は別の課題
 
 ## Open Questions
 
-- 2026-05 の `public-viewer` / `ScatterChart` は、2025-06 当時と比べてこの UX を実装しやすい構造になっているか
 - 共有 preview が今も弱いなら、同種の UI PR はまた stale 化しやすいのではないか
 - モバイルではこの問題をどのイベント境界で捉えるべきか。scroll / drag / pinch のどれが主要衝突点なのか
 - 階層リストを入口にした後、利用者のフィードバックを受けて幅の閾値と既定表示をどう見直すか
@@ -54,3 +53,4 @@ design review 上は、終盤の `dentaro` 提案が最も通っていた。こ�
 - 2026-05-18: この議論は PC 前提で、スマホ UX にはそのまま一般化しない方がよいことを追記
 - 2026-05-18: スマホ代替案として「最初は画像、必要なら全体ビュー」を追記
 - 2026-10-21: スマホの既定表示が [#872](https://github.com/digitaldemocracy2030/kouchou-ai/issues/872) / PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933) で決着した（幅 600px 以下は階層リストを初期表示し、専用画像は作らない）ことを反映し、「最初は画像、必要なら全体ビュー」案の記述（Findings・Practical Read・Open Questions）を書き直した。PC のホイール誤操作（[#493](https://github.com/digitaldemocracy2030/kouchou-ai/issues/493)）は 2026-10-21 時点で open のまま
+- 2026-12-29: PC のホイール誤操作は [#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162)（2026-11-11 merge）で解決し、[#493](https://github.com/digitaldemocracy2030/kouchou-ai/issues/493) は 2026-11-16 に close。形は、議論で支持されていた「白い覆い + 短い遅延で自動解除」とほぼ同じ

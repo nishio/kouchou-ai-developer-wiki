@@ -27,3 +27,4 @@ sources:
 ## Updates
 
 - 2026-05-19: 初版作成
+- 2026-12-29: PR [#727](https://github.com/digitaldemocracy2030/kouchou-ai/issues/727) は 2026-05-19 に merge せず close された。検証は [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835)（同日 merge）が `generateStaticParams()` の側に入れた。

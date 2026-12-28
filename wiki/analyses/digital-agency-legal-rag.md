@@ -1,7 +1,7 @@
 ---
 title: "デジタル庁の条文RAGに関する整理"
 type: analysis
-summary: "2026-05-25 時点の wiki / meeting minutes には『デジタル庁の条文RAG』を直接説明する整理はなく、デジタル庁・eGov・一般的な RAG 活用の断片的な言及があるに留まる"
+summary: "デジタル庁の条文RAGを説明するページは wiki に無い。議事録には 2026-05-25 の回に『デジ庁のRAG』の節があり、デジタル庁の URL 3 本と短い議論（条文は公開だがトップレイヤー、など）が残るが、設計や実装の説明は無い"
 sources:
   - meeting-minutes.md
 ---
@@ -13,6 +13,8 @@ sources:
 ## 結論
 
 2026-05-25 時点では、`wiki/` に **デジタル庁の条文RAGを正面から扱ったページはない**。`raw/meeting_minutes.txt` を含めて見ると、RAG の一般論、デジタル庁との接点、`eGov` パブコメとの連携案までは出てくるが、「デジタル庁が条文RAGをやっている」「その設計や実装がこうだ」と言える一次整理は見当たらない。[[meeting-minutes]]より
+
+その後の議事録には、2026-05-25 の回に「デジ庁のRAG」の節がある。デジタル庁の生成AI方針・ニュース・公式 note の URL と、「条文は公開だがトップレイヤー」「実行計画はない」「カテゴリにデータを分配することは技術的にはできる」といった短いメモで、RAG の設計や実装の説明は無い。[[meeting-minutes]]より
 
 ## Findings
 
@@ -50,3 +52,4 @@ meeting minutes には「デジタル庁の `eGov` パブコメと組んでし�
 - 2026-05-25: `wiki/` と `raw/meeting_minutes.txt` を検索し、デジタル庁の条文RAGに関する現時点の可視範囲を整理
 
 - 2026-11-07: Open Questions から除去 — 「条文RAGの話を補足できる URL が meeting minutes の HTML export 側に残っていないか」。保存済み HTML export の「デジ庁のRAG」直後にデジタル庁の生成AI方針・ニュース・公式note、HyDE直後に補足ページへのhrefが残っていた。URLの存在を確認した範囲で閉じ、リンク先の現行内容は未確認。（根拠: /Users/nishio/kouchou-ai-developer-wiki/raw/meeting_minutes.html:1（2026-10-05 のローカル export、HTMLParser で href と本文を確認）；git log --since=2026-05-26 -- 当該ページ、および本体・横断 LOG の識別子検索では、本問を解決する直接の後続記録は未特定）。
+- 2026-12-29: 議事録の 2026-05-25 の回に「デジ庁のRAG」の節があることを、summary と結論に反映

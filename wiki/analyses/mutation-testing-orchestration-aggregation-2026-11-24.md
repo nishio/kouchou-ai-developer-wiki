@@ -128,7 +128,6 @@ CLI と管理画面は、どちらも `PipelineOrchestrator.from_config` → `ru
 
 ## Open Questions
 
-- `run_step` と `termination` の旧経路（`PipelineOrchestrator.run()`）は、Python API として残すのか。残すなら生存 152 件も仕分けが要る。残さないなら削除候補
 - 3 領域の仕分けは、関数を直接呼んで出力を比べる方式で行った。★を付けた 5 件以外は、PR にする時にテストを書いて改めて確かめる
 
 ## Updates

@@ -117,12 +117,11 @@ digitaldemocracy2030/kouchou-ai の open Issue を `createdAt` 昇順に並べ�
 
 ## Open Questions
 
-- [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104) の収集項目・opt-out 既定・説明文という**方針決定**は人間判断。どの観測（プロトタイプ/自治体ヒアリング）で決めるか。
 - 元コメント本文の公開は [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) でレポート単位の opt-in（既定 off）になった。per-comment の再頒布可否フラグと、再分析用データとの情報契約は未決。
-- [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) の 1:1 lock は縦長で余白/可読性の tradeoff があり、container 側の調整と併せる必要がある。視覚再現での重症度確認が未。
-- [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) / [#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) の「粗い帯」を [[issue-884-pre-create-review-contract-2026-06-30]] の first PR scope に入れるか、後続 slice にするか。（2026-11-07 現状更新: first PR は「目安なし」で出荷したが、後続 slice にするかは未決 。Updates 参照）
+- [#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) の所要時間の目安を、作成前確認にどう出すか。
 
 ## Updates
 
 - 2026-11-07: Open Questions の現状を更新 — 「[#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56) の per-comment 再頒布可否フラグを入力 schema に持たせるか、公開用と再分析用の情報契約をどこで分けるか。[[issue-backlog-audit-2026-09-09]] の [#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56) 論点を継承。」。report単位の既定off/opt-inは [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) で実装された。per-commentフラグと再分析の情報契約は残る。（根拠: kouchou-ai 8e95ceb1d（[#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155)）；kouchou-ai upstream/main@085366779（2026-10-29） packages/analysis-core/src/analysis_core/steps/hierarchical_aggregation.py:134）。
 - 2026-11-07: Open Questions の現状を更新 — 「[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) / [#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) の「粗い帯」を [[issue-884-pre-create-review-contract-2026-06-30]] の first PR scope に入れるか、後続 slice にするか。」。[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) first PRでは費用・時間の粗い帯を入れず「目安なし」として出荷した。見積もり機能そのものの完了ではない。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:142）。 ／ Claude の検証（2026-11-07、OQ-0750）で「閉じる」から戻した: first PR は「目安なし」で出荷したが、後続 slice にするかは未決 。問いは Open Questions に残す
+- 2026-12-29: 決着した問いを Open Questions から除いた。[#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104) は 2026-10-12 に not planned で close した。[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) は PR [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1252)（2026-12-01 merge）で close した。縦横比を 1:1 に固定せず、狭い画面での図の高さとラベルの初期値を変えた。費用の目安は PR [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1164)（2026-11-07 merge）で作成前確認に入り、[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79) は 11-16 に close した。所要時間は今も「目安なし」で、[#11](https://github.com/digitaldemocracy2030/kouchou-ai/issues/11) は open

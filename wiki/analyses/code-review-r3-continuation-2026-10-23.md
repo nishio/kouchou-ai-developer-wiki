@@ -1,7 +1,7 @@
 ---
 title: "第 3 弾コードレビューの続きと修正 PR 65 本 2026-10-23"
 type: analysis
-summary: "第 3 弾レビューで利用上限のため残った洗い出し 9 観点と未検証 43 件を main b675e032 で仕上げ、確定した指摘を修正 PR #1062–#1126 に分けた記録（merge は未実施）"
+summary: "第 3 弾レビューで利用上限のため残った洗い出し 9 観点と未検証 43 件を main b675e032 で仕上げ、確定した指摘を 65 本の修正 PR に分けた記録。65 本は 2026-10-24 までにすべて merge 済み"
 sources:
   - source-code.md
   - deep-code-review-2026-10-19.md
@@ -27,7 +27,7 @@ sources:
 - 確定 39 件のうち 1 件は、既知 Issue [#954](https://github.com/digitaldemocracy2030/kouchou-ai/issues/954) と同じ内容だった。
 - 重要度 high は、規模と性能の 1 件だけだった（下の [#1102](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1102)）。
 
-## 修正 PR（すべて未 merge）
+## 修正 PR（2026-10-24 までにすべて merge 済み）
 
 **公開ビューア**
 - [#1063](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1063)：属性が空の意見が、検索と属性フィルタの併用で一致扱いになる
@@ -196,3 +196,4 @@ sources:
 - 2026-11-07: Open Questions から除去 — 「43 本の PR のレビューと merge の判断。人間の attention を使う操作なので、明示の指示があるときだけ行う。merge の前に、独立したレビューを別に回している。」。[#1062](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1062)–[#1104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1104) の43本すべてが10月24日の main 履歴にある。レビューの品質を別途保証する判定ではない。（根拠: kouchou-ai upstream/main: git log --grep ([#1062](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1062)) … ([#1104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1104))（2026-10-24、43件））。
 - 2026-11-07: Open Questions から除去 — 「挙動・見た目の判断が要る PR（詳細は各 PR 本文）」。6件とも対応するPRが10月24日に main 入りし、当時の採否待ちは解消。Web の UMAP 再利用 [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) 全体の完了とはしない。（根拠: kouchou-ai 4262aec69 / a9a378465 / a0e7f1621 / c342e51b5 / 6c4af54a2 / 9a924e2f1）。
 - 2026-11-07: Open Questions の現状を更新 — 「修正しなかった確定指摘。どれも設計の判断が要る。」。割当の並列化 [#1118](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1118)、抽出の再試行 [#1119](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1119)、複製時警告 [#1120](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1120) が後続実装された。途中保存や抽出の最終失敗時の扱いは残る。（根拠: kouchou-ai cdca53e71 / 5e4850572 / b775d64e2（2026-10-24）；kouchou-ai 769dfbc08（2026-10-27、コンテンツフィルタ時の継続））。
+- 2026-12-29: summary と見出しの「未 merge」を、65 本すべて merge 済みに改めた

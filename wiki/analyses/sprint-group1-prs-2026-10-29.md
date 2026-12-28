@@ -60,10 +60,8 @@ sources:
 
 ## Open Questions
 
-- [#1163](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1163) と [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) のどちらを先に merge するか（後の方を rebase する）
 - [#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) の操作感（600ms、文言、カーソル）をデモ環境で誰が確認するか。UtkNggc のデザイン確認を頼むか
 - [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) の係数を実レポートで較正する手順。CLI で数件回して `estimated_cost` と比べるのが早い
-- [#292](https://github.com/digitaldemocracy2030/kouchou-ai/issues/292) の残件（画面から docs へのリンク）をいつ出すか。[#1163](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1163) の merge 後
 
 ## Updates
 
@@ -71,3 +69,4 @@ sources:
 - 2026-10-29: [#1161](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1161) の CodeRabbit 指摘 5 件を反映、[#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) の e2e 失敗（旧文言の期待値）を修正。並行 agent が scratchpad の同名ファイル `pr-body.md` を上書きし、[#1161](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1161) の本文が一時的に [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) の本文になる事故があった（直後に復旧）。並行 PR 作成では PR 番号入りの一意なファイル名を使う
 - 2026-11-02: 4 本とも未 merge。CI green で人間コメントなし。[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) は [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155) の merge で public-viewer の翻訳ファイルが衝突し rebase 待ち。[#1161](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1161) の指摘 5 件は解決済みと GitHub 上で確認（[[open-pr-status-2026-11-02]]）
 - 2026-11-07: GitHub と照合。[#1128](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1128) の「関連して残っている点」のうち、JSON の形で返る拒否が形式不正として送り直される件は 11-03 に Issue [#1181](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1181) になった。finish_reason を専用の例外にする件は、[#1141](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1141)・[#1150](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1150) で大部分が済んでいると [#1181](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1181) に書かれている。[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) と [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) は 11-07 に main を取り込み、[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) の衝突は解けた。ただし 2 本とも CI が Playwright の Chromium を入れる手順（Ubuntu 26.04 で失敗）で落ちている。中身の失敗ではない（[[testing]]）。4 本とも未 merge
+- 2026-12-29: 4 本とも main に入った。[#1161](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1161)・[#1163](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1163)・[#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) は 2026-11-07、[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) は 2026-11-11 に merge。[#1130](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1130)・[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79)・[#493](https://github.com/digitaldemocracy2030/kouchou-ai/issues/493)・[#292](https://github.com/digitaldemocracy2030/kouchou-ai/issues/292) も close

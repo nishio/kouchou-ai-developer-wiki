@@ -176,7 +176,7 @@ raw/experiments/
 ## Open Questions
 
 - `raw/experiments/` は local gitignored なので、複数人共有には弱い。共有 artifact は Google Drive / GitHub release artifact / 別 repo のどれに置くか。
-- experiment archive の最小 schema / 保存処理は `codex/experiment-storage` で実装された。現行 main CLI への採用と、manifest / JSONL の厳密な検証範囲は引き続き未確認。
+- experiment archive の最小 schema / 保存処理は `codex/experiment-storage` で実装されたが、main には入っていない。作り直すか、残っている branch を push するか。manifest / JSONL の厳密な検証範囲も未定。
 - 公開可能な sample dataset だけは、軽量 artifact を git tracked にするべきか。
 - `raw/experiments/` の容量管理をどうするか。古い full artifact をいつ外部 storage へ退避するか。
 
@@ -191,3 +191,4 @@ raw/experiments/
 - 2026-06-02: `oss_weekly_reporter` の 2026-05-20_to_2026-05-27 週次 dump を確認し、2026-05-26 Slack 上の実験 artifact 永続化の気づきを前段 source として追加
 
 - 2026-11-07: Open Questions の現状を更新 — 「`manifest.json` / `*.jsonl` の schema をどこまで厳密にするか。最初は手書きでよいが、後で script 化する必要がある。」。schema を手書きから script 化する最初の archive 実装は branch にできた。main CLI への採用は未確認。（根拠: 0f2ebe6:wiki/analyses/experiment-result-storage-policy-2026-06-02.md:189（既存 Updates）；0f2ebe6:wiki/analyses/cli-pipeline-experiment-roadmap-2026-06-02.md:212（既存 Updates））。
+- 2026-12-29: `codex/experiment-storage` の実装は main に入っていない。branch も GitHub に無い（2026-12-29 に確認）。使うには、branch を持つ環境から push するか、作り直す必要がある。

@@ -29,7 +29,7 @@ sources:
 
 nishio は 2026-10-29 に 1 を選択。2 は別段階として残す。
 
-## 実装（PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155)、branch `feat/56-original-comments`、未 merge）
+## 実装（PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155)、branch `feat/56-original-comments`、2026-10-29 merge）
 
 - **analysis-core**: config `enable_original_comments`（既定 false）。true のときだけ `comments` に意見へ紐づく元コメント本文を `{comment-id: {comment}}` で入れる。`comment-id` は入力 CSV の文字列のまま key にし、意見が抽出されなかったコメントと `hidden_properties` で非公開にした属性値を持つコメントは含めない。再実行判定の `global_params` にも追加
 - **api**: `ReportInput` / `ReportDuplicateOverrides` にフラグを追加し、作成と複製の config に渡す
@@ -54,7 +54,7 @@ Issue 本文の 2026-09-09 追記にある「意見と元コメントの多対�
 
 ## Open Questions
 
-- データ構造の設計変更（同一内容のコメント・同一意見の束ね、多対多、serverless との契約統一、`comment_id` の型揃え）は [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) に切り出した。[#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56) は PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155) の merge で close してよいかは人間判断
+- データ構造の設計変更（同一内容のコメント・同一意見の束ね、多対多、serverless との契約統一、`comment_id` の型揃え）は [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) に切り出した
 - shingo-ohki への返信は未投稿。PR の自動リンクだけが Issue に付いている
 
 ## Updates

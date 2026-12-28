@@ -80,12 +80,13 @@ README・`skills/kouchou-ai-development/SKILL.md`・`docs/deployment/github-page
 
 ## Open Questions
 
-- v5.0 plugin 化のリリース時期（[[meeting-minutes]] で 2026 年 6 月目標。2026-11-03 時点で最新タグは v4.2.0（2026-10-26）で、v5.0 は未着地）。詳細は [[versioning-strategy]]
+- v5.0 plugin 化のリリース時期（[[meeting-minutes]] で 2026 年 6 月目標。2026-12-29 時点で最新タグは v4.2.1（2026-12-25）で、v5.0 は未着地）。詳細は [[versioning-strategy]]
 - DB 導入は v4 以降の継続課題（毎回先送り）。今もファイルストレージ
 - SaaS ホスティング（`kouchou-ai.dd2030.org`）の本格運用は体制不足で 2025-07 時点で先送り、現状未解決
 
 ## Updates
 
+- 2026-12-29: Open Questions の最新タグを v4.2.1（2026-12-25）に直した
 - 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）を反映。[[static-export-without-node-build-2026-12-29]]より
 - 2026-10-21: 「命名上の混乱」節を「命名の再編（2026-01）と旧名の名残」に書き換え。出典の 2026-01-19 定例は改名済みの報告で、PR [#746](https://github.com/digitaldemocracy2030/kouchou-ai/issues/746) で main に入っていた。main `b71e0b79` と照合し、旧名が残る箇所を列挙
 - 2026-10-18: static-site-builder を Express 5 に、CLI のパッケージ名を `kouchou-ai-analysis-core` に訂正。v5.0 未リリース（最新タグ v4.1.0）を明記

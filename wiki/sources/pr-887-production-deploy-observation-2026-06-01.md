@@ -38,11 +38,10 @@ sources:
 ## Open Questions
 
 - deploy success の公開可能な説明粒度をどこまで issue / PR に残すか。
-- 代表 report smoke の対象や判定条件を、公開 docs に書ける一般形と非公開運用手順にどう分けるか。
-- runtime build 撤去後も必要な readiness / smoke の最小セットは何か。
 
 ## Updates
 
 - 2026-06-01: 初版作成。PR [#887](https://github.com/digitaldemocracy2030/kouchou-ai/issues/887) merge 後の deployment success 表示と実反映状態のズレを観測。
 - 2026-06-01: 定例議事録で、この問題が deploy check 欠陥と public-viewer 起動時 build の二層として共有され、deploy CI / readiness check 改善が示されたことを追記。
 - 2026-06-01: 公開 wiki にはデプロイ詳細を書かない方針に合わせ、実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順を削除。詳細の置き場を Google Drive「広聴AI-Azureデモ環境」に寄せた。
+- 2026-12-29: Open Questions から 2 件を外した。最新の版が Ready になるまで待つ確認、script 側の時間切れ、代表レポートの表示確認は、2026-06-02 の commit `272459bf` で本体の workflow に入った。確認の対象は、最新の版の Ready、公開画面のトップ、API の一覧から選んだ公開中のレポート 1 件。

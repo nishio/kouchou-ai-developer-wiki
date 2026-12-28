@@ -103,7 +103,7 @@ current `kouchou-ai` の `packages/analysis-core/src/analysis_core/steps/hierarc
 
 - TTTC 側が **なぜ** `n_neighbors=10` を選んだか
 - TTTC 側が本当に「紐状クラスタを作って spectral で切る」ことを設計意図としていたか
-- `n_neighbors=10` が広聴AIの `15` より実際に「分離しやすい」こと
+- TTTC の構成が広聴AIより実際に「分離しやすい」こと（`n_neighbors` の 10 と 15 は別の段の設定なので、値の大小では比べられない）
 - BERTopic 由来の topic representation 差分が、label quality や report readability にどの程度効いていたか
 
 つまり、コードから確認できるのは **実装の形** までであり、Slack の「方針っぽい」「紐状クラスタを作りやすい」は依然として inference を含む。[[github-dev-docs]]より
@@ -113,9 +113,9 @@ current `kouchou-ai` の `packages/analysis-core/src/analysis_core/steps/hierarc
 ## Implications for Existing Wiki Claims
 
 - 「TTTC は `UMAP` してから `SpectralClustering` している」: 確認できた
-- 「TTTC は `n_neighbors=10`、広聴AIは `15`」: ほぼ確認できた
+- 「TTTC は `n_neighbors=10`、広聴AIは `15`」: 値は確認できたが、10 は `SpectralClustering`、15 は `UMAP` の設定で、比較にはならない
 - 「TTTC は高次元 embedding に直接 spectral を掛けている」: この commit では否定される
-- 「TTTC は小さめ `n_neighbors` で紐状構造を作り、それを切るのが方針」: まだ推測
+- 「TTTC は小さめ `n_neighbors` で紐状構造を作り、それを切るのが方針」: まだ推測（TTTC の `UMAP` には `n_neighbors` の指定が無い）
 
 ## Related Pages
 
@@ -134,3 +134,4 @@ current `kouchou-ai` の `packages/analysis-core/src/analysis_core/steps/hierarc
 - 2026-05-25: TTTC と広聴AIの historical clustering code を比較し、Slack 上の spectral 解釈のうち確認できる部分を切り出した
 - 2026-05-25: 追加で fork / upstream の `README`、commit history、issue 一覧も見たが、repo 内には spectral / `n_neighbors` の explicit rationale がほぼ残っていないことを追記
 - 2026-05-25: BERTopic / CountVectorizer / `janome` の役割を補足し、この tokenizer 差分は cluster assignment 本体ではなく日本語 topic representation 側で必要だったこと、current `analysis-core` では既に使われていないことを追記
+- 2026-12-29: `n_neighbors` の比較を訂正した。TTTC の 10 は `SpectralClustering` の近傍グラフの設定で、`UMAP` には指定していない。広聴AIの 15 は `UMAP` の設定なので、同じ段の値として比べられない。

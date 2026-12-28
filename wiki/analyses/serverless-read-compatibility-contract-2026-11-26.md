@@ -62,7 +62,6 @@ experimental の印を外す前に、サーバ版がその形を読めるよう�
 ## Open Questions
 
 - 「読める」を 3 段のどこまでにするか。本体に結果 JSON の取り込み口を作るなら、その時に利用者の操作としての定義に置き換える
-- experimental の印の具体的な書き方（キー名、レポート全体の印の置き場所）を、ブラウザ版と本体のどちらの文書に正本として置くか
 - tokoroten がこの約束を受け入れるか（org 版は tokoroten の repo の fork で、tokoroten の repo も別に残っている）
 - 昇格を誰が判断するか。org 版の maintainer か、本体の maintainer か
 
@@ -85,3 +84,4 @@ experimental の印を外す前に、サーバ版がその形を読めるよう�
 - 2026-12-24（続き 3）: 西尾の判断で、印の書き方を案のとおり反映する PR を出した（[ブラウザ版 #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)・[#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)、本体 [#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)、いずれも未 merge）。印の書き方の正本は、契約としての扱いを本体の `docs/development/public-result.md`、使い方をブラウザ版の README に置く
 - 2026-12-24（続き 4）: [ブラウザ版 #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)・[#19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19) を merge した。ブラウザ版の公開 JSON をサーバ版のコードで読めることは、ブラウザ版の main と PR の CI で検査される。`experimental` の下に置いた項目だけは検査から外れる。本体の docs（[#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)）は未 merge
 - 2026-12-25: 本体の docs（[#1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)）も merge した。約束は、本体の公開契約、ブラウザ版の README、ブラウザ版の CI の 3 か所に入った。サーバ版の画面での表示と再分析は、まだ検査していない
+- 2026-12-29: Open Questions から「印の書き方と正本の置き場所」を外した。書き方は [[serverless-experimental-marker-proposal-2026-12-24]] の案に決まり、正本は本体の `docs/development/public-result.md`（契約としての扱い）とブラウザ版の README（使い方）に置いた。

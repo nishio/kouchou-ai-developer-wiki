@@ -16,13 +16,13 @@ sources:
 
 # ラベル品質戦略 — クラスタラベルの契約と評価レイヤ
 
-ここでいう「ラベル品質」は、GitHub の issue label ではなく、広聴AI の解析結果に出る **クラスタの label / description の品質** を指す。ラベルは一連の dated な実験と議論の正本があちこちに散っているので、このページでは **時間が経っても変わらない枠組みと結論** だけをまとめ、個別の実測値・改稿履歴は各 analysis へリンクで送る。追跡用の tracking issue は [#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881)。
+ここでいう「ラベル品質」は、GitHub の issue label ではなく、広聴AI の解析結果に出る **クラスタの label / description の品質** を指す。ラベルは一連の dated な実験と議論の正本があちこちに散っているので、このページでは **時間が経っても変わらない枠組みと結論** だけをまとめ、個別の実測値・改稿履歴は各 analysis へリンクで送る。追跡用の tracking issue だった [#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) は、実験と判断の索引を残して 2026-11-16 に close した。実験と判断の入口はこのページ。KJ 法的プロンプトの比較実験は [#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882)（open）で扱う。
 
 関連する核概念: 広聴AI = 構造把握スタンス ([[analysis-stance]])、パイプライン全体 ([[pipeline]])、思考の論点ハブ ([[thinking-targets]] の「ラベル品質改善の仕切り直し」節)。
 
 ## パイプラインにおけるラベルの位置づけ
 
-[[pipeline]] の既定ワークフロー（9 ステップ。2 番目の `opinion_classification` は既定で無効）のうち、ラベルを作るのは次の 3 ステップである（同ページの番号では 5〜7）。
+[[pipeline]] の既定ワークフロー（11 ステップ。`opinion_classification`・`opinion_stance`・`opinion_novelty` の 3 つは既定で無効）のうち、ラベルを作るのは次の 3 ステップである（同ページの番号では 7〜9）。
 
 - `hierarchical_initial_labelling` — 各クラスタに初期ラベルを付ける。cluster 内の意見から `sampling_num` 件を取り出して LLM に見せる。
 - `hierarchical_merge_labelling` — 子クラスタの label / description を束ねて上位ラベルへ統合する。
@@ -32,7 +32,7 @@ sources:
 
 - **ラベルは下流の共通基盤**である。公開 UI の見出し、drill-down の入口、そして品質を測る judge 入力が、いずれもこの label / description を土台にする。したがってラベル品質の問題は「judge が弱い」だけでなく「ラベルを作る入力に実体が見えていない」ことからも起きる。
 - **ラベル生成入力は random sample**。初期ラベル（`hierarchical_initial_labelling`）と統合ラベル（`hierarchical_merge_labelling`）は、どちらもクラスタ内の意見から `sample(n=sampling_num)` で seed なしランダム抽出する。件数上限は config の `sampling_num` で決まり、実行経路で違う。管理画面/API 経路は 30 件を明示する（`apps/api/src/services/report_launcher.py`）。CLI（`kouchou-analyze` / `python -m analysis_core`）で `sampling_num` を書かない場合は、`specs/hierarchical_specs.json` の既定 3 件になる（`initialization()` が spec の options を未指定のキーに補う）。Python から `PipelineOrchestrator.from_dict` を使った場合だけ、`normalize_config` の既定 10 件になる。CLI の既定では意見が 4 件以上あるクラスタで取りこぼしが起き、大規模クラスタほど、ラベルに反映される軸が「クラスタの実体」ではなく「ランダムに当たった 3/30 件」に引っ張られる。コード位置と経路差の当初の調査は [[label-coverage-policy-2026-05-29]]（ただし同ページの「CLI/default 10 件」は誤りで、CLI の既定は 3 件）。
-- **LLM 直接グルーピングでは入力の取り方が違う**。`analysis_mode=llm_grouping` には初期・統合ラベリングが無く、`llm_grouping` ステップがグループの見出しと説明を作る。そのとき LLM が見るのはクラスタごとの sample ではなく、コーパス全体から seed=0 の固定 sample で取る最大 `discovery_sample_size`（既定 80）件で、見出しは全件の割り当てより前に決まる。指定カテゴリ分類（`predefined_groups`）では見出しを人が与えるので、この発見段自体を飛ばす（[[llm-grouping-supervised-classification]]）。
+- **LLM 直接グルーピングでは入力の取り方が違う**。`analysis_mode=llm_grouping` には初期・統合ラベリングが無く、`llm_grouping` ステップがグループの見出しと説明を作る。そのとき LLM が見るのはクラスタごとの sample ではなく、コーパス全体から seed=0 の固定 sample で取る最大 `discovery_sample_size`（既定 200。2026-11-25 の [#1255](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1255) までは 80）件で、見出しは全件の割り当てより前に決まる。指定カテゴリ分類（`predefined_groups`）では見出しを人が与えるので、この発見段自体を飛ばす（[[llm-grouping-supervised-classification]]）。`use_all_arguments` を有効にすると、sample ではなく全件を一度に読ませる。
 - **UI の個別意見表示も「設計された代表例」ではない**。表示も judge 入力も配列先頭やランダム sample に依存しがちで、ラベル品質を測る材料とユーザが見る材料がどちらも非設計である。これを揃えるのが後述「代表例選び」レイヤの狙い。
 - **refinement step は current main には無い**。label を後段で polish する `hierarchical_label_refinement` は実験ブランチ上の step であり、しかも representative arguments を入力に取らず「既存ラベル + 子クラスタラベル」だけを書き換える polish-only 設計だった。そのため上流が間違えたラベルを中身と照らして直せず、磨くほど「整った嘘」を固定化しうる。この発見がラベル品質を仕切り直す起点になった。構造の詳細は [[label-refinement-input-scope-2026-05-29]]。
 
@@ -156,4 +156,5 @@ raw artifact と preference records は権限管理できる場所 (`raw/experim
 
 ## Updates
 
+- 2026-12-29: LLM 直接グルーピングの発見用サンプルの既定を 80 件から 200 件に直し、全件を一度に読ませる設定を足した（[#1255](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1255)）。既定のステップ数を 11 個に直し、ラベルを作るステップの番号を [[pipeline]] に合わせた（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）。[#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) の close を反映した
 - 2026-10-21: kouchou-ai main（b71e0b79）と照合し、CLI 既定のラベル生成サンプル数を 10 件から 3 件に訂正した（10 件になるのは `PipelineOrchestrator.from_dict` 経由の時だけ）。LLM 直接グルーピングでの見出しの入力の取り方を追記した。あわせて、8 ステップ前提の番号（step 4-6）を既定 9 ステップ（2 番目の `opinion_classification` は既定で無効）に合わせ、summary・見出し・本文をステップ名の表記に直した。

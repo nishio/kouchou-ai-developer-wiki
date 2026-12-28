@@ -1,7 +1,7 @@
 ---
 title: "PR #883 developer-quickstart 再構成草案 2026-05-31"
 type: analysis
-summary: "PR #883 の developer-quickstart.md 再構成草案。5 読者像 (一般ユーザ / 自治体担当本人 / 組織内デモ役 / WebUI 開発者 / 分析者・研究者) ごとの推奨パス、利用主体先行の環境構築フロー、Mode 1 default 廃止、構造把握スタンスの紹介、代替ルート、を反映した全文。kouchou-ai repo の docs/development/developer-quickstart.md にそのまま置ける形"
+summary: "PR #883 の developer-quickstart.md 再構成草案。5 読者像 (一般ユーザ / 自治体担当本人 / 組織内デモ役 / WebUI 開発者 / 分析者・研究者) ごとの推奨パス、利用主体先行の環境構築フロー、Mode 1 default 廃止、構造把握スタンスの紹介、代替ルート、を反映した全文。2026-05-31 時点の草案で、PR #883 は撤回され本体には入っていない。リンク先と環境変数名が古いので、そのままは使えない"
 sources:
   - pr-883-restructuring-2026-05-31.md
   - decision-flowchart-prototype-2026-05-30.md
@@ -12,7 +12,7 @@ sources:
   - meeting-minutes.md
 ---
 
-[[pr-883-restructuring-2026-05-31]] で整理した再構成方針を反映した、`docs/development/developer-quickstart.md` の置き換え草案。`---` で挟まれた区間がそのまま docs にペーストできる markdown。
+[[pr-883-restructuring-2026-05-31]] で整理した再構成方針を反映した、`docs/development/developer-quickstart.md` の置き換え草案。`---` で挟まれた区間が草案の markdown。2026-05-31 時点の版で、今はそのまま使えない（末尾の Updates を参照）。
 
 ## 草案 (kouchou-ai repo の docs/development/developer-quickstart.md にペースト用)
 
@@ -388,5 +388,6 @@ kouchou-analyze --config config.json
 
 ## Updates
 
+- 2026-12-29: PR [#883](https://github.com/digitaldemocracy2030/kouchou-ai/issues/883) は 2026-05-31 に撤回され、この草案は本体の docs に入っていない。元の Issue [#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876) は別の PR で進み、2026-10-13 に完了した。草案が指す `docs/getting-started/` は `docs/self-hosting/` に改称され（[#1005](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1005)）、`NEXT_PUBLIC_ADMIN_API_KEY` は `ADMIN_API_KEY` の旧名になった（[#1309](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1309)）。
 - 2026-06-01: 定例 feedback を反映し、組織内デモ役の第一候補を手元 Mode 1 固定から hosted demo / Azure 体験環境優先へ補正。手元 Docker Compose は「必要な場合だけ」の選択肢にした
 - 2026-05-31: 初版。[[pr-883-restructuring-2026-05-31]] の再構成方針を反映し、kouchou-ai repo の docs/development/developer-quickstart.md に直接ペーストできる全文草案として作成

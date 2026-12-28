@@ -36,9 +36,9 @@ runner を動かすと、まず workflow 環境の前提差分が順に出た。
 
 今回の重要な教訓は、GitHub Actions 上の `success` が「何を観測した success か」を分けて読む必要があること。`Deploy Documentation` の success は docs build / GitHub Pages deploy の成功であり、production app の Docker runtime build 成功を意味しない。`client build` は checkout された repo 全体で `pnpm --filter @kouchou-ai/public-viewer build` を実行するため、`apps/shared` は普通に見える。どちらも、Docker image の runner stage に `apps/shared` が copy されているかまでは保証しない。[[testing]]より [[source-code]]より
 
-Azure deployment workflow は `apps/public-viewer/Dockerfile` と `apps/static-site-builder/Dockerfile` を build / push し、Container Apps 更新後に HTTP status を見る構成を持つ。ただし今回 PR 上で見えていた success 群をそのまま「この PR head の production runtime が完全に検査された」と読むのは危険だった。少なくとも PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) の失敗時点で問題になったのは、`public-viewer` container の起動後に `entrypoint.sh` が実行する runtime `pnpm run build` であり、そこでは Dockerfile runner stage に明示 copy されたファイルだけが存在する。[[source-code]]より [[github-dev-docs]]より
+当時の Azure deployment workflow は `apps/public-viewer/Dockerfile` と `apps/static-site-builder/Dockerfile` を build / push し、Container Apps 更新後に HTTP status を見る構成だった（今の構成は末尾の Updates）。ただし今回 PR 上で見えていた success 群をそのまま「この PR head の production runtime が完全に検査された」と読むのは危険だった。少なくとも PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) の失敗時点で問題になったのは、`public-viewer` container の起動後に `entrypoint.sh` が実行する runtime `pnpm run build` であり、そこでは Dockerfile runner stage に明示 copy されたファイルだけが存在する。[[source-code]]より [[github-dev-docs]]より
 
-つまり、同じ `public-viewer build` でも観測面が違う。repo checkout 上の build は「source tree 全体がある状態で Next.js build が通るか」を見る。Docker build は「image を作れるか」を見る。container 起動後の runtime build は「runner stage に入れたファイルだけで build / start できるか」を見る。実機 E2E は最後の層まで踏んだため、`apps/shared/csp` 欠落を検出できた。[[source-code]]より
+つまり、当時は同じ `public-viewer build` でも観測面が違った。repo checkout 上の build は「source tree 全体がある状態で Next.js build が通るか」を見る。Docker build は「image を作れるか」を見る。container 起動後の runtime build は「runner stage に入れたファイルだけで build / start できるか」を見る。実機 E2E は最後の層まで踏んだため、`apps/shared/csp` 欠落を検出できた。[[source-code]]より
 
 ## Lessons
 
@@ -70,3 +70,4 @@ E2E が失敗した時は、すぐに workflow を直すより、まず「runner
 - 2026-05-22: 初回作成。Issue [#860](https://github.com/digitaldemocracy2030/kouchou-ai/issues/860) / PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) の Windows 実機 E2E 構築で得た runner、Docker Desktop、readiness check の学びを整理。
 - 2026-05-22: production / docs / client build の success と、実機 E2E が検出した runtime Docker image 欠落の観測面の違いを追記。
 - 2026-05-22: 個人マシン runner を公開 repo の PR / schedule から動かす危険を反映し、許可された手動実行だけに寄せる判断を追記。
+- 2026-12-29: 本文の構成はその後 3 点変わった。(1) container 起動時の build は PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888)（2026-06-01）で撤去され、image を作る時に build する。(2) デプロイの workflow は、HTTP status に加えて最新の版が Ready になるまで待つ（commit `272459bf`、2026-06-02）。(3) `apps/static-site-builder` は PR [#1384](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1384)（2026-12-29）で廃止された。

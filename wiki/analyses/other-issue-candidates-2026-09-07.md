@@ -103,7 +103,7 @@ current mainのWindowsガイドは前提条件でOpenAI / GeminiのAPIキーを�
 ## Updates — 2026-09-08 17:09 [#452](https://github.com/digitaldemocracy2030/kouchou-ai/issues/452) / [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884)を実装してPR作成
 
 - ユーザーの「both go」を受け、両Issueの未assignを再確認してnishioへassign。main `70c14c2` から別worktreeで実装した。
-- [PR #920](https://github.com/digitaldemocracy2030/kouchou-ai/pull/920) / `codex/issue-452-timeout`（`167727c`、未merge）：環境変数 `LLM_REQUEST_TIMEOUT_SECONDS` を追加。既定300秒、正の整数を検証。各providerのチャット・抽出・概要に適用し、workflowで落ちていた `extraction.timeout_seconds` の受け渡しも修正。UI追加はせず、環境変数の導線・優先順位・API再起動をdocsに記載。
+- [PR #920](https://github.com/digitaldemocracy2030/kouchou-ai/pull/920) / `codex/issue-452-timeout`（`167727c`、未merge）：環境変数 `LLM_REQUEST_TIMEOUT_SECONDS` を追加。既定300秒、正の整数を検証。各providerのチャット・抽出・概要に適用し、workflowで落ちていた `extraction.timeout_seconds` の受け渡しも修正（CLI の実行では届いておらず、2026-12-28 の [#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380) で直った）。UI追加はせず、環境変数の導線・優先順位・API再起動をdocsに記載。
 - [#452](https://github.com/digitaldemocracy2030/kouchou-ai/issues/452)はanalysis-core 221テスト、API LLMサービス40テスト成功。GitHub Actionsも成功。SDKリトライ込みの全体制限時間やembeddingは対象外。抽出の既存バッチ期限はキュー待機も含み、同じ設定値を使うことを明記した。
 - [PR #922](https://github.com/digitaldemocracy2030/kouchou-ai/pull/922) / `codex/issue-884-preflight`（`5372637`、未merge）：CSV / Spreadsheet / plugin共通の作成前確認を追加。入力列・件数・非空件数・属性・クラスタ数・モデル・並列数、API確認状態と費用/時間「目安なし」を表示。確認を開くだけでは送信せず、確認後の明示操作でsnapshotを一度だけ送信する。
 - [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884)は管理画面128テスト・型検査・Biome成功。E2E事前確認4件、作成フロー13件（既存skip1件）成功後、確認画面1280px / 375pxの2ケースも成功。実ブラウザとスクリーンショットで表示を確認。検証用dummy APIにモデル一覧のCORSと接続成功fixtureを補修。最新commitのGitHub CIを確認中。
@@ -247,3 +247,7 @@ GitHub liveのopen Issue / PRと候補の本文・コメント・担当を確認
 
 - [#917](https://github.com/digitaldemocracy2030/kouchou-ai/pull/917) / [#916](https://github.com/digitaldemocracy2030/kouchou-ai/issues/916)はtokoroten・Copilot担当のOpenAI Flex対応。PR本文はGPT-5/6系にFlexを自動指定し、明示的に無効化できる案。共通LLM helperとAPIテストの2ファイルを変更している。head `c2bfee9`、draft・mergeable、表示された成功チェックはCodeQLのみ。提供元の最新対応範囲や価格、実モデル動作は今回確認しておらず、通常テスト・buildが成功した完成PRとしては扱わない。
 - [#891](https://github.com/digitaldemocracy2030/kouchou-ai/pull/891) はtokoroten作のWindowsローカル配布prototype。Python・API・静的viewer/adminを同梱する。head `2a27d57` は6月1日から変わらずdraft・mainと競合。PR本文の「admin未同梱」は古く、同HEADのREADMEにはadmin同梱済み、作成フロー全体は未検証、インストーラー未実装とある。詳細は [[github-pr-891-live-2026-06-30]]。今回は説明のための読解で、両PRの変更・draft解除・mergeはしていない。
+
+## Updates — 2026-12-29 `extraction.timeout_seconds` の訂正
+
+- [#920](https://github.com/digitaldemocracy2030/kouchou-ai/issues/920) はプラグイン側だけの修正で、CLI の実行では `extraction.timeout_seconds` を書いても抽出に届いていなかった。[#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380)（2026-12-28 merge）で直った（[[remaining-five-issues-design-2026-12-28]]）

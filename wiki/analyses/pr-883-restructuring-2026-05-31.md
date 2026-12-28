@@ -1,7 +1,7 @@
 ---
 title: "PR #883 quickstart 書き直し方針 2026-05-31"
 type: analysis
-summary: "PR #883 developer-quickstart は merge を急がず、直近 1 週間で固まった整理 (利用主体先行分岐、platform 安定性ティア、Docker Desktop license の決定フロー上の重み、データ量前提、構造把握スタンス) を docs に取り込んでから書き直すべき。現状の 4 モード分岐は読者像と Mode 選択前提が暗黙のため、Docker Desktop が使えない人や自治体担当が詰む構造になっている"
+summary: "（PR #883 は 2026-05-31 に撤回済み）PR #883 developer-quickstart は merge を急がず、直近 1 週間で固まった整理 (利用主体先行分岐、platform 安定性ティア、Docker Desktop license の決定フロー上の重み、データ量前提、構造把握スタンス) を docs に取り込んでから書き直すべき。現状の 4 モード分岐は読者像と Mode 選択前提が暗黙のため、Docker Desktop が使えない人や自治体担当が詰む構造になっている"
 sources:
   - decision-flowchart-prototype-2026-05-30.md
   - slack-flowchart-feedback-2026-05-30.md
@@ -14,7 +14,7 @@ sources:
 
 ## 状況
 
-PR [#883](https://github.com/digitaldemocracy2030/kouchou-ai/issues/883) (`[codex] 開発者向け導線を利用モード別に整理する`, closes `#876`) は 2026-05-29 に作成し、CodeRabbit 2 件 address 済みで人間 reviewer 承認待ち。nishio が 2026-05-31 に「もうちょっと何が語られるべきかを整理してから作るべきだな」と判断。直近 1 週間 (2026-05-26〜30) に固まった整理が docs に反映されていないため、merge を急がず再構成してから land する方針に倒す。
+PR [#883](https://github.com/digitaldemocracy2030/kouchou-ai/issues/883) (`[codex] 開発者向け導線を利用モード別に整理する`, closes `#876`) は 2026-05-29 に作成し、CodeRabbit 2 件 address 済みで人間 reviewer 承認待ちだった（2026-05-31 に撤回して close）。nishio が 2026-05-31 に「もうちょっと何が語られるべきかを整理してから作るべきだな」と判断。直近 1 週間 (2026-05-26〜30) に固まった整理が docs に反映されていないため、merge を急がず再構成してから land する方針に倒す。
 
 ## 現状 PR [#883](https://github.com/digitaldemocracy2030/kouchou-ai/issues/883) の構成 (developer-quickstart.md)
 
@@ -150,3 +150,4 @@ scikit-learn 図の「使える人を探せ」のような率直さで、「自�
 - 2026-05-31: 「開発者」ラベルが 3 サブ役割 (組織内デモ役 / WebUI 開発者 / 分析者・研究者) を一括りにしていたという nishio との対話を反映。「組織内デモ役」をさらに 3 細分 (自治体担当本人 / ベンダー橋渡し役 / NPO 評価役)、合計 5 読者像で再構成する案へ更新。「Mode 1 が default」廃止を明示。Mode 1 は「組織内デモ役」「全体動作確認」のオプションへ位置づけ直す
 - 2026-06-01: 定例での feedback を反映。組織内デモ役には手元 Windows / Docker Compose より、短期は Azure デモ環境で「見せる」導線を優先する方がよい。docs では Hosted demo / Azure 体験環境を第一候補、手元構築が必要な時だけ Mode 1 とする方向へ補正
 - 2026-05-31: 初版。nishio が「もうちょっと何が語られるべきかを整理してから作るべきだな」と判断したのを受けて、現状 PR の構成 / 直近 1 週間の未反映知見 / 詰まる読者シナリオ / 再構成提案を整理した
+- 2026-12-29: PR [#883](https://github.com/digitaldemocracy2030/kouchou-ai/issues/883) は 2026-05-31 に「方向性を見直して撤回」として close された。「次の一手の選択肢」は当時の検討。元の Issue [#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876) は別の PR で進み、2026-10-13 に完了した。

@@ -15,7 +15,7 @@ sources:
 
 ## Summary
 
-今回の Windows 作業では、`work/kouchou-ai/` を一次参照として Issue [#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) の `setup_win.bat` 文字化け問題を修正し、draft PR [#858](https://github.com/digitaldemocracy2030/kouchou-ai/issues/858) まで作成した。あわせて developer-wiki 側では Python が未導入だったため、Python 3.14.5 と PyYAML を入れて `scripts/lint_wiki.py` を実行できる状態にした。[[source-code]]より [[github-dev-docs]]より
+今回の Windows 作業では、`work/kouchou-ai/` を一次参照として Issue [#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) の `setup_win.bat` 文字化け問題を修正し、draft PR [#858](https://github.com/digitaldemocracy2030/kouchou-ai/issues/858) まで作成した（後に close。採用された方針は末尾の Updates）。あわせて developer-wiki 側では Python が未導入だったため、Python 3.14.5 と PyYAML を入れて `scripts/lint_wiki.py` を実行できる状態にした。[[source-code]]より [[github-dev-docs]]より
 
 個人情報を残さないため、ローカルユーザー名、メールアドレス、絶対パス、端末固有の詳細はこのメモでは扱わない。公開される Issue / PR 番号、ブランチ名、ツール名、一般化した環境差分だけを記録する。
 
@@ -45,10 +45,10 @@ wiki 側の管理では、Python 導入後に `scripts/lint_wiki.py` を走ら�
 
 ## Open Questions
 
-- Windows 用 setup script は、長期的には `.bat` のまま維持するべきか、PowerShell script へ寄せるべきか。
 - 非専門家向けの Windows 導線は、native Windows を厚く支えるより、Docker Desktop / WSL2 のどちらを正規入口として前面に出すべきか。
 - `scripts/lint_wiki.py` 側で `PYTHONIOENCODING=utf-8` 前提を README 化するか、スクリプト自身が Windows console 出力をより安全に扱うべきか。
 
 ## Updates
 
 - 2026-05-22: 初回作成。Issue [#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) / draft PR [#858](https://github.com/digitaldemocracy2030/kouchou-ai/issues/858) と、Windows 上で Python を導入して wiki lint を復旧した体験を、個人情報を除いて整理。
+- 2026-12-29: PR [#858](https://github.com/digitaldemocracy2030/kouchou-ai/issues/858) は merge せず close された。採用されたのは、`.bat` を ASCII だけの短い起動役にし、日本語の案内と入力を PowerShell に分ける PR [#863](https://github.com/digitaldemocracy2030/kouchou-ai/issues/863)（2026-06-01 merge）で、[#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) も close 済み。Open Questions の「`.bat` のままか PowerShell か」は決着したので外した。[[windows-setup-encoding-decision]]

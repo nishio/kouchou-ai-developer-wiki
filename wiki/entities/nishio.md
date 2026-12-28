@@ -24,7 +24,7 @@ sources:
 
 ## 周辺活動（[[dd2030]] 全般）
 
-- `oss_weekly_reporter` の運用（本 Wiki ingestion 元の一つ）
+- `oss_weekly_reporter` の運用（本 Wiki ingestion 元の一つ。2026-10-22 に更新停止）
 - DD2030 website への [[broad-listening-book|ブロードリスニング本]]プロジェクト追加（`digitaldemocracy2030/website` の PR [#212](https://github.com/digitaldemocracy2030/website/pull/212)、2026-05）
 - Slack ログ公開（CC-BY）の発議（2026-05）。2026-06-10 に `digitaldemocracy2030/slack-logs` でデータを CC BY 4.0 とすることが確定した（[[slack-logs-repository]]）
 - 2026-04 に `nishio/dd2030-wiki`（Quartz + GitHub Pages）で DD2030 全体の Wiki を個人で試作し、2026-05 には Outline（MCP 連携）も試した。Wiki は 2026-07-09 に `digitaldemocracy2030/dd2030-wiki` へ移管され、公開サイトも `digitaldemocracy2030.github.io/dd2030-wiki/` に移った（旧 URL は移動告知ページ）
@@ -43,3 +43,4 @@ sources:
 
 - 2026-05-17: 初回作成
 - 2026-10-21: 300 件規模の分析を議事メモ 2026-05-18 見出しの記述（社内）に合わせて訂正し（以前は「チームみらいで」と誤記。"vive 広聴AI" は 2025-07-09 見出しの命名）、website PR のリンク先を website リポジトリに直し、Slack ログ公開と dd2030-wiki の記述をその後の経過（slack-logs で CC BY 4.0 が確定、2026-07-09 に org へ移管）に更新した
+- 2026-12-29: `oss_weekly_reporter` は 2026-10-22 に更新を停止したと書き足した（[[slack-logs-repository]]）

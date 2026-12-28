@@ -1,7 +1,7 @@
 ---
 title: ブラウザ版（kouchou-ai-serverless）の取り込み方の検討 2026-11-24
 type: analysis
-summary: "tokoroten のブラウザ版を広聴AI に取り込む 3 つの形（dd2030 org への repo 移管／本体 monorepo への統合／結果形式だけ合わせる）を、2026-11-24 の両 repo の実物で比べた。推奨は『repo 移管＋結果形式の契約合わせ』で、monorepo 統合は今はしない。移管は tokoroten にしかできない（nishio は push 権限なし）。ブラウザ版の JSON を本体の公開経路に流すと、元コメント本文の既定 off（#1155）を素通りする穴も見つけた"
+summary: "tokoroten のブラウザ版を広聴AI に取り込む 3 つの形（dd2030 org への repo 移管／本体 monorepo への統合／結果形式だけ合わせる）を、2026-11-24 の両 repo の実物で比べた。当初の推奨は『repo 移管＋結果形式の契約合わせ』だったが、同じ日に移管でなく fork を選び、dd2030 org に置いた。monorepo 統合はしない。調査で見つけた、ブラウザ版の JSON を本体の公開経路に流すと元コメント本文が公開される穴は、2026-11-25 に本体で塞いだ"
 sources:
   - serverless-relationship-2026-09-08.md
   - source-code.md
@@ -10,7 +10,7 @@ sources:
 
 ## 結論
 
-- **推奨: repo を digitaldemocracy2030 org に移管し（別 repo のまま）、結果形式を本体の公開契約 `public_result.json` に合わせる。** 本体 monorepo へのコード統合は今はしない
+- **当初の推奨（同じ日に fork を選んだ。末尾の Updates を参照）: repo を digitaldemocracy2030 org に移管し（別 repo のまま）、結果形式を本体の公開契約 `public_result.json` に合わせる。** 本体 monorepo へのコード統合は今はしない
 - 移管で減るのは「tokoroten 一人が merge しないと何も進まない」状態。統合で得られるもの（型・プロンプトの一本化）は、契約と検査で大半を代替できる
 - 移管の操作は repo の持ち主の tokoroten にしかできない。nishio は ブラウザ版 repo に push 権限がない（collaborators API が 403）。[#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921) が「tokoroten のアクション待ち」（2026-11-08）なのと同じ所で止まる
 
@@ -40,7 +40,7 @@ sources:
 
 ブラウザ版の `public/sample-report.json`（意見 7,491・クラスタ 111・元コメント 2,000）を本体の `analysis_core.validate_output` に通すと**参照整合性の問題 0 件**、`build_public_result()` も通った。表示の互換はおおむね保たれている。
 
-ただし `build_public_result()` は入力の `comments` をそのまま公開側へ写す。本体では元コメント本文の公開はレポート単位の opt-in（既定 off、[#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155)）で、その判定は**集計ステップ**（`hierarchical_aggregation.py` の `enable_original_comments`）にしかない。ブラウザ版の JSON は常に元コメントを含むので、本体の静的書き出しや公開 API の経路に持ち込むと、既定 off を素通りして元コメントが公開される。どの形で取り込むにしても、先に塞ぐ必要がある。
+ただし `build_public_result()` は入力の `comments` をそのまま公開側へ写す。本体では元コメント本文の公開はレポート単位の opt-in（既定 off、[#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155)）で、その判定は**集計ステップ**（`hierarchical_aggregation.py` の `enable_original_comments`）にしかない。ブラウザ版の JSON は常に元コメントを含むので、本体の静的書き出しや公開 API の経路に持ち込むと、既定 off を素通りして元コメントが公開される。どの形で取り込むにしても、先に塞ぐ必要がある（2026-11-25 に [#1246](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1246) で塞いだ）。
 
 ## 3 つの形の比較
 
@@ -71,12 +71,11 @@ C だけでは、今の「tokoroten 一人が止まると依存更新も止ま�
 
 ## Open Questions
 
-- tokoroten が移管を望むか。望まない場合、C だけで進めるか、fork を org に置くか（fork は保守の分裂になるので推奨しない）
-- 移管後に「本体と同じ版番号・release に乗せるか」。乗せないなら、docs には対応する本体の版を書く
-- 本体の公開経路で元コメントを落とす修正を、外部 JSON の取り込みが無い今の段階で入れるか（本体の取り込み口は入力 CSV だけで結果 JSON を受け付けないので、今の実害は静的書き出しの入力を手で組む人に限られる）
+- org 版を「本体と同じ版番号・release に乗せるか」。乗せないなら、docs には対応する本体の版を書く
 
 ## Updates
 
+- 2026-12-29: Open Questions から 2 件を外した。取り込み方は 2026-11-24 に fork で決着した。元コメントの穴は [#1246](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1246)（2026-11-25 merge）で塞がり、`build_public_result()` は `enable_original_comments` が真のときだけ本文を公開側へ写す。
 - 2026-11-26: 両版の関係を「ブラウザ版で作ったもののうち experimental 以外はサーバ版で読める」という片方向の約束に絞る西尾の方針案を [[serverless-read-compatibility-contract-2026-11-26]] に記録した。推奨の進め方 3〜4 の契約合わせとテストは、この約束の検査として位置づけ直せる。
 
 - 2026-11-25: 本体 [PR #1245](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1245) で、利用者向け3ページの案内をorg版のブラウザ画面へ、開発者向け1ページをorgリポジトリと共通契約テストの説明へ更新した。別プロジェクトとしての位置づけは維持する。リンク先の応答、生成HTML4ページ、`mkdocs build --strict` を確認。作成時点で未merge。

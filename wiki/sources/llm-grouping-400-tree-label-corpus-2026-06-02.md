@@ -99,7 +99,7 @@ labelling / refinement run:
 
 この corpus は、既存 artifact を整理した retrospective / exploratory corpus である。current `main` から 1 要素だけ変えた clean experiment ではないため、方式採用の直接根拠にはしない。価値は、tree / labelling / judge / human observation を横並びにして、次に 1 要素だけ変える実験を設計する材料を作った点にある。[[nishio-one-factor-experiment-principle-2026-06-02]]より
 
-また、この corpus は当初 blind A/B の human preference を持っていなかった。2026-06-03 に first slice として、`hierarchical_8_40` tree を固定し、`none` vs `setwise` の label variants から 24 件の pending question を `human_preference_questions.jsonl` に生成した。まだ人間回答は入っておらず、`human_preferences.jsonl` は空である。[[codex-log-label-preference-bundle-2026-06-03]]より
+また、この corpus は当初 blind A/B の human preference を持っていなかった。2026-06-03 に first slice として、`hierarchical_8_40` tree を固定し、`none` vs `setwise` の label variants から 24 件の pending question を `human_preference_questions.jsonl` に生成した。この時点では人間回答は入っておらず、`human_preferences.jsonl` は空だった（その後の回答は末尾の Updates）。[[codex-log-label-preference-bundle-2026-06-03]]より
 
 ## Open Questions
 
@@ -117,3 +117,4 @@ labelling / refinement run:
 
 - 2026-11-07: Open Questions から除去 — 「A/B preference bundle は、この corpus の `bundles/tree_label_matrix.html` を拡張して作るか、別の comparison UI を作るか。」。既存matrixを直接拡張するだけでなく別の blind A/B bundle を生成する first slice を実施済み。（根拠: 0f2ebe6:wiki/sources/llm-grouping-400-tree-label-corpus-2026-06-02.md:116（既存 Updates））。
 - 2026-11-07: Open Questions から除去 — 「生成済み label_preference_ab.html をそのまま human review に使うか、回答入力 UI を別に作るか。」。HTMLに回答フォームとJSONL出力を追加し、完成回答だけ出力する操作確認も完了。（根拠: 0f2ebe6:wiki/sources/codex-log-label-preference-bundle-2026-06-03.md:90（既存 Updates）；0f2ebe6:wiki/sources/codex-log-label-preference-bundle-2026-06-03.md:91（既存 Updates））。
+- 2026-12-29: `none` vs `setwise`（v1）には、2026-06-03 に 7 件の人間回答が入り、7 件とも `setwise` が勝った。回答は `archives/v1_none_vs_setwise_refine_2026-06-03/` に分けて保存し、bundle は `setwise` vs `short`（v2）に組み替えた。[[labelling-prompt-few-shot-template-confound-2026-06-03]]

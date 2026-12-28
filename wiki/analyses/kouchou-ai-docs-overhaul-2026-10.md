@@ -13,7 +13,7 @@ sources:
 
 2026-10、[[kouchou-ai]] 本体ドキュメント（mkdocs サイト `digitaldemocracy2030.github.io/kouchou-ai/` と `README.md`）を、散発的な改善でなく **一連のスプリント**としてまとめて改善した。起点は「docs 方針が [[kouchou-ai-docs-policy-history]] に系譜として集約されていたが、実装は追いついていなかった」こと。計画は [[kouchou-ai-docs-improvement-roadmap-2026-10-13]] に、読者体験の監査は [[docs-persona-review-2026-10-13]] にある。本ページはその **読み物としての総括**（何を・なぜ・どうなったか・どう進めたか）。
 
-結果として本体 repo に **PR [#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)〜[#1006](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1006) / [#1008](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1008)〜[#1010](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1010)（計 12 本）** を投入・merge し、`v4.1.0` を発行、issue **[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) / [#977](https://github.com/digitaldemocracy2030/kouchou-ai/issues/977) / [#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)** を決着させた。
+結果として本体 repo に **PR [#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)〜[#1006](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1006) / [#1008](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1008)〜[#1010](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1010)（計 12 本）** を投入・merge し（[#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)〜[#1001](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1001) の 4 本が `v4.1.0`、残り 8 本は `v4.2.0` に収録）、issue **[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) / [#977](https://github.com/digitaldemocracy2030/kouchou-ai/issues/977) / [#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)** を決着させた。
 
 ## 出発点：なぜ docs を直したか
 
@@ -29,7 +29,7 @@ sources:
 
 | フェーズ | 中身 | 主な PR |
 |---|---|---|
-| **Tier 0** | nav 未登録 6 ページ登録＋`validation.nav.omitted_files: warn` の **rot-gate**（以後の orphan を CI が検知）、CLI の embedding モデル設定を明記 | [#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)、`v4.1.0` 発行 |
+| **Tier 0** | nav 未登録 6 ページ登録＋`validation.nav.omitted_files: warn` の **rot-gate**（以後の orphan を CI が検知）、CLI の embedding モデル設定を明記 | [#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998) |
 | **T1（入口の reader-facing）** | `index.md` を **demo-first の「目的別ガイド」**（読者像で分岐）に、`how-to-use` を最新 WebUI に追従、WebUI 変更時に how-to-use 更新を促す**非ブロッキング reminder** | [#999](https://github.com/digitaldemocracy2030/kouchou-ai/issues/999) / [#1000](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1000) / [#1001](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1001) |
 | **content gap** | 「レポートの読み方」「導入を検討する方へ（費用・PII・相談先）」「結果の信頼性・限界・責任の所在」を新設、FAQ を閲覧者向けに刷新 | [#1002](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1002)（quick fix）/ [#1003](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1003) |
 | **責任所在（[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542)）** | 免責に **責任の 3 レイヤー**（OSS 開発者／サービス運営者／レポート作成者）を明記（footer 2 コピー＋README 日英韓） | [#1004](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1004) / [#1008](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1008) |
@@ -75,7 +75,7 @@ sources:
 
 ## 関連
 
-- [[kouchou-ai-v4-1-0-release-2026-10]]：本 docs 改善を含む v4.1.0 リリース全体の総括（feature/fix/基盤も含む）
+- [[kouchou-ai-v4-1-0-release-2026-10]]：本 docs 改善の最初の 4 本（[#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)〜[#1001](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1001)）を含む v4.1.0 リリース全体の総括（feature/fix/基盤も含む）
 - [[kouchou-ai-docs-improvement-roadmap-2026-10-13]]：計画と各 Tier の意思決定・実行ログ（本ページの詳細版）
 - [[docs-persona-review-2026-10-13]]：7 ペルソナによる読者体験監査（content gap の出所）
 - [[kouchou-ai-docs-policy-history]]：docs 方針の系譜と横断原則
@@ -85,3 +85,4 @@ sources:
 ## Updates
 
 - 2026-11-07: スプリントの PR 件数を summary・本文とも 13 から 12 へ訂正した。列挙は [#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)〜[#1006](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1006) の 9 本と [#1008](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1008)〜[#1010](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1010) の 3 本。12 本すべての merge をローカル履歴で確認した（根拠: kouchou-ai commits `ec9b1fefa`（[#998](https://github.com/digitaldemocracy2030/kouchou-ai/issues/998)）〜`d759df7c4`（[#1006](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1006)）、`bf1ffb1bc`（[#1008](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1008)）、`f83567043`（[#1009](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1009)）、`4b2d08f99`（[#1010](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1010)））。
+- 2026-12-29: 12 本すべてが v4.1.0 に入ったように読める書き方を訂正。v4.1.0 は [#1001](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1001) の merge（`6ad727ee`）に付いたタグで、[#1002](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1002) 以降の 8 本は v4.2.0 に入った（根拠: 本体のタグ）。

@@ -1,7 +1,7 @@
 ---
 title: "書籍リリースに向けた開発計画案 2026-09"
 name: book-release-development-plan-2026-09
-summary: "2026-09 ごろの書籍リリースを前提にした開発計画案 — v4 回帰をテストで保証しつつ、発展性の高い v5 へ移行する"
+summary: "2026-09 ごろの書籍リリースを前提にした開発計画案 — v4 回帰をテストで保証しつつ、発展性の高い v5 へ移行する。2026-12-01 に「v5.0.0 は書籍の発売に合わせて出す」と決まり、9 月という時期の前提は置き換わった"
 type: analysis
 sources:
   - versioning-strategy.md
@@ -230,3 +230,4 @@ main に未反映の open PR 群を、「9 月前に必要」「9 月後でよ�
 
 - 2026-11-07: Open Questions の現状を更新 — 「open PR [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) / [#824](https://github.com/digitaldemocracy2030/kouchou-ai/issues/824) / [#827](https://github.com/digitaldemocracy2030/kouchou-ai/issues/827) のうち、どこまでを 9 月前の対象に含めるか」。列挙した3PRは main に反映済み。過去の「9月前にどこまで含めるか」という予定と実績を分ける。（根拠: kouchou-ai 8ab850682 / 11b2ec55 / dee87a8a1（2026-05-18、[#824](https://github.com/digitaldemocracy2030/kouchou-ai/issues/824) / [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) / [#827](https://github.com/digitaldemocracy2030/kouchou-ai/issues/827)）；0f2ebe6:wiki/analyses/book-release-development-plan-2026-09.md:230（既存 Updates））。
 - 2026-11-07: Open Questions から除去 — 「run_workflow() / plugin system / capability 判定のどこまでを 9 月前に default 化できるか」。workflow 既定化は [#840](https://github.com/digitaldemocracy2030/kouchou-ai/issues/840)、legacy cleanup は [#865](https://github.com/digitaldemocracy2030/kouchou-ai/issues/865) で実施済み。v5 リリース全体の完了とは分ける。（根拠: 0f2ebe6:wiki/analyses/book-release-development-plan-2026-09.md:230（既存 Updates）；kouchou-ai 0e1552dd / e5ed74380）。
+- 2026-12-29: 時期の前提が変わった。2026-09 に書籍の発売も v5 のリリースもなく、nishio は 2026-12-01 に「v5.0.0 は中身を綺麗にしてから、書籍の発売に合わせて出す。今は出さない」と決めた（[[long-term-strategy-2026-11-02]]）。2026-12-25 時点の最新版は v4.2.1。v5.0.0 を出す前に確かめることは [[v5-stable-release-readiness-2026-12-25]] を見る

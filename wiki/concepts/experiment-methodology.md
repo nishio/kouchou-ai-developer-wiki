@@ -134,7 +134,7 @@ artifact の保存先は役割で 3 層に分ける。詳細は [[experiment-res
 
 ポイントは、ラベル品質改善を急いで winner を決めないこと。比較対象を固定し、pairwise preference を集め、judge がそれを再現できるようにしてから採用判断に進む。この lane は Web UI に複雑さを載せず、CLI / `analysis-core`（[[cli]]）を実験場として使い、価値が見えたものだけ product へ昇格させる方針と対になる。
 
-全体傾向把握ユースケースを前提に下流（sampling / rep args / judge）を揃える背景は [[label-quality-redesign-reset-2026-05-30]] と [[analysis-stance]]、人間の判断が要る論点のハブは [[thinking-targets]]。ラベル品質改善の追跡 issue は [#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881)。
+全体傾向把握ユースケースを前提に下流（sampling / rep args / judge）を揃える背景は [[label-quality-redesign-reset-2026-05-30]] と [[analysis-stance]]、人間の判断が要る論点のハブは [[thinking-targets]]。ラベル品質改善の追跡 issue だった [#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) は 2026-11-16 に close した。実験と判断の入口は [[label-quality]]。
 
 ## Open Questions
 
@@ -143,3 +143,7 @@ artifact の保存先は役割で 3 層に分ける。詳細は [[experiment-res
 - pairwise preference の比較単位は cluster label 単位か、label set 全体か。何件あれば judge v1 の calibration と呼べるか。
 - `raw/experiments/` は gitignored local なので、複数人共有が要るとき artifact をどこ（Google Drive / release artifact / 別 repo）へ置くか。
 - 人間 evaluator が複数いるときの disagreement を、label ambiguity として扱うか rubric 不足として扱うか。
+
+## Updates
+
+- 2026-12-29: ラベル品質改善の追跡 issue [#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) が 2026-11-16 に close したので、続きの入口を [[label-quality]] に直した

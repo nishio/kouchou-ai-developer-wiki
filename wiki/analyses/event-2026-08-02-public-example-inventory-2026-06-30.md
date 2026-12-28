@@ -63,7 +63,7 @@ Azure デモ環境は、現時点では「自分のデータを投入する場�
 | Web book 付録の残候補 | public catalog | 東大阪市、太田市、田原本町、富岡市、長崎県知事選など、既存棚卸しにない候補を public catalog から拾える。[[broad-listening-book-public-case-appendix-2026-06-30]]より | 個別 primary URL 未確認のまま demo / 外部資料に載せない。source strength と tool lineage を再分類する。 | next verification queue |
 | 朝日新聞 | book case | ラベル抽象化、SNS キーワード設計、外れ値除外要望など、技術説明の lesson が多い。[[broad-listening-book-extractions]]より | 図表・紙面・引用・画像は権利確認が必要。 | lesson 用。viewer demo にはしない |
 | その他企業・NPO系 | book / meeting references | 公共 sector 以外の利用可能性を示せる。[[broad-listening-book-source]]より | 権利者、顔出し、公開範囲の確認が必要。富士通は別行の LLM直接分類 adjacent として扱う。 | owner confirmation 後 |
-| 岩手県 / 郡山 / kuu village | meeting references | pipeline of prospects として、広聴AIが複数現場で話題化していることを示せる。[[meeting-minutes]]より | 公開 artifact が未確認。Slack / 議事録だけで外部説明しない。 | background only |
+| 郡山 / kuu village | meeting references | pipeline of prospects として、広聴AIが複数現場で話題化していることを示せる。[[meeting-minutes]]より | 公開 artifact が未確認。Slack / 議事録だけで外部説明しない。 | background only |
 | 相模原市意見募集結果 PDF | municipality official PDF | 市民意見として広聴AI / いどばた / AI avatar / ブロードリスニング技術の活用提案があり、市の回答が付いた official document。[[public-web-broadlistening-japan-use-cases-2026-06-30]]より | 実施済み case ではない。municipality demand signal として扱い、demo / 実績には使わない。 | background only |
 | synthetic sample CSV | 自前で作るサンプル | 権利・個人情報リスクが低く、admin upload の操作説明に使える。 | 現実の説得力は弱い。サンプル設計が必要。 | fallback / technical dry-run |
 
@@ -108,6 +108,7 @@ Azure デモ環境は、現時点では「自分のデータを投入する場�
 
 ## Updates
 
+- 2026-12-29: 公開 artifact が未確認の行から岩手県を外した。岩手県は県の公式ページと PDF を確認済みで、独立した行がある。
 - 2026-06-30 19:04 JST: `#dd_prance_event2026` の 8/2 実践セッション計画を反映し、奈良 / 舞鶴2040は planning lead として優先度が上がるが、外部 proof は primary public source で扱う方針を追記した。
 - 2026-06-30: 18:46 JST の追加検索を反映し、東京都AI戦略いどばた会議 / すぎなみブロードリスニング / 中央区みんなでアップデート会議を tool ecosystem context に追加した。相模原市 official PDF は demand signal であり、実績・demo には使わない。
 - 2026-06-30: 18:13 JST の book 章確認を反映し、Code for Japan / 公明党 / litela / 富士通を first demo ではなく implementation partner / adjacent practice として棚卸しへ追加した。長崎県知事選は public report URL 未確認の候補に残した。
