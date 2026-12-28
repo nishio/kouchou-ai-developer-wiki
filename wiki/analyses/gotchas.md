@@ -255,6 +255,8 @@ PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では 
 - 「データが無い」を無条件に「新しい環境」とみなさない。関連するデータが残っていれば、欠落として失敗にする
 - 見逃していた失敗を止めるように直す PR では、merge の前に、その確認が本番の権限で通るかを確かめる。Azure では、リソースを管理するロールと、Blob の中身を読み書きするロールは別
 
+確認が、守りたいものと同じ ID・同じ経路で動くかも先に見る。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、デプロイ用の ID で読めても API が読める証明にならないと分かり、workflow から確認の step を外す形に変えた（2026-12-29、未 merge）。[[report-status-overwrite-risk-2026-12-29]]より
+
 ### 続けて merge すると、途中の commit のデプロイは `cancelled` になる
 
 デプロイの workflow は同時に 1 つだけ動く。実行中のものは止めないが、待っている実行は 1 つしか残らず、新しい push が来ると古い方が取り消される（GitHub Actions の `concurrency` の動き）。2026-12-28 に PR を続けて merge したときも、途中の commit は `cancelled` になり、最後の commit のデプロイが成功して、途中の変更もそこに含まれた。**`cancelled` を見たら、その commit ではなく、それを含む後の commit のデプロイが成功したかを見る**。

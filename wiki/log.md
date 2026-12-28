@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:37] filing-back | Gemini 3.8 Flash の新しい単価への切り替えが main に入った
+
+- [#1392](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1392)（main `c5cf6dad`）。デプロイの成功を確かめた。[[meeting-report-draft]]・[[issue-triage-2026-12-28]] を更新し、[[gotchas]] に「確認は、守りたいものと同じ ID・経路で動くか」を足した
+- 次：2027-01-01 以降に、管理画面で新しい単価が出るかを見る。その後 `next_price` を `price` に移す
+
 ## [2026-12-29 01:37] filing-back | 書き出す HTML に説明文と OGP 画像の指定を戻す PR が main に入った
 
 - [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)（main `c6c0f571`、[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) は close）。[[static-export-without-node-build-2026-12-29]]・[[deployment]]・[[meeting-report-draft]] を更新
