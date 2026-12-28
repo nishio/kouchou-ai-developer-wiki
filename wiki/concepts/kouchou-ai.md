@@ -43,7 +43,6 @@ DD2030 公式ページは、TTTC を起源に置きつつ、2024 年の東京都
 | `api` | 8000 | Python 3.12 / FastAPI / Rye |
 | `public-viewer` | 3000 | Next.js 16 / Chakra UI / Plotly.js |
 | `admin` | 4000 | Next.js 16 |
-| `static-site-builder` | 3200 | Express 5 / TS（public-viewer の静的書き出しを ZIP 化） |
 | `ollama` (opt-in) | 11434 | Local LLM |
 
 ## コア機能
@@ -69,7 +68,7 @@ DD2030 公式ページは、TTTC を起源に置きつつ、2024 年の東京都
 | `server/` | `apps/api/` | `api`（変更なし） |
 | `client/` | `apps/public-viewer/` | `client` → `public-viewer` |
 | `client-admin/` | `apps/admin/` | `client-admin` → `admin` |
-| `client-static-build/` | `apps/static-site-builder/` | `client-static-build` → `static-site-builder` |
+| `client-static-build/` | `apps/static-site-builder/` | `client-static-build` → `static-site-builder`（2026-12-29 に廃止） |
 
 今はディレクトリ名と Docker サービス名が一致している。API の Python コードも `src.*` として import され（例: `uvicorn src.main:app`）、`server` というモジュール名は使っていない。旧名が残っているのは主に次の箇所。
 
@@ -87,6 +86,7 @@ README・`skills/kouchou-ai-development/SKILL.md`・`docs/deployment/github-page
 
 ## Updates
 
+- 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）を反映。[[static-export-without-node-build-2026-12-29]]より
 - 2026-10-21: 「命名上の混乱」節を「命名の再編（2026-01）と旧名の名残」に書き換え。出典の 2026-01-19 定例は改名済みの報告で、PR [#746](https://github.com/digitaldemocracy2030/kouchou-ai/issues/746) で main に入っていた。main `b71e0b79` と照合し、旧名が残る箇所を列挙
 - 2026-10-18: static-site-builder を Express 5 に、CLI のパッケージ名を `kouchou-ai-analysis-core` に訂正。v5.0 未リリース（最新タグ v4.1.0）を明記
 - 2026-06-30: [[public-web-kouchouai-tttc-lineage-2026-06-30]] を反映し、DD2030 公式ページ上の TTTC 起源 / 国内前史 / 2025-03-16 OSS 公開の公開説明を追加。公開事例では前史と広聴AI confirmed case を混ぜない。

@@ -5,7 +5,7 @@
 
 analysis-core-and-web-ui	concept	concepts/analysis-core-and-web-ui.md	Web UI が analysis-core を consumer として使い、Web は JSON、CLI は観察用HTMLを持つ理由
 analysis-stance	concept	concepts/analysis-stance.md	広聴AI は構造把握スタンスのツールであって、定量分析スタンスのツールではない。クラスタサイズと頻度分布で全体を分かったことにする (定量分析倒れ) のではなく、ユーザに全体構造を読ませることを目的とする。Web UI が担う唯一の全体傾向把握ユースケース (= tokoroten 言い換えで『デカい見落とし / デカい違和感を見つける』) も、構造把握スタンスで実現する
-architecture-overview	concept	concepts/architecture-overview.md	kouchou-ai のランタイム構成 — api / public-viewer / admin / static-site-builder / ollama の 5 サービス
+architecture-overview	concept	concepts/architecture-overview.md	kouchou-ai のランタイム構成 — api / public-viewer / admin / ollama の 4 サービス
 broadlistening	concept	concepts/broadlistening.md	ブロードリスニング — 大規模自由記述意見を LLM で集約・クラスタリングし「意見の地図」を作る手法
 cli	concept	concepts/cli.md	kouchou-analyze CLI と python -m analysis_core — pip install で使える
 coding-agents	concept	concepts/coding-agents.md	Devin / Claude Code / Codex の協働運用 — kouchou-ai での AI コーディング実態
@@ -420,6 +420,7 @@ source-review-findings-2026-10-16	analysis	analyses/source-review-findings-2026-
 spherical-kmeans-experiment-scope-2026-06-30	analysis	analyses/spherical-kmeans-experiment-scope-2026-06-30.md	Slack で出た Spherical K-means / Faiss K-means は、current main の 2D UMAP + KMeans を即置換する判断ではなく、clustering 空間・clustering objective・実装 backend を分けた clean experiment 候補として扱うべき
 sprint-group1-prs-2026-10-29	analysis	analyses/sprint-group1-prs-2026-10-29.md	10-28 棚卸しの第 1 群 5 件のうち 4 件（#79 費用概算、#292 課金と 429 の docs、#493 散布図ホイール、#1130 接続チェックのエラー詳細）を PR #1161〜#1164 にした。#1128 は別作業の #1154 で本体修正済み。各 PR で AI が置いた仮定と、人間に確かめてほしい点を記録する
 stale-issue-disposition-2026-11-02	analysis	analyses/stale-issue-disposition-2026-11-02.md	2026-11-02 時点の open Issue 96 件を最終更新の古い順に並べ、最終更新が 2026-03 より前の 42 件（8〜19 か月、うち 40 件は 15 か月以上）を close（完了・動機解消）9 / close（not planned）12 / 親に統合 4 / assignee 確認 10 / open 維持 7 に振り分けた考察。貼れる close コメント案と、#454 の TBD を埋める Cold List 運用ルール案を含む。2026-05〜10 更新の 54 件は短い所見のみ
+static-export-without-node-build-2026-12-29	analysis	analyses/static-export-without-node-build-2026-12-29.md	管理画面の HTML 書き出しが、レポートを書き出すたびに画面をビルドする方式から、事前にビルドした画面とレポートのデータを API が組み立てる方式に変わった。理由・仕組み・段階の踏み方・利用者への影響・残件をまとめた解説
 strategic-development-order-2026-05-23	analysis	analyses/strategic-development-order-2026-05-23.md	Issue 消化順ではなく、CLI / workflow / plugin / Web 配布を 3 層のプラットフォームとして見ると、先に固めるべきなのは `analysis-core` の共通基盤と plugin 実験の本番導線である
 takeaway-grounding-prototype-2026-12-28	analysis	analyses/takeaway-grounding-prototype-2026-12-28.md	クラスタ説明文を全意見と突き合わせる試作（#172）の記録。根拠のリンクだけでは、あいまいな説明文が逆の立場の両方に支えられて見えるため、意見どうしの対立を意見の側から探す必要があった。精度・限界・本体に入れる前の論点を含む
 tea-latte-opinion-dataset-feasibility-2026-10-10	analysis	analyses/tea-latte-opinion-dataset-feasibility-2026-10-10.md	午後の紅茶二商品の好みは日常的な意見分岐の教材候補だが、二派の比率ではなく評価軸・両方への評価・比較条件を読む探索データとして扱う

@@ -1,7 +1,7 @@
 ---
-title: "アーキテクチャ概要(5 サービス構成)"
+title: "アーキテクチャ概要(4 サービス構成)"
 name: architecture-overview
-summary: "kouchou-ai のランタイム構成 — api / public-viewer / admin / static-site-builder / ollama の 5 サービス"
+summary: "kouchou-ai のランタイム構成 — api / public-viewer / admin / ollama の 4 サービス"
 type: concept
 sources:
   - github-dev-docs.md
@@ -12,10 +12,9 @@ sources:
 
 | Service | Path | Port | Stack | 役割 |
 |---|---|---|---|---|
-| `api` | `apps/api/` | 8000 | Python 3.12 / FastAPI / Rye | REST API、[[pipeline]] 実行、admin endpoints |
+| `api` | `apps/api/` | 8000 | Python 3.12 / FastAPI / Rye | REST API、[[pipeline]] 実行、admin endpoints、レポートの HTML 書き出し |
 | `public-viewer` | `apps/public-viewer/` | 3000 | Next.js 16 / TS / Chakra UI / Plotly.js | 一般ユーザ向けレポートビューア |
 | `admin` | `apps/admin/` | 4000 | Next.js 16 | レポート作成・編集・plugin 設定 |
-| `static-site-builder` | `apps/static-site-builder/` | 3200 | Express 5 / TS（archiver） | public-viewer の静的書き出しを起動し ZIP で返す |
 | `ollama` (opt-in) | — | 11434（ホスト側は `.env` の `OLLAMA_HOST_PORT` で変更可） | Ollama | ローカル LLM 推論。**NVIDIA GPU が必須**（compose が NVIDIA の GPU を予約するので、NVIDIA ドライバと Container Toolkit 相当が無い環境や macOS では起動しない）。VRAM は 8GB 以上推奨。GPU が無ければ、ホストで動かす Ollama / LM Studio などを LocalLLM として使う（[[llm-providers]]） |
 | `dummy-server` (dev) | `utils/dummy-server/` | 8002（dev only） | Next.js 16 | FE 開発と E2E 用のモック API（route handler で応答。pnpm workspace の外） |
 
@@ -23,8 +22,8 @@ sources:
 
 ## ワークスペース構成
 
-- `apps/api/`・`apps/public-viewer/`・`apps/admin/`・`apps/static-site-builder/` — 上記サービス
-- `apps/shared/` — public-viewer と admin の `next.config.ts` が import する CSP ヘルパ（`csp.ts`）。サービスでも workspace package でもない（static-site-builder の Dockerfile も、public-viewer をビルドするためにコピーする）
+- `apps/api/`・`apps/public-viewer/`・`apps/admin/` — 上記サービス
+- `apps/shared/` — public-viewer と admin の `next.config.ts` が import する CSP ヘルパ（`csp.ts`）。サービスでも workspace package でもない（api の Dockerfile も、HTML 書き出し用の画面をビルドするためにコピーする）
 - `packages/analysis-core/` — `kouchou-ai-analysis-core` として PyPI 公開している **canonical な解析実装**。CLI (`kouchou-analyze` / `python -m analysis_core`) もここから配信。詳細は [[cli]]。リリース手順は `docs/development/pypi-release.md`
 - `packages/report-schema/` — 共通レポートスキーマ
 - `plugins/*` — `pnpm-workspace.yaml` に宣言だが現状空。input plugin は `apps/api/src/plugins/` 配下（[[plugin-system]] 参照）
@@ -93,12 +92,12 @@ CSV アップロード (admin UI)        ┐
 
 ## Open Questions
 
-- `apps/static-site-builder/` は `skills/` には載るが README のアーキテクチャ図に欠落 — 新規コントリビュータが見落とす（compose では profile なしなので、`docker compose up` で他のサービスと一緒に起動する。admin からはコンテナ間通信で呼ばれ、ホストには公開されない）
 - `plugins/*` workspace glob と実体ディレクトリ不在のギャップ
 - `test/e2e/` (Playwright) と `tests/` (ルート) の役割分担が表面的には不明瞭
 
 ## Updates
 
+- 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）を反映し、4 サービスの構成に改めた。README の図に載っていないという Open Question も、対象がなくなったので外した。[[static-export-without-node-build-2026-12-29]]より
 - 2026-12-25（lint）: `apps/shared/` には CSP ヘルパのほかに、可視化の表示一覧 `reportCharts.ts` も入った（[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314)、2026-12-24 merge）。管理画面の選択肢・初期値と、公開ビューアの既定をここから作る。[[plugin-system]]より
 - 2026-10-21: main `b71e0b79` と照合し、次を訂正。API はパイプラインを subprocess（`sys.executable -m analysis_core`）で起動するが、接続確認とローカル LLM のモデル一覧では `analysis_core` を直接 import する（「import しない」は誤り）。`apps/api/broadlistening/pipeline/` を「旧・sample のみ」から「API の実行時データ置き場（git 管理はサンプルのみ）」に。ollama は NVIDIA GPU 必須、dummy-server は Next.js 16・port 8002、`apps/shared/` はサービスでなく CSP ヘルパ。データフロー図は既定経路で、LLM grouping は別経路と注記
 - 2026-10-18: main `083593ba` と照合し、static-site-builder の技術スタックを Next.js→Express 5 に、旧 `broadlistening/pipeline/` を「shim」→「sample のみ」に訂正。フロー図に `opinion_classification` を追加

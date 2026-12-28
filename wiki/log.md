@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:14] filing-back | HTML 書き出しの作り替えと static-site-builder の廃止を解説するページを作った
+
+- [[static-export-without-node-build-2026-12-29]] を追加（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）。[[architecture-overview]] を 4 サービスに改め、[[deployment]]・[[local-dev-setup]]・[[testing]]・[[glossary]]・[[kouchou-ai]]・[[meeting-report-draft]] も更新
+- 次：Azure 上での書き出しの確認と、説明文・OGP を戻す [#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385)
+
 ## [2026-12-29 00:05] filing-back | 1Password などからキーを渡す設定が main に入ったことを反映した
 
 - [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322)（main `e2748f53`）。main の `merge-gate` と、この変更を含むデプロイの成功を確かめた。続けて merge すると途中のデプロイが `cancelled` になることを [[gotchas]] に書いた。[[testing]]・[[meeting-report-draft]] を更新

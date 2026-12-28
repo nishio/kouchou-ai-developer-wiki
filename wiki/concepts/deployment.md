@@ -29,10 +29,17 @@ Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL�
 
 ## 静的サイト書き出し (GitHub Pages 等)
 
+書き出し方は 2 つある。
+
+- **管理画面の「HTML書き出し」**: API が、事前にビルドした画面とレポートの JSON から ZIP を組み立てる。書き出しは軽いが、説明文と OGP 画像の指定（[#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385) で対応予定）と、最初の HTML に入るレポート本文が無い
+- **`make client-build-static`**: 公開ビューアをビルドし、レポートの内容を HTML に埋め込む。説明文・OGP・本文を HTML に入れたい場合や、GitHub Pages の手順で使う
+
 ```bash
 make client-build-static
 # out/ を任意のホスト先へ
 ```
+
+管理画面の方式が変わった理由と影響は [[static-export-without-node-build-2026-12-29]]。
 
 サブパス配信時は `NEXT_PUBLIC_STATIC_EXPORT_BASE_PATH` を設定（[[gotchas|GitHub Pages サブパスで画像 404 になった歴史]]：PR [#709](https://github.com/digitaldemocracy2030/kouchou-ai/issues/709)）。
 
@@ -74,6 +81,7 @@ PR [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) で Pyt
 
 ## Updates
 
+- 2026-12-29: 管理画面の HTML 書き出しが API に一本化され、`static-site-builder` が廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）ことを「静的サイト書き出し」に反映
 - 2026-12-25（lint）: Makefile から Azure に公開する時、管理キーなどが初期値か空、または Basic 認証が空なら、始める前に止まるようになった（[#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)、2026-12-24 merge）。GitHub Actions のデプロイには影響しない。確かめたのは docker を身代わりにしたテストだけで、実際の Azure では試していない。[[meeting-report-draft]]より
 - 2026-10-21: 2026-06-05 の行に残っていたデモ環境のキー構成の具体（設定項目・設定場所）を外し、本文とあわせて「現在のキー構成は公開 wiki に書かない」抽象度にそろえた
 - 2026-10-18: public-viewer の起動時 build は 2026-06-01（`73b28cbd`）で廃止済みであることを本文に反映。デモ環境のキー構成の記述を公開境界に合わせて抽象化

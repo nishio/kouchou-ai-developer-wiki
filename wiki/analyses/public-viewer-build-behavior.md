@@ -15,7 +15,7 @@ sources:
 下の Findings は 2026-05 時点の記録で、その後の PR で前提が変わった。
 
 - **通常の `pnpm build`（サーバーモード）は API なしで通る。** PR [#888](https://github.com/digitaldemocracy2030/kouchou-ai/issues/888)（2026-06-01 merge）で、`/` と `/faq` は static export 以外ではリクエスト時に描画する（`connection()`）ようになり、`[slug]` の `generateStaticParams()` も空を返す。CI の「Run API-less dynamic build」が、環境変数を渡さずにこの build を確かめている。経緯は [[pr-887-pr-888-runtime-build-removal-episode-2026-06-01]]
-- **build 時にレポート API が要るのは `build:static`（static export）だけ。** `/reports` を読めなければ `generateStaticParams()` が日本語の明示的なエラーで止まる（PR [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835)）。`build:shell` はレポートを読まない。CI は fixture API を立て、`build:shell` / `build:static` に `API_BASEPATH` と `NEXT_PUBLIC_API_BASEPATH` の両方を渡している
+- **build 時にレポート API が要るのは `build:static`（static export）だけ。** `/reports` を読めなければ `generateStaticParams()` が日本語の明示的なエラーで止まる（PR [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835)）。`build:shell` はレポートを読まない（管理画面の HTML 書き出しは 2026-12-29 からこちらを使う。[[static-export-without-node-build-2026-12-29]]）。CI は fixture API を立て、`build:shell` / `build:static` に `API_BASEPATH` と `NEXT_PUBLIC_API_BASEPATH` の両方を渡している
 - **`Reporter` の `API_BASEPATH` 依存は PR [#828](https://github.com/digitaldemocracy2030/kouchou-ai/issues/828)（2026-05-18 merge）で直った。** `app/utils/api.ts` の `getApiUrl()` を通し、URL を組めなければ画像なしとして扱う
 - `/meta/*` の画像は、サーバーモードでは API へ転送する（PR [#1039](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1039)）。`build:static` / `build:shell` では前処理で API の `/meta/*.png` を取り直し、取れなければ手元の画像を使う（PR [#1040](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1040)）
 

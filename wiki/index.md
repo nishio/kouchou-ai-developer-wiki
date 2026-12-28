@@ -25,7 +25,7 @@ summary: 公開レポートの実例から広聴AIの使い方を知り、開発
 - [broadlistening-tool-ecosystem-vision](analyses/broadlistening-tool-ecosystem-vision.md) — simple Web UI + CLI 実験の二段構造エコシステムビジョン（analysis-stance の「別ツールで補完」への答え）
 - [広聴AIの3つの使い方と仕組み](concepts/usage-modes.md) — CLI版・サーバー版・ブラウザ完結版で、どこで設定・分析・保存するかを図解
 - [analysis-core-and-web-ui](concepts/analysis-core-and-web-ui.md) — なぜ Web UI は analysis-core を使う consumer で、Web は JSON、CLI は観察用HTMLを持つのか
-- [architecture-overview](concepts/architecture-overview.md) — 5 サービスのランタイム構成
+- [architecture-overview](concepts/architecture-overview.md) — 4 サービスのランタイム構成
 - [pipeline](concepts/pipeline.md) — 解析パイプライン（extraction → embedding → 階層クラスタリング → 可視化）
 - [versioning-strategy](analyses/versioning-strategy.md) — 2025-12 に決めた v4 凍結 / v5 plugin 化の方針と、その後の実際（main で段階移行、v4.1.0 を 2026-10-13・v4.2.0 を 2026-10-26 に発行、v5 は未リリース）
 - [llm-providers](concepts/llm-providers.md) — OpenAI / Azure / Gemini / OpenRouter / LocalLLM
@@ -89,6 +89,7 @@ summary: 公開レポートの実例から広聴AIの使い方を知り、開発
 - [ブラウザ版の取り込み方の検討](analyses/serverless-integration-options-2026-11-24.md) — org への fork、本体との適合性テスト（54 件中 22 件不一致）、Pages 公開までの判断と経緯
 - [deployment](concepts/deployment.md) — Azure 本番、静的サイト書き出し、PyPI リリース
 - [public-viewer-build-behavior](analyses/public-viewer-build-behavior.md) — public-viewer の build の前提（通常 build は API 不要、API が要るのは `build:static` だけ）と 2026-05 時点の build failure の切り分け
+- [HTML 書き出しの仕組みと static-site-builder の廃止](analyses/static-export-without-node-build-2026-12-29.md) — 毎回ビルドする方式から、事前ビルドした画面とデータを API が組み立てる方式へ。理由・仕組み・影響・残件
 - [npm-vs-pnpm](analyses/npm-vs-pnpm.md) — なぜ pnpm 必須か
 
 ## プロジェクト自体について

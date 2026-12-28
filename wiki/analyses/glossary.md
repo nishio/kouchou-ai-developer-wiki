@@ -50,7 +50,8 @@ sources:
 | api / server | バックエンド FastAPI サービス（path は `apps/api/`） |
 | public-viewer / client | エンドユーザ向け Next.js（"client" は歴史的呼称） |
 | admin | 管理 UI Next.js |
-| static-site-builder | Express 5 / TS の小さなサーバー（port 3200）。`POST /build` で public-viewer の `pnpm run build:static` を実行し、`out/` を ZIP で返す（Next.js アプリそのものではない） |
+| static-site-builder | 公開ビューアを毎回ビルドして HTML の ZIP を返していたサーバー。2026-12-29 に廃止し、API が組み立てる方式に変わった（[[static-export-without-node-build-2026-12-29]]） |
+| shell（書き出しの） | レポートの入っていない公開ビューアの画面。`build:shell` で 1 回だけビルドし、書き出す時にレポートの JSON と組み合わせる |
 | analysis-core | PyPI 公開している解析パッケージ `kouchou-ai-analysis-core` |
 | dummy-server | dev / E2E 用モック API |
 | input plugin / analysis plugin / visualization plugin | [[plugin-system]] の 3 軸 |
@@ -93,6 +94,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: static-site-builder を廃止済みに改め、shell を追加（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）
 - 2026-05-17: 初回作成
 - 2026-05-21: 書籍を「Wiki スコープ外」から「開発向け source」表記へ更新
 - 2026-10-21: main `b71e0b79` と照合し、static-site-builder を「Next.js」から Express 5 のサーバーに、CodeRabbit を「導入検討」から 2025-05 以来の稼働中（Issue [#417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/417) は close 済み）に訂正

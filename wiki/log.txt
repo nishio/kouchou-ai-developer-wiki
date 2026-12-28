@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 00:14	filing-back	HTML 書き出しの作り替えと static-site-builder の廃止を解説するページを作った
 2026-12-29 00:05	filing-back	1Password などからキーを渡す設定が main に入ったことを反映した
 2026-12-29 00:05	filing-back	merge 済みの PR 56 本の見直しを、分析ページにまとめた
 2026-12-29 00:01	filing-back	GitHub Actions の権限を明記する PR が main に入った

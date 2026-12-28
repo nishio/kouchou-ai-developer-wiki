@@ -30,7 +30,7 @@ docker compose up
 # api:           http://localhost:8000
 ```
 
-static-site-builder（3200）も compose で profile が付いていないので、`docker compose up` で一緒に起動する。admin がコンテナ間通信（`http://static-site-builder:3200`）で呼ぶだけなので、ホストには公開されない。
+管理画面の「HTML書き出し」は api が担当する。書き出し用の画面は api のイメージを作る時にビルドされるので、設定は要らない（[[static-export-without-node-build-2026-12-29]]）。
 
 ローカル LLM を使うなら `WITH_GPU=true` を `.env` に書いてから `docker compose --profile ollama up -d`。ホストで既に 11434 が使われている場合は `.env` の `OLLAMA_HOST_PORT` でホスト側ポートだけ変える（アプリの接続先 `ollama:11434` は不変。[[pr-952-ollama-host-port-review-2026-10-06]]）。
 
@@ -75,7 +75,7 @@ make client-setup
 make client-dev -j 3       # viewer + admin + dummy-server を並行起動
 ```
 
-`make client-dev` が起動するのは viewer・admin・dummy-server だけで、static-site-builder は起動しない（`Makefile`）。`apps/admin/.env-sample` にも `CLIENT_STATIC_BUILD_BASEPATH` が無いので、この構成では admin の「HTML書き出し」（静的版のダウンロード）は動かない。試すなら `docker compose up` の構成を使う。
+`make client-dev` が起動するのは viewer・admin・dummy-server だけである（`Makefile`）。dummy-server には書き出しの API が無いので、この構成では admin の「HTML書き出し」（静的版のダウンロード）は動かない。試すなら `docker compose up` の構成を使う。
 
 ## API をネイティブで
 
@@ -139,6 +139,7 @@ AI コーディングエージェントの長期運用では、host machine full
 
 ## Updates
 
+- 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）に合わせ、HTML 書き出しの説明を改めた。以前の版から更新した環境では、`docker compose up -d --build --remove-orphans` で古いコンテナを消せる
 - 2026-12-25（lint）: 「サービス間認証ペア」のうち管理キーは、[#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（2026-12-24 merge）で `ADMIN_API_KEY` が正になった。`NEXT_PUBLIC_ADMIN_API_KEY` は移行期間の予備として読まれるだけで、v5.0 でなくす予定（[#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)）。[[admin-api-key-threat-model-2026-11-11]]より
 - 2026-11-07: 「Docker / docker compose（常に必要）」は Compose で起動する場合の前提。本文の `make client-setup` / `make client-dev` は pnpm で動き、API をネイティブで起動する経路もあるため、ローカル開発全体の必須条件ではない（根拠: kouchou-ai 保存済み main `085366779` の `Makefile`:146–167、本ページ「API をネイティブで」:80–95）。
 - 2026-11-07: `WITH_GPU=true` だけで API の埋め込みが GPU を使用するとは言えない。この値は API イメージの torch を CPU 専用版から PyPI 既定の CUDA 対応版へ切り替えるが、Compose が GPU を割り当てるのは ollama サービスだけで、api サービスに GPU の割り当ては無い（根拠: kouchou-ai 保存済み main `085366779` の `apps/api/Dockerfile`:28–40、`compose.yaml`:23–52・104–110、[[llm-providers]]:69）。

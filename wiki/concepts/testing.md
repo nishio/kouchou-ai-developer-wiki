@@ -48,7 +48,7 @@ sources:
 - E2E: `e2e-tests.yml`（Playwright）、`windows-setup-script.yml` / `windows-real-machine-e2e.yml`、`setup-scripts-env.yml`（setup スクリプトと `.env.example` の整合）
 - その他: `codeql.yml`、`docs.yml`、`publish-analysis-core.yml`、`azure-deploy.yml`、Issue/assign 系 bot
 
-本体の `docs/testing.md` は 2026-10-18 時点でも workflow 5 本・`rye run pytest` 前提の記述のままで、実態とずれている（docs PR 候補）。static-site-builder には build / 型検査の CI が無い。
+本体の `docs/testing.md` は 2026-10-18 時点でも workflow 5 本・`rye run pytest` 前提の記述のままで、実態とずれている（docs PR 候補）。（static-site-builder は 2026-12-29 に廃止した。[[static-export-without-node-build-2026-12-29]]）
 
 ## main に入れる前の必須チェック `merge-gate`（2026-12-28 から）
 
@@ -100,6 +100,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: `static-site-builder` とその CI（`static-site-builder-build.yml`）は廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）。下の 12-24 の節は当時の記録。HTML 書き出しは、通しの E2E が管理画面での操作から表示までを確かめている。[[static-export-without-node-build-2026-12-29]]より
 - 2026-12-28: 通しの E2E と、必須チェック `merge-gate` の節を足した（[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367)）
 - 2026-11-08: Playwright の件のその後。[#1185](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1185)（Playwright 1.64.1）が 11-07 に merge（main `0fb5a408`）され、11-07 の merge 以降の main の Client Tests は 26.04 で green。[#1184](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1184)（24.04 固定）は conflict して不要になり、11-08 に close
 - 2026-11-07: GitHub の Actions と照合。workflow は 23 本（10-18 時点は 22 本）。`ubuntu-latest` が Ubuntu 26.04 に移り、Playwright 1.57.0 が Chromium を入れられないため、main の E2E Tests の定時実行は 10-31 から、Client Tests（viewer states）は 11-07 の push から落ちている。手当ては shingo-ohki の PR [#1184](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1184)（ランナーを 24.04 に固定）と [#1185](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1185)（Playwright 1.64.1 に更新）で、11-07 時点で未 merge。Open Questions の「E2E は CI 非実行」に、今は CI で回っていることを書き足した
