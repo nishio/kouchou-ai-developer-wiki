@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:37] ingest | 広聴AI・Talk to the City・散布図への外部の声を日本・英語圏・台湾から集めた
+
+- [[public-web-voices-broadlistening-2026-12-28]]（声 43 件の台帳）と [[external-voices-needs-2026-12-28]]（考察）を追加。活用事例ではなく、開発者以外の意見と要望を集めた
+- 国をまたいで重なったのは、位置に意味を読む、賛否が分かれない、少数の重要な指摘が埋もれる、の 3 つ。X と YouTube は未収集
+- 次：[#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) の一行に、離れたグループの距離の注意を足すかを決める
+
 ## [2026-12-28 13:31] filing-back | Civic AI の枠組みの中での広聴AI の居場所と方向を考えた
 
 - [[kouchou-ai-place-in-civic-ai-2026-12-28]] を追加。「聞く」段の部品と位置づけ、根拠と対立の表示・返事の支援・投稿者への控え・聞けていない人の明記を方向に挙げた（AI の叩き台）
