@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:39] filing-back | 使わなくなった static-site-builder のコンテナを消した
+
+- nishio がデモ環境から削除し、その後も HTML 書き出しが完了することを確かめた。[[static-export-without-node-build-2026-12-29]] と [[meeting-report-draft]] を更新
+- 次：説明文と OGP を戻す [#1385](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1385)、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) を閉じられるかの判断
+
 ## [2026-12-29 00:37] filing-back | Azure でも HTML 書き出しができることを確かめた
 
 - [[static-export-without-node-build-2026-12-29]] と [[meeting-report-draft]] の「未確認」を書き換えた。nishio がデモ環境の管理画面で操作し、「HTML書き出し完了」と出た
