@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 14:12] filing-back | 調査概要の文例を公開画面で確かめ、文例を直した
+
+- [#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（未 merge）。[[kouchou-ai-place-in-civic-ai-2026-12-28]] に結果と、編集直後に古い本文が残る不具合を記録
+- 次：不具合を Issue にするかを決める
+
 ## [2026-12-28 13:48] filing-back | 調査概要に書くことのひな形を docs に足す PR を出した
 
 - [#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（未 merge）。[[kouchou-ai-place-in-civic-ai-2026-12-28]]・[[meeting-report-draft]] を更新
