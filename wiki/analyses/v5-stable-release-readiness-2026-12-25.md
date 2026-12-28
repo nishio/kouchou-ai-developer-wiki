@@ -177,3 +177,7 @@ main から v4.3.0 を出すと、下の実験的な機能も一緒に世に出�
   - [ ] 見つけた不具合は、再現させてから Issue にする。v5.0 までに直すか、既知の問題として書くかを 1 件ずつ決める
   - [ ] 監査した commit を記録し、その後に入った変更だけを RC の前にもう一度見る
 - 2026-12-29: v4.2.1 と analysis-core 0.4.0 が公開済みであることを summary に反映し、決着した問いを外した。パブコメ用の切り替えは [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1381)（2026-12-28 merge、実験的）で、csv 出力モードとは別の設定 `purpose` になった
+- 2026-12-29: open だった 5 本の PR が main に入った（`a315e0ae`）。v5.0 のリリースノートと監査で扱うこと（AI がまとめた候補）
+  - **リリースノートに書く：一覧を読めない環境では 503 になる（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)）**。レポート一覧が壊れているか失われている環境では、これまで 0 件に見えていた画面が 503 の説明に変わり、直すまでレポートを作れない。保存先の設定が足りない時も、起動に失敗せず、起動して 503 を返す。対処は本体の `docs/deployment/storage-snapshot-operations.md`
+  - **リリースノートに書く：一部だけを分析したレポートの調査概要が 1 文増える（[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)）**。`sample_seed` を使っていなくても、`limit` で切り詰めたレポートの集計をやり直すと増える。翻訳つきなら、調査概要の訳のやり直しが要る。`report.html` を作り直すと、調査概要の段落も増える
+  - **監査で重点的に見る**：[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)・[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)・[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395) は、CodeRabbit が利用上限で未レビューのまま入った。AI（Claude Code）が merge 前に読んだのは実装の差分だけで、テストコードは通読していない。実際の Azure での確認は [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398)

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:41] filing-back | v5.0 のリリースノートに書く変更と、PR をまとめて merge する手順を残した
+
+- [[v5-stable-release-readiness-2026-12-25]] に、利用者から見える動きが変わる [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)・[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394) と、CodeRabbit が未レビューの 3 本を監査で見ることを足した。まとめて merge する時の確かめ方は `AGENTS.md`
+- 次：v5.0 のリリースノートを書く時に、この 2 件を入れる
+
 ## [2026-12-29 05:40] filing-back | レポート一覧を失わないための Issue を閉じ、残りを新しい Issue にまとめた
 
 - [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を close し、残る 3 点（Azure での確認・前の版の保存・同時書き込みの防止）を [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ。main `a315e0ae` の CI とデプロイの成功も確かめた。[[report-status-overwrite-risk-2026-12-29]]・[[meeting-report-draft]] を更新

@@ -232,7 +232,7 @@ sources:
 ## Open Questions
 
 - 決着（2026-11-02・11-20）: close 候補・統合・assignee への確認は、すべて処理した。[#56](https://github.com/digitaldemocracy2030/kouchou-ai/issues/56) はレポート単位の opt-in にした。意見と元コメントの対応の設計は [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) で続く
-- 決着: 今スプリントの 19 件は、2026-12-29 時点で [#592](https://github.com/digitaldemocracy2030/kouchou-ai/issues/592)・[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973)・[#1012](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1012) の 3 件だけが open
+- 決着: 今スプリントの 19 件は、2026-12-29 時点で [#592](https://github.com/digitaldemocracy2030/kouchou-ai/issues/592)・[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973)・[#1012](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1012) の 3 件だけが open（その後、同日に [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) も close。残りは [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ）
 
 ## Updates
 
