@@ -232,6 +232,14 @@ Issue [#860](https://github.com/digitaldemocracy2030/kouchou-ai/issues/860) / PR
 
 PR [#862](https://github.com/digitaldemocracy2030/kouchou-ai/issues/862) では docs deploy や repo checkout 上の client build が success でも、Docker image の runner stage に `apps/shared` が入っていないため、container 起動後の `public-viewer` runtime build が失敗した。**docs build success、source tree 上の build success、Docker image build success、container 起動後の runtime build success は別物**。特に Dockerfile が builder stage / runner stage を分けている場合、repo には存在するファイルでも runtime image には無いことがある。[[windows-real-machine-e2e-lessons]]より [[source-code]]より
 
+### 確認の step が緑でも、対象に触っていないことがある
+
+デプロイ前のストレージ確認は、`STORAGE_TYPE` が渡らず既定値の `local`（読み書きが何もしない実装）で動いていた。ログには例外も出ていたが、終了コードが 0 なので成功扱いだった（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) で修正中）。**確認の step は、成功の印だけでなく、ログで何に対して確かめたかを見る**。書く時は次の 3 つを満たす。
+
+- 対象につながらない設定で動いたら、成功ではなく失敗にする
+- 「データが無い」を無条件に「新しい環境」とみなさない。関連するデータが残っていれば、欠落として失敗にする
+- 見逃していた失敗を止めるように直す PR では、merge の前に、その確認が本番の権限で通るかを確かめる。Azure では、リソースを管理するロールと、Blob の中身を読み書きするロールは別
+
 ### 続けて merge すると、途中の commit のデプロイは `cancelled` になる
 
 デプロイの workflow は同時に 1 つだけ動く。実行中のものは止めないが、待っている実行は 1 つしか残らず、新しい push が来ると古い方が取り消される（GitHub Actions の `concurrency` の動き）。2026-12-28 に PR を続けて merge したときも、途中の commit は `cancelled` になり、最後の commit のデプロイが成功して、途中の変更もそこに含まれた。**`cancelled` を見たら、その commit ではなく、それを含む後の commit のデプロイが成功したかを見る**。
@@ -381,3 +389,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-11-24: 研究会の Issue 振り分けと PR [#1221](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1221)〜[#1224](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1224)・[#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) の作業から、管理画面の「再利用」が入力も引き継ぐこと、`prompt_file` が読まれないこと、意見分類のラベル ID が属性名になり同名の入力属性を上書きすること、`git -C` の worktree パス、Next.js 16.4 の `next dev` の初回停止を追記
 - 2026-12-04: 「main を取り込んだ直後の CodeRabbit は、main 側のファイルを PR の変更として数えることがある」を追加（[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252) の範囲外チェックの誤検知）
 - 2026-12-20: 「`work/` の clone では、親ディレクトリの `node_modules` で依存の欠けが隠れる」を追加（いどばたの依存更新で見つけた）
+- 2026-12-29: 「確認の step が緑でも、対象に触っていないことがある」を追加（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) のレビューより）

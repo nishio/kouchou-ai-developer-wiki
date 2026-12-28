@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:56] filing-back | 棚卸しで出した PR のレビュー結果と、確認の step の落とし穴を残した
+
+- 13 本のうち 12 本が main に入った。残る [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、一覧だけが失われた状態を見逃す点を直し、ドラフトのまま。[[gotchas]]・[[issue-triage-2026-12-28]]・[[fetch-reports-deprecation-and-storage-health-2026-05-26]]・[[meeting-report-draft]] を更新
+- 次：環境側の準備をしてから [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) を merge する。2027-01-01 に変わる Gemini 3.8 Flash の単価の更新
+
 ## [2026-12-29 00:51] filing-back | 使わなくなった static-site-builder のコンテナを削除した
 
 - 止めたままでも HTML 書き出しができることを見てから、nishio がデモ環境から削除した。途中の失敗 1 回は、別のデプロイと重なったためと推定。[[static-export-without-node-build-2026-12-29]] と [[meeting-report-draft]] を更新
