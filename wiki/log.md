@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 14:24] filing-back | 通しの E2E と必須チェック merge-gate を記録した
+
+- [#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) を merge し、main の ruleset で `merge-gate` を必須にした。admin は迂回できる
+- 更新: [[testing]]・[[gotchas]]・[[long-term-strategy-2026-11-02]]・[[kami-of-kouchou-ai-charter-2026-12-20]]・[[meeting-report-draft]]
+
 ## [2026-12-28 14:12] filing-back | 調査概要の文例を公開画面で確かめ、文例を直した
 
 - [#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（未 merge）。[[kouchou-ai-place-in-civic-ai-2026-12-28]] に結果と、編集直後に古い本文が残る不具合を記録

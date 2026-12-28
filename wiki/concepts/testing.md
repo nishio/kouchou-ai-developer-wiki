@@ -22,7 +22,8 @@ sources:
 | analysis-core E2E (実 LLM) | `cd packages/analysis-core && OPENAI_API_KEY=… pytest tests/e2e/ -v`（unit と同じ環境で素の `pytest`） | **約 $0.01/run（gpt-4o-mini）**。`pyproject.toml` の `norecursedirs` で既定除外、**CI 非実行**。キーが無いと全件 skip で終わる（成功したわけではない） |
 | API -> subprocess -> analysis-core 手元 smoke | `cd apps/api && ADMIN_API_KEY=dummy PUBLIC_API_KEY=dummy OPENAI_API_KEY=dummy rye run pytest tests/manual/report_launcher_subprocess_smoke.py -q -s` | `tests/manual/report_launcher_subprocess_smoke.py`。`execute_aggregation()` の再集約 smoke に加えて、`launch_report_generation()` から **通常フロー全体** を本物の subprocess で起動し、`hierarchical_result.json` / `hierarchical_status.json` / `report_status.json` 更新まで確認する。full flow 側は local provider と OpenAI 互換の偽 LLM で extraction / embedding / clustering / overview まで踏む。既定収集の対象外で、明示実行専用。前提は下の「API テストの前提」の 3。[[source-code]]より |
 | Frontend unit (Jest) | `apps/public-viewer/` と `apps/admin/` で `pnpm test` | |
-| Browser E2E (Playwright) | `cd test/e2e && pnpm test`（UI: `pnpm run test:ui`） | 設定詳細は `test/e2e/CLAUDE.md` |
+| Browser E2E (Playwright) | `cd test/e2e && pnpm test`（UI: `pnpm run test:ui`） | 画面を dummy-server につなぐ。設定詳細は `test/e2e/CLAUDE.md` |
+| 通しの E2E（本物の API と分析） | `test/e2e/scripts/fullstack.sh`（API キー不要） | 外部の AI だけを偽物に替える。手元で約 2 分半（ビルドのキャッシュあり）、CI で約 5 分。[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) |
 
 ### API テストの前提
 
@@ -48,6 +49,24 @@ sources:
 - その他: `codeql.yml`、`docs.yml`、`publish-analysis-core.yml`、`azure-deploy.yml`、Issue/assign 系 bot
 
 本体の `docs/testing.md` は 2026-10-18 時点でも workflow 5 本・`rye run pytest` 前提の記述のままで、実態とずれている（docs PR 候補）。static-site-builder には build / 型検査の CI が無い。
+
+## main に入れる前の必須チェック `merge-gate`（2026-12-28 から）
+
+[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) で通しの E2E と `merge-gate` を足し、main の ruleset で `merge-gate` を必須にした。それまで必須チェックは無く、CI が赤でも merge できた。
+
+- **通しの E2E が見るもの**: CSV を選ぶ → 分析 → 公開 → 公開画面で読む → 非公開に戻す、を本物の API・分析・管理画面・公開画面で通す。それまでのブラウザ E2E は dummy-server が相手なので、API・分析・画面のつなぎ目が壊れても気づけなかった
+- **`merge-gate` が見るもの**: 通しの E2E と、同じ commit で動いたほかの PR の workflow がすべて成功したか。テストの workflow は `paths` で絞ってあり、それぞれを必須にすると、動かなかった PR が待ち続ける。必須にするのは `merge-gate` 1 つにし、これ自体は `paths` で絞らない。文書だけの PR では通しの E2E を省く
+- **赤くなることの確認**: 非公開のレポートも API が返す、分析に渡す設定の項目名を変える、管理画面が進み具合の確認をやめる、の 3 種類に壊すと、どれも狙った所で落ちた
+- **見つかった不具合**: 分析の開始直後に AI の応答を複数のスレッドが同時に受け取ると、本文が失われ、分析全体が止まることがあった。30 並列の処理を 100 回ずつ動かし、修正前は 26 回、修正後は 0 回。同じ PR で直した
+
+使うときの注意:
+
+- 落ちた workflow だけを再実行しても `merge-gate` は赤のまま。`merge-gate` も再実行する
+- `merge-gate` が付いていない古い PR は、main を取り込むと付く
+- Organization の admin は必須チェックも迂回できる。承認なしの admin merge をするときは、先に `merge-gate` が緑かを見る（[[gotchas]]）
+- merge queue は使っていない。別々に緑だった PR どうしの組み合わせで壊れた場合は、merge 後の main の CI で分かる
+
+見ていないもの: AI の答えの質、OpenAI 以外の接続先、LLM 直接グルーピング、スプレッドシート・Polis・プラグインからの入力、静的な書き出し、Azure。
 
 ## Playwright + Next.js のコツ
 
@@ -81,6 +100,7 @@ sources:
 
 ## Updates
 
+- 2026-12-28: 通しの E2E と、必須チェック `merge-gate` の節を足した（[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367)）
 - 2026-11-08: Playwright の件のその後。[#1185](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1185)（Playwright 1.64.1）が 11-07 に merge（main `0fb5a408`）され、11-07 の merge 以降の main の Client Tests は 26.04 で green。[#1184](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1184)（24.04 固定）は conflict して不要になり、11-08 に close
 - 2026-11-07: GitHub の Actions と照合。workflow は 23 本（10-18 時点は 22 本）。`ubuntu-latest` が Ubuntu 26.04 に移り、Playwright 1.57.0 が Chromium を入れられないため、main の E2E Tests の定時実行は 10-31 から、Client Tests（viewer states）は 11-07 の push から落ちている。手当ては shingo-ohki の PR [#1184](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1184)（ランナーを 24.04 に固定）と [#1185](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1185)（Playwright 1.64.1 に更新）で、11-07 時点で未 merge。Open Questions の「E2E は CI 非実行」に、今は CI で回っていることを書き足した
 - 2026-11-07（査読を受けて）: 「CI ワークフロー」節の本数に 23 本目の `infra-checks.yml` を、`client-jest.yml` が Jest だけでなく viewer states の Playwright も回すことを書き足した（上の「Client Tests（viewer states）が落ちている」の理由）

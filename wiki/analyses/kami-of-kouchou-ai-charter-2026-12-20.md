@@ -166,3 +166,4 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 - 2026-12-20 16:05：見分け方をもう一度直した。要約のコメントや pull request review の有無ではなく、最新の commit に付く CodeRabbit の check run の結果（success / neutral）で見る
 - 2026-12-24 18:16：「2027 年の進め方の議論の一部として意見を集める」の節を足した。版を `27a3379` に更新
 - 2026-12-21 01:37：「健康の診断で貢献を数え損ねた」「Devin から Kami に話しかける入口」の節を足した。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を merge したことと、CodeRabbit の待ち時間を記録した。版を `8a98665` に更新
+- 2026-12-28：main の ruleset に、1 件の approve に加えて必須チェック `merge-gate` を足した。admin が迂回できることは変わらない。[[testing]]
