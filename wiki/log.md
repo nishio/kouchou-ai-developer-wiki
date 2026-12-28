@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:30] filing-back | パブコメ用の設定と待ち時間の修正から得た知見を残した
+
+- [[testing]] に「設定が処理まで届くかは起動経路を通して確かめる」を、[[pubcom-table-trial-2026-12-20]] に 42 件の再抽出の結果を、[[remaining-five-issues-design-2026-12-28]] に merge 済みと次の設計への申し送りを足した
+- AGENTS.md に、サイトの公開がフォントの取得で落ちた時のやり直し方を足した
+- 次：[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)（分析する回答を無作為に選ぶ設定）
+
 ## [2026-12-29 00:25] filing-back | HTML 書き出しの一本化（#1384）を merge 後に見直した
 
 - 差分を読み、差し戻すような問題は無かった。ビルドの失敗で `make build`・`make azure-build` が止まることを、docker を偽物に替えた実行で変更前と比べて確かめた

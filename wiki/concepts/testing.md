@@ -210,3 +210,12 @@ sources:
 - **使った worktree は、`git worktree remove` だけでは消しきれないことがある**。コンテナが root で書いたキャッシュや分析の記録が `apps/api` に残り、権限のエラーになる。管理者権限で消す
 - **比べる時は、直らない側にも時間の上限を決める**。修正ありは約 6 秒で反映されたので、修正なしは 90 秒で打ち切った。この測り方で言えるのは「90 秒では反映されない」までで、何分残るかは別に測る（調査概要では約 5 分 20 秒だった）
 - **merge の直前に、今の main と合わせて衝突をもう一度見る**。[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1376) は CI が通った後に、同じ E2E のファイルの同じ場所に段を足した [#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377) が先に入り、merge が止まった。両方の段を残し、集計をやり直す段を後に置いた
+
+## Updates — 2026-12-29 設定が処理まで届くかは、起動経路を通して確かめる
+
+文書に書いてある `extraction.timeout_seconds` が、CLI の実行では黙って無視されていた（[#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380) で修正）。テストはあったが、プラグインを直接呼んでいたので、起動からプラグインまでの渡し漏れに気づけなかった。[[remaining-five-issues-design-2026-12-28]]より
+
+- **設定のテストは起動経路から通す**。`from_config`（CLI）と `from_dict`、通常と LLM グルーピングの組み合わせで動かし、処理が受け取った値を見る。値は既定値と違うものにする（同じだと、届いていなくても通る）
+- **項目の一覧は spec から取る**。`test_extraction_config_delivery.py` は、spec にある抽出の設定がすべて届くかを見る。項目を足して、テストに値を足さないと落ちる。抽出以外の工程には、まだ同じテストが無い
+- **省略できる設定は workflow の項目に足さない**。`${config.…}` は、キーが無いとエラーになる。`PipelineOrchestrator` に最小の設定を直接渡す使い方が止まるので、プラグインの中で `inputs.config` から読む（`random_seed` と同じ）
+- **`core` から `prompts` を先頭で import しない**。`prompts` → `steps` → `core` と戻り、循環 import で起動できなくなる。関数の中で import する（[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) で踏んだ）

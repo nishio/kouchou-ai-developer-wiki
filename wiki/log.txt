@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 00:30	filing-back	パブコメ用の設定と待ち時間の修正から得た知見を残した
 2026-12-29 00:25	filing-back	HTML 書き出しの一本化（#1384）を merge 後に見直した
 2026-12-29 00:20	filing-back	通しの E2E を手元の確認に使う時の注意を残し、デモ環境での反映確認を保留にした
 2026-12-29 00:14	filing-back	HTML 書き出しの作り替えと static-site-builder の廃止を解説するページを作った

@@ -55,7 +55,6 @@ sources:
 
 ## Open Questions
 
-- 設定名を `purpose` にしてよいか。公開した後は変えにくい。
 - パブコメ用のプロンプトは、3 件・1 モデルでしか試していない。意見を細かく分けすぎることがある（袖ケ浦市は、公表 5 件に対して 18 件）。
 - Claude の実 API での動作と、日本語の品質は未確認。
 
@@ -64,3 +63,6 @@ sources:
 - 2026-12-28：設定名は `purpose` に決まった（西尾）。順番の 1 と 2 を PR にした（どちらも未 merge）。
   - [#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380)：`extraction.timeout_seconds` が届くようにした。workflow の項目に足すと、その項目の無い設定を直接渡す使い方が止まる。`random_seed` と同じく、プラグインが元の設定から読む。抽出の設定項目がすべて届くことを確かめるテストも足した。
   - [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381)：`purpose: public_comment`。苫小牧市の 42 件を gemma-4-31B で各 1 回抽出すると、意見が 1 件も出なかった提出は 3 件から 0 件に、疑問の形で残った疑問文は 19 件中 3 件から 19 件になった。疑問文は機械的に数えたので、以前の試行の 18 件とは数え方が違う。
+- 2026-12-29：[#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380)・[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) は 2026-12-28 に merge された。上の「未 merge」は当時の記録。[#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302) は公表表などが残るので open のまま。次は [#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)（無作為に選ぶ設定）で、前提はそろった。
+  - Open Questions から「設定名を `purpose` にしてよいか」を除いた（決定済み）。
+  - 後の設計への申し送り：[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) と [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) が足す抽出の設定も、workflow の項目に足さず、プラグインが元の設定から読む。spec の `options` に足すと、`test_extraction_config_delivery.py` が値の追加を求めて落ちるので、そこで届くことを確かめる。
