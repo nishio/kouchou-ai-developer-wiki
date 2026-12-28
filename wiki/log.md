@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:14] filing-back | レポート一覧を読めないときに起動を止める PR を出した
+
+- [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（ドラフト）で API 側を直し、[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（ドラフト）は手動の確認用に縮めた。[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の目的も書き直した。[[report-status-overwrite-risk-2026-12-29]]・[[meeting-report-draft]] を更新
+- 次：2 本の merge の判断。merge 後のデプロイで、API が起動し一覧が見えることを確かめる
+
 ## [2026-12-29 01:13] filing-back | Makefile の失敗時の動きの確かめ方と、Azure の設定の説明を足したことを記録した
 
 - docker を偽物に替えて `make` を動かす方法を [[testing]] に、直っていた Makefile の不具合と [#1389](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1389)（merge 済み）を [[static-export-without-node-build-2026-12-29]] に足した
