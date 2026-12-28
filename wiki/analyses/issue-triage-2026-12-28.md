@@ -103,3 +103,4 @@ nishio が決めたのは次の範囲。
 - 2026-12-29: 出した 13 本のうち 12 本（[#1353](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1353)〜[#1364](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1364)）が main に入った。残りは [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（ドラフト）
 - 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) のレビューで、`report_status.json` が無いだけで「新しい環境」とみなして成功する点を直した。レポートの出力があるのに一覧が無ければ失敗にする。模擬サーバー（Azurite）とテストで確かめた。本物の Azure では未確認。merge は環境側の準備の後
 - 2026-12-29: [#1363](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1363) で確かめた Gemini 3.8 Flash の単価は、2027-01-01 に上がる。カタログの単価は 2026-12-31 までの期限つきなので、直すまで料金は「不明」と出る。更新の Issue はまだ無い
+- 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、merge より先に、そもそも採るかを決める。一覧を失う経路が API の側にあり、この PR では防げないと分かった。[[report-status-overwrite-risk-2026-12-29]]

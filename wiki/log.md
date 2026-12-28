@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:58] filing-back | レポート一覧を読めないまま起動すると保存先の一覧が消えることを再現し、直し方を考えた
+
+- [[report-status-overwrite-risk-2026-12-29]] を追加。[[fetch-reports-deprecation-and-storage-health-2026-05-26]]・[[issue-triage-2026-12-28]]・[[meeting-report-draft]] を更新
+- 直前の記録の「[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) を merge する」は、先に採るかどうかを決めることに変えた
+- 次：直し方の判断。決まったら、再現した失敗を本体のテストに足す
+
 ## [2026-12-29 00:56] filing-back | 棚卸しで出した PR のレビュー結果と、確認の step の落とし穴を残した
 
 - 13 本のうち 12 本が main に入った。残る [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は、一覧だけが失われた状態を見逃す点を直し、ドラフトのまま。[[gotchas]]・[[issue-triage-2026-12-28]]・[[fetch-reports-deprecation-and-storage-health-2026-05-26]]・[[meeting-report-draft]] を更新

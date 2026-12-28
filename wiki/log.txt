@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 00:58	filing-back	レポート一覧を読めないまま起動すると保存先の一覧が消えることを再現し、直し方を考えた
 2026-12-29 00:56	filing-back	棚卸しで出した PR のレビュー結果と、確認の step の落とし穴を残した
 2026-12-29 00:51	filing-back	使わなくなった static-site-builder のコンテナを削除した
 2026-12-29 00:39	filing-back	古いコンテナを止める作業の中で、HTML 書き出しが 1 回失敗した
