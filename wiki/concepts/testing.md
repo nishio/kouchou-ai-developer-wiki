@@ -220,6 +220,7 @@ sources:
 - **設定のテストは起動経路から通す**。`from_config`（CLI）と `from_dict`、通常と LLM グルーピングの組み合わせで動かし、処理が受け取った値を見る。値は既定値と違うものにする（同じだと、届いていなくても通る）
 - **項目の一覧は spec から取る**。`test_extraction_config_delivery.py` は、spec にある抽出の設定がすべて届くかを見る。項目を足して、テストに値を足さないと落ちる。抽出以外の工程には、まだ同じテストが無い
 - **省略できる設定は workflow の項目に足さない**。`${config.…}` は、キーが無いとエラーになる。`PipelineOrchestrator` に最小の設定を直接渡す使い方が止まるので、プラグインの中で `inputs.config` から読む（`random_seed` と同じ）
+- **結果ファイルからの復元も確かめる**。設定ファイルが無いレポートを Web で編集・複製すると、API は結果ファイルに埋め込まれた設定から組み立て直す。引き継ぐ項目は `apps/api/src/services/analysis_config.py` の `carry_over_embedded_fields` に 1 つずつ書いてあり、書き忘れた項目は黙って消える。`sample_seed` は、消えると「無作為に選んだ○件」が「先頭○件」という誤った説明に変わるところだった（[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394) で対応）。`test_extraction_config_delivery.py` は analysis-core だけを見るので、この漏れには気づけない。CLI 専用の設定でも、API 側のテストを足す
 - **`core` から `prompts` を先頭で import しない**。`prompts` → `steps` → `core` と戻り、循環 import で起動できなくなる。関数の中で import する（[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) で踏んだ）
 
 ## Updates — 2026-12-29 Makefile の失敗時の動きを、docker を偽物に替えて確かめる

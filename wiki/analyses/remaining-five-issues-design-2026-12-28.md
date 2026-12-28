@@ -69,3 +69,9 @@ sources:
 - 2026-12-29：順番の 3、[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) の最初の PR [#1394](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1394) を出した（未 merge）。`extraction.sample_seed` で、分析する回答を無作為に選ぶ。抽出・調査概要の件数・外れた回答の一覧は `select_comments` を共有する。[#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) と [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) で「分析した回答」を数える時も、この関数を使う。
   - 設計に無かった点：設定ファイルが無く、結果ファイルから設定を復元するレポートでは `sample_seed` が落ち、集計の文が「先頭○件」と誤るので、API の引き継ぎにも足した。
 - 2026-12-29：[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394) が main に入った。[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) は残りの項目があるので open のまま。次は順番の 4
+- 2026-12-29：[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394) の確認結果と、次の設計への申し送り。
+  - **実走**：苫小牧市の公開資料 42 件から 12 件を、gemma-4-31B で分析した。シード 42 の 2 回は、選ばれた 12 件がすべて一致した。シード 7 とは 3 件だけ重なった。動作の確認であり、選び方で結果の質がどう変わるかは見ていない。
+  - **選び方の性質**：シードと回答 ID のハッシュの順に選ぶ。CSV の行を並べ替えても選ばれる回答は変わらない。同じシードで `limit` を増やすと、前に選んだ回答をすべて含む。ただし、抽出は最初からやり直しになり、前の結果は使い回さない。
+  - **シードを使わない人への影響**：`limit` で一部だけを分析したレポートは、集計をやり直すと、調査概要に「先頭○件だけの結果です」の文が入る。翻訳つきなら調査概要の訳が外れるので、翻訳をやり直す。CLI の `report.html` にも調査概要が出るようになった。管理画面から作るレポートは全件を分析するので、この文は入らない。
+  - **[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) に残るもの**：管理画面で一部だけ試すことと、プロンプトを変える前後の比較。
+  - **[#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) への申し送り**：抽出の設定を足す時に確かめる場所は [[testing]] の「設定が処理まで届くか」の節にまとめた。`merge_identical` も同じ場所を通る。

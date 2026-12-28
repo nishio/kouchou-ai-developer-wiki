@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:41] filing-back | 無作為に選ぶ設定の確認結果と、設定を足す時の見落としやすい場所を書いた
+
+- [#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)（main 済み）の実走の結果、選び方の性質、シードを使わない人への影響を [[remaining-five-issues-design-2026-12-28]] に足した
+- 結果ファイルから設定を復元する経路で、新しい設定が黙って消えることを [[testing]] に書いた。[[cli]]・[[meeting-report-draft]] も更新
+- 次：実行記録の要約（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308)）
+
 ## [2026-12-29 05:41] filing-back | v5.0 のリリースノートに書く変更と、PR をまとめて merge する手順を残した
 
 - [[v5-stable-release-readiness-2026-12-25]] に、利用者から見える動きが変わる [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)・[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394) と、CodeRabbit が未レビューの 3 本を監査で見ることを足した。まとめて merge する時の確かめ方は `AGENTS.md`

@@ -45,7 +45,7 @@ sources:
 2026-12-29 までの分は [[meeting-report-2026-12]] に移した。その後に済んだこと：
 
 - **レポートの一覧を失う経路を直した（2026-12-29、main 済み）**：API は、起動時に一覧を読めなくても空のまま動き、次にレポートが完成すると、保存先の一覧を上書きしていた。[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) で、一覧を読めない間は 0 件とみなさず、理由つきの 503 を返して読み直し、読めたら自動で戻るようにした。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) で、何も確かめていなかったデプロイ前の確認を外し、スクリプトは手動の確認用に直した。実際に失われた例は見つけていない。[[report-status-overwrite-risk-2026-12-29]]
-- **一部の回答で試す設定（[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)、[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) の一部、2026-12-29、main 済み）**：CLI の設定 `extraction.sample_seed` で、分析する回答を無作為に選べる。一部だけを分析したレポートには、調査概要に「空でない回答○件から無作為に選んだ○件だけの結果です」と出る。次は実行記録の要約（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308)）
+- **一部の回答で試す設定（[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)、[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) の一部、2026-12-29、main 済み）**：CLI の設定 `extraction.sample_seed` で、分析する回答を無作為に選べる。一部だけを分析したレポートには、調査概要に「空でない回答○件から無作為に選んだ○件だけの結果です」と出る。シードを使わず `limit` だけで切り詰めたレポートも、集計をやり直すと「先頭○件だけ」の文が入り、翻訳つきなら調査概要の翻訳のやり直しが要る。次は実行記録の要約（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308)）
 - **Makefile の Azure 手順のビルドを CI で確かめる（[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)、2026-12-29、main 済み）**：関係するファイルが変わった時に、本物の Docker でビルドする。push とデプロイは見ない
 
 ## これから確かめること
