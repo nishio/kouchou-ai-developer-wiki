@@ -58,3 +58,9 @@ sources:
 - 設定名を `purpose` にしてよいか。公開した後は変えにくい。
 - パブコメ用のプロンプトは、3 件・1 モデルでしか試していない。意見を細かく分けすぎることがある（袖ケ浦市は、公表 5 件に対して 18 件）。
 - Claude の実 API での動作と、日本語の品質は未確認。
+
+## Updates
+
+- 2026-12-28：設定名は `purpose` に決まった（西尾）。順番の 1 と 2 を PR にした（どちらも未 merge）。
+  - [#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380)：`extraction.timeout_seconds` が届くようにした。workflow の項目に足すと、その項目の無い設定を直接渡す使い方が止まる。`random_seed` と同じく、プラグインが元の設定から読む。抽出の設定項目がすべて届くことを確かめるテストも足した。
+  - [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381)：`purpose: public_comment`。苫小牧市の 42 件を gemma-4-31B で各 1 回抽出すると、意見が 1 件も出なかった提出は 3 件から 0 件に、疑問の形で残った疑問文は 19 件中 3 件から 19 件になった。疑問文は機械的に数えたので、以前の試行の 18 件とは数え方が違う。

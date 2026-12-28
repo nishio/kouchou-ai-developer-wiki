@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:40] filing-back | パブコメ用の設定 purpose と、抽出の待ち時間の修正を PR にした
+
+- [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) と [#1380](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1380)（どちらも未 merge）。設定名は西尾が `purpose` に決めた。[[remaining-five-issues-design-2026-12-28]] と [[meeting-report-draft]] を更新
+- 次：2 本のレビューと merge、その後に [#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)
+
 ## [2026-12-28 16:36] filing-back | コード以外の活動も貢献だという方針を記録した
 
 - [[contributing]] に「貢献の考え方」を足し、CLA への同意が必要なのは PR のマージの時だと訂正した。本体の PR は [#1379](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1379)（未 merge）。[[meeting-report-draft]] も更新
