@@ -12,7 +12,7 @@
 
 - [[public-web-voices-broadlistening-2026-12-28]]（声 43 件の台帳）と [[external-voices-needs-2026-12-28]]（考察）を追加。活用事例ではなく、開発者以外の意見と要望を集めた
 - 国をまたいで重なったのは、位置に意味を読む、賛否が分かれない、少数の重要な指摘が埋もれる、の 3 つ。X と YouTube は未収集
-- 次：[#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) の一行に、離れたグループの距離の注意を足すかを決める
+- 散布図の下に注意書きを足す案は、書きすぎになるので取り下げた
 
 ## [2026-12-28 13:31] filing-back | Civic AI の枠組みの中での広聴AI の居場所と方向を考えた
 
