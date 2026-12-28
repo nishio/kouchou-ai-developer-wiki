@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:55] filing-back | 説明文と OGP を戻した版のデプロイが成功した
+
+- [#1390](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1390)（main `c6c0f571`）の全チェックとデプロイの成功を確かめ、[[static-export-without-node-build-2026-12-29]] の「まだ」に残る確認を書いた。AGENTS.md に、worktree を消す前の注意を足した
+- 次：デモ環境で書き出した HTML と、SNS での表示を見る（任意）
+
 ## [2026-12-29 01:53] filing-back | Azure 手順のビルドが linux/amd64 で通ったことと、その確かめ方を記録した
 
 - [#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)（未 merge）。[[testing]] に検査スクリプトの使い方と限界を、[[merged-pr-audit-2026-12-28]] に結果を足した。[[meeting-report-draft]] を更新
