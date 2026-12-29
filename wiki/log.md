@@ -3,6 +3,16 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:52] filing-back | 広聴AI の Kami に、余ったトークンを使う手順を足した
+
+- [[kami-of-kouchou-ai-charter-2026-12-20]] に、手順の要点と、範囲・置き場所・持ち運び・数え方で直したことを書いた。
+- 次は、実際に 1 回頼んで、選ぶところから報告まで通すこと。
+
+## [2026-12-29 22:52] filing-back | Polis を手元で動かして連携を確かめる手順をページにした
+
+- [[polis-local-testing]] を追加。起動の設定と、取り込みに失敗しても成功と表示されるなどのつまずいた点を書いた
+- [[common-ground-statement-design-2026-12-29]] に、試作を取り込むかの 3 条件と期限（2027 年 3 月末）を足した
+
 ## [2026-12-29 22:51] filing-back | fork から取り入れた 6 本の PR の、merge 後の CI の結果を記録した
 
 - [[fork-adoption-review-2026-12-29]]：6 本を重ねた main で、通しの E2E まで通った。レビューは受けていない。

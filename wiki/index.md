@@ -31,6 +31,7 @@ summary: 公開レポートの実例から広聴AIの使い方を知り、開発
 - [llm-providers](concepts/llm-providers.md) — OpenAI / Azure / Gemini / OpenRouter / LocalLLM
 - [local-dev-setup](concepts/local-dev-setup.md) — Docker 一発からネイティブ Rye/pnpm まで
 - [testing](concepts/testing.md) — pytest / Jest / Playwright と lint
+- [polis-local-testing](concepts/polis-local-testing.md) — Polis を手元で動かし、連携を確かめる手順
 - [contributing](concepts/contributing.md) — Issue → 実装計画 → PR の流れ、CLA、レビュー
 - [coding-agents](concepts/coding-agents.md) — Devin / Claude Code / Codex の協働運用
 - [gotchas](analyses/gotchas.md) — 非自明な落とし穴の一覧
