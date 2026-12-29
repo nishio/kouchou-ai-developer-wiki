@@ -126,3 +126,4 @@ repo の説明は「広聴AIをBirdXplorerにインテグレーション」。ma
 - 2026-12-20: §3 の監査記録を掘り下げ、本体が受け取れる部分と取り込みにくい部分を [[audit-records-lessons-from-101ta28-2026-12-20]] に分けた
 - 2026-12-22: §7 の「管理キーをブラウザに渡さない」は、本体でも同じ方向で実装した。PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（未 merge）で、キーをサーバー側の `ADMIN_API_KEY` だけで読む。旧名をなくす段階は v5.0 のマイルストーンに [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)。本体が進めた理由は fork と違い、安全ではなく運用の整理（[[admin-api-key-threat-model-2026-11-11]]）。fork のコードは取り込んでいない
 - 2026-12-24: 上の PR [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309) を merge し、Issue [#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547) も close した。旧名をなくす作業は [#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)（open）に残る
+- 2026-12-29: 全 fork を取り直した。独自のコミットがある fork は 25 件のままで、KKA-KBS に本体へ追従するブランチが 1 本増えた。本体に取り入れるとよいものを [[fork-adoption-review-2026-12-29]] に選んだ

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:41] filing-back | fork 全件を見直し、本体に取り入れるとよいものを選んだ
+
+- [[fork-adoption-review-2026-12-29]] を追加。小さな修正 5 件と docs 2 件を薦め、方針の判断が要るものを 7 件に分けた
+- 次：薦める 7 件を Issue や PR にするかの判断
+
 ## [2026-12-29 17:36] filing-back | 隠す設定を変えても集計がやり直されない場合があった件から、落とし穴と法則の書き方を残した
 
 - [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（main 済み）のレビューで見つかった、`true` と `1` を同じと見る再実行の判定を [[gotchas]] に書いた。変異 19 件で見えなかった理由と、残りの未着手の項目は [[bend2rattle-survey-2026-12-27]] の Updates
