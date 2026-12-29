@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 18:03] filing-back | 判定専用モデルを意見の割り当てに使えるか測った
+
+- [[decision-model-assignment-2026-12-29]]：clef-flash は 196 件中 190 件の正解で、今の方式（196 件）に届かず、入れない。
+- gemma では割り当ての欠落や誤りの聞き直しが 6 回中 4 回で起き、PR 1399 の修正がすべて回収した。次はそのレビュー。
+
 ## [2026-12-29 18:00] filing-back | 上位の意見グループから争点を探す CLI を試作した
 
 - [[crux-upper-groups-prototype-2026-12-29]] を追加。本体のブランチ feat/cruxes にある。最大の対立は見つかり、賛否の取り違えも無かったが、大づかみな文が見かけの対立を作る

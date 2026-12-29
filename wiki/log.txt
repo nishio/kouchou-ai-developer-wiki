@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 18:03	filing-back	判定専用モデルを意見の割り当てに使えるか測った
 2026-12-29 18:00	filing-back	上位の意見グループから争点を探す CLI を試作した
 2026-12-29 17:58	filing-back	fork から取り入れる 7 件を PR にした
 2026-12-29 17:48	filing-back	Sensemaker の比較に、模擬陪審と実際の投票を比べた数字を反映した

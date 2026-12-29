@@ -95,6 +95,7 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 
 ## Updates
 
+- 2026-12-29: 判定専用モデルを広聴AI の割り当てに使えるかを測った。[[decision-model-assignment-2026-12-29]]
 - 2026-12-29: Audrey Tang の貢献（マージ済みの PR 1 本と open の PR 3 本）を足した。
 - 2026-12-29: 開発している人の移り変わりを足した。
 - 2026-12-29: 今の版（Python、自由記述が主な入力）を [[sensemaker-comparison-2026-12-29]] で調べた。「Polis 型 data に強い」は TypeScript 版の時の見立てだと注記した。
