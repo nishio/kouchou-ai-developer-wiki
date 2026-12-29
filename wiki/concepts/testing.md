@@ -261,3 +261,14 @@ sources:
 - **CI は、関係するファイル（Makefile・Dockerfile・`.dockerignore` など）が変わった PR だけで動く**。アプリのコードや lockfile だけの変更では動かない
 - arm64 の手元で buildx が無いと、`--platform linux/amd64` のビルドが失敗する。`--platform` を外す docker の身代わりを PATH の先頭に置けば手順は確かめられるが、amd64 の結果は CI で見る
 - **CI に検査を足したら、直した不具合をわざと戻し、落ちることを確かめる**。通ることだけでは、検査が効いているか分からない
+
+## Updates — 2026-12-29 LLM の送り直しのテストと、Python のテスト以外で落ちる CI（PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415)、未 merge）
+
+**送り直しのテスト**
+- **回数だけでなく、誰が送り直したかを見る**。SDK と本体の共通処理（`rate_limit.py`）の両方が 429 を送り直せる。SDK 側の再試行を止める行を消しても、送信回数と待ちの回数だけを見るテストは通った。`time.sleep` を差し替え、`sys._getframe(1).f_globals["__name__"]` で待ったモジュールの名前を記録すると見分けられる
+- **送り直しの上限時間をテストでは短くする**（`RATE_LIMIT_MAX_WAIT_SECONDS` を 3 秒など）。既定の 900 秒のままだと、壊れた時に失敗せず止まったように見える
+- **「途中切れ → 送り直し → 別の失敗」の組み合わせで token 数を確かめる**。途中切れの後に API エラーや拒否が来ると、それまでの課金済みの token が集計から抜けていた。成功と、同じ失敗の繰り返しだけを見ていたテストでは見つからず、自動レビューの指摘で分かった
+
+**Python のテストと ruff は通るのに落ちた CI**
+- **docs のビルド**：README は `docs/repo-readmes/` に写されてからビルドされる。その時に直されるのは、`scripts/docs_hooks.py` の `LINK_TRANSFORMS` に登録したリンクだけで、文字列の完全一致で探す。新しいページへのリンクや、登録済みのページに `#見出し` を付けたリンクは直されず、strict で落ちる。登録を足すか、見出しなしでリンクして節の名前を文で書く。手元では `uv pip install -r docs/requirements.txt` した環境で `mkdocs build --strict -d <repo の外>` を回せば分かる
+- **CodeQL の `py/clear-text-logging-sensitive-data`** は、値の中身でなく変数名にも反応する。固定の案内文を入れた定数 `BILLING_HINT` をログに出しただけで警告になった。直す前に、警告の行だけでなく列（`gh api repos/<owner>/<repo>/code-scanning/alerts/<n>` の `start_column`）で、どの式かを確かめる。行だけを見て API キーのログだと思い込み、1 回むだに直した

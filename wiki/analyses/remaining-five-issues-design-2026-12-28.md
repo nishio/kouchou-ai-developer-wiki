@@ -85,3 +85,4 @@ sources:
   - スキーマに合わない応答は、既存の `ValidationError` に token 数を持たせて返す。新しい例外 `LLMMalformedResponseError` は、途中切れなど SDK が例外にしない場合だけに使う。
   - `kouchou-translate` は翻訳の失敗を例外の種類でしか表示しない。SDK・鍵・モデルの不足は、翻訳を始める前に確かめて直し方を出す。
   - 429 を送り直す回数のテストは、SDK と共通処理のどちらが待ったかまで見ないと、SDK 側の再試行が残っていても通る（実装を壊して確かめた）。
+  - 自動レビューで直した点：工程の `model` が空のままでも開始できた。送り直しの途中で API エラーや拒否になると、それまでの token が集計から抜けた（OpenAI など既存のプロバイダにもあった）。確かめ方は [[testing]]、Anthropic の API の違いは [[llm-providers]] にまとめた。

@@ -87,6 +87,13 @@ OpenAI の **Sign in with ChatGPT (SIWC)** は、OSS / local-hosted アプリが
 - Foundry Local を `provider="local"` の単なる endpoint として扱うか、first-class provider として model download/cache/progress UI まで持つか
 
 ## Updates
+- 2026-12-29: Anthropic (Claude) を CLI のチャット用に足す PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415) を出した（未 merge、実際の API は未確認。確認のお願いは [#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414)）。上の表にはまだ入れていない。10-17 の項の「main に anthropic 分岐 0 件」は merge までの状態。実装で分かった、ほかのプロバイダとの違い：
+  - **埋め込みは手元で計算する**（`is_embedded_at_local: true` が必須）。Voyage は使わない。SDK は任意の依存（extra の `anthropic`）で、`full` と Docker イメージには入れない
+  - **JSON の応答には正式な構造化出力（`output_config.format`）を使う**。SDK の `messages.parse()` は、途中切れもスキーマ違反も同じ `ValidationError` にして token 数を渡さない。`messages.create()` で受け取り、本文より先に `stop_reason` を見る
+  - **拒否は HTTP 200 で返る**（`stop_reason: refusal`）。コンテンツフィルタと同じく、その回答だけを除いて続ける。拒否された応答自体の token は数えない
+  - **429 には 2 種類ある**。月の利用上限（`error_code` が `enforced_spend_limit_reached`）は待っても直らないので送り直さない。クレジット切れの HTTP 番号は未確認で、400 と 402 の両方で残高の確認を促す
+  - **`temperature` と `seed` は送れない**ので、同じ入力でも結果が変わりうる
+  - **一番上の `model` は必須**。省略すると既定の GPT のモデル名になり、公開されるレポートの冒頭にも出てしまう
 - 2026-12-29: Ollama の既定モデルを ELYZA-JP-8B から `gemma4:e4b` に直した（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)）
 - 2026-11-10: Azure OpenAI で推論を国内に収めるにはデプロイ種別を Standard（リージョン単位）か Regional Provisioned にする必要があり（Global は任意のリージョン、Data Zone の APAC は国外を含む）、Japan East の従量課金で使えるチャットモデルは gpt-4o（2024-11-20）と gpt-4.1-mini だけで 2027-04-14 に廃止予定、と公式で確認。本体の Gemini 対応（Developer API）は地域を指定できない。国内完結の選択肢の比較 → [[domestic-data-residency-options-2026-11-10]]、Issue [#1190](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1190)
 - 2026-12-24（lint）: OpenAI を直接使う場合、gpt-5.6-terra / luna などの対応モデルは、既定で自動的に Flex（安いが遅い処理区分）に送られる。混雑時は標準処理に切り替わる（混雑のエラーコードの判定は PR [#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307) で修正、2026-12-21 merge）。実際に Flex で処理されたかと請求額は、2026-12-21 時点で未照合（[#1131](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1131)）。経緯は [[meeting-report-draft]] と [[pr-934-flex-review-2026-09-09]]

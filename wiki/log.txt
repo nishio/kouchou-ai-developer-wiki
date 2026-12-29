@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:54	filing-back	Anthropic の API の違いと、送り直しのテスト・CI で落ちた点をまとめた
 2026-12-29 22:52	filing-back	広聴AI の Kami に、余ったトークンを使う手順を足した
 2026-12-29 22:52	filing-back	Polis を手元で動かして連携を確かめる手順をページにした
 2026-12-29 22:51	filing-back	fork から取り入れた 6 本の PR の、merge 後の CI の結果を記録した

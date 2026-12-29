@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:54] filing-back | Anthropic の API の違いと、送り直しのテスト・CI で落ちた点をまとめた
+
+- [[llm-providers]] に、構造化出力・拒否・429 の扱いなど、ほかのプロバイダとの違いを足した。
+- [[testing]] に、送り直しのテストで見る点と、docs のビルド・CodeQL で落ちた原因を足した。
+- 次：#1415 の CI と merge。merge したら [[llm-providers]] の表に Anthropic を足す
+
 ## [2026-12-29 22:52] filing-back | 広聴AI の Kami に、余ったトークンを使う手順を足した
 
 - [[kami-of-kouchou-ai-charter-2026-12-20]] に、手順の要点と、範囲・置き場所・持ち運び・数え方で直したことを書いた。
