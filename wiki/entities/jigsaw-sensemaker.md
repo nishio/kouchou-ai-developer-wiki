@@ -71,6 +71,22 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 
 ほかに、自動更新の dependabot と、4 件以下の人がいる。1 月までの半分近くは共通名義で、誰が書いたか分からない。公開コミットに出る名前の変化であり、担当替えの有無や理由は確かめていない。
 
+## Audrey Tang の貢献
+
+2026-12-29 に公開リポジトリの PR・レビュー・コミットと、本人の発言録を確かめた。コードでの参加は 2026 年 10 月からで、中心は「LLM に文章を書かせていた判定を、確率を返す判定専用モデルに任せられるようにした」こと。
+
+| PR | 内容 | 状態（2026-12-29） |
+|---|---|---|
+| [120](https://github.com/Jigsaw-Code/sensemaking-tools/pull/120) | 話題・意見への割り当て、採点、模擬陪審の賛否、同じ意味の文の判定を、判定専用モデル（System One 型。Clef、Jev、Mercury Decide など）に送る設定。既定では無効 | 2026-10-27 にマージ |
+| [124](https://github.com/Jigsaw-Code/sensemaking-tools/pull/124) | 引用を LLM に書かせず、原文の範囲を抜き出す設定 | open、レビューなし |
+| [125](https://github.com/Jigsaw-Code/sensemaking-tools/pull/125) | 「店をやっている」のような回答中の自己紹介から、根拠の引用つきで属性の列を作る | open、レビューなし |
+| [126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126) | 対応モデルの追加と、長い入力への対応。vTaiwan の UberX の投票データ（2015 年）で模擬陪審を試した結果つき | open、レビューなし |
+
+- 話題や意見の名前付け、引用の抽出、レポートの文章、提案文の作成、模擬陪審の順位付けは、120 の後も文章を生成するモデルが担う。
+- 126 の説明には、模擬陪審を実際の投票と比べた数字がある。128 票のうち当たったのは、参加者ごとに聞く形で 92〜94。全部「賛成」と答えると 87、本人のグループの多数派を知っていて答えると 103。1 つの会話での作者自身の測定で、Sensemaker の既定の設定（Gemini）の精度ではない。
+- 最初の版（2024 年末）や、2026 年 4 月の Python 版への置き換えに、本人のコミットは見当たらない。
+- 本人は 2025 年 9 月の [Oxford のポッドキャスト](https://civic.ai/podcast/)で、Jigsaw と "quite closely" に仕事をしていると述べている。中身は語っておらず、Sensemaker の設計への助言や正式な役職は、確認できなかった。
+
 ## Open Questions
 
 - Jigsaw Sensemaker 自体の公開仕様と、kouchou-ai が実装する `analysis_mode=llm_grouping` の差分をどこまで明示するべきか。
@@ -79,6 +95,7 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 
 ## Updates
 
+- 2026-12-29: Audrey Tang の貢献（マージ済みの PR 1 本と open の PR 3 本）を足した。
 - 2026-12-29: 開発している人の移り変わりを足した。
 - 2026-12-29: 今の版（Python、自由記述が主な入力）を [[sensemaker-comparison-2026-12-29]] で調べた。「Polis 型 data に強い」は TypeScript 版の時の見立てだと注記した。
 - 2026-06-30: [[meeting-cartographer-idobata-boundary-2026-06-30]] を反映し、Sensemaker は Polis 型 data に強い先行例であり、自由記述 survey では `tttc-light-js` / kouchou-ai 系の data fit と分けて見ると追記。
