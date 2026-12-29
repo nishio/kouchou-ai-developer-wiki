@@ -116,7 +116,7 @@ Sensemaker は、返ってこなかった意見を聞き直し、だめなら `O
 - 要約とレポート画面。コードと文書を読んだだけで、動かしていない。模擬陪審は、付属の小さな検査だけを動かした（[[sensemaker-common-ground-method-2026-12-29]]）。
 - 既定の設定（Gemini）での模擬陪審の精度。上の PR の数字は、モデルも予測の材料も違う。根拠になりそうな [Medium の記事](https://medium.com/jigsaw/research-note-can-ai-help-thousands-of-people-discover-shared-values-2611366ccdf4) は自動取得を拒否され、読めなかった。チャタヌーガ市の事例の研究ノートは、12 月 8 日の時点で「公開予定」。
 - Sensemaker の誤った割り当て 21 件の原因。
-- 割り当ての欠落が起きる頻度と、ほかのモデルでも起きるか。
+- 割り当ての欠落が、外部の API や実際の意見でどのくらい起きるか。手元の易しいデータでは、gemma-4-31B-it で 6 回中 4 回（588 件中 81 件）起き、Qwen3.8-27B では 6 回とも起きなかった（[[decision-model-assignment-2026-12-29]]）。
 
 Jigsaw の CEO は、来年 30 の都市・地域に広げると [Fortune への寄稿](https://fortune.com/2026/12/11/america-250-ai-civic-second-act-google-jigsaw-sensemaking/) で述べている。研究ノートと合わせて、次に見る価値がある。
 
@@ -130,3 +130,4 @@ Jigsaw の CEO は、来年 30 の都市・地域に広げると [Fortune への
 - 2026-12-29: 合意を集めそうな文の作り方を [[sensemaker-common-ground-method-2026-12-29]] に分けて書いた。
 - 2026-12-29: [#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) の修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出した（未 merge）。同じ英語データで割り当てをやり直すと、欠けた 25 件が聞き直しですべて決まり、V-measure・ARI とも 1.0 になった（1 回だけの実行）。
 - 2026-12-29: 模擬陪審を実際の投票と比べた数字（[PR 126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126)）を反映した。採らないという判断は変わらない。
+- 2026-12-29: 割り当ての欠落の頻度を [[decision-model-assignment-2026-12-29]] で測り、反映した。

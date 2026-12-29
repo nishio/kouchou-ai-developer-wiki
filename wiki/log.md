@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:50] filing-back | 割り当ての欠落の頻度を、比較ページと PR 1399 に反映した
+
+- [[sensemaker-comparison-2026-12-29]] の「確かめていないこと」を測定結果で更新し、PR 1399 にも結果をコメントした。
+- [[sensemaker-common-ground-method-2026-12-29]] に、模擬陪審を実際の投票と比べた数字を足した。次は PR 1399 のレビュー。
+
 ## [2026-12-29 22:49] filing-back | 争点から両立する意見を外す確認を試し、外す用途には使えないと分かった
 
 - Polis の別の 17 会話で、外した 20 件のうち 18 件は投票でも割れている本物だった。ぶつかる意見の組を根拠として見せる用途に変えた。[[crux-pair-check-2026-12-29]]

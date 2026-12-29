@@ -1,7 +1,7 @@
 ---
 title: "Jigsaw Sensemaker は「合意を集めそうな文」をどう作るか 2026-12-29"
 type: analysis
-summary: "Jigsaw Sensemaker の Predictive Agreement の仕組み。LLM が意見から候補の文を多めに作り、参加者一人ひとりの賛否を LLM に予測させ（模擬陪審）、投票理論の方法で選ぶ。選んだ文は最後に人の投票で確かめる設計。予測の精度は公開資料で確認できず、付属の検査は全員が同じ投票でも満点になる"
+summary: "Jigsaw Sensemaker の Predictive Agreement の仕組み。LLM が意見から候補の文を多めに作り、参加者一人ひとりの賛否を LLM に予測させ（模擬陪審）、投票理論の方法で選ぶ。選んだ文は最後に人の投票で確かめる設計。既定の設定での予測の精度は公開資料で確認できず、付属の検査は全員が同じ投票でも満点になる"
 sources:
   - https://github.com/Jigsaw-Code/sensemaking-tools/tree/ab91f26a12789a4ae151278225939b8339f6ea28/docs/predictive_agreement
   - https://github.com/Jigsaw-Code/sensemaking-case-studies/tree/0d97781
@@ -143,7 +143,7 @@ LLM に渡すのは、勝ち残った文だけである。引用や参加者の�
 
 ## 読み取る時の注意
 
-**予測の精度は確認できない。** 根拠になりそうな [Medium の研究ノート](https://medium.com/jigsaw/research-note-can-ai-help-thousands-of-people-discover-shared-values-2611366ccdf4) は自動取得を拒否され、読めなかった。チャタヌーガ市の研究ノートは「公開予定」のまま。
+**既定の設定での予測の精度は確認できない。** 実際の投票と比べた数字は、[未マージの PR 126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126) に 1 件ある。別のモデルに本人のほかの投票を見せる形で、128 票中 92〜94 票が当たった（全部「賛成」なら 87 票）。詳しくは [[sensemaker-comparison-2026-12-29]]。根拠になりそうな [Medium の研究ノート](https://medium.com/jigsaw/research-note-can-ai-help-thousands-of-people-discover-shared-values-2611366ccdf4) は自動取得を拒否され、読めなかった。チャタヌーガ市の研究ノートは「公開予定」のまま。
 
 **付属の検査で満点でも、人ごとの違いを予測できるとは言えない。** 学校の授業から筆記体を減らすかについて、架空の 18 人が 6 つの文に投票する検査を gemma-4-31B-it で動かした。正解との一致は 72 票すべてだった。ところが票を見ると、**18 人全員が同じ投票をしていた**。極端な 4 文には全員が賛成せず、折衷案の 2 文には全員が賛成した。正解の付け方も同じ形なので、個人の意見を読まず「折衷案に賛成」とだけ答えても満点になる。Jigsaw の実際の運用がそうだという意味ではない。
 
@@ -172,3 +172,4 @@ LLM に渡すのは、勝ち残った文だけである。引用や参加者の�
 - 2026-12-29: 本物の投票で予測を確かめた結果を [[common-ground-statement-design-2026-12-29]] にまとめ、「抽象的な文ほど票が集まる」を弱めた。
 - 2026-12-29: 初版。
 - 2026-12-29: 文を書かせる指示の中身と、サンプルで実際に作らせた例を足した。
+- 2026-12-29: 模擬陪審を実際の投票と比べた数字（[PR 126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126)）を足した。
