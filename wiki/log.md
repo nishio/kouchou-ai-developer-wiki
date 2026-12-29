@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:18] filing-back | fork から取り入れた 7 件が main に入った
+
+- PR 1402〜1407 の 6 本。[[fork-adoption-review-2026-12-29]] と定例の下書きを main 済みに直した。
+- 次は、使ってよい AI プロバイダをサーバー側で制限する設定を作るかの判断。
+
 ## [2026-12-29 22:01] filing-back | civic.ai で Jigsaw Sensemaker が使われているかを調べた
 
 - [[jigsaw-sensemaker]] に節を足した。会議の意見をまとめたレポート 1 本は、定型文の一致から使ったと見られる（明記はない）。
