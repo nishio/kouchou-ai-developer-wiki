@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:56	filing-back	法則との照合で見つけた残りの 3 件を起票した
 2026-12-29 22:55	filing-back	設定の名前を変える時の確かめ方と、全体テストの並列実行をまとめた
 2026-12-29 22:54	filing-back	Anthropic の API の違いと、送り直しのテスト・CI で落ちた点をまとめた
 2026-12-29 22:52	filing-back	広聴AI の Kami に、余ったトークンを使う手順を足した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:56] filing-back | 法則との照合で見つけた残りの 3 件を起票した
+
+- 意見の訳のテスト [#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)、クラスタの表が欠けても集計が止まらない件 [#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)、`public-result.md` の食い違い [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)。[[bend2rattle-survey-2026-12-27]] を更新
+- 次：文書だけで直せる [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418) から着手するかを決める
+
 ## [2026-12-29 22:55] filing-back | 設定の名前を変える時の確かめ方と、全体テストの並列実行をまとめた
 
 - [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347) で分かったことを [[testing]] に足した。旧名は前回の実行記録や結果ファイルからも入ってくるので、設定ファイルを読む所だけ直しても足りない
