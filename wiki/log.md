@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 14:15] filing-back | Talk to the City の現状を調べた
+
+- [[talk-to-the-city-status-2026-12-29]] を追加。旧版は archived、後継は公開中だが、新機能の開発は 2026-06 以降ほぼ止まっている。[[talk-to-the-city]] の要約も直した
+- 次：争点の抽出を日本語のデータで試すかの判断
+
 ## [2026-12-29 11:12] filing-back | 合意を集めそうな文の作り方に実例を足し、LLM 直接グルーピングの割り当て欠落を直す PR を出した
 
 - [[sensemaker-common-ground-method-2026-12-29]] に、文を書かせる指示の中身と、サンプルで作らせた例を追加。模擬陪審は、一番あいまいな文を一番支持し、反対は 100 票中 0 だった
@@ -782,9 +787,3 @@
 
 - [[extraction-faithfulness-public-models-2026-10-08]] の Updates：同じ出力を、感謝だけの文 2 件の正解の決め方を変えて数えた差だった。120 件と 117 件は、合否に数えない 3 件を引くかどうかの違い。表の 264・243 は残し、Open Questions の行に解決の印を付けた
 - 258・240 を出した設問ファイルは実験 repo に無く、記録された方針を当てると一致する、という形の確認。nishio の了承で反映
-
-## [2026-12-22 11:33] filing-back | 管理キーの作業（#1309 / #1310）で得た知見を書き戻した
-
-- [[testing]]：秘密の値がブラウザ用の JS に入らないことを、目印の値でビルドして確かめる方法（変更前の main と比べる）、Server Action の例外メッセージが本番で伏せられる件、e2e の経路の移し方
-- [[kouchou-ai-forks-observation-2026-12-20]]：本体でも同じ方向で実装したことを Updates に足した
-- AGENTS.md：リリース連動の後片付けはマイルストーンの Issue にする、`gh pr edit` が失敗する時は API で更新する

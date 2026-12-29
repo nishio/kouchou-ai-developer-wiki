@@ -1,7 +1,7 @@
 ---
 title: "Talk to the City(TTTC、広聴AIの上流)"
 name: talk-to-the-city
-summary: "TTTC — kouchou-ai の上流。AI Objectives Institute 発、現在 archived"
+summary: "TTTC — kouchou-ai の由来となったツール。AI Objectives Institute 発。散布図つきの旧版は archived、後継の tttc-light-js（T3C）は公開中"
 type: entity
 sources:
   - meeting-minutes.md
@@ -41,6 +41,7 @@ TTTC は CLI ツール。チームあんのが SaaS 風のプレビュー／共�
 
 ## Updates
 
+- 2026-12-29: 現状を調べた。後継の tttc-light-js は公開中だが、新機能の開発は 2026-06 以降ほぼ止まっている。争点の抽出と WhatsApp での聞き取りが加わった。[[talk-to-the-city-status-2026-12-29]]
 - 2026-12-29: 「Jigsaw Sensemaker は Polis 型 data に強い」は 2025 年の議事録の見立て。Sensemaker は 2026-04-24 から自由記述を主な入力にする Python のパイプラインになった。[[sensemaker-comparison-2026-12-29]]
 - 2026-06-30: [[public-web-kouchouai-tttc-lineage-2026-06-30]] を反映し、DD2030 公式ページ上の TTTC → 国内前史 → 広聴AI OSS 公開の公開 lineage を追加。公開事例では TTTC direct / pre-kouchou lineage と広聴AI confirmed case を分ける。
 - 2026-06-30: [[meeting-cartographer-idobata-boundary-2026-06-30]] を反映し、tttc-light-js は現行上流だが scatter なし、Sensemaker とは data fit が異なるという切り分けを追記。
