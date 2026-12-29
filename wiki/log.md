@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:30] filing-back | 投票候補の CSV を手元の Polis に取り込んで確かめた
+
+- 最初の版は `original_id` が UUID でないため 1 件も入らず、画面には成功と出ていた。`comment_text` だけに直し、全件の表示・投票・書き出しを確かめた。[[common-ground-statement-design-2026-12-29]]
+- 次：小さな投票で試す場探し（2027 年 3 月末が期限）
+
 ## [2026-12-29 22:27] filing-back | v5.0 に向けた収束フェーズをやめ、実験的に実装するフェーズにした
 
 - [[v5-stable-release-readiness-2026-12-25]] の「進める順番」を直した。安定版と実験的機能の線引きは、v5.0 の時期の目処が立ってから行う。M5 の期限は仮に 2027-03-31。

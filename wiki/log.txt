@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:30	filing-back	投票候補の CSV を手元の Polis に取り込んで確かめた
 2026-12-29 22:27	filing-back	v5.0 に向けた収束フェーズをやめ、実験的に実装するフェーズにした
 2026-12-29 22:18	filing-back	fork から取り入れた 7 件が main に入った
 2026-12-29 22:01	filing-back	civic.ai で Jigsaw Sensemaker が使われているかを調べた
