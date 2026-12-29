@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:33] filing-back | main では新機能を全部表示してよいことにした
+
+- [[v5-stable-release-readiness-2026-12-25]] の未決の案を、nishio の判断に置き換えた。表示と既定値は、v5.0 の線引きの時に見直す。
+- GitHub の M5 の期限も 2027-03-31 に変更済み。
+
 ## [2026-12-29 22:31] filing-back | CLI で Claude を使えるようにする #1042 の最初の PR を出した
 
 - PR は #1415（未 merge）。実際の API では未確認で、確認のお願いを #1414 に切り出した。設計から変えた点は [[remaining-five-issues-design-2026-12-28]]
