@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:49	filing-back	争点から両立する意見を外す確認を試し、外す用途には使えないと分かった
 2026-12-29 22:33	filing-back	main では新機能を全部表示してよいことにした
 2026-12-29 22:31	filing-back	CLI で Claude を使えるようにする #1042 の最初の PR を出した
 2026-12-29 22:30	filing-back	投票候補の CSV を手元の Polis に取り込んで確かめた

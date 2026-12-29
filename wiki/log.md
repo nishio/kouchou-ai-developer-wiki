@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:49] filing-back | 争点から両立する意見を外す確認を試し、外す用途には使えないと分かった
+
+- Polis の別の 17 会話で、外した 20 件のうち 18 件は投票でも割れている本物だった。ぶつかる意見の組を根拠として見せる用途に変えた。[[crux-pair-check-2026-12-29]]
+- 次：`feat/cruxes` を PR にするかの判断
+
 ## [2026-12-29 22:33] filing-back | main では新機能を全部表示してよいことにした
 
 - [[v5-stable-release-readiness-2026-12-25]] の未決の案を、nishio の判断に置き換えた。表示と既定値は、v5.0 の線引きの時に見直す。
