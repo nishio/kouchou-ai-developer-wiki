@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:36] filing-back | 隠す設定を変えても集計がやり直されない場合があった件から、落とし穴と法則の書き方を残した
+
+- [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（main 済み）のレビューで見つかった、`true` と `1` を同じと見る再実行の判定を [[gotchas]] に書いた。変異 19 件で見えなかった理由と、残りの未着手の項目は [[bend2rattle-survey-2026-12-27]] の Updates
+- 次：意見の訳のテストと、`docs/development/public-result.md` の食い違いを Issue にするかを決める
+
 ## [2026-12-29 17:29] filing-back | 処理時間と token 数の要約を表示するコマンドの PR を出した
 
 - [#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の一部、未 merge）。設計から変えた点を [[remaining-five-issues-design-2026-12-28]] に、要点を [[meeting-report-draft]] に書いた

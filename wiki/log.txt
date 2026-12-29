@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 17:36	filing-back	隠す設定を変えても集計がやり直されない場合があった件から、落とし穴と法則の書き方を残した
 2026-12-29 17:29	filing-back	処理時間と token 数の要約を表示するコマンドの PR を出した
 2026-12-29 17:25	filing-back	投票で確かめたい文の候補を書き出す CLI の draft PR を出した
 2026-12-29 14:57	filing-back	投票で確かめたい文の候補を書き出す CLI を試作した

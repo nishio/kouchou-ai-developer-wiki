@@ -121,3 +121,14 @@ README の図書館の例では、2 か月目に予備費を守り忘れるバ�
 ### 2026-12-29: 先頭のグループに入る件を起票した
 
 「検査がない場所」の 2 を [#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) にした。
+
+### 2026-12-29: 照合では見えなかった、隠す設定の穴
+
+法則の候補 1（非公開に指定したものは公開 JSON に出ない）には、変異テストで見えなかった破れ方があった。隠す値を `true` から `1` に書き換えて再実行すると、「変更なし」と判定されて集計が飛ばされ、隠すはずの本文が残る。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) のレビューで CodeRabbit が指摘し、再現して直した（`c6d0b659`）。仕組みは [[gotchas]] に書いた。
+
+19 件の変異は、集計が動いた時に正しく隠すかを調べるものだった。**集計が動かない場合**は問うていない。上の「書かれなかった問いには答えない」の実例になった。法則は「今の設定で隠すと指定した本文は、**再実行の後も**公開 JSON に出ない」と書く方がよい。
+
+照合で見つけた残りの状況：
+
+- 意見の訳のテスト、`hierarchical_clusters.csv` の欠けで集計が止まらない件、`docs/development/public-result.md` の食い違いは、未着手で Issue もない
+- 名前は [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) で `hide_original_comments_where` に変わった。このページの `hidden_properties` は同じ設定を指す

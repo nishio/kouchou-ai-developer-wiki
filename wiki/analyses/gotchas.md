@@ -211,6 +211,15 @@ CI と Docker イメージは lock で入れるが、`pip install kouchou-ai-ana
 
 `validate_config`（`core/orchestration.py`）は LLM を使うステップの設定項目として `prompt`・`model`・`prompt_file` を受け付けるが、2026-11-24 の main（`a775d3d2`）で `prompt_file` を読むコードは無い。書いてもエラーにならず、既定のプロンプトのまま走る。プロンプトを差し替える時は `prompt` に本文を書く。PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) の作業中に気づいた（未対応）。
 
+### 再実行の判定は、`true` と `1` の書き換えを「変更なし」と見る
+
+再実行の判定は、前回の設定と今回の設定を Python の `!=` で比べる。Python では `True == 1`、`False == 0` なので、型で意味が変わる設定では変更を見落とす。
+
+実際に、本文を隠す条件 `hide_original_comments_where`（旧名 `hidden_properties`）で起きた。`true` は CSV の「true」、`1` は「1」に当たる別の条件なのに、書き換えても集計が飛ばされ、隠すはずの本文が前回の結果に残ったままになる。この設定だけは JSON の表記で比べるように直した（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)、`c6d0b659`）。
+
+- ほかの設定は今も `!=` で比べる。値の型で意味が変わる設定を足す時は、比べ方も合わせる
+- 公開範囲を狭める設定は、「正しく隠すか」に加えて「変えた時に集計がやり直されるか」もテストする
+
 ### 意見分類のラベル ID はそのままビューアの属性名になる
 
 `opinion_classification` のラベル（PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) から利用者が定義できる）は、ID が `opinion_classifications.csv` の列名になり、集計で `arguments[].attributes` に `attributes.update(...)` で入る。そのため、ビューアの属性フィルタには `name` ではなく ID が出る。入力 CSV に同じ名前の属性列（`attribute_<ラベル ID>`）がある場合、以前はラベルの値で黙って上書きされたが、[#1243](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1243)（[#1186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1186)、2026-11-25 merge）からはエラーで止まる。`stance_score`・`novelty_score` との衝突も設定検査で止める。読み手に分かり、入力の列名と重ならない ID を付ける。
@@ -428,3 +437,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-29: 「起動処理で保存先を待つと、SDK の再試行だけで死活確認の制限を超える」と「API が一時的な失敗で 404 を返すと、公開画面のキャッシュ済みのページまで消える」を追加（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) の作業より）
 - 2026-12-29: 解決済みになった項目を過去形に改めた。README のクラスタ数の例（[#1072](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1072)）、`random_seed` の追加（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)、[#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) は close）、CLI の原文リンク・タイトル設定（[#1237](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1237)）、Documentation URL（[#1075](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1075)）、入力属性の上書き（[#1243](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1243)）、cli-quickstart の `cluster_nums` の例（[#1059](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1059)）
 - 2026-12-29: Biome が落ちると `merge-gate` 経由で merge が止まること、依存保守の Issue [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) が close したこと、範囲 override でも Dependabot は transitive 依存を上げられないこと、ストレージ確認の [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) の役割が変わったことを反映
+- 2026-12-29: 「再実行の判定は、`true` と `1` の書き換えを「変更なし」と見る」を追加（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) のレビューより）
