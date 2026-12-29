@@ -77,9 +77,9 @@ sources:
 
 ## Open Questions
 
-- 薦める 7 件を Issue や PR にするか。きっかけになった fork の作者を PR に書くか
 - fork に残る修正を、今後も定期的に拾うか。本体の差分を数えるだけなら軽いので、半年に 1 回ほどで足りそう
 
 ## Updates
 
 - 2026-12-29: 初版。nishio の依頼で、fork 全件を「取り入れるか」の観点で見直した
+- 2026-12-29: nishio の判断で、薦める 7 件を PR にした（どれも未 merge）。表の番号順に、1 は [#1403](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1403)、2 は [#1404](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1404)、3 は [#1402](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1402)、4 は [#1405](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1405)、5 は [#1406](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1406)、6 と 7 は [#1407](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1407)。どの PR にも、参考にした fork・コミット・作者と、取り入れた部分・変えた部分を書いた。2 は fork と同じ直し方なので、作者をコミットの共同作者に入れた。1 では、起動時の後始末でも失敗の理由を保存先へ送るようにした（送らないと、2 回目の再起動で理由が消える）

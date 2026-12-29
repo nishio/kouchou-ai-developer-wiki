@@ -40,6 +40,7 @@ sources:
 - **KJ法のグループ編成（2026-12-24、進行中 `codex/kj-bottom-up`）**。一次判定と大きな束の再検討を分けたCLI試作を本体の公開ブランチに保存し、取得・実行手順を追記した。公開データ 1,093 枚での実行（2026-11-27）の結果も記録した。126 束になり、再検討 438 回のうち否決は 2 回、表札は 126 のうち 37 が同じ内容の言い換えだった。束の良し悪しは、人がまだ評価していない。[[kj-method-broadlistening-framing-2026-05-25]]
   - 手作業で束を組み替える案では、架空の窓口の意見3枚をKozanebaに渡し、表札つきの2枚と単独の1枚を読み込めることを確認した。広聴AIからの自動出力は未実装。
 - **処理時間と token 数の要約を表示するコマンド（[#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の一部、2026-12-29、未 merge）**：`kouchou-usage-summary` で、モデルごとの処理時間と token 数を、共有できる形で表示する。保存も送信もしない。組織が分かる値は出さず、数字は丸める。次は merge と、PyPI への公開後の募集
+- **fork から取り入れるものを PR にした（2026-12-29、6 本とも未 merge）**：独自のコミットがある fork 25 件を今の main と照らし、小さな修正 5 件と docs 2 件を選んだ。失敗したレポートを再起動後も残す [#1403](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1403)、進捗の取得の失敗回数を戻す [#1404](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1404)、再利用画面から埋め込みモデルを除く [#1402](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1402)、書き出す ZIP に `.nojekyll` を入れる [#1405](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1405)、Gemini の利用上限を説明する [#1406](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1406)、CSV の用意と期間の比較の docs [#1407](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1407)。参考にした fork と作者は各 PR に書いた。次は、merge と、使ってよい AI プロバイダをサーバー側で制限する設定を作るかの判断。[[fork-adoption-review-2026-12-29]]
 
 ## 今月済んだこと
 
@@ -51,7 +52,6 @@ sources:
 
 - **Jigsaw Sensemaker の今の版と比べた（2026-12-29、調査のみ）**：2026-04-24 から、自由記述を主な入力にする Python のパイプラインになっていた。乗り換えは勧めない。比較中に、LLM 直接グルーピングで 106 件中 25 件が記録なしで先頭のグループに入るのを実際に確認し、[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) に起票した（修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出した。未 merge）。次は、[#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) のレビューと、ラベルを意見の文で書く案を [#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882) の比較に足すかの判断。[[sensemaker-comparison-2026-12-29]]
 - **合意を集める文の作り方を検討した（2026-12-29、調査のみ）**：Polis の本物の投票 1,979 件で、LLM による賛否の予測を確かめた。本人の意見だけを見せた時の正解率は 56.5% で、文の人気だけの予測 62.8% に届かなかった。LLM は候補の文を作るまで、選ぶのは人の投票、という形を勧める。「投票で確かめたい文」の候補を書き出す CLI を、ブランチ `feat/vote-candidates` に試作し、draft PR [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400) を出した（進行中）。次は、analysis-core に入れるかと、実際に投票で試す場があるかの判断。[[common-ground-statement-design-2026-12-29]]
-- **fork から取り入れるものを選んだ（2026-12-29、調査のみ）**：独自のコミットがある fork 25 件を今の main と照らした。大きな機能を入れる必要は無く、小さな修正 5 件と docs 2 件を薦める（失敗したレポートの状態を保存先に残す、進捗の取得の失敗回数を戻す、など）。次は、7 件を Issue や PR にするかと、使ってよい AI プロバイダをサーバー側で制限する設定を作るかの判断。[[fork-adoption-review-2026-12-29]]
 
 ## これから確かめること
 

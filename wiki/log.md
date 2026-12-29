@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:58] filing-back | fork から取り入れる 7 件を PR にした
+
+- 本体の PR 1402〜1407（未 merge）。対応は [[fork-adoption-review-2026-12-29]] の Updates
+- 次：merge と、AI プロバイダをサーバー側で制限する設定を作るかの判断
+
 ## [2026-12-29 17:48] filing-back | Sensemaker の比較に、模擬陪審と実際の投票を比べた数字を反映した
 
 - [[sensemaker-comparison-2026-12-29]] の「比較を確認できず」を、128 票中 92〜94 票（全部「賛成」なら 87 票）に改めた。採らない判断は同じ。
