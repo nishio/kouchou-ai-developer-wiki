@@ -84,3 +84,4 @@ sources:
 ## Updates
 
 - 2026-12-29：`feat/cruxes` を draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419) にした。
+- 2026-12-29：いったん試作として扱うことにした（nishio の判断）。[#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419) は draft のまま置き、analysis-core には入れない。再検討の期限や条件は決めていない。

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 23:53	filing-back	争点を探す CLI はいったん試作として扱うことにした
 2026-12-29 22:57	filing-back	争点を探す CLI の試作を draft PR にした
 2026-12-29 22:56	filing-back	法則との照合で見つけた残りの 3 件を起票した
 2026-12-29 22:55	filing-back	設定の名前を変える時の確かめ方と、全体テストの並列実行をまとめた

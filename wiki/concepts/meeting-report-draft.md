@@ -41,7 +41,7 @@ sources:
   - 手作業で束を組み替える案では、架空の窓口の意見3枚をKozanebaに渡し、表札つきの2枚と単独の1枚を読み込めることを確認した。広聴AIからの自動出力は未実装。
 - **処理時間と token 数の要約を表示するコマンド（[#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の一部、2026-12-29、未 merge）**：`kouchou-usage-summary` で、モデルごとの処理時間と token 数を、共有できる形で表示する。保存も送信もしない。組織が分かる値は出さず、数字は丸める。次は merge と、PyPI への公開後の募集
 - **CLI で Claude を使う（[#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415)、[#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042) の最初の PR、2026-12-29、未 merge）**：抽出・ラベル・要約を Claude で行い、埋め込みは手元で計算する。管理画面からは選べない。設定が足りなければ、料金がかかる前に止まる。実際の Anthropic の API では未確認で、[#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414) で確認をお願いしている
-- **争点を探す CLI の試作（2026-12-29、進行中、draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419)）**：分析結果から、参加者の賛否が割れる点を探す。立場の分かっている 60 人では最大の対立を見つけ、賛否の取り違えは 0 人。実際の投票がある英語データでは、争点 6 件のうち 3 件が見かけの対立だった。両立する意見が多い争点を外す確認も試したが、別の 17 会話では外した 20 件中 18 件が本物の対立だったので、既定では外さず、ぶつかる意見の組を根拠として見せる形にした。同じ 17 会話では、争点 52 件中 47 件が投票でも逆向きだった。次は、analysis-core に入れるか試作のまま置くかの相談。[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]
+- **争点を探す CLI の試作（2026-12-29、試作扱い、draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419)）**：分析結果から、参加者の賛否が割れる点を探す。立場の分かっている 60 人では最大の対立を見つけ、賛否の取り違えは 0 人。実際の投票がある英語データでは、争点 6 件のうち 3 件が見かけの対立だった。両立する意見が多い争点を外す確認も試したが、別の 17 会話では外した 20 件中 18 件が本物の対立だったので、既定では外さず、ぶつかる意見の組を根拠として見せる形にした。同じ 17 会話では、争点 52 件中 47 件が投票でも逆向きだった。analysis-core には入れず、いったん試作として draft のまま置く（nishio の判断）。[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]
 
 ## 今月済んだこと
 

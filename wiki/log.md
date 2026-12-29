@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 23:53] filing-back | 争点を探す CLI はいったん試作として扱うことにした
+
+- #1419 は draft のまま置き、analysis-core には入れない（nishio の判断）。再検討の期限や条件は決めていない。[[crux-upper-groups-prototype-2026-12-29]]
+
 ## [2026-12-29 22:57] filing-back | 争点を探す CLI の試作を draft PR にした
 
 - PR は #1419。analysis-core に入れるか、試作のまま置くかを相談する。[[crux-pair-check-2026-12-29]]
