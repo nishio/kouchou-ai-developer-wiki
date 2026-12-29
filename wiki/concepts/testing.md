@@ -272,3 +272,23 @@ sources:
 **Python のテストと ruff は通るのに落ちた CI**
 - **docs のビルド**：README は `docs/repo-readmes/` に写されてからビルドされる。その時に直されるのは、`scripts/docs_hooks.py` の `LINK_TRANSFORMS` に登録したリンクだけで、文字列の完全一致で探す。新しいページへのリンクや、登録済みのページに `#見出し` を付けたリンクは直されず、strict で落ちる。登録を足すか、見出しなしでリンクして節の名前を文で書く。手元では `uv pip install -r docs/requirements.txt` した環境で `mkdocs build --strict -d <repo の外>` を回せば分かる
 - **CodeQL の `py/clear-text-logging-sensitive-data`** は、値の中身でなく変数名にも反応する。固定の案内文を入れた定数 `BILLING_HINT` をログに出しただけで警告になった。直す前に、警告の行だけでなく列（`gh api repos/<owner>/<repo>/code-scanning/alerts/<n>` の `start_column`）で、どの式かを確かめる。行だけを見て API キーのログだと思い込み、1 回むだに直した
+
+## Updates — 2026-12-29 設定の名前を変える時は、前回の結果との比較まで旧名で確かめる
+
+`hidden_properties` を `hide_original_comments_where` に変えた時（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347)、2026-12-27 merge）に分かったこと。設定ファイルを読む所だけで旧名を直しても足りない。
+
+- **旧名が入ってくる場所は 5 つある**。CLI の設定ファイル、`PipelineOrchestrator` に直接渡す設定、集計プラグインと集計の工程の直接呼び出し、前回の実行記録、結果ファイルに埋め込まれた設定。analysis-core では `config.py` の `rename_old_aggregation_options` を各入口で呼ぶ。API が埋め込みの設定から引き継ぐ項目（`apps/api/src/services/analysis_config.py`）と、公開用に項目を外す処理（`public_result.py`）は、新旧両方の名前を見る
+- **前回の記録も直してから比べる**。直さないと、名前が変わっただけで「設定が変わった」と判定され、集計をやり直す
+- **新旧の両方に違う内容が書かれていたら、始める前に止める**。どちらかを黙って採ると、隠すはずの本文が公開されうる
+- **実際の CLI で確かめる**。変更前の版で旧名のレポートを作り、新しい版で開く。旧名のままでも新名に書き換えても集計をやり直さず、条件の値を変えた時だけやり直せばよい
+- 新しい名前は、公開済みの古い版ではエラーになる。`hide_original_comments_where` は PyPI の analysis-core 0.4.0（2026-12-29 時点の最新）では使えない。旧名をなくす予定は決めていない
+
+## Updates — 2026-12-29 analysis-core の全体テストを並列で回す
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 pytest -n 7 --dist worksteal
+```
+
+- `pytest-xdist` が要る。1123 件が、機械が空いていれば約 37 秒、混んでいると約 100 秒だった（2026-12-27、開発用の 1 台での値）。`-n` は CPU の数に合わせる
+- スレッド数を 1 にしないと、並列に動くテストがそれぞれ計算用のスレッドを増やして CPU を取り合い、時間切れになった
+- 時間切れで出力が空でも、確認の書き方によっては気づかず通ったように見える。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347) では、結果が空のまま push し、PR 本文に通過件数を書いてしまった（回し直して 1123 件の通過を確認した）。`N passed` の行を見てから件数を書く

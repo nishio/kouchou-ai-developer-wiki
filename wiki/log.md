@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:55] filing-back | 設定の名前を変える時の確かめ方と、全体テストの並列実行をまとめた
+
+- [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347) で分かったことを [[testing]] に足した。旧名は前回の実行記録や結果ファイルからも入ってくるので、設定ファイルを読む所だけ直しても足りない
+- 次：`hide_original_comments_where` を PyPI から使えるようにする、analysis-core の次の版を出すかを決める
+
 ## [2026-12-29 22:54] filing-back | Anthropic の API の違いと、送り直しのテスト・CI で落ちた点をまとめた
 
 - [[llm-providers]] に、構造化出力・拒否・429 の扱いなど、ほかのプロバイダとの違いを足した。
