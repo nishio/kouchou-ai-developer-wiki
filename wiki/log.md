@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:48] filing-back | Sensemaker の比較に、模擬陪審と実際の投票を比べた数字を反映した
+
+- [[sensemaker-comparison-2026-12-29]] の「比較を確認できず」を、128 票中 92〜94 票（全部「賛成」なら 87 票）に改めた。採らない判断は同じ。
+
 ## [2026-12-29 17:41] filing-back | Sensemaker への Audrey Tang の貢献を調べた
 
 - [[jigsaw-sensemaker]] に節を足した。判定専用モデルに対応する PR が 1 本マージ済み、関連する 3 本が open。

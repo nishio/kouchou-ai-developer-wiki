@@ -1,7 +1,7 @@
 ---
 title: "Jigsaw Sensemaker の現在の実装と広聴AI の比較 2026-12-29"
 type: analysis
-summary: "Jigsaw Sensemaker は 2026-04-24 に Python の自由記述分析パイプラインへ置き換わった。コードを読み、同じ LLM とデータで広聴AI と動かし比べた。乗り換えは勧めない。借りる候補は、分類の失敗の記録（実行中に 25 件の誤分類が実際に起きた）、原文からの引用、意見文の形のラベル、正解つきデータでの検査。模擬陪審は実際の投票との比較を確認できず、採らない"
+summary: "Jigsaw Sensemaker は 2026-04-24 に Python の自由記述分析パイプラインへ置き換わった。コードを読み、同じ LLM とデータで広聴AI と動かし比べた。乗り換えは勧めない。借りる候補は、分類の失敗の記録（実行中に 25 件の誤分類が実際に起きた）、原文からの引用、意見文の形のラベル、正解つきデータでの検査。模擬陪審は、見つかった 1 件の測定で全部「賛成」と答えるのと 128 票中 5〜7 票しか違わず、採らない"
 sources:
   - https://github.com/Jigsaw-Code/sensemaking-tools/tree/ab91f26a12789a4ae151278225939b8339f6ea28
   - https://github.com/Jigsaw-Code/sensemaking-case-studies/tree/0d97781
@@ -106,7 +106,7 @@ Sensemaker は、返ってこなかった意見を聞き直し、だめなら `O
 
 ## 採らないもの
 
-- **模擬陪審**（仕組みは [[sensemaker-common-ground-method-2026-12-29]]）。参加者の発言から、本人がほかの文に賛成するかを LLM が予測する。Jigsaw の文書も「実際の投票の代わりではなく、絞り込みのための道具」としている。読めた公開資料には、実際の投票と比べた精度が無かった。広聴AI のレポートに載せると、予測が実際の支持率に見える。
+- **模擬陪審**（仕組みは [[sensemaker-common-ground-method-2026-12-29]]）。参加者の発言から、本人がほかの文に賛成するかを LLM が予測する。Jigsaw の文書も「実際の投票の代わりではなく、絞り込みのための道具」としている。広聴AI のレポートに載せると、予測が実際の支持率に見える。実際の投票と比べた数字は、Audrey Tang の[未マージの PR 126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126) の説明に 1 件ある。2015 年の vTaiwan の UberX の会話で 128 票を予測し、参加者ごとに聞く形で当たったのは 92〜94 票だった。全部「賛成」と答えると 87 票、本人のグループの多数派を知っていて答えると 103 票なので、単純な答え方との差は 5〜7 票にとどまる。1 つの会話での PR の作者自身の測定で、使ったモデル（SubQ Snap と Liquid d1-ultra）も Sensemaker の既定ではない。予測の材料も、本人の発言ではなく、本人がほかの文に入れた投票（と、各グループの投票）だった。
 - **割り当ての自動採点を既定にすること**。LLM の呼び出しが増える。まず 4 のデータで、増えた費用に見合うかを確かめる。
 - **提案を外部資料で裏付ける調査**。集めた意見の整理という役割から外れる。
 
@@ -114,7 +114,7 @@ Sensemaker は、返ってこなかった意見を聞き直し、だめなら `O
 
 - 既定の Gemini での動き。今回は gemma だけを使った。
 - 要約とレポート画面。コードと文書を読んだだけで、動かしていない。模擬陪審は、付属の小さな検査だけを動かした（[[sensemaker-common-ground-method-2026-12-29]]）。
-- 模擬陪審の精度。根拠になりそうな [Medium の記事](https://medium.com/jigsaw/research-note-can-ai-help-thousands-of-people-discover-shared-values-2611366ccdf4) は自動取得を拒否され、読めなかった。チャタヌーガ市の事例の研究ノートは、12 月 8 日の時点で「公開予定」。
+- 既定の設定（Gemini）での模擬陪審の精度。上の PR の数字は、モデルも予測の材料も違う。根拠になりそうな [Medium の記事](https://medium.com/jigsaw/research-note-can-ai-help-thousands-of-people-discover-shared-values-2611366ccdf4) は自動取得を拒否され、読めなかった。チャタヌーガ市の事例の研究ノートは、12 月 8 日の時点で「公開予定」。
 - Sensemaker の誤った割り当て 21 件の原因。
 - 割り当ての欠落が起きる頻度と、ほかのモデルでも起きるか。
 
@@ -129,3 +129,4 @@ Jigsaw の CEO は、来年 30 の都市・地域に広げると [Fortune への
 - 2026-12-29: 初版。
 - 2026-12-29: 合意を集めそうな文の作り方を [[sensemaker-common-ground-method-2026-12-29]] に分けて書いた。
 - 2026-12-29: [#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) の修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出した（未 merge）。同じ英語データで割り当てをやり直すと、欠けた 25 件が聞き直しですべて決まり、V-measure・ARI とも 1.0 になった（1 回だけの実行）。
+- 2026-12-29: 模擬陪審を実際の投票と比べた数字（[PR 126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126)）を反映した。採らないという判断は変わらない。
