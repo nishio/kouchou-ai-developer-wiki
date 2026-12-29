@@ -80,3 +80,8 @@ sources:
   - 「分析した回答」は数えない。結果ファイルに記録が無いので、入力の行数（上限で絞った時は上限の件数）を出し、空の回答を含むと書いた。`select_comments` は使っていない。
   - 前の実行から残る工程は、モデル名を伏せる。工程の記録に provider が無く、名前の形を判定できない。
   - 次：このコマンドを含む analysis-core を PyPI に公開してから、募集の Issue を立てる（立てるのは人の判断）。
+- 2026-12-29：[#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042) の最初の PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415) を出した（未 merge）。CLI で `provider: anthropic` を指定すると、抽出・ラベル・要約を Claude で行い、埋め込みは手元で計算する。実際の Anthropic の API では一度も動かしておらず、確認は [#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414) でお願いしている。テストは、本物の SDK に偽の応答を返している。設計から変えた点と、分かったこと：
+  - 一番上の `model` にも Claude の ID を必須にした。設計の見直しでは、全工程に個別のモデルを書けば省略できる案だった。省略すると、レポート冒頭の文に既定の GPT のモデル名が出て、使っていないモデルを公開してしまう。
+  - スキーマに合わない応答は、既存の `ValidationError` に token 数を持たせて返す。新しい例外 `LLMMalformedResponseError` は、途中切れなど SDK が例外にしない場合だけに使う。
+  - `kouchou-translate` は翻訳の失敗を例外の種類でしか表示しない。SDK・鍵・モデルの不足は、翻訳を始める前に確かめて直し方を出す。
+  - 429 を送り直す回数のテストは、SDK と共通処理のどちらが待ったかまで見ないと、SDK 側の再試行が残っていても通る（実装を壊して確かめた）。

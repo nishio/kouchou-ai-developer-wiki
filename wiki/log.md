@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:31] filing-back | CLI で Claude を使えるようにする #1042 の最初の PR を出した
+
+- PR は #1415（未 merge）。実際の API では未確認で、確認のお願いを #1414 に切り出した。設計から変えた点は [[remaining-five-issues-design-2026-12-28]]
+- 次：#1415 の merge と、API キーを持つ人による確認
+
 ## [2026-12-29 22:30] filing-back | 投票候補の CSV を手元の Polis に取り込んで確かめた
 
 - 最初の版は `original_id` が UUID でないため 1 件も入らず、画面には成功と出ていた。`comment_text` だけに直し、全件の表示・投票・書き出しを確かめた。[[common-ground-statement-design-2026-12-29]]
