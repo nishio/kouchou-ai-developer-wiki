@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 14:41] filing-back | 合意を集める文の作り方を、Polis の本物の投票で確かめて考察した
+
+- [[common-ground-statement-design-2026-12-29]] を追加。LLM の予測で選んだ文は、無作為と区別できなかった。LLM は候補作りまで、選ぶのは人の投票、代償を書いた文も聞く形を勧める
+- [[sensemaker-common-ground-method-2026-12-29]] の「抽象的な文ほど票が集まる」を弱め、[[jigsaw-sensemaker]] に開発者の移り変わりを足した
+- 次：「投票で確かめたい文」の候補を書き出す試作をするかの判断
+
 ## [2026-12-29 14:15] filing-back | Talk to the City の現状を調べた
 
 - [[talk-to-the-city-status-2026-12-29]] を追加。旧版は archived、後継は公開中だが、新機能の開発は 2026-06 以降ほぼ止まっている。[[talk-to-the-city]] の要約も直した
