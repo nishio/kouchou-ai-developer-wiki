@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 14:56] filing-back | Talk to the City の争点抽出を日本語のパブコメで試した
+
+- [[t3c-crux-japanese-trial-2026-12-29]] を追加。賛否の振り分けは正確だが、規制派と推進派が別の話題に分かれ、最大の対立が争点に出ない
+- 出力言語の設定が、今のコードでは LLM に届かないことも分かった
+- 次：広聴AI で、上位のまとまりを単位に争点を探す試作をするかの判断
+
 ## [2026-12-29 14:41] filing-back | 合意を集める文の作り方を、Polis の本物の投票で確かめて考察した
 
 - [[common-ground-statement-design-2026-12-29]] を追加。LLM の予測で選んだ文は、無作為と区別できなかった。LLM は候補作りまで、選ぶのは人の投票、代償を書いた文も聞く形を勧める

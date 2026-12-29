@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 14:56	filing-back	Talk to the City の争点抽出を日本語のパブコメで試した
 2026-12-29 14:41	filing-back	合意を集める文の作り方を、Polis の本物の投票で確かめて考察した
 2026-12-29 14:15	filing-back	Talk to the City の現状を調べた
 2026-12-29 11:12	filing-back	合意を集めそうな文の作り方に実例を足し、LLM 直接グルーピングの割り当て欠落を直す PR を出した
