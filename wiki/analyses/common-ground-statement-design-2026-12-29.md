@@ -149,7 +149,7 @@ sources:
 
 ## 試作したもの
 
-`kouchou-vote-candidates` という CLI を、本体のブランチ [`feat/vote-candidates`](https://github.com/digitaldemocracy2030/kouchou-ai/tree/feat/vote-candidates) に作った（未 merge、PR は出していない）。分析が終わった結果 JSON を読み、確認用の一覧と、Polis に取り込める CSV を書き出す。結果 JSON は変えない。使い方はブランチの `packages/analysis-core/README.md` にある。
+`kouchou-vote-candidates` という CLI を、本体のブランチ [`feat/vote-candidates`](https://github.com/digitaldemocracy2030/kouchou-ai/tree/feat/vote-candidates) に作った（未 merge、draft PR [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400)）。分析が終わった結果 JSON を読み、確認用の一覧と、Polis に取り込める CSV を書き出す。結果 JSON は変えない。使い方はブランチの `packages/analysis-core/README.md` にある。
 
 候補は 4 種類で、どれが LLM の文かを一覧で区別できる。
 
@@ -190,5 +190,6 @@ LLM が足した文が、参加者の文より役に立つかは、まだ人の�
 
 ## Updates
 
+- 2026-12-29: 試作を draft PR [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400) にした。
 - 2026-12-29: CLI の試作と、動かして分かったことを足した。
 - 2026-12-29: 初版。

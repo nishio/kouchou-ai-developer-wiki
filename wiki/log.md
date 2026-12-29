@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:25] filing-back | 投票で確かめたい文の候補を書き出す CLI の draft PR を出した
+
+- 本体の PR 1400。[[common-ground-statement-design-2026-12-29]] と定例の下書きの状態を直した
+- 次：analysis-core に入れるかと、実際に投票で試す場があるかの判断
+
 ## [2026-12-29 14:57] filing-back | 投票で確かめたい文の候補を書き出す CLI を試作した
 
 - 本体のブランチ feat/vote-candidates に作り、結果を [[common-ground-statement-design-2026-12-29]] に足した。代償を付けた文は役に立ちそうで、違うグループをつなぐ文は弱かった
