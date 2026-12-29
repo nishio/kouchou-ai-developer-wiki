@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 18:00] filing-back | 上位の意見グループから争点を探す CLI を試作した
+
+- [[crux-upper-groups-prototype-2026-12-29]] を追加。本体のブランチ feat/cruxes にある。最大の対立は見つかり、賛否の取り違えも無かったが、大づかみな文が見かけの対立を作る
+- 次：両立する意見の組を外す確認を足すかの判断
+
 ## [2026-12-29 17:58] filing-back | fork から取り入れる 7 件を PR にした
 
 - 本体の PR 1402〜1407（未 merge）。対応は [[fork-adoption-review-2026-12-29]] の Updates

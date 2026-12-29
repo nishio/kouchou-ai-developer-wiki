@@ -41,6 +41,7 @@ sources:
   - 手作業で束を組み替える案では、架空の窓口の意見3枚をKozanebaに渡し、表札つきの2枚と単独の1枚を読み込めることを確認した。広聴AIからの自動出力は未実装。
 - **処理時間と token 数の要約を表示するコマンド（[#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の一部、2026-12-29、未 merge）**：`kouchou-usage-summary` で、モデルごとの処理時間と token 数を、共有できる形で表示する。保存も送信もしない。組織が分かる値は出さず、数字は丸める。次は merge と、PyPI への公開後の募集
 - **fork から取り入れるものを PR にした（2026-12-29、6 本とも未 merge）**：独自のコミットがある fork 25 件を今の main と照らし、小さな修正 5 件と docs 2 件を選んだ。失敗したレポートを再起動後も残す [#1403](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1403)、進捗の取得の失敗回数を戻す [#1404](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1404)、再利用画面から埋め込みモデルを除く [#1402](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1402)、書き出す ZIP に `.nojekyll` を入れる [#1405](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1405)、Gemini の利用上限を説明する [#1406](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1406)、CSV の用意と期間の比較の docs [#1407](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1407)。参考にした fork と作者は各 PR に書いた。次は、merge と、使ってよい AI プロバイダをサーバー側で制限する設定を作るかの判断。[[fork-adoption-review-2026-12-29]]
+- **争点を探す CLI の試作（2026-12-29、進行中 `feat/cruxes`、PR は未作成）**：分析結果から、参加者の賛否が割れる点を探す。立場の分かっている 60 人では最大の対立を見つけ、賛否の取り違えは 0 人。実際の投票がある英語データでは、争点 6 件のうち 3 件が見かけの対立だった。次は、見かけの対立を外す確認を足すかの判断。[[crux-upper-groups-prototype-2026-12-29]]
 
 ## 今月済んだこと
 
