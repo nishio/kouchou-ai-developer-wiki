@@ -1,10 +1,10 @@
 ---
 title: "広聴AI の Kami の憲章草案と試し実行 2026-12-20"
 type: analysis
-summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、健康の診断で貢献を commit の作者だけで数えた誤り、Devin から Kami に話しかける入口（AGENTS.md）、CodeRabbit のレビュー済みの見分け方、2027 年の進め方の議論の一部として idobata-bot で意見を集め始めたことをまとめた"
+summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、健康の診断で貢献を commit の作者だけで数えた誤り、Devin から Kami に話しかける入口（AGENTS.md）、CodeRabbit のレビュー済みの見分け方、2027 年の進め方の議論の一部として idobata-bot で意見を集め始めたこと、余ったトークンを使うよう頼まれた時の手順（surplus.md）をまとめた"
 sources:
   - https://civic.ai/kami/
-  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/27a3379
+  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/40f56c6
   - kami-pattern-for-this-wiki-2026-11-27.md
   - meeting-minutes.md
 ---
@@ -15,7 +15,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 
 先に [[kami-pattern-for-this-wiki-2026-11-27]] で、同じ骨組みをこの wiki の運用に当てた。今回は対象を本体に移した。面倒を見る人の集団は、開発コミュニティ（GitHub と Slack「開発_広聴AI」に集まる人たち）である。
 
-成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `27a3379` である。中身は次のとおり。
+成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `40f56c6` である。中身は次のとおり。
 
 - 憲章（`charter.md`）
 - civic.ai の指示 v1 の日本語訳（`prompt.md`）
@@ -25,6 +25,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 - Trace（`trace.md`）
 - 試し実行の記録（`trial/`）
 - エージェントへの入口（`AGENTS.md`。`CLAUDE.md` はこれを読み込むだけ）
+- 余ったトークンを使うよう頼まれた時の手順（`surplus.md`）と、状況を一覧にする道具（`tools/status.sh`）
 
 **状態は草案で、コミュニティの合意はまだない。** 合意するまで、Kami は試し実行のほかには動かない。
 
@@ -153,7 +154,30 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 
 この 6 本は、指摘に対応したうえで、すべて 2026-12-20 に merge した（nishio の指示による admin の squash merge）。指摘の無かった [#1285](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1285)〜[#1287](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1287) が先で、指摘のあった 3 本は修正後の commit が再レビューされてからである。人の approve は経ておらず、上の「CodeRabbit のレビューが付いていればレビュー済み」の運用を初めて使った例になる。
 
+## 余ったトークンを使うよう頼まれた時の手順
+
+2026-12-29 に、nishio が「余剰トークンの使用を指示されたら、状況を把握して適切な内容に使う仕組みが欲しい」と求め、Kami のリポジトリに `surplus.md` を置いた（`40f56c6`）。使い方は「Kami として、余剰トークンを使って。上限は 1 時間」のように頼むだけである。
+
+**手順の要点**：
+
+- `tools/status.sh` で本体の open の PR・最近動いた Issue・main の CI を見て、仕事を選ぶ。先に選ぶのは、人の確認や判断が詰まっている所を楽にするもの、期限のあるもの、確かめて終われるもの（未レビューの変更の監査など）
+- 人が読む物や判断を増やすだけの仕事は選ばない。やる価値のある仕事が無ければ、余らせて終わる
+- 上限は頼んだ人が言う。言われなければ、仕事を 1 つ終えたところで止まる
+- 頼まれた時だけ動く。試し実行の約束（GitHub と Slack に書き込まない）は変わらない
+
+**作る途中で直したこと**（どれも AI の誤りで、nishio の指摘で直した）：
+
+- **範囲**：最初の版は、作業した機械にある仕事を全部調べ、広聴AI と関係のないものまで候補に混ぜた。役割を持つエージェントが見る範囲は、同じ機械にあるかどうかではなく、その役割で決める
+- **置き場所**：最初は、作業した機械の、全プロジェクトに効く設定に置いた。1 つのプロジェクトの Kami の道具は、そのプロジェクトのリポジトリに置く
+- **持ち運び**：残量を自動で測る道具に頼っていたので、ほかの人の手元では動かなかった。clone した人なら誰でも、どのエージェントでも使えるように、正本を普通の Markdown にし、Claude Code 用のスキルはそれを読むよう案内するだけにした。残量を測る道具は同梱しない。使う人の認証情報を読んで非公開の API に送るもので、公開のリポジトリで配るのに向かないため
+- **数え方**：作業記録の「判断待ち」の節にある箇条書きの行数を、中身を見ずに「判断待ちの件数」と報告した。済みのものや説明の行が多く混じっていた。件数として言う前に、中身を読む
+
+確かめたのは、設定の無い状態で clone したものから `tools/status.sh` が動くことまで。仕事を選んで実行し、報告するところは、まだ通していない。Mac・Windows・Devin・Codex でも試していない。
+
 ## Open Questions
+
+- 余ったトークンの手順は、憲章の「新しい仕事を足すときは合意し直す」に当たるか。AI の見立ては、いまの仕事への枠の使い方の手順なので当たらない。決めるのはキーパー
+- 何人かが同じころに頼むと、同じ仕事を選びうる。試し実行の間は GitHub に着手を書けないので、いまは報告で断るだけにしている
 
 - 会話をまたいでメモを覚えているか（確認の F1・F2）は、まだ試していない
 - 練習用のリポジトリで、PR を出す作法（確認の C・D）も、まだ試していない
@@ -167,3 +191,4 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 - 2026-12-21 01:37：「健康の診断で貢献を数え損ねた」「Devin から Kami に話しかける入口」の節を足した。[#1283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1283)〜[#1288](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1288) を merge したことと、CodeRabbit の待ち時間を記録した。版を `8a98665` に更新
 - 2026-12-28：main の ruleset に、1 件の approve に加えて必須チェック `merge-gate` を足した。admin が迂回できることは変わらない。[[testing]]
 - 2026-12-29：本体の `issue-review.yml` が何もしないまま成功していた件は、2026-10-28 の棚卸しで確認済み（API キーが空で、38 回続けて「成功」になっていた。[[issue-backlog-audit-2026-10-28]]）。workflow は [#1353](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1353)（2026-12-28 merge）で削除された
+- 2026-12-29 22:52：「余ったトークンを使うよう頼まれた時の手順」の節を足した。版を `40f56c6` に更新
