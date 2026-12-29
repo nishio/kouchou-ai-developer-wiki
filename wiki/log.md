@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 11:12] filing-back | 合意を集めそうな文の作り方に実例を足し、LLM 直接グルーピングの割り当て欠落を直す PR を出した
+
+- [[sensemaker-common-ground-method-2026-12-29]] に、文を書かせる指示の中身と、サンプルで作らせた例を追加。模擬陪審は、一番あいまいな文を一番支持し、反対は 100 票中 0 だった
+- 本体 Issue 1397 の修正を PR 1399 に出した（未 merge）。欠けた 25 件は、聞き直しですべて決まった
+- 次：PR 1399 のレビュー
+
 ## [2026-12-29 05:44] filing-back | Jigsaw Sensemaker が合意を集めそうな文を作る方法を調べた
 
 - [[sensemaker-common-ground-method-2026-12-29]] を追加。LLM が候補の文を多めに作り、参加者ごとの賛否を LLM に予測させ、投票理論の方法で選ぶ。最後は人の投票で確かめる設計

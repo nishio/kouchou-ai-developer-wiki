@@ -128,3 +128,4 @@ Jigsaw の CEO は、来年 30 の都市・地域に広げると [Fortune への
 
 - 2026-12-29: 初版。
 - 2026-12-29: 合意を集めそうな文の作り方を [[sensemaker-common-ground-method-2026-12-29]] に分けて書いた。
+- 2026-12-29: [#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) の修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出した（未 merge）。同じ英語データで割り当てをやり直すと、欠けた 25 件が聞き直しですべて決まり、V-measure・ARI とも 1.0 になった（1 回だけの実行）。
