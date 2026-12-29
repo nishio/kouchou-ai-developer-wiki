@@ -65,6 +65,8 @@ sources:
 - `merge-gate` が付いていない古い PR は、main を取り込むと付く（2026-12-28 に [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) で確かめた）
 - Organization の admin は必須チェックも迂回できる。承認なしの admin merge をするときは、先に `merge-gate` が緑かを見る（[[gotchas]]）
 - merge queue は使っていない。別々に緑だった PR どうしの組み合わせで壊れた場合は、merge 後の main の CI で分かる
+- 複数の PR を続けて入れた後は、main の最後の commit の Merge Gate を見る。main への push では、最後が文書だけの変更でも通しの E2E が動くので、全部を重ねた状態を確かめられる。ただし、main への push の `merge-gate` はほかの workflow の結果を待たないので、API や分析のテストは別に見る。最後の commit で動かなかったテストは、それが動いた最後の commit まで遡る。dummy-server を相手にする E2E Tests は、PR と毎日の定時実行だけで動く
+- 落ちた理由は、直す前にどの step で落ちたかを見る。2026-12-29 の [#1405](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1405) では、ruff の workflow が checkout で `github.com` の名前を引けずに落ちていて、ruff 自体は動いていなかった。コードは変えず、その workflow、`merge-gate` の順に再実行して通った
 
 見ていないもの: AI の答えの質、OpenAI 以外の接続先、LLM 直接グルーピング、スプレッドシート・Polis・プラグインからの入力、Azure。
 
@@ -100,6 +102,7 @@ sources:
 
 ## Updates
 
+- 2026-12-29: `merge-gate` の節に、続けて merge した後の main の見方と、CI の環境のせいで落ちた例を足した
 - 2026-12-29: 通しの E2E にかかる費用（0 円）と、見つけられないものを書いた
 - 2026-12-29: 次を今の main に合わせた。workflow は 27 本。通しの E2E は HTML の書き出しと、書き出した HTML の表示も見る（[#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377)）。API のテストに `OPENAI_API_KEY` は必須でない（[#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)）。必要な Node は 26 以上（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)）。乱数シードは CLI の設定で固定できる（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)）。実 LLM の E2E のモデルは `gpt-5.6-luna`。本体の `docs/testing.md` は rye 前提でなくなった
 - 2026-12-29: `static-site-builder` とその CI（`static-site-builder-build.yml`）は廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）。下の 12-24 の節は当時の記録。HTML 書き出しは、通しの E2E が管理画面での操作から表示までを確かめている。[[static-export-without-node-build-2026-12-29]]より

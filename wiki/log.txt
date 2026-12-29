@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:51	filing-back	fork から取り入れた 6 本の PR の、merge 後の CI の結果を記録した
 2026-12-29 22:50	filing-back	割り当ての欠落の頻度を、比較ページと PR 1399 に反映した
 2026-12-29 22:49	filing-back	争点から両立する意見を外す確認を試し、外す用途には使えないと分かった
 2026-12-29 22:33	filing-back	main では新機能を全部表示してよいことにした

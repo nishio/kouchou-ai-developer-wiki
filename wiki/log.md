@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:51] filing-back | fork から取り入れた 6 本の PR の、merge 後の CI の結果を記録した
+
+- [[fork-adoption-review-2026-12-29]]：6 本を重ねた main で、通しの E2E まで通った。レビューは受けていない。
+- [[testing]]：続けて merge した後に main のどの結果を見るかと、CI の環境のせいで落ちた時の見分け方を足した。
+
 ## [2026-12-29 22:50] filing-back | 割り当ての欠落の頻度を、比較ページと PR 1399 に反映した
 
 - [[sensemaker-comparison-2026-12-29]] の「確かめていないこと」を測定結果で更新し、PR 1399 にも結果をコメントした。
