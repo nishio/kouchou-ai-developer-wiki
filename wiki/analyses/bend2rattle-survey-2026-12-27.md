@@ -130,6 +130,6 @@ README の図書館の例では、2 か月目に予備費を守り忘れるバ�
 
 照合で見つけた残りの状況：
 
-- 意見の訳のテスト、`hierarchical_clusters.csv` の欠けで集計が止まらない件、`docs/development/public-result.md` の食い違いは、未着手で Issue もない
+- 意見の訳のテスト、`hierarchical_clusters.csv` の欠けで集計が止まらない件、`docs/development/public-result.md` の食い違いは、未着手
 - 名前は [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) で `hide_original_comments_where` に変わった。このページの `hidden_properties` は同じ設定を指す
-- 同日、上の 3 件を起票した。意見の訳のテスト [#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)、集計が止まらない件 [#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)、文書の食い違い [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)。どれも main `6cc85b90` で成り立つことを確かめた
+- 同日、上の未着手の 3 件を起票した。意見の訳のテスト [#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)、集計が止まらない件 [#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)、文書の食い違い [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)。どれも main `6cc85b90` で成り立つことを確かめた
