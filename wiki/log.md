@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:29] filing-back | 処理時間と token 数の要約を表示するコマンドの PR を出した
+
+- [#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の一部、未 merge）。設計から変えた点を [[remaining-five-issues-design-2026-12-28]] に、要点を [[meeting-report-draft]] に書いた
+- 次：merge と、PyPI への公開後の募集
+
 ## [2026-12-29 17:25] filing-back | 投票で確かめたい文の候補を書き出す CLI の draft PR を出した
 
 - 本体の PR 1400。[[common-ground-statement-design-2026-12-29]] と定例の下書きの状態を直した

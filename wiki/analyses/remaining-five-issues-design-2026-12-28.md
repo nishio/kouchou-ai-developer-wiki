@@ -75,3 +75,8 @@ sources:
   - **シードを使わない人への影響**：`limit` で一部だけを分析したレポートは、集計をやり直すと、調査概要に「先頭○件だけの結果です」の文が入る。翻訳つきなら調査概要の訳が外れるので、翻訳をやり直す。CLI の `report.html` にも調査概要が出るようになった。管理画面から作るレポートは全件を分析するので、この文は入らない。
   - **[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) に残るもの**：管理画面で一部だけ試すことと、プロンプトを変える前後の比較。
   - **[#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) への申し送り**：抽出の設定を足す時に確かめる場所は [[testing]] の「設定が処理まで届くか」の節にまとめた。`merge_identical` も同じ場所を通る。
+- 2026-12-29：順番の 4、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の最初の PR [#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401) を出した（未 merge）。`kouchou-usage-summary <出力ディレクトリ>` が、工程ごとのモデル・時間・token 数を丸めて表示する。保存も送信もしない。設計から変えた点：
+  - 失敗したレポートの要約は出さない。失敗した工程の時間も token も記録に無く、モデル選びの材料にならない。
+  - 「分析した回答」は数えない。結果ファイルに記録が無いので、入力の行数（上限で絞った時は上限の件数）を出し、空の回答を含むと書いた。`select_comments` は使っていない。
+  - 前の実行から残る工程は、モデル名を伏せる。工程の記録に provider が無く、名前の形を判定できない。
+  - 次：このコマンドを含む analysis-core を PyPI に公開してから、募集の Issue を立てる（立てるのは人の判断）。
