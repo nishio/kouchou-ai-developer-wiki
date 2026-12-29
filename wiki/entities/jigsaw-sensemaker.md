@@ -11,6 +11,7 @@ sources:
   - slack-kouchouai-algorithm-dev.md
   - meeting-minutes.md
   - meeting-cartographer-idobata-boundary-2026-06-30.md
+  - public-web-civic-ai-6pack-of-care-2026-11-24.md
 ---
 
 ## 概要
@@ -87,6 +88,14 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 - 最初の版（2024 年末）や、2026 年 4 月の Python 版への置き換えに、本人のコミットは見当たらない。
 - 本人は 2025 年 9 月の [Oxford のポッドキャスト](https://civic.ai/podcast/)で、Jigsaw と "quite closely" に仕事をしていると述べている。中身は語っておらず、Sensemaker の設計への助言や正式な役職は、確認できなかった。
 
+## civic.ai での利用
+
+2026-12-29 に、Audrey Tang らの [civic.ai](https://civic.ai/) のサイトとリポジトリ（[commit `264b6db`](https://github.com/audreyt/civic.ai/tree/264b6db1452552bcfe2c4d33d694a397978b68f4)）を調べた。サイトの要約は [[public-web-civic-ai-6pack-of-care-2026-11-24]]。
+
+- **使ったと見られるもの**：[Bloom Civic AI Report](https://civic.ai/sensemaker/)。2026 年 3 月の Civic AI Conference の Polis の意見（20 件・627 票）を話題別にまとめたページ。Jigsaw 製とは書かれておらず、文面からの推定である。本文の "15 subtopics of discussion emerged. These 5 had the most statements submitted." が、Jigsaw の旧 TypeScript 版の[定型文](https://github.com/Jigsaw-Code/sensemaking-tools/blob/caef92fb52603a6f03880710ed09a675f10daa8f/library/src/tasks/summarization_subtasks/top_subtopics.ts#L33)とほぼ一致する。そのまま動かしたのか、手直ししたのか、元にした別のツールなのかは分からない。
+- **名前が似ている別物**：[会議の正式レポート](https://civic.ai/conference/report/)を作る、リポジトリ内の `sensemaker/`。Polis のデータから小さなローカルモデル（Qwen2.5-1.5B-Instruct）で説明文を作る独自のプログラムで、README に Jigsaw への言及はない。
+- **言及だけ**：[マニフェスト](https://civic.ai/manifesto/)の 2 か所。台湾の熟議で使った言語モデルを「Google Jigsaw の Sensemaker に似たツール」と説明し、意見の橋渡しをする地図の例として Polis と並べている。
+
 ## Open Questions
 
 - Jigsaw Sensemaker 自体の公開仕様と、kouchou-ai が実装する `analysis_mode=llm_grouping` の差分をどこまで明示するべきか。
@@ -95,6 +104,7 @@ Jigsaw Sensemaker が議論に出てきた背景は、現行の embedding + 散�
 
 ## Updates
 
+- 2026-12-29: civic.ai での利用（会議の意見をまとめたレポート 1 本、文面からの推定）を足した。
 - 2026-12-29: 判定専用モデルを広聴AI の割り当てに使えるかを測った。[[decision-model-assignment-2026-12-29]]
 - 2026-12-29: Audrey Tang の貢献（マージ済みの PR 1 本と open の PR 3 本）を足した。
 - 2026-12-29: 開発している人の移り変わりを足した。

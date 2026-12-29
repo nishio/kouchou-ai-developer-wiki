@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:01] filing-back | civic.ai で Jigsaw Sensemaker が使われているかを調べた
+
+- [[jigsaw-sensemaker]] に節を足した。会議の意見をまとめたレポート 1 本は、定型文の一致から使ったと見られる（明記はない）。
+- 会議の正式レポートを作る `sensemaker/` は、名前が似ているだけの独自のプログラムだった。
+
 ## [2026-12-29 18:03] filing-back | 判定専用モデルを意見の割り当てに使えるか測った
 
 - [[decision-model-assignment-2026-12-29]]：clef-flash は 196 件中 190 件の正解で、今の方式（196 件）に届かず、入れない。
