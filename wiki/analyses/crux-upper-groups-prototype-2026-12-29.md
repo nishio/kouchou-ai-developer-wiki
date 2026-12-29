@@ -95,3 +95,4 @@ PR にするかは決めていない。似た目的の `kouchou-vote-candidates`
 ## Updates
 
 - 2026-12-29：「次に直すなら」の 2（両立する意見を外す確認）を試した。別の 17 会話では、外した 20 件のうち 18 件が投票でも割れている本物で、外す用途には使えなかった。同じ 17 会話では、投票でも逆向きの争点が 52 件中 47 件あり、このページの「6 件中 3 件が見かけの対立」は Bowling Green に特有の多さだった可能性がある。[[crux-pair-check-2026-12-29]]
+- 2026-12-29：`feat/cruxes` を draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419) にした。

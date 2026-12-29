@@ -80,3 +80,7 @@ sources:
 ## 記録
 
 入力・出力・スクリプトと、実行前に固定した決めごとは `raw/experiments/2026-12-29-crux-pair-check/`（非公開の手元の保存先）にある。投票データは compdemocracy/openData の commit `3be5785c`（CC BY 4.0）。
+
+## Updates
+
+- 2026-12-29：`feat/cruxes` を draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419) にした。
