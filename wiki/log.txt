@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:27	filing-back	v5.0 に向けた収束フェーズをやめ、実験的に実装するフェーズにした
 2026-12-29 22:18	filing-back	fork から取り入れた 7 件が main に入った
 2026-12-29 22:01	filing-back	civic.ai で Jigsaw Sensemaker が使われているかを調べた
 2026-12-29 18:03	filing-back	判定専用モデルを意見の割り当てに使えるか測った
