@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 03:12	filing-back	修正版用のブランチで CI を通すのに要った手当てを足した
 2026-12-31 03:12	filing-back	公開 docs の URL は末尾に / を付けると 404 になることを足した
 2026-12-31 03:05	filing-back	Node 26 では corepack が使えないことと、editable の venv の罠を足した
 2026-12-31 02:44	filing-back	新しい可視化を本体に入れるときに足りない公開項目を足した

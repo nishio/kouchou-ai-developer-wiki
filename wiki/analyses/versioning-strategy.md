@@ -98,3 +98,7 @@ sources:
   - 後から入った修正で、前に書いた説明が古くなることがある（[#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) の「エラーで止まることがある」は [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) で不要になった）。足すだけでなく、関係する項目を読み直す
 - 2026-12-29: v4.2.1 の公開を反映した。2026-10-28 の「v4.2.1 は出さない」という決定は、GPT-4 系の提供終了（2027-01-14）に v5.0 を待たず対応するため、2026-12-25 に nishio が変えた。同じ日に `release/4.2` から公開している。[[v5-stable-release-readiness-2026-12-25]]より
 - 2026-12-29: v5.0 に向けた収束フェーズをいったんやめ、実験的に実装するフェーズにした。安定版に入れるものは、v5.0 の時期の目処が立ってから決める。M5 の期限は仮に 2027-03-31 とする（どちらも nishio の決定）。[[v5-stable-release-readiness-2026-12-25]]
+- 2026-12-31: 修正版用のブランチを切る時は、先に CI を直す。v4.2.0 のタグから切った `release/4.2`（[#1320](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1320)）では、3 つの手当てが要った
+  - **PR で CI が走らない**：workflow が `branches: [main]` 限定だった。必要な workflow に `"release/**"` を足した。main `6cc85b90` でも、PR で動く 21 本はすべて main 限定なので、main から新しく切る時にも要る
+  - **Action が拒否される**：repo の設定が、commit SHA で固定していない Action を拒否した（2026-12-25 時点の観測）。`@v4` のような指定を、同じメジャー版の SHA に置き換えた（`27575aa6`）。main の workflow は固定済み
+  - **Playwright が Chromium を入れられない**：`ubuntu-latest` が 26.04 に移り、v4.2 系の Playwright は対応していなかった。Playwright を使う 2 本を `ubuntu-24.04` にした（`d0dbd082`）。main は対応済みで、手当てが要るのは古いタグから切る時（main 側の経緯は [[testing]]）
