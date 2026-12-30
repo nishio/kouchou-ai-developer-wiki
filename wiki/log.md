@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 02:44] filing-back | 新しい可視化を本体に入れるときに足りない公開項目を足した
+
+- [[new-visualization-axes-2026-11-11]]：賛否の対象と新規性の測り方は、本体 main `6cc85b90` の公開設定の許可リストに無く、公開ファイルに出ない。「要約から落ちた声」は `opinion_novelty` で代用できる見込み
+
 ## [2026-12-31 02:32] filing-back | ミューテーションテストの道具がそのまま使えなかった点と回避策をまとめた
 
 - StrykerJS は遅く、mutmut は FastAPI のルートを飛ばす。変異を作るところだけを使い、テストは自作の仕組みで流した。[[mutation-testing-api-admin-viewer-2026-12-25]] に足した

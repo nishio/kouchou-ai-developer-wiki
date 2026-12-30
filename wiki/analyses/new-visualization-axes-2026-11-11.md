@@ -94,6 +94,8 @@ sources:
 
 - 宣言したいこと：どの属性が「同じ人の同じ投稿」を束ねるか（公開した 4 つ全部が要る。このデータは comment_id が「PR の中の課題 1 件」なので、`pr_number` を引数で渡している）、どの属性が日時か、値の表示名、事前計算した値が何を測ったか
 - 形の案：省略可能なトップレベルキー `attribute_meta` に、属性ごとの型（id / datetime / boolean / category / number）・役割（group）・表示名を置く。賛否スライダーで出た「何への賛否か」（[[team-mirai-2025-open-dataset]] の「個人 repo のカタログ」）も、`stance_score` の `target` として同じ場所に書ける
+- 本体の任意ステップのスコア（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）では、値は `stance_score`・`novelty_score` として公開ファイルに出るが、何をどう測ったかは出ない。`public_result.json` に写す設定の許可リスト（kouchou-ai main `6cc85b90` の `packages/analysis-core/src/analysis_core/public_result.py` の `CONFIG_STEP_KEYS`）にある意見ごとのステップは、`opinion_classification` の `enabled`・`labels` だけ。賛否の対象（`opinion_stance.target`）も、新規性の測り方（`opinion_novelty` の `method`・`k`）も落ちる。本体に入れるときは、`opinion_classification` と同じ形で許可リストに足せば済む見込み（同じファイルの注記では、省略可能なキーを足すだけなら `schema_version` は上げない）
+- 「要約から落ちた声」の孤立度は、本体の `opinion_novelty`（既定は、近い 10 件までの平均コサイン距離の順位）で代用できる見込み（同じデータで並びを比べてはいない）。違いは、本体が近い意見から同じ投稿の意見を除かないことで、似たことを何度も書いた投稿の声は、本体のスコアでは孤立していないと出やすい
 - 日時の型だけなら、契約を変えずに、本体の公開ビューアの型の推定（kouchou-ai main `ddd0bacd` の `apps/public-viewer/components/report/attributeFilterUtils.ts` の `computeAttributeMetas`）に足す道もある。今は数値とカテゴリの 2 つだけで、`created_at` は 8,883 個の値のカテゴリになる
 - 意見が 1 件も抽出されなかった入力は、契約のどこにも残らない（このデータでは意見の無い PR が 779 本）。日ごとの投稿の数を「意見のある投稿」でしか数えられない
 
@@ -116,3 +118,4 @@ sources:
 - 2026-11-11: 初版。5 案の下見、nishio の「all go」で 5 つとも作って確かめたこと、`public_result.json` に足りない項目をまとめた（個人 repo では未 commit・未公開）
 - 2026-11-11: nishio の判断を反映。4 つを公開し、merge された提案と PR の `state` は見送った。偶然の見込みは層別のまま。`attribute_meta` は提案せず、本体に入れるときの材料にした。話題の流れのカタログのリンクは期間を選ばずに開く
 - 2026-11-19: 自治体の研究会から、ここの案と重なる要望が Issue になった（時系列で見せる [#1214](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1214)、件数の少ない声 [#1213](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1213)、意見の数と回答者の数 [#1211](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1211)）。散布図の輪郭の重なりの話も含め [[slack-municipal-workshop-issues-2026-11-18]] にまとめた
+- 2026-12-31: 「足りない項目」に、本体の賛否・新規性スコアの設定が公開ファイルに出ないことと、「要約から落ちた声」を `opinion_novelty` で代用できる見込みを足した（kouchou-ai main `6cc85b90` のコードで確認）

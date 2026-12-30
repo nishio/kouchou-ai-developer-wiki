@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 02:44	filing-back	新しい可視化を本体に入れるときに足りない公開項目を足した
 2026-12-31 02:32	filing-back	ミューテーションテストの道具がそのまま使えなかった点と回避策をまとめた
 2026-12-30 11:10	filing-back	脆弱性ごとの Issue は、非公開 repo を作ってから始めることにした
 2026-12-30 10:58	ingest	Ubie の Security Factory（脆弱性対応を自律的に回す仕組み）の記事を取り込んだ
