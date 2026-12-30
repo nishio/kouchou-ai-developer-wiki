@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 03:25	filing-back	Issue 58 件の棚卸しから見えた 4 つの問いを足した
 2026-12-31 03:13	filing-back	リリースの比較と不具合の原因の書き方のルールを足した
 2026-12-31 03:12	filing-back	修正版用のブランチで CI を通すのに要った手当てを足した
 2026-12-31 03:12	filing-back	公開 docs の URL は末尾に / を付けると 404 になることを足した

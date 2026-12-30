@@ -19,6 +19,21 @@ nishio が決めたのは次の範囲。
 - AI が「判断が要る Issue」をまとめて示した推奨に、「推奨どおりで進めて」と答えた。**個々の推奨への意見は付いていない**ので、下で「AI の推奨」と書いたものは、広く議論して決めた結論ではない。
 - [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) への返信は、文面を読んだうえで投稿を決めた。
 
+## 58 件を通して見えた 4 つの問い
+
+棚卸しの途中で nishio から、個々の Issue を「どうするか」でなく、もっと抽象度高く考えるほうがよい、という指摘があった。それを受けて AI が 58 件をまとめ直したもの。**AI の仮説で、チームの決定ではない。**
+
+1. **どこで動くか**：国内完結、Bedrock、NPU、Docker なし、ブラウザ版
+2. **誰の観点で見るか**：パブコメ、会議の分析、指定カテゴリ、自分で決めるラベル、少数の重要な意見
+3. **結果から何を言ってよいか**：意見数と人数の違い、軸の意味、同じ意見の束ね、説明文の根拠
+4. **使われた後に何が起きたか**：活用事例、処理時間、実費、実機での確認
+
+共通するのは、広聴AI が何を引き受け、何を引き受けないかが、まだ言葉になっていないことだと AI は読んだ。
+
+前提を見直すと、複数の Issue がまとめて動くことがある。[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197) は、管理画面のキーをサーバー側に隠す（[#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547)）か、Node をなくしてブラウザから直接呼ぶ（[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885)）かを選ぶ Issue だった。Web の管理画面と Windows 版を 1 つのコードベースで両立させる、という前提を外すと、この衝突はなくなった。その後 3 件とも閉じた。Windows 向けの配布そのものはまだ実現しておらず、検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に引き継がれている。
+
+[civic.ai の Pack 1](https://civic.ai/1/#p18) の「主張ごとに出典へつなぎ、不一致に印を付け、みんなで直せる形で見せる」という考えは、広聴AI の出力と開発の進め方の両方に当てはまる、というのが nishio の見方。
+
 ## 閉じた Issue
 
 | Issue | 閉じた理由 | 根拠 | 決め方 |
@@ -108,3 +123,4 @@ nishio が決めたのは次の範囲。
 - 2026-12-29: 新しい単価の表示の確認と、`next_price` の片付けを [#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396) にした（2027-01-01 以降に着手）
 - 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365) の扱いが決まった。閉じずに、手動の確認用のスクリプトを直すだけに縮めた。デプロイの workflow からは確認を外すので、デプロイ用の権限の確認は要らなくなった。一覧を失わないための API 側の修正は [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1391) で行う。どちらもドラフト（[[report-status-overwrite-risk-2026-12-29]]）
 - 2026-12-29: [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) と [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) が main に入り、出した 13 本はすべて merge 済みになった
+- 2026-12-31: 棚卸しの途中で AI がまとめた「4 つの問い」の節を足した。[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)・[#547](https://github.com/digitaldemocracy2030/kouchou-ai/issues/547)・[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の状態は、同じ日に GitHub で確かめた
