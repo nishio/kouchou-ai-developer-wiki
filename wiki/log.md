@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 00:41] filing-back | Playwright の CI の赤の結末と、静的出力の OGP 除外の修正
+
+- 12-28 に書いて main に入っていなかった 2 件を、今の main と照合して載せた。赤のあいだに待っていた PR は Re-run でなく update-branch が要る、を [[testing]] の Updates に
+- [#1183](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1183)（OGP ルートの除外をファイル単位に）を [[public-viewer-build-behavior]] の Updates に
+
 ## [2026-12-30 23:35] filing-back | Polis の参加者地図の「共通回答 0 件」の割合を公開 20 会話に広げた
 
 - 11-30 の計算を [[polis-vote-map-experiment-2026-11-25]] に足し、近傍の組数だけを別のコードで数え直した。PCA では 2.3%〜41.8%。[[polis-participant-map-design-2026-11-25]] にも要点を書いた
