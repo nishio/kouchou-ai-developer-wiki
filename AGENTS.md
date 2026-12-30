@@ -43,9 +43,10 @@ kouchou-ai-developer-wiki/
 - 矛盾・未解決の論点は「## Open Questions」セクションで明示
 - 更新は上書きせず「## Updates」で追記
 - 書く前に想定読者を決める。公開サイトの読者は背景を知らないので、専門用語や内輪の前提に寄りかからない。どう書いたか（編集経緯・トーン調整）は本文・リンク・log に残さず、commit メッセージに留める
-- kouchou-ai の PR / Issue 番号は `[#NNN](https://github.com/digitaldemocracy2030/kouchou-ai/issues/NNN)` のリンクで書く。素の `#NNN` は Quartz がタグとして描画する。まとめて直す時は `python3 scripts/linkify_github_refs.py`（確認後 `--apply`）。log.md と frontmatter の `summary` には使わない
+- kouchou-ai の PR / Issue 番号は `[#NNN](https://github.com/digitaldemocracy2030/kouchou-ai/issues/NNN)` のリンクで書く。素の `#NNN` は Quartz がタグとして描画する。まとめて直す時は `python3 scripts/linkify_github_refs.py <自分のファイル>`（確認後 `--apply`。引数なしだと wiki 全体を書き換えるので、自分のファイルだけを引数で渡す）。log.md と frontmatter の `summary` には使わない
 - 「本物の API」のように、何を指すか複数に読める語は、対象の名前で書く（「広聴AI の API サーバー」「OpenAI の API」）。テストや CI の説明では、外部の AI を呼ぶか、利用料がかかるかも書く（「本物の API を通す E2E」が、有料の API を呼ぶテストに読めた）
 - 地の文に `<base>` のような山括弧の語を書くと、Quartz が HTML タグとして出力して CI（check_pages_links）が落ちる。山括弧を含む語はバッククォートで囲む
+- リリース記事や振り返りに「前の版との違い」「増えている」のような比較・傾向を書く時は、前の版の同じデータと照合してから書き、照合していなければ今回の事実だけを書く。GitHub の New Contributors 欄は、既存の貢献者が Copilot と併用した PR も初回として拾うことがあるので、それだけを新規の貢献者の根拠にしない
 
 ### 公開境界
 - Dependabot alerts の具体的な脆弱性詳細は公開 wiki に書かない。公開 wiki には、対応 issue / PR / 優先度判断 / 担当確認だけを残す
@@ -231,6 +232,7 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 - 戦略や計画に「人を増やす」「判断者を複数にする」のような、他人の参加を前提にした項目を入れない（OSS では人をアサインできない）。かといって「一人で回す」とも書かない。「人間が誰であっても何人であってもボトルネックにならない形」（判断を既定と期限の規則にする、止まっても壊れない自動化、手順を repo に置く）で答える
 - 外部プロジェクトとの関連が見つかったら、まずその枠組みで自分たちの docs を点検して埋める。先方への事例提供・寄稿などの働きかけは、人が判断する
 - GitHub 上で人に読まれる文面（Issue / PR のタイトル・本文・コメント）は、特段の指示がない限り **日本語をデフォルト** にする。人への返答・途中経過・最終報告も日本語で書く（重要な判断を伴う報告ほど）
+- 不具合や脆弱性の原因を短くまとめる時は、なぜ気づきにくかったか（何に気をつけ、何をテストしていて、問題の経路がそのどこの外側にあったか）を落とさない。落とすと難しい見落としが雑なミスに見え、再発防止の要点も消える（例: `wiki/analyses/user-api-key-leak-2026-10.md` の「原因：気づきにくかった理由」）
 - AI エージェントが GitHub Issue の実装に着手する前には、まず assignee の有無を確認する。既に他の assignee がいる issue には原則として着手しない
 - AI エージェントが GitHub Issue の実装に着手する場合は、並行開発を避けるため、先に自分を assignee として assign してから実装・PR 作成へ進む
 - AI エージェントが実装・調査・CI 対応を進めたら、人間が短時間で把握できるよう `wiki/concepts/meeting-report-draft.md` にも要点を保守する

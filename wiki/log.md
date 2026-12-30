@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 03:13] filing-back | リリースの比較と不具合の原因の書き方のルールを足した
+
+- AGENTS.md に、前の版との比較は同じデータと照合してから書くことと、原因の要約で「なぜ気づきにくかったか」を落とさないことを足した
+- AGENTS.md に、`linkify_github_refs.py` には自分のファイルだけを引数で渡すことを足した
+
 ## [2026-12-31 03:12] filing-back | 修正版用のブランチで CI を通すのに要った手当てを足した
 
 - [[versioning-strategy]]：`release/4.2` では、対象ブランチの追加、Action の SHA 固定、`ubuntu-24.04` への固定の 3 つが要った。1 つ目は、main から新しく切る時にも要る
