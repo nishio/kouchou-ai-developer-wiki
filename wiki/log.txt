@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-30 11:10	filing-back	脆弱性ごとの Issue は、非公開 repo を作ってから始めることにした
 2026-12-30 10:58	ingest	Ubie の Security Factory（脆弱性対応を自律的に回す仕組み）の記事を取り込んだ
 2026-12-29 23:53	filing-back	争点を探す CLI はいったん試作として扱うことにした
 2026-12-29 22:57	filing-back	争点を探す CLI の試作を draft PR にした

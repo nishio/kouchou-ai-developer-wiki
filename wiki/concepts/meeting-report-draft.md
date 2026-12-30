@@ -60,6 +60,7 @@ sources:
 ## これから確かめること
 
 - **本体**
+  - 非公開 repo を作ったら（2027-01-01 以降の予定）、脆弱性ごとの Issue で対応の経緯を残し始める。[[zenn-ubie-security-factory-2026-12-21]]
   - 2027-01-01 以降に、Gemini 3.8 Flash の新しい単価が管理画面に出るか（[#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396)）
   - 一覧を読めない時の 503（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)）：実際の Azure での動作と、503 の間もキャッシュ済みの公開ページが残ること。上書き前の版を残す設定、新旧の API が重なる間の上書き防止と合わせて [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) にまとめた（[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) は close）
   - 検証のお願いへの返事：Azure の `make azure-fix-admin`（[#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383)）、1Password からのキーの受け渡し（[#1387](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1387)）

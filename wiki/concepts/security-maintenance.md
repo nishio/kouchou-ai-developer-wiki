@@ -99,3 +99,4 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - 2026-12-29: workflow の権限を明記した [#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) と、非公開 repo が Owner から隠せないことを [[github-permission-narrowing-2026-12-29]] にまとめた。workflow を足す時は、書き込みが要るジョブに権限を明記する
 - 2026-12-29: 公開境界の根拠の参照先を `AGENTS.md` に直した（運用ルールの正本は 2026-11-27 に `CLAUDE.md` から移った）。`pnpm.overrides` の Open Question を決着とした
 - 2026-12-30: Ubie が脆弱性対応を自律的に回している例（[[zenn-ubie-security-factory-2026-12-21]]）と、この repo の運用を見比べた。足りないのは、待ちの項目を進める定期の仕組みと、手作業の lockfile 更新で公開直後の版を避ける設定の 2 つ。後者を Open Questions に足した
+- 2026-12-30: 脆弱性ごとの Issue で対応の経緯を残すやり方は、非公開 repo を作ってから始める（nishio。作るのは 2027-01-01 以降の近いうち）。公開 wiki と公開 repo に書く範囲は変わらない。[[zenn-ubie-security-factory-2026-12-21]]

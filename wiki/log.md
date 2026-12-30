@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 11:10] filing-back | 脆弱性ごとの Issue は、非公開 repo を作ってから始めることにした
+
+- 非公開 repo は 2027-01-01 以降に作る予定（nishio）。[[zenn-ubie-security-factory-2026-12-21]] と [[security-maintenance]] に反映した
+- 次：repo ができたら、置き場所と見せる相手を確かめて始める
+
 ## [2026-12-30 10:58] ingest | Ubie の Security Factory（脆弱性対応を自律的に回す仕組み）の記事を取り込んだ
 
 - [[zenn-ubie-security-factory-2026-12-21]] を追加し、[[security-maintenance]] と照合した。手作業の lockfile 更新には、公開から 3 日待つ設定が効かないと分かった

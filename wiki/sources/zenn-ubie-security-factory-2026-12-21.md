@@ -2,7 +2,7 @@
 title: "Zenn: Ubie の Security Factory（脆弱性対応を自律的に回す仕組み）2026-12-21"
 name: zenn-ubie-security-factory-2026-12-21
 type: source
-summary: "Ubie CTO による、脆弱性の検知から修正 PR・担当者の割り当てまでを複数の Slack bot で回す仕組みの紹介。司令塔は判断も修正もせず専門の bot に頼み、人は PR のレビューと判断に集中する。広聴AI に当てはまる点（待ちのフォローアップ、修正版の公開確認、公開直後の版を避ける設定）と、公開リポジトリなのでそのまま真似できない点を整理"
+summary: "Ubie CTO による、脆弱性の検知から修正 PR・担当者の割り当てまでを複数の Slack bot で回す仕組みの紹介。司令塔は判断も修正もせず専門の bot に頼み、人は PR のレビューと判断に集中する。広聴AI に当てはまる点（待ちのフォローアップ、修正版の公開確認、公開直後の版を避ける設定）と、非公開 repo ができてから取り入れる点（脆弱性ごとの Issue）、真似しない点を整理"
 url: https://zenn.dev/ubie_dev/articles/38c9bbda6bac75
 sources:
   - https://zenn.dev/ubie_dev/articles/38c9bbda6bac75
@@ -58,9 +58,13 @@ Ubie は、AI で侵入テストをするシステムと、見つかった脆弱
 - **待ちを進める定期の仕組みがない**。2026-11-17 以降に増えた alert は、11-28 の観測で 30 件になっていて、その時点で対応する Issue も PR もなかった（[[security-maintenance]] の Updates）。修正そのものは、着手すれば短期間で済んでいる。詰まるのは、気づくところと着手するところである
 - **手作業やエージェントによる依存の更新には、公開から 3 日待つ設定が効かない**。Dependabot の `cooldown` は Dependabot の版の更新にだけ効き、脆弱性を直す更新には効かない。本体では Dependabot が間接的な依存の脆弱性を直す PR を出せず（[[security-maintenance]]）、人かエージェントが lockfile を更新している。pnpm の `minimumReleaseAge` は未設定で、使うには [pnpm 10.16](https://github.com/pnpm/pnpm/releases/tag/v10.16.0) 以上が要る（本体は 9.15.4）。`apps/api` の `requirements.lock` を作るコマンドにも、CI と docs 用の requirements には付いている `--exclude-newer` がない
 
+### 非公開 repo ができてから取り入れるもの
+
+- **脆弱性ごとに Issue を立てて証跡を残すこと**。本体のリポジトリは公開されているので、影響の調査結果を Issue に書くと、修正前の弱点を公開することになる。2027-01-01 以降の近いうちに非公開 repo を作る予定で（nishio、2026-12-30）、できたらそこで始める。それまでは今の公開境界のとおり、公開するのは対応の PR と優先度の判断までにする（[[security-maintenance]]）
+- organization の中に作る非公開 repo は、すべての Owner から見える。置き場所と見せる相手の考え方は [[github-permission-narrowing-2026-12-29]]
+
 ### そのまま真似しないもの
 
-- **脆弱性ごとに Issue を立てて証跡を残すこと**。Ubie の記録は社内向けだが、広聴AI のリポジトリは公開されている。影響の調査結果を Issue に書くと、修正前の弱点を公開することになる。証跡は GitHub Security の側に置き、公開するのは対応の PR と優先度の判断までにする（[[security-maintenance]] の公開境界）
 - **担当者の自動割り当て**。Ubie は社員に割り当てるが、OSS では人に仕事を割り当てられない。担当が決まらなくても止まらない形が要る
 - **多数の bot を組むこと**。Ubie は既存の bot をつないだ。広聴AI で手元にあるのは Dependabot、CI、`catchup` の手順、[[kami-of-kouchou-ai-charter-2026-12-20]] なので、つなぐならこれらが先になる
 
