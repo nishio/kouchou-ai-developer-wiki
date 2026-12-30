@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 23:35] filing-back | Polis の参加者地図の「共通回答 0 件」の割合を公開 20 会話に広げた
+
+- 11-30 の計算を [[polis-vote-map-experiment-2026-11-25]] に足し、近傍の組数だけを別のコードで数え直した。PCA では 2.3%〜41.8%。[[polis-participant-map-design-2026-11-25]] にも要点を書いた
+
 ## [2026-12-30 11:10] filing-back | 脆弱性ごとの Issue は、非公開 repo を作ってから始めることにした
 
 - 非公開 repo は 2027-01-01 以降に作る予定（nishio）。[[zenn-ubie-security-factory-2026-12-21]] と [[security-maintenance]] に反映した
