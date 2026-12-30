@@ -354,6 +354,10 @@ PR [#832](https://github.com/digitaldemocracy2030/kouchou-ai/issues/832)（[#830
 
 Material for MkDocs の本文中アイコン `:fontawesome-...:` / `:material-...:` は `pymdownx.emoji`（material の `twemoji` index + `to_svg`）で初めて SVG 化される。`mkdocs.yml` の `markdown_extensions` に無いと、ショートコードがコロン記法のまま公開サイトに出る。**テーマ側のアイコン（`extra.social` の `icon:`、palette の `toggle.icon`）はテンプレート直描画で拡張不要のため正常に出る**ので、「テーマアイコンは出るのに本文アイコンだけ出ない」という食い違いになり気づきにくい。2026-10-13 に docs サイトのホーム OS カードで実際に発生、PR [#990](https://github.com/digitaldemocracy2030/kouchou-ai/issues/990) で 3 行追加して解消。詳細と検証は [[docs-site-icon-shortcode-bug-2026-10-13]]。
 
+### 公開 docs の URL は、末尾に `/` を付けると 404 になる
+
+`https://digitaldemocracy2030.github.io/kouchou-ai/` の下のページは、拡張子なし（`…/user-guide/how-to-use`）か `.html` 付きで開く。末尾に `/` を付けると 404 になる（2026-12-31 に 2 ページで確認）。公開の確認を `/` 付きの URL ですると、公開できているのに失敗と見誤る。README や画面から docs へリンクするときは、拡張子なしで書き、開けることを確かめる。2026-12-29 の main（`6cc85b90`）では、README の日本語・英語・韓国語版にある「結果の信頼性・限界・責任の所在」へのリンクが `/` 付きで、404 になっている。
+
 ### `kouchou-ai` 向け PR は、作業元 repo に関係なく CLA 節が必要
 
 `digitaldemocracy2030/kouchou-ai` の PR テンプレートには `## CLAへの同意` があり、**最終的な提出先が `kouchou-ai` 本体なら CLA チェックが必要**。Wiki repo や scratch repo で下書きしていても免除されない。特に AI が PR 本文を独自生成すると、この節を落としても本文自体は自然に見えてしまうため見逃しやすい。[[contributing]]より
@@ -438,3 +442,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-29: 解決済みになった項目を過去形に改めた。README のクラスタ数の例（[#1072](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1072)）、`random_seed` の追加（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254)、[#513](https://github.com/digitaldemocracy2030/kouchou-ai/issues/513) は close）、CLI の原文リンク・タイトル設定（[#1237](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1237)）、Documentation URL（[#1075](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1075)）、入力属性の上書き（[#1243](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1243)）、cli-quickstart の `cluster_nums` の例（[#1059](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1059)）
 - 2026-12-29: Biome が落ちると `merge-gate` 経由で merge が止まること、依存保守の Issue [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) が close したこと、範囲 override でも Dependabot は transitive 依存を上げられないこと、ストレージ確認の [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) の役割が変わったことを反映
 - 2026-12-29: 「再実行の判定は、`true` と `1` の書き換えを「変更なし」と見る」を追加（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) のレビューより）
+- 2026-12-31: 「公開 docs の URL は、末尾に `/` を付けると 404 になる」を追加

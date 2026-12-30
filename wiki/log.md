@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 03:12] filing-back | 公開 docs の URL は末尾に / を付けると 404 になることを足した
+
+- [[gotchas]]：docs へのリンクは拡張子なしで書く。main `6cc85b90` の README 3 言語に 404 のリンクが 1 本ずつある
+
 ## [2026-12-31 03:05] filing-back | Node 26 では corepack が使えないことと、editable の venv の罠を足した
 
 - [[local-dev-setup]]・[[npm-vs-pnpm]]・[[architecture-overview]]：pnpm は npm で入れる
