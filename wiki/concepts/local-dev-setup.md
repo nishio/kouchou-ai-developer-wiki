@@ -16,7 +16,7 @@ sources:
 - **Docker / docker compose**（常に必要）
 - **Git**
 - **OpenAI API key**（または Gemini / OpenRouter / Azure OpenAI / ローカル Ollama のいずれか — [[llm-providers]]）
-- ネイティブ開発時：**Python 3.12 + Rye**（バックエンド）、**Node 26 以上 + pnpm 9.15.4 (corepack)**（フロント）。**npm は非対応**（[[npm-vs-pnpm]]）
+- ネイティブ開発時：**Python 3.12 + Rye**（バックエンド）、**Node 26 以上 + pnpm 9.15.4**（フロント）。Node 25 以降は corepack を同梱しないので、`corepack enable` は使えない。`npm install -g pnpm@9.15.4` で入れる（本体の Dockerfile も npm で入れている）。**npm は非対応**（[[npm-vs-pnpm]]）
 
 ## 最短：Docker
 
@@ -139,6 +139,7 @@ AI コーディングエージェントの長期運用では、host machine full
 
 ## Updates
 
+- 2026-12-31: pnpm の入れ方を corepack から npm に改めた。必要な Node が 26 以上になり、corepack が付かないため（main `6cc85b90` の Dockerfile で確認）
 - 2026-12-29: 必要な Node を 26 以上と明記した（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)、2026-12-21 merge）。`OPENAI_API_KEY` は API の起動に必須でなくなった（[#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)、2026-10-21 merge）。analysis-core が無いと失敗する処理に、公開レポートの取得を足した（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）
 - 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）に合わせ、HTML 書き出しの説明を改めた。以前の版から更新した環境では、`docker compose up -d --build --remove-orphans` で古いコンテナを消せる
 - 2026-12-25（lint）: 「サービス間認証ペア」のうち管理キーは、[#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（2026-12-24 merge）で `ADMIN_API_KEY` が正になった。`NEXT_PUBLIC_ADMIN_API_KEY` は移行期間の予備として読まれるだけで、v5.0 でなくす予定（[#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)）。[[admin-api-key-threat-model-2026-11-11]]より

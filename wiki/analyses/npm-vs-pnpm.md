@@ -20,7 +20,7 @@ sources:
 
 ## 運用上の意味
 
-- 開発者は **corepack 経由で pnpm 9.15.4** を使う想定
+- 開発者は **pnpm 9.15.4** を使う想定。Node 25 以降は corepack を同梱しないので、`corepack enable` は使えない。`npm install -g pnpm@9.15.4` で入れる（本体の Dockerfile も npm で入れている）。本体の `docs/development/why-pnpm.md` は、2026-12-29 の main `6cc85b90` でもまだ corepack の手順を先に書いている
 - npm でローカル動作させたとしてもサポート外
 - yarn についてはドキュメント上の明示はないが、同じ理由で非推奨と推察
 
@@ -30,4 +30,5 @@ phantom dependency 問題はモノレポと plugin システムの組み合わ�
 
 ## Updates
 
+- 2026-12-31: pnpm の入れ方を corepack から npm に改めた
 - 2026-05-17: 初回作成

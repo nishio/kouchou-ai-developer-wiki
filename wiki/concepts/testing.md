@@ -187,6 +187,7 @@ sources:
 - **フロントエンドは `packageManager` の版の pnpm と、`engines` を満たす Node で回す**。本体の `package.json` は `pnpm@9.15.4`、engines は `node >=26.0.0`（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)、2026-12-21 merge。それまでは `>=22`）。手元の既定が Node 20 / pnpm 7 だと、`pnpm install --frozen-lockfile` が lockfile の形式違い（`ERR_PNPM_LOCKFILE_BREAKING_CHANGE`）で失敗する。nvm なら、engines を満たす Node の bin を PATH の先頭に置く（11-26 当時は Node 24 で pnpm 9.15.4 が使えた）
 - **`npx biome` / `npx jest` ではなく `pnpm exec` を使う**。依存の install が失敗した状態で `npx biome check` を実行すると、npm から無関係な `biome` パッケージ（環境変数を管理する別のツール。Biome 本体は `@biomejs/biome`）を取ってきて実行してしまう。この時は空の `~/.biome` フォルダを作っただけで済んだが、install の失敗に気づかないまま「lint が通った」と読み違える。`pnpm exec` ならプロジェクトに入っている版しか使わない
 - **api のテストを `uv run` で回す時は、openai の版を `requirements-dev.lock` に合わせる**。`apps/api/uv.lock` は gitignore されていて、`uv run` がその場で最新の openai（11-26 時点で 3.60.0）を解決する。CI は `requirements-dev.lock` の `openai==1.77.0`。版が違うと、`/admin/environment/verify` で残高不足（insufficient_quota）をレート制限と分類するテストが 1 件落ちる（例外のメッセージの形が変わるため）。`uv run --with "$(grep -i '^openai==' requirements-dev.lock)" --with pytest --with pytest-asyncio --with-editable ../../packages/analysis-core python -m pytest tests` で、CI と同じ 600 件が通った
+- **analysis-core を editable で入れた venv を別の worktree で使うと、入れた元の worktree のコードをテストする**。テストは通っても、見ているのは違うコード。`PYTHONPATH=<いまの worktree>/packages/analysis-core/src` を付けるか、worktree ごとに venv を作る。`python -c "import analysis_core; print(analysis_core.__file__)"` で、どちらを読んでいるか分かる（2026-12-31 追記）
 
 ## Updates — 2026-12-26 Jest で見えない表示の崩れと、コンテナに渡る値の確かめ方
 

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 03:05] filing-back | Node 26 では corepack が使えないことと、editable の venv の罠を足した
+
+- [[local-dev-setup]]・[[npm-vs-pnpm]]・[[architecture-overview]]：pnpm は npm で入れる
+- [[testing]]：別の worktree の venv を使い回すと、違うコードをテストする
+
 ## [2026-12-31 02:44] filing-back | 新しい可視化を本体に入れるときに足りない公開項目を足した
 
 - [[new-visualization-axes-2026-11-11]]：賛否の対象と新規性の測り方は、本体 main `6cc85b90` の公開設定の許可リストに無く、公開ファイルに出ない。「要約から落ちた声」は `opinion_novelty` で代用できる見込み
