@@ -70,9 +70,13 @@ nishio の指摘（12-22）：自動で送るには、受け取って保存す�
 - 利用者が自分で提出する形で、モデルを比べられるだけの件数が集まるか。集まらないなら、メンテナ側でモデルごとの基準の実行を回す方が早いか
 - 集めた統計を利用者にどう返すか（docs の表、モデル選択画面の目安など）
 
+## Updates
+
+- 2026-12-31（lint）: 段階 1 の「手元で要約を出す」部分は、CLI の `kouchou-usage-summary` として PR [#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401) になっている（2026-12-29 作成、12-31 03:28 時点で未 merge）。保存も送信もせず、工程ごとのモデル・時間・token 数を丸めて表示する。募集の Issue は、このコマンドを含む analysis-core を PyPI に公開してから立てる予定で、立てるのは人の判断。受け取り先と段階 2 は未決のまま。[[remaining-five-issues-design-2026-12-28]]より
+
 ## 関連ページ
 
 - [[open-decisions]] の A15：未決の論点としての位置づけ
-- [[meeting-report-draft]]：定例の議題候補
+- [[meeting-report-draft]]：「相談の候補」
 - [[llm-providers]]：対応しているモデルと provider
 - [[hierarchical-status-semantics]]：統計の材料になる status ファイルの意味

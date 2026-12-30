@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 08:49] filing-back | lint：12-24 以降に変わったページを照合し、後の記録に追い越された記述を直した
+
+- [[refactoring-status]]（`static-site-builder` の廃止）、[[open-decisions]] の A15 と [[usage-statistics-collection-2026-12-22]]（要約コマンドの PR が出ていること）、[[meeting-report-2026-12]]（#1365・#1395 は main 済み）、[[meeting-report-draft]] の節の名前
+- 機械的 lint の「AGENTS.md の『1 ページ』」は、頁数でなく「1 ページにまとめず」を拾った誤検知。直していない
+- 通して読んだ：open-decisions、refactoring-status、versioning-strategy、v5-stable-release-readiness、remaining-five-issues-design、issue-triage-2026-12-28、llm-providers、meeting-report-draft、index。一部だけ読んだ：gotchas、testing、thinking-targets、deployment、meeting-report-2026-12 など。PR の「未 merge」と「main 済み」の食い違いは、番号が #1201 以降で両方の記述があるものだけ、全ページからスクリプトで拾って見た
+- 読んでいない：上のほかの 12-24 以降の変更ページの本文と、それより前のページ。GitHub の今の状態と本体のコードとは照合していない
+
 ## [2026-12-31 03:30] filing-back | 古いレポートの編集・複製で落ちる設定が残っていることを足した
 
 - [[gotchas]]・[[mutation-testing-api-admin-viewer-2026-12-25]]：設定ファイルの無いレポートでは、意見の分類・`random_seed`・工程ごとのモデルなどが警告なしに落ちる。どこまで引き継ぐかは未決
@@ -964,20 +971,3 @@
 - #1313・#1314・#1295・#1306・#1299・#1298・#1300 が merge 済み。[[meeting-report-draft]]・[[plugin-system]] の「進行中」を直した
 - [[testing]]：static-site-builder の型検査が CI に入ったこと、lock を作り直す時の公開日の確認、Jest の同時実行によるタイムアウト
 - 次は、実際のレポートでの静的サイト書き出しの確認
-
-## [2026-12-24 06:19] filing-back | 点検で見つけた古い記述・食い違いの 9 件を直した
-
-- 内訳: 古くなった記述 3、リンク 3、頁どうしの食い違い 2、索引 1
-- 触った頁: issue-1156-opinion-comment-contract-2026-11-25、open-decisions、pr-934-flex-review-2026-09-09、report-generator-provenance-2026-12-19、versioning-strategy、broadlistening、extraction-faithfulness、llm-providers、index、public-comment-results-sample-2026-12-20
-- 12-24 の夜に Claude が読み、別の担当が 1 件ずつ根拠の頁を開いて確かめた分だけを当てた（西尾の go の後）
-
-## [2026-12-24 05:10] filing-back | 可視化設定の不具合を直す PR を出し、依存更新の PR 6 本を確認した
-
-- #1312 の修正は PR #1314。[[plugin-system]] と [[meeting-report-draft]] に反映
-- [[testing]]：static-site-builder は PR の CI で検査されないことを追記（#1300 は CI が緑でも型検査で落ちる）
-- 次は #1313 → #1314 の順の merge と、#1300 のコード対応
-
-## [2026-12-24 04:23] filing-back | 可視化プラグインの docs を点検し、wiki の古い記述を直した
-
-- 本体 main `617e4165` と照合。[[plugin-system]]・[[embedding-public-results]]・[[optional-visualization-plugins-2026-11-25]]・[[open-decisions]] A14・[[design-principles]] に、対立軸ビューが本体に入ったことを反映
-- 本体は docs の PR #1313、可視化設定の不具合の Issue #1312、design の Issue 3 件（#227・#266・#880）への現状コメント。次は #1313 のレビューと #1312 の修正

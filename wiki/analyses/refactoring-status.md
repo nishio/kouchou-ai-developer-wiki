@@ -36,7 +36,7 @@ sources:
 
 ### Phase 1 — ディレクトリ再構成 ✅ 完了
 
-`server/`, `client/`, `client-admin/`, `client-static-build/` → `apps/api/`, `apps/public-viewer/`, `apps/admin/`, `apps/static-site-builder/` への移行は **済**。`docs/refactoring/naming_convention.md` に「Docker Compose のサービス名とディレクトリ名は統一されています」とあり（更新履歴は 2026-01-19 の 2 行のみ）、改名は PR [#746](https://github.com/digitaldemocracy2030/kouchou-ai/issues/746)（2026-01-23 merge）で main に入った。
+`server/`, `client/`, `client-admin/`, `client-static-build/` → `apps/api/`, `apps/public-viewer/`, `apps/admin/`, `apps/static-site-builder/` への移行は **済**（`static-site-builder` はその後、2026-12-29 に廃止。Updates を参照）。`docs/refactoring/naming_convention.md` に「Docker Compose のサービス名とディレクトリ名は統一されています」とあり（更新履歴は 2026-01-19 の 2 行のみ）、改名は PR [#746](https://github.com/digitaldemocracy2030/kouchou-ai/issues/746)（2026-01-23 merge）で main に入った。
 
 ### Phase 2 — パイプラインを `packages/analysis-core` に移動 ✅ 完了
 
@@ -182,3 +182,4 @@ workflow default 化を止めていた実装差分と、その後どこまで解
 - 2026-11-03: Phase 2.5 の PyPI 現行版を `0.1.3` → `0.3.0` に更新（PyPI JSON API で 0.1.3 / 0.2.0 / 0.3.0 が非 yank、0.1.0 / 0.1.2 が yank 済みと確認）
 - 2026-12-25: PyPI の現行版は 0.4.0（[#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)）。Phase 2.5 の `0.3.0` は 2026-11-03 時点の記録
 - 2026-12-29: 既定ワークフローを 9 → 11 ステップ、builtin plugin を 10 → 12 個に改めた（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)、2026-11-07 merge で `opinion_stance` と `opinion_novelty` が加わった）
+- 2026-12-31（lint）: Phase 1 で移した `apps/static-site-builder/` は、2026-12-29 に廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）。HTML の書き出しは API が受け持つ。[[static-export-without-node-build-2026-12-29]]より

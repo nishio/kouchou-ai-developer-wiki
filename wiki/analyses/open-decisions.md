@@ -46,7 +46,7 @@ sources:
 
 ## 2026-06-30 current overlay
 
-> 2026-06-30 の記録。その後、1 の公開事例ページの置き場所は公式サイトに決まり（2026-12-25 に公開）、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)・[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) も close した。3 の 8/2 は日付を過ぎた。4 の [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08、5 の [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)・[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)・[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-09-08・10-13・12-29 に close した。いまの判断待ちは [[meeting-report-draft]] の議題候補を見る。
+> 2026-06-30 の記録。その後、1 の公開事例ページの置き場所は公式サイトに決まり（2026-12-25 に公開）、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)・[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) も close した。3 の 8/2 は日付を過ぎた。4 の [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08、5 の [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)・[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)・[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-09-08・10-13・12-29 に close した。いまの判断待ちは [[meeting-report-draft]] の「相談の候補」を見る。
 
 このページ本体は 2026-05 の棚卸しを含むため、下の件数や分類だけで現在地を判断しない。2026-06-30 19:15 JST の `work/kouchou-ai/main@d5c9ece`、GitHub live state、議事録、`work/slack-logs/main@7c17dd3` を合わせると、当時の短期未決は次の 6 つだった。[[current-status-2026-06-30]]より
 
@@ -177,6 +177,7 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 前身の [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104)（利用状況の把握）は、2026-10-12 に「当面見送り、同意・オプトアウトの設計とセットで再検討」として閉じている。**集めるか、既定値（無効か同意制か）、送る項目、送り先、利用者への返し方** が未決。各レポートの `hierarchical_status.json` に provider・model・段ごとの所要時間・token 数が既に残るので、送信せずに手元で要約を出す形から始める案もある（AI の案）。
 
 - 2026-12-22: nishio の判断で #104 は reopen せず、新しい Issue [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) に整理した。段階案（送信なし → 任意の送信 → 還元）と、決めることのチェックリストを載せた。自動送信には受け取る側のサーバが要る（nishio の指摘）。運用の主体・費用・データの扱いが決まるまでは、GitHub の Issue フォームやフォームで受けて、サーバなしで件数を見る案を Issue に足した。整理は [[usage-statistics-collection-2026-12-22]]
+- 2026-12-31（lint）: 送信せずに手元で要約を出す形は、CLI の `kouchou-usage-summary` として PR [#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401) になっている（2026-12-29 作成、12-31 03:28 時点で未 merge）。未決なのは、集めるか、集め方、返し方。[[remaining-five-issues-design-2026-12-28]]より
 
 ## B. 方針決定済み・未着手
 
