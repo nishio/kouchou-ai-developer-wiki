@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 10:58] ingest | Ubie の Security Factory（脆弱性対応を自律的に回す仕組み）の記事を取り込んだ
+
+- [[zenn-ubie-security-factory-2026-12-21]] を追加し、[[security-maintenance]] と照合した。手作業の lockfile 更新には、公開から 3 日待つ設定が効かないと分かった
+- 次：pnpm を上げて `minimumReleaseAge` を設定するか、alert の件数の確認だけを自動で回すかを決める
+
 ## [2026-12-29 23:53] filing-back | 争点を探す CLI はいったん試作として扱うことにした
 
 - #1419 は draft のまま置き、analysis-core には入れない（nishio の判断）。再検討の期限や条件は決めていない。[[crux-upper-groups-prototype-2026-12-29]]
@@ -922,8 +927,3 @@
 
 - 本体 main `617e4165` と照合。[[plugin-system]]・[[embedding-public-results]]・[[optional-visualization-plugins-2026-11-25]]・[[open-decisions]] A14・[[design-principles]] に、対立軸ビューが本体に入ったことを反映
 - 本体は docs の PR #1313、可視化設定の不具合の Issue #1312、design の Issue 3 件（#227・#266・#880）への現状コメント。次は #1313 のレビューと #1312 の修正
-
-## [2026-12-23 04:14] filing-back | 抽出プロンプトの合格数のずれ（264・243 と 258・240）に答えた
-
-- [[extraction-faithfulness-public-models-2026-10-08]] の Updates：同じ出力を、感謝だけの文 2 件の正解の決め方を変えて数えた差だった。120 件と 117 件は、合否に数えない 3 件を引くかどうかの違い。表の 264・243 は残し、Open Questions の行に解決の印を付けた
-- 258・240 を出した設問ファイルは実験 repo に無く、記録された方針を当てると一致する、という形の確認。nishio の了承で反映

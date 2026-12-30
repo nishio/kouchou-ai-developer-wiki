@@ -7,6 +7,7 @@ sources:
   - codeql-introduction-context.md
   - dependabot-alerts-2026-10-14.md
   - pr-813-817-codeql-coderabbit-observation-2026-05-18.md
+  - zenn-ubie-security-factory-2026-12-21.md
 ---
 
 # セキュリティ保守（CodeQL / Dependabot）
@@ -62,11 +63,13 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - [[gotchas]] — transitive 脆弱性を範囲 override で塞ぐ実務 recipe
 - [[wiki-driven-workflow]] — 公開境界（公開 wiki に書かない情報）
 - [[contributing]] — PR / merge 手順
+- [[zenn-ubie-security-factory-2026-12-21]] — 検知から修正 PR までを複数の bot で回す他社の例と、広聴AI との差
 - [[user-api-key-leak-2026-10]] — ユーザー API キーが公開レポート JSON に含まれていた問題（2026-10、先行連絡と猶予の後に公開）
 
 ## Open Questions
 
 - Dependabot alerts の確認頻度と担当を、週次の定期確認として固定するか
+- 手作業やエージェントによる lockfile の更新でも、公開直後の版を避ける設定を入れるか。Dependabot の `cooldown` はここには効かない。[[zenn-ubie-security-factory-2026-12-21]]
 - CodeQL action runtime（node バージョン等）の deprecation 保守を、誰がいつ見るかの運用化
 - `pnpm.overrides` の完全固定（例 `"follow-redirects": "1.16.1"`）は、次の修正版が出るたびに Dependabot の security update が `security_update_not_possible` で失敗し、人間が手で上げるまで main の Actions に赤が残る（2026-10-23〜11-07 に実際に起きた）。vulnerable range に合わせた範囲 override（[[gotchas]] の定石）に揃えれば Dependabot が自力で lockfile を上げられるのか、を問いにしていた（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）
   - 決着（2026-12-04）: 範囲 override に揃えても、Dependabot は transitive 依存の security update を出せない（override の形では解決しない）。根拠は下の Updates の 12-04 の 2 つ目
@@ -95,3 +98,4 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - 2026-12-28: open の alert が 0 件になり、home issue の [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) を閉じた。[[issue-triage-2026-12-28]]
 - 2026-12-29: workflow の権限を明記した [#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) と、非公開 repo が Owner から隠せないことを [[github-permission-narrowing-2026-12-29]] にまとめた。workflow を足す時は、書き込みが要るジョブに権限を明記する
 - 2026-12-29: 公開境界の根拠の参照先を `AGENTS.md` に直した（運用ルールの正本は 2026-11-27 に `CLAUDE.md` から移った）。`pnpm.overrides` の Open Question を決着とした
+- 2026-12-30: Ubie が脆弱性対応を自律的に回している例（[[zenn-ubie-security-factory-2026-12-21]]）と、この repo の運用を見比べた。足りないのは、待ちの項目を進める定期の仕組みと、手作業の lockfile 更新で公開直後の版を避ける設定の 2 つ。後者を Open Questions に足した
