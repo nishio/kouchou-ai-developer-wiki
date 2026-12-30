@@ -51,6 +51,22 @@ sources:
 - 計測の作業フォルダは `/tmp` に置かない。大量の一時ファイルで容量の上限に達し、結果が 2 回失われた
 - 1 回の計測に数時間かかるので、CI には向かない。常設するなら PR で変わったファイルだけにする
 
+## 道具がそのまま使えなかった点と回避策
+
+StrykerJS 10.2.0（TypeScript）も mutmut 3.8.1（Python）も変異を作るところだけを使い、テストは自作の仕組みで流した。1 つのプロセスの中で変異を切り替え、その変異を通るテストだけを繰り返す。
+
+### StrykerJS（管理画面・公開ビューア）
+
+- **そのままでは遅い**。管理画面の 2 ファイル・94 変異で 4 分 32 秒かかった（並列 3）。公開ビューアは最初のテスト実行で失敗した（原因は特定していない）
+- **回避策**：`@stryker-mutator/instrumenter` で変異をソースに埋め込み、自作の jest 環境（`testEnvironment`）で切り替えた
+- **jest-runner を設定ファイルと別の場所に入れた時は、`plugins` に `dist/src/index.js` の絶対パスを渡す**。`require.resolve("@stryker-mutator/jest-runner")` は `mixin-jest-environment.cjs` を返し、プラグインとして読み込まれない
+- **`next/dynamic` を呼ぶファイルは変異から外す**。第 2 引数がオブジェクトリテラルでないとコンパイルできず、変異を埋め込むとそのファイルを読むテストが動かなくなる。`ChartCore.tsx` と `ClientProvider.tsx` を対象外にしたのはこのため
+
+### mutmut（API）
+
+- **FastAPI のルートが丸ごと対象外になる**。mutmut は、`staticmethod` か `classmethod` が 1 つだけ付いた関数を除き、デコレータの付いた関数を飛ばす。`router`・`server`・`app` のデコレータが 1 つ付いた関数も変異させ、複製からはデコレータを外すように、mutmut を書き換えた
+- **`src.` で始まるモジュール名を受け付けない**。API のテストは `src.` から import するが、mutmut の集計はこの名前を assert で拒む。テストが通った関数の記録先を、自作の pytest プラグインに差し替えて避けた
+
 ## Open Questions
 
 - API の `shell_export`（書き出し時の noindex、重複 slug の検出など）に、塞ぐ価値のある穴が残っている
@@ -83,3 +99,4 @@ sources:
 - 2026-12-27: [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（`c435a871`）と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346)（`a128a77a`）を merge し、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) が閉じた。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は、設定を改名するかが未決なので open のまま
   - merge 後の main（`a128a77a`）の CI はデプロイまですべて通った。ただし PyPI の最新版 analysis-core 0.4.0（2026-12-25）は 2 件の修正より前なので、PyPI から入れた CLI では `hidden_properties` を指定した分析がまだ最後の集計でエラーになる。`hidden_properties` は CLI の設定でしか使えないので、届けるには analysis-core の次の版が要る（出すかは未定）
 - 2026-12-29: `hidden_properties` は [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347)（2026-12-27 merge）で `hide_original_comments_where` に改名し、旧名も使える。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は同じ日に close
+- 2026-12-31: StrykerJS と mutmut がそのまま使えなかった点と回避策を足した

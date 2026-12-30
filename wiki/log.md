@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 02:32] filing-back | ミューテーションテストの道具がそのまま使えなかった点と回避策をまとめた
+
+- StrykerJS は遅く、mutmut は FastAPI のルートを飛ばす。変異を作るところだけを使い、テストは自作の仕組みで流した。[[mutation-testing-api-admin-viewer-2026-12-25]] に足した
+
 ## [2026-12-30 11:10] filing-back | 脆弱性ごとの Issue は、非公開 repo を作ってから始めることにした
 
 - 非公開 repo は 2027-01-01 以降に作る予定（nishio）。[[zenn-ubie-security-factory-2026-12-21]] と [[security-maintenance]] に反映した
