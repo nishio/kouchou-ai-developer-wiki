@@ -87,10 +87,14 @@ OpenAI の **Sign in with ChatGPT (SIWC)** は、OSS / local-hosted アプリが
 - Foundry Local を `provider="local"` の単なる endpoint として扱うか、first-class provider として model download/cache/progress UI まで持つか
 
 ## Updates
+- 2026-12-30: Claude を足す PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415) を、偽の応答で点検した（2026-12-31 03:28 時点で未 merge、実際の API は未確認）：
+  - **拒否された回答だけを除いて続けるのは、意見の抽出だけ**。`opinion_stance` は、3 件中 1 件が拒否されると分析全体が止まった。`opinion_classification` も、途中で切れた応答が 1 件あると止まった（拒否では試していない）。工程の作りはほかのプロバイダでも同じ
+  - **1 回の応答は 16,000 token まで**。`llm_grouping.use_all_arguments: true` で件数が多いと、割り当ての応答が途中で切れて止まり、その token は集計に入らない。止まり始める件数は測っていない。既定（25 件ずつ）に戻せば避けられる見込み
+  - この 2 つの注意は、同じ PR の `docs/user-guide/cli-quickstart.md` に足した。ほかの PR との兼ね合いは [[remaining-five-issues-design-2026-12-28]]
 - 2026-12-29: Anthropic (Claude) を CLI のチャット用に足す PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415) を出した（未 merge、実際の API は未確認。確認のお願いは [#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414)）。上の表にはまだ入れていない。10-17 の項の「main に anthropic 分岐 0 件」は merge までの状態。実装で分かった、ほかのプロバイダとの違い：
   - **埋め込みは手元で計算する**（`is_embedded_at_local: true` が必須）。Voyage は使わない。SDK は任意の依存（extra の `anthropic`）で、`full` と Docker イメージには入れない
   - **JSON の応答には正式な構造化出力（`output_config.format`）を使う**。SDK の `messages.parse()` は、途中切れもスキーマ違反も同じ `ValidationError` にして token 数を渡さない。`messages.create()` で受け取り、本文より先に `stop_reason` を見る
-  - **拒否は HTTP 200 で返る**（`stop_reason: refusal`）。コンテンツフィルタと同じく、その回答だけを除いて続ける。拒否された応答自体の token は数えない
+  - **拒否は HTTP 200 で返る**（`stop_reason: refusal`）。コンテンツフィルタと同じく、その回答だけを除いて続ける（意見の抽出だけ。ほかの工程は 2026-12-30 の項）。拒否された応答自体の token は数えない
   - **429 には 2 種類ある**。月の利用上限（`error_code` が `enforced_spend_limit_reached`）は待っても直らないので送り直さない。クレジット切れの HTTP 番号は未確認で、400 と 402 の両方で残高の確認を促す
   - **`temperature` と `seed` は送れない**ので、同じ入力でも結果が変わりうる
   - **一番上の `model` は必須**。省略すると既定の GPT のモデル名になり、公開されるレポートの冒頭にも出てしまう

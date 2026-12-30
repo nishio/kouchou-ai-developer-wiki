@@ -3,6 +3,16 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 03:30] filing-back | 古いレポートの編集・複製で落ちる設定が残っていることを足した
+
+- [[gotchas]]・[[mutation-testing-api-admin-viewer-2026-12-25]]：設定ファイルの無いレポートでは、意見の分類・`random_seed`・工程ごとのモデルなどが警告なしに落ちる。どこまで引き継ぐかは未決
+
+## [2026-12-31 03:29] filing-back | Claude を足す PR の点検結果と、Kami の仕事の順番の変更を足した
+
+- [[llm-providers]]：拒否された回答だけを除いて続けるのは意見の抽出だけで、賛否の工程は 1 件の拒否で分析全体が止まる。1 回の応答は 16,000 token まで
+- [[remaining-five-issues-design-2026-12-28]]：#1401 の要約は `anthropic` を知らないので、後から merge する側で足す。#1415 の merge の後に、#1414 の本文を 4 か所直す
+- [[kami-of-kouchou-ai-charter-2026-12-20]]：返事や対応を待っている人を先にする変更、一度通した結果、idobata-bot の意見の読み方
+
 ## [2026-12-31 03:25] filing-back | Issue 58 件の棚卸しから見えた 4 つの問いを足した
 
 - [[issue-triage-2026-12-28]]：どこで動くか、誰の観点で見るか、結果から何を言ってよいか、使われた後に何が起きたか。AI の仮説で、チームの決定ではない

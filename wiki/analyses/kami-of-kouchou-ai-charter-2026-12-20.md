@@ -4,7 +4,7 @@ type: analysis
 summary: "civic.ai の Kami の骨組みで、広聴AI のソフトとコミュニティを健康に保つ AI の憲章草案（v0.3）と指示一式を作り、Claude と Devin で書き込みなしの試し実行をした。決まったこと・未決のこと、試し実行で見つかった憲章の矛盾と確認問題の誤り、健康の診断で貢献を commit の作者だけで数えた誤り、Devin から Kami に話しかける入口（AGENTS.md）、CodeRabbit のレビュー済みの見分け方、2027 年の進め方の議論の一部として idobata-bot で意見を集め始めたこと、余ったトークンを使うよう頼まれた時の手順（surplus.md）をまとめた"
 sources:
   - https://civic.ai/kami/
-  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/40f56c6
+  - https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/tree/1ba549e
   - kami-pattern-for-this-wiki-2026-11-27.md
   - meeting-minutes.md
 ---
@@ -15,7 +15,7 @@ civic.ai の「Set up your own Kami」の骨組みを、広聴AI 本体の開発
 
 先に [[kami-pattern-for-this-wiki-2026-11-27]] で、同じ骨組みをこの wiki の運用に当てた。今回は対象を本体に移した。面倒を見る人の集団は、開発コミュニティ（GitHub と Slack「開発_広聴AI」に集まる人たち）である。
 
-成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `40f56c6` である。中身は次のとおり。
+成果物は [digitaldemocracy2030/kami-of-kouchou-ai](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai) に置いた。閲覧用のページは [GitHub Pages](https://digitaldemocracy2030.github.io/kami-of-kouchou-ai/) で、この時点の版は commit `1ba549e` である。中身は次のとおり。
 
 - 憲章（`charter.md`）
 - civic.ai の指示 v1 の日本語訳（`prompt.md`）
@@ -118,7 +118,7 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 
 ## 2027 年の進め方の議論の一部として意見を集める
 
-2026-12-23 に、[[idobata-bot]] に「[広聴AI2027](https://idobata-bot.kuboon.workers.dev/d/21f2a030-c235-4c5f-8a5d-2cc3413f360c)」を載せた。締め切りは 2027-01-01 0:00（日本時間）。2026-12-24 18:16 の時点で、意見はまだ 0 件。
+2026-12-23 に、[[idobata-bot]] に「[広聴AI2027](https://idobata-bot.kuboon.workers.dev/d/21f2a030-c235-4c5f-8a5d-2cc3413f360c)」を載せた。締め切りは 2027-01-01 0:00（日本時間）。2026-12-24 18:16 の時点で、意見はまだ 0 件（2026-12-31 03:28 にも 0 件）。意見はログインしなくても読める。ただし中身は JavaScript が読み込むので、`curl` では取れない（API を直接呼ぶと 401）。AI に読ませる時は、ヘッドレスブラウザでページを開く。
 
 **載せ方**：
 
@@ -160,7 +160,7 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 
 **手順の要点**：
 
-- `tools/status.sh` で本体の open の PR・最近動いた Issue・main の CI を見て、仕事を選ぶ。先に選ぶのは、人の確認や判断が詰まっている所を楽にするもの、期限のあるもの、確かめて終われるもの（未レビューの変更の監査など）
+- `tools/status.sh` でほかの人の動き・本体の open の PR・最近動いた Issue・main の CI を見て、仕事を選ぶ。**質問・コメント・PR などで返事や対応を待っている人がいれば、それを最優先にする**（2026-12-30、nishio の指示、`b5acf4c`）。いなければ、先に選ぶのは、人の確認や判断が詰まっている所を楽にするもの、期限のあるもの、確かめて終われるもの（未レビューの変更の監査など）
 - 人が読む物や判断を増やすだけの仕事は選ばない。やる価値のある仕事が無ければ、余らせて終わる
 - 上限は頼んだ人が言う。言われなければ、仕事を 1 つ終えたところで止まる
 - 頼まれた時だけ動く。試し実行の約束（GitHub と Slack に書き込まない）は変わらない
@@ -172,10 +172,13 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 - **持ち運び**：残量を自動で測る道具に頼っていたので、ほかの人の手元では動かなかった。clone した人なら誰でも、どのエージェントでも使えるように、正本を普通の Markdown にし、Claude Code 用のスキルはそれを読むよう案内するだけにした。残量を測る道具は同梱しない。使う人の認証情報を読んで非公開の API に送るもので、公開のリポジトリで配るのに向かないため
 - **数え方**：作業記録の「判断待ち」の節にある箇条書きの行数を、中身を見ずに「判断待ちの件数」と報告した。済みのものや説明の行が多く混じっていた。件数として言う前に、中身を読む
 
-確かめたのは、設定の無い状態で clone したものから `tools/status.sh` が動くことまで。仕事を選んで実行し、報告するところは、まだ通していない。Mac・Windows・Devin・Codex でも試していない。
+確かめたのは、設定の無い状態で clone したものから `tools/status.sh` が動くことまで。2026-12-30 には、返事を待っていた Issue 3 件の返事の下書き（投稿は人）と、PR 1 本の点検・報告まで、同じ機械で一度通した。Mac・Windows・Devin・Codex ではまだ試していない。
+
+憲章の草案 1.2 にも、返事や対応を待っている人をほかの仕事より先にする案を `【要合意】` で足した（`1ba549e`）。Kami が自分の仕事に手を付ける順番の話で、開発の優先順位を決めるものではない。idobata-bot に載せた版（`8a98665`）には入っていないので、読み合わせの時に伝える必要がある。
 
 ## Open Questions
 
+- 人が投稿する返事の下書きに、Kami が相手へのメンションを入れてよいか。憲章は、人の明示の指示が無いメンションを禁じているが、下書きの場合は書いていない。AI が下書きしたと明記するかも、決まっていない
 - 余ったトークンの手順は、憲章の「新しい仕事を足すときは合意し直す」に当たるか。AI の見立ては、いまの仕事への枠の使い方の手順なので当たらない。決めるのはキーパー
 - 何人かが同じころに頼むと、同じ仕事を選びうる。試し実行の間は GitHub に着手を書けないので、いまは報告で断るだけにしている
 
@@ -192,3 +195,4 @@ Devin の文書を確かめた（2026-12-20）。Devin は作業の前にリポ�
 - 2026-12-28：main の ruleset に、1 件の approve に加えて必須チェック `merge-gate` を足した。admin が迂回できることは変わらない。[[testing]]
 - 2026-12-29：本体の `issue-review.yml` が何もしないまま成功していた件は、2026-10-28 の棚卸しで確認済み（API キーが空で、38 回続けて「成功」になっていた。[[issue-backlog-audit-2026-10-28]]）。workflow は [#1353](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1353)（2026-12-28 merge）で削除された
 - 2026-12-29 22:52：「余ったトークンを使うよう頼まれた時の手順」の節を足した。版を `40f56c6` に更新
+- 2026-12-31 03:29：返事や対応を待っている人を先にする変更と、余ったトークンの手順を一度通したこと、idobata-bot の意見の読み方を足した。版を `1ba549e` に更新
