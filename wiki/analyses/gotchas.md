@@ -220,6 +220,17 @@ CI と Docker イメージは lock で入れるが、`pip install kouchou-ai-ana
 - ほかの設定は今も `!=` で比べる。値の型で意味が変わる設定を足す時は、比べ方も合わせる
 - 公開範囲を狭める設定は、「正しく隠すか」に加えて「変えた時に集計がやり直されるか」もテストする
 
+### 設定ファイルの無い古いレポートを編集・複製すると、API が知らない設定は落ちる
+
+`configs/<slug>.json` が無く、設定が `hierarchical_result.json` に埋め込まれているだけの古いレポートでは、API が埋め込みの設定を `ReportConfig` に通して作り直す。`ReportConfig` に欄の無い設定はここで落ち、`carry_over_embedded_fields`（`apps/api/src/services/analysis_config.py`）に書いたものだけが戻る。エラーも警告も出ない。
+
+- 戻る：`enable_source_link`、`embedding.model`、`extraction.sample_seed`、コメントの属性の設定（`extraction` の `properties`・`categories`、`hide_original_comments_where` と旧名の `hidden_properties`）
+- 落ちる：`opinion_classification`・`opinion_stance`・`opinion_novelty`、`random_seed`、工程ごとの `model`、`extraction.timeout_seconds`、`purpose`
+
+main `6cc85b90` の 2 つの関数に、これらを入れた設定を通して確かめた（2026-12-31）。実際のレポートの編集・複製では試していない。設定ファイルがあるレポートは、中身をそのまま引き継ぐので落ちない。
+
+どこまで引き継ぐかは決まっていない（[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340) の「残ること」）。CLI に設定を足す時は、この関数にも足すかを決める。
+
 ### 意見分類のラベル ID はそのままビューアの属性名になる
 
 `opinion_classification` のラベル（PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) から利用者が定義できる）は、ID が `opinion_classifications.csv` の列名になり、集計で `arguments[].attributes` に `attributes.update(...)` で入る。そのため、ビューアの属性フィルタには `name` ではなく ID が出る。入力 CSV に同じ名前の属性列（`attribute_<ラベル ID>`）がある場合、以前はラベルの値で黙って上書きされたが、[#1243](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1243)（[#1186](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1186)、2026-11-25 merge）からはエラーで止まる。`stance_score`・`novelty_score` との衝突も設定検査で止める。読み手に分かり、入力の列名と重ならない ID を付ける。
@@ -443,3 +454,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-29: Biome が落ちると `merge-gate` 経由で merge が止まること、依存保守の Issue [#949](https://github.com/digitaldemocracy2030/kouchou-ai/issues/949) が close したこと、範囲 override でも Dependabot は transitive 依存を上げられないこと、ストレージ確認の [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) の役割が変わったことを反映
 - 2026-12-29: 「再実行の判定は、`true` と `1` の書き換えを「変更なし」と見る」を追加（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) のレビューより）
 - 2026-12-31: 「公開 docs の URL は、末尾に `/` を付けると 404 になる」を追加
+- 2026-12-31: 「設定ファイルの無い古いレポートを編集・複製すると、API が知らない設定は落ちる」を追加（[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340) の残り）
