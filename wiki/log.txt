@@ -10,6 +10,8 @@
 2026-12-31 03:05	filing-back	Node 26 では corepack が使えないことと、editable の venv の罠を足した
 2026-12-31 02:44	filing-back	新しい可視化を本体に入れるときに足りない公開項目を足した
 2026-12-31 02:32	filing-back	ミューテーションテストの道具がそのまま使えなかった点と回避策をまとめた
+2026-12-31 00:41	filing-back	Playwright の CI の赤の結末と、静的出力の OGP 除外の修正
+2026-12-30 23:35	filing-back	Polis の参加者地図の「共通回答 0 件」の割合を公開 20 会話に広げた
 2026-12-30 11:10	filing-back	脆弱性ごとの Issue は、非公開 repo を作ってから始めることにした
 2026-12-30 10:58	ingest	Ubie の Security Factory（脆弱性対応を自律的に回す仕組み）の記事を取り込んだ
 2026-12-29 23:53	filing-back	争点を探す CLI はいったん試作として扱うことにした
