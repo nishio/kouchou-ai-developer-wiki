@@ -70,7 +70,7 @@ sources:
 
 - v5.0 をどの条件で切るかは未定。時期は、書籍の発売に合わせると決まっている（2026-12-01）。条件の案は [[v5-stable-release-readiness-2026-12-25]]
 - v4.2.1 は `release/4.2` に修正を足して出した。v5.0 を出した後、v4 系へのバックポートをいつまで続けるか
-- マイナー / メジャーの切り方の基準は明文化されていない（[[kouchou-ai-v4-1-0-release-2026-10]] の Open Questions と同じ論点）
+- 本体の `v*` は、マイナー / メジャーの切り方の基準が明文化されていない（[[kouchou-ai-v4-1-0-release-2026-10]] の Open Questions と同じ論点）
 
 書籍リリースを 2026-09 ごろと見込んだ場合の具体的な開発優先順位案は [[book-release-development-plan-2026-09]] に整理した。[[meeting-minutes]]より [[refactoring-status]]より
 

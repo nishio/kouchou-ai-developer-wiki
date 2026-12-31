@@ -81,7 +81,7 @@ nishio が決めたのは次の範囲。
 まだ実装していない。異論があれば、着手の前に Issue へ。
 
 - [#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921)：Docker の版とブラウザ版の両方をメンテし、ブラウザ版は一人で試す入口、サーバ版はチームでの継続利用とする。**定例で確かめるまで決定としない**
-- [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)：散布図の下に、点と距離の読み方を一行で常に出す（2026-12-28 に [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で main 済み）
+- [#1212](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1212)：散布図の下に、読み方を一行で常に出す（2026-12-28 に [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1366) で main 済み。点と距離の説明は書きすぎとして外し、出すのは「縦軸・横軸に意味はありません」だけになった）
 - [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)：パブコメ向けの設定は、CSV を出す設定と分ける（2026-12-28 に、設定 `purpose` を足す [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1381) が main 済み。Issue は公表用の表などが残り open）
 - [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156)・[#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345)：同じ文面の回答は、完全に一致するものだけを束ね、意見の数と回答の数の両方を持つ
 - [#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221)：無作為に選ぶ設定を CLI に作る

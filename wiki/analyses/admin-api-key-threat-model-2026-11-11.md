@@ -51,7 +51,7 @@ nishio の指摘を受けて、[#1197](https://github.com/digitaldemocracy2030/k
 
 ## [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の作業への影響（2026-11-14 時点）
 
-[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は yasumorishima が 2026-10-22 から担当し、同日に次の計画を出して方針の確認を求めている。2026-11-14 時点で返答はない。
+[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は yasumorishima が 2026-10-22 から担当し、翌 10-23 に次の計画を出して方針の確認を求めている。2026-11-14 時点で返答はない。
 
 1. FastAPI に静的書き出しのエンドポイント（`POST /admin/reports/static-export`）を足す。既存の経路は変えない
 2. 静的ファイル一式（shell）を API のイメージでビルドし、admin の呼び先を環境変数で切り替えられるようにする

@@ -99,7 +99,7 @@ Sensemaker は、返ってこなかった意見を聞き直し、だめなら `O
 
 上から順に勧める。1 は修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出してあり（未 merge）、ほかは着手していない。
 
-1. **分類できなかった意見の扱いを直す**（[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397)）。実際に起きると分かったので、最優先にする。聞き直し、だめなら「その他」に入れ、理由ごとに件数を残す。[[design-principles]] の「読めていないを無いと扱わない」とも合う。
+1. **分類できなかった意見の扱いを直す**（[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397)）。実際に起きると分かったので、最優先にする。聞き直し、だめなら「その他」に入れ、理由ごとに件数を残す（[#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) では、カテゴリを指定しない自動グルーピングは「未分類」、指定カテゴリは「その他」に入れる。2026-12-31 時点で未 merge）。[[design-principles]] の「読めていないを無いと扱わない」とも合う。
 2. **ラベルを意見の文で書く案を試す**。「AIによる社会・経済構造の抜本的変革と多角的な価値創出」のような題名では、参加者が何を主張したか分からない。同じグループに 2 種類のラベルを付け、人が伏せたまま比べる。[#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882) の比較に 1 条件として足せる。グループに賛否が混ざっていると、1 つの文では片方を消すので、そこも見る。
 3. **グループの説明に、原文からの引用を付ける**（[#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172)）。引用が原文にあるかは、LLM に頼らず文字列の照合で確かめられる。Sensemaker の引用の処理にはこの照合が無く、「該当なし」も通った。引用だけでは対立が隠れることは [[takeaway-grounding-prototype-2026-12-28]] にある。
 4. **正解つきの小さな日本語データを作り、分類の変更を検査する**。Sensemaker の 100 件の形が手本になる。採点に LLM が要らず、上位の階層で混ざる問題も数字で見える。

@@ -146,8 +146,8 @@ Issue [#710](https://github.com/digitaldemocracy2030/kouchou-ai/issues/710)：`S
 
 ### `comment-id` 自動採番が経路依存
 
-- Web CSV アップロード／スプレッドシート取り込み → 自動生成
-- CLI ／プラグイン／直接 CSV → **プラグイン側で出す責任**
+- Web CSV アップロード／スプレッドシート取り込み → 自動生成。`id`・`comment-id` 列があればその値を使い、重複していれば全行に番号を振り直して確認画面で知らせる（[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1351)、2026-12-27 merge）。Polis の取り込みは、重複があればエラー
+- CLI ／プラグイン／直接 CSV → **プラグイン側で出す責任**。重複があれば、管理画面のプラグイン経由では番号を振り直し、CLI では LLM を呼ぶ前にエラーで止まる（同じ PR）
 
 ### `propertyMap` 不整合でクラッシュ
 

@@ -3,6 +3,16 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 16:49] filing-back | 今日足された記述が本文に届いていなかった所を 11 ページで直した
+
+- [[meeting-report-2026-12]]：使わなくなった API キーは、2026-12-30 に失効と設定の削除が済んでいる（website #170 の返信で確かめた）
+- [[code-health-review-2026-10-18]]：未着手の backlog の照合が 2 つに分かれていたので、1 つにまとめた。「確定・修正済みの 10 件」は、修正済み 9 件と、当時判断待ちの 1 件だった
+- [[gotchas]]・[[pipeline]]：同じ comment-id が重複した時の扱い（画面は番号を振り直す、CLI と Polis の取り込みは止める）を、自動採番の説明に足した
+- [[design-principles]]：方針 5〜7 は判断の例が 1 件ずつなので、「繰り返し使われてきた」をやめた
+- [[admin-api-key-threat-model-2026-11-11]]：#885 の計画が出たのは、担当を引き受けた翌日の 10-23（日本時間）
+- [[issue-triage-2026-12-28]]・[[sensemaker-comparison-2026-12-29]]・[[issue-backlog-audit-2026-10-12]]・[[versioning-strategy]]・[[kami-of-kouchou-ai-charter-2026-12-20]]：後の PR や頁末の訂正に合わせた
+- 本体のコードは見ていない。PR と Issue の本文・返信だけで確かめた
+
 ## [2026-12-31 15:09] filing-back | 頁末でだけ訂正されていた「ラベル付けに渡す件数の既定は 10 件」を、5 ページの本文でも直した
 
 - CLI の既定は 3 件、管理画面/API は 30 件。main `0c294da`（当時）と手元の写し `a12d68e2` の `specs/hierarchical_specs.json` で、どちらも 3 と確かめた。10 件になる経路は [[label-quality]] のとおり

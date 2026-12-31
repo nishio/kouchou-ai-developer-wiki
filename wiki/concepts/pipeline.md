@@ -73,7 +73,7 @@ sources:
 ## 主要な hidden assumption と落とし穴
 
 - **Slack では `embeddings.pkl` が UMAP 後 2D と誤認された形跡がある** ([[slack-dev-kouchouai-2025-q4]]) が、`main@3809a7a` のコードでは `embedding` ステップが元の埋め込みベクトルを `embeddings.pkl` に保存し、`hierarchical_clustering` ステップがそれを読んでから UMAP で 2D に落としている（[[source-code]]）
-- **`comment-id` の自動採番が経路依存**: Web CSV アップロードとスプレッドシート取り込みは自動生成するが、CLI／プラグイン／直接 CSV ではプラグイン側で `comment-id` を出す責任がある
+- **`comment-id` の自動採番が経路依存**: Web CSV アップロードとスプレッドシート取り込みは自動生成するが、CLI／プラグイン／直接 CSV ではプラグイン側で `comment-id` を出す責任がある。重複した ID の扱い（画面は振り直す、CLI は止める）は [[gotchas]]
 - **`propertyMap`** (`hierarchical_result.json`): `args.csv` に対応する列がないと `hierarchical_aggregation` が落ちる
 - **CSV 列名の case 不一致**: `is_pubcom=true` 経路の `final_result_with_comments.csv` では `arg_id` / `category_id` だけが snake_case（`comment-id` / `original-comment` は kebab-case のまま）
 - **E2E パイプラインテストは課金**: 使うモデルは `gpt-5.6-luna`。約 $0.01/run は以前の gpt-4o-mini での値で、今のモデルでの費用は測っていない。`pyproject.toml` の `norecursedirs = ["tests/e2e"]` で既定 `pytest` から除外、CI でも実行されない
