@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-01 00:20] filing-back | 月次報告の 12 月分を区切った
+
+- [[meeting-report-draft]] の「今月済んだこと」8 件を [[meeting-report-2026-12]] へ移し、載っていなかった 4 件（v5.0 の進め方の変更、Talk to the City の調査、Ubie との比較、wiki の読み直し）を足した
+- 続きのあるものは、下書きの「これから確かめること」と「相談の候補」に引き継いだ。非公開 repo の行は、できた後の形に直した
+- 次：脆弱性ごとの Issue を非公開 repo で始める
+
 ## [2027-01-01 00:16] filing-back | GitHub organization の管理者を絞った経緯と基準をまとめた
 
 - [[github-org-permission-cleanup-2027-01-01]] を追加し、[[github-permission-narrowing-2026-12-29]]・[[security-maintenance]]・[[zenn-ubie-security-factory-2026-12-21]] からつないだ

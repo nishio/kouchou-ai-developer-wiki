@@ -45,27 +45,22 @@ sources:
 
 ## 今月済んだこと
 
-2026-12-29 までの分は [[meeting-report-2026-12]] に移した。その後に済んだこと：
+2026-12 までの分は [[meeting-report-2026-12]] に移した。
 
-- **fork から 7 件を取り入れた（2026-12-29、6 本とも main 済み）**：独自のコミットがある fork 25 件を今の main と照らし、小さな修正 5 件と docs 2 件を選んだ。失敗したレポートを再起動後も残す [#1403](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1403)、進捗の取得の失敗回数を戻す [#1404](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1404)、再利用画面から埋め込みモデルを除く [#1402](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1402)、書き出す ZIP に `.nojekyll` を入れる [#1405](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1405)、Gemini の利用上限を説明する [#1406](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1406)、CSV の用意と期間の比較の docs [#1407](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1407)。参考にした fork と作者は各 PR に書いた。レビューなしの admin merge で入れ、その後の main の CI は通しの E2E を含めて通った。実際の Azure・GitHub Pages・Gemini の利用上限では未確認。次は、使ってよい AI プロバイダをサーバー側で制限する設定を作るかの判断。[[fork-adoption-review-2026-12-29]]
-- **レポートの一覧を失う経路を直した（2026-12-29、main 済み）**：API は、起動時に一覧を読めなくても空のまま動き、次にレポートが完成すると、保存先の一覧を上書きしていた。[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) で、一覧を読めない間は 0 件とみなさず、理由つきの 503 を返して読み直し、読めたら自動で戻るようにした。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) で、何も確かめていなかったデプロイ前の確認を外し、スクリプトは手動の確認用に直した。実際に失われた例は見つけていない。[[report-status-overwrite-risk-2026-12-29]]
-- **一部の回答で試す設定（[#1394](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1394)、[#221](https://github.com/digitaldemocracy2030/kouchou-ai/issues/221) の一部、2026-12-29、main 済み）**：CLI の設定 `extraction.sample_seed` で、分析する回答を無作為に選べる。一部だけを分析したレポートには、調査概要に「空でない回答○件から無作為に選んだ○件だけの結果です」と出る。シードを使わず `limit` だけで切り詰めたレポートも、集計をやり直すと「先頭○件だけ」の文が入り、翻訳つきなら調査概要の翻訳のやり直しが要る。次は実行記録の要約（[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308)）
-- **Makefile の Azure 手順のビルドを CI で確かめる（[#1395](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1395)、2026-12-29、main 済み）**：関係するファイルが変わった時に、本物の Docker でビルドする。push とデプロイは見ない
-
-- **Jigsaw Sensemaker の今の版と比べた（2026-12-29、調査のみ）**：2026-04-24 から、自由記述を主な入力にする Python のパイプラインになっていた。乗り換えは勧めない。比較中に、LLM 直接グルーピングで 106 件中 25 件が記録なしで先頭のグループに入るのを実際に確認し、[#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) に起票した（修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出した。未 merge）。次は、[#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) のレビューと、ラベルを意見の文で書く案を [#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882) の比較に足すかの判断。[[sensemaker-comparison-2026-12-29]]
-- **合意を集める文の作り方を検討した（2026-12-29、調査のみ）**：Polis の本物の投票 1,979 件で、LLM による賛否の予測を確かめた。本人の意見だけを見せた時の正解率は 56.5% で、文の人気だけの予測 62.8% に届かなかった。LLM は候補の文を作るまで、選ぶのは人の投票、という形を勧める。「投票で確かめたい文」の候補を書き出す CLI を、ブランチ `feat/vote-candidates` に試作し、draft PR [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400) を出した（進行中）。draft を外す 3 条件は PR の本文に書いた。1 つ目の「Polis に取り込める」は、手元の Polis で確かめた（最初の版は 1 件も入らず、直した）。次は、投票で試す場探し。**2027 年 3 月末までに投票の予定が立たなければ PR を閉じる。**[[common-ground-statement-design-2026-12-29]]
-- **判定専用モデルを意見の割り当てに使えるか測った（2026-12-29、調査のみ）**：Sensemaker が対応した、確率だけを返すモデルの小型版（clef-flash）を、正解つきの日本語 196 件で試した。正解は 190 件で、今の方式（196 件）に届かず、入れない。gemma では割り当ての聞き直しが 6 回中 4 回で必要になり、[#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) がすべて回収した。次は [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) のレビュー。[[decision-model-assignment-2026-12-29]]
-- **テストの抜けを調べ、残りの 3 件を起票した（2026-12-29、未着手）**：分析の「守るべき決まり」をテストと照らして見つけた。意見の古い訳を落とす処理のテストがない [#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)、クラスタの表に意見が欠けても集計が止まらない [#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)、`public-result.md` の説明が実際の動きと食い違う [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)。次は、文書を 2 か所直すだけの [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418) から着手するのがよい（AI の案）。[#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417) は通常の実行で起きる例がなく、急がない。[[bend2rattle-survey-2026-12-27]]
+- **GitHub organization の管理者を絞り、非公開の情報を置く repo を作った（2027-01-01）**：12-19 のセキュリティ点検がきっかけ。二要素認証を必須にし、基本権限を No permission に下げ、Owner を 11 人から 4 人にした。外す人は、この 1 年 GitHub で活動がないことだけで決めた。残りは、Team 作りと外部コラボレーターの見直し。[[github-org-permission-cleanup-2027-01-01]]
 
 ## これから確かめること
 
 - **本体**
-  - 非公開 repo を作ったら（2027-01-01 以降の予定）、脆弱性ごとの Issue で対応の経緯を残し始める。[[zenn-ubie-security-factory-2026-12-21]]
+  - 脆弱性ごとの Issue を、2027-01-01 に作った非公開 repo で始める。[[zenn-ubie-security-factory-2026-12-21]]
+  - LLM 直接グルーピングで割り当てが欠けた意見を先頭のグループに混ぜない修正 [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399)（未 merge）のレビュー
+  - 「投票で確かめたい文」の候補を書き出す CLI [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400)（draft）を、投票で試す場探し。2027 年 3 月末までに投票の予定が立たなければ閉じる。[[common-ground-statement-design-2026-12-29]]
+  - テストの抜けと説明の食い違いの 3 件（[#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)・[#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)・[#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)、未着手）。文書を直すだけの [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418) から始めるのがよい（AI の案）
   - 2027-01-01 以降に、Gemini 3.8 Flash の新しい単価が管理画面に出るか（[#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396)）
   - 一覧を読めない時の 503（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)）：実際の Azure での動作と、503 の間もキャッシュ済みの公開ページが残ること。上書き前の版を残す設定、新旧の API が重なる間の上書き防止と合わせて [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) にまとめた（[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) は close）
   - 検証のお願いへの返事：Azure の `make azure-fix-admin`（[#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383)）、1Password からのキーの受け渡し（[#1387](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1387)）
   - 実際の画面で未確認のもの：編集がデモ環境の公開レポートにすぐ出るか（[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1376)、保留中）、同じ ID の行を振り直した時の管理画面の表示（[#1351](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1351)）、属性フィルタの数値欄のスマホ実機での表示（[#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337)）、有効なキーでの YouTube の取り込み（[#1149](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1149)）
-  - 次に該当する操作があった時に見るもの：Issue の担当者を変えた時の Status の更新（[#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382)）、画面を変えた PR への手順書のコメント（[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1378)）
+  - 次に該当する操作があった時に見るもの：画面を変えた PR への手順書のコメント（[#1378](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1378)）
 - **公式サイト**
   - 「いどばた2027」の意見募集（12-31 まで）の結果と、いどばたのページの書き方が食い違わないか
   - 未決の Issue：プライバシーポリシーと利用規約（[website #117](https://github.com/digitaldemocracy2030/website/issues/117)）、About（[website #245](https://github.com/digitaldemocracy2030/website/issues/245)）、`SECURITY.md`（[website #220](https://github.com/digitaldemocracy2030/website/issues/220)）
@@ -77,10 +72,15 @@ sources:
 
 ## 相談の候補
 
+- **12 月の調査と修正から残った判断**
+  - 使ってよい AI プロバイダをサーバー側で制限する設定を作るか。[[fork-adoption-review-2026-12-29]]
+  - ラベルを意見の文で書く案を [#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882) の比較に足すか。[[sensemaker-comparison-2026-12-29]]
+  - 依存を手作業で更新する時も、公開直後の版を避ける設定を入れるか。[[zenn-ubie-security-factory-2026-12-21]]
 - **ブラウザ版とサーバ版の役割をチームの方針にするか（[#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921)、2026-12-28 追加）**：案は「両方をメンテし、ブラウザ版は一人で試す入口、サーバ版はチームでの継続利用」。確認できたら [#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921) を閉じる。開発の正本をどちらに置くかは、別に相談する
 - **v5.0 を長期の安定版にする条件（2026-12-25、AI の案）**
   - GPT-4 系の提供終了（2027-01-14）は v5.0 を待てないので、既定モデルを替えた v4.2.1 を先に出す（[#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303)、nishio が 2026-12-25 に決定）。修正の PR：main 向け [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1319)、v4.2 系向け [#1320](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1320)。既定設定の実 API で 30 件の通常分析と LLM 直接グルーピングが通った（[結果](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303#issuecomment-8062514739)）。[v4.2.1](https://github.com/digitaldemocracy2030/kouchou-ai/releases/tag/v4.2.1) を 2026-12-25 に公開した。CLI 向けには、新機能も試せるよう main から analysis-core 0.4.0 を出すことに決めた（nishio）。実 API で 3 種類の分析が通り、2026-12-25 に PyPI へ [analysis-core 0.4.0](https://pypi.org/project/kouchou-ai-analysis-core/0.4.0/) を公開した（[#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)、[結果](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303#issuecomment-8068995330)）。既定モデルの変更 [#1303](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1303) は完了として閉じた
   - API キーを `.env` に書かず 1Password などから渡せる任意の設定 [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1322)（2026-12-28 に main 済み `e2748f53`）。CLI では本物の 1Password から渡せた。レビューの指摘を受け、認証付きのローカル LLM のキーを使う時は送ってよい接続先（`LOCAL_LLM_ALLOWED_BASE_URLS`）も書くよう、ガイドに足した（`20b0cb6b`、CI 通過）。Docker 版は模擬の `op` で、キーの受け渡しと 10 件のレポート作成まで通った。本物の 1Password での Docker 版と、Windows は未確認のまま入れた。使わない人の動きは変わらない。レビューで、`-f` を付けた起動では設定が外れることと、Makefile での Azure へのデプロイには使えないことが分かり、説明を足す [#1388](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1388) を 2026-12-29 に入れた。本物の 1Password での Docker 版と Windows の確認は [#1387](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1387) でお願いしている。次は [#1387](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1387) の結果。[[gotchas]]
+  - 2026-12-29 に、収束フェーズをやめて実験的に実装するフェーズにした（nishio の決定）。次の線引きは、v5.0 の時期の目処が立ってから決める
   - 決めたいこと：「標準／実験的」の線引き（意見の切り直しを既定でオフにするか、LLM 直接グルーピングを標準にするか）と、安定版を支える期間。[[v5-stable-release-readiness-2026-12-25]]
 - **利用者の環境から統計情報を集める仕組み（2026-12-21、Slack、判断待ち）**。gpt-5.6-luna への切り替えで、処理時間と費用をメンテナが試せていない。新しいモデルを全部試すのも現実的でないので、nishio が「統計情報の送信に同意する」ダイアログの採用を提案した。大木の意見：利用者が送るかを選べるようにし、集めた統計を利用者にも返せばモデル選びの参考になる。過去の自治体案件のセキュリティ要件には、第三者サービスへのデータ送信に事前承認が要るもの、OSS が外部と通信するかどうか自体が確認項目のものがあった。だから同意に加えて、環境の設定で送信そのものを無効にできるようにする
   - 経緯：同じ趣旨の [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104)（利用状況の把握）は、2026-10-12 に「運用者を横断した集約は当面見送り。必要になったら同意・オプトアウトの設計とセットで reopen」として閉じた。今回は目的が「どこで使われたか」から「モデルごとの時間と費用の比較」に変わった
@@ -108,7 +108,7 @@ sources:
 
 ## 過去の報告
 
-- [[meeting-report-2026-12]] — 2026-12-01〜12-29 に済んだ作業と決定の記録。HTML 書き出しの API への一本化、merge-gate、v4.2.1、活用事例の公開、テストの穴埋め、パブコメ用の抽出、open Issue 58 件の棚卸しなど
+- [[meeting-report-2026-12]] — 2026-12 に済んだ作業と決定の記録。HTML 書き出しの API への一本化、merge-gate、v4.2.1、活用事例の公開、テストの穴埋め、パブコメ用の抽出、open Issue 58 件の棚卸し、v5.0 の進め方の変更など
 - [[meeting-report-2026-11]] — 2026-11 に済んだ作業の記録。公開用 JSON、自治体の研究会の要望への対応、溜まっていた PR の merge、Lean での検証、ローカル LLM の品質の比較、可視化の試作、止まった Issue の整理など
 - [[meeting-report-2026-10]] — 2026-10 に済んだ作業の記録。AGPL への訂正、Issue の全件棚卸し、コードレビューと修正、API キーの漏洩の公開と v4.2.0、analysis-core 0.3.0、元コメントの表示など
 - [[meeting-report-2026-09]] — 2026-09-07〜09-09 の作業の記録。抽出の失敗の修正、モデル管理、CSV の形式エラー、静的ビューアの土台、本体の PR のまとめての merge、過去 Issue の整理など
@@ -121,3 +121,4 @@ sources:
 - 2026-12-29: 6 月〜10-17 の過去の報告も、月ごとのページに分け直した
 - 2026-12-29: 毎週の会が続いていないので、会ごとでなく月ごとに区切る形に変えた。12-29 までに済んだ項目とこれまでの記録を、[[meeting-report-2026-10]]・[[meeting-report-2026-11]]・[[meeting-report-2026-12]] へ移した
 - 2026-12-31: 「これから確かめること」から、使わなくなった API キーの返信待ちを外した。2026-12-30 に、発行者がキーの失効と設定の削除を済ませている（[website #170](https://github.com/digitaldemocracy2030/website/issues/170) の返信）
+- 2027-01-01: 12 月の残りを [[meeting-report-2026-12]] へ移し、続きのあるものを「これから確かめること」と「相談の候補」に引き継いだ。Issue の Status の更新（[#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382)）は、2026-12-29 の実行で動いていると確かめたので外した（[[github-permission-narrowing-2026-12-29]]）
