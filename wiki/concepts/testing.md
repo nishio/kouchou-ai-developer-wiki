@@ -294,3 +294,8 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 pytest -n 7 --dist 
 - `pytest-xdist` が要る。1123 件が、機械が空いていれば約 37 秒、混んでいると約 100 秒だった（2026-12-27、開発用の 1 台での値）。`-n` は CPU の数に合わせる
 - スレッド数を 1 にしないと、並列に動くテストがそれぞれ計算用のスレッドを増やして CPU を取り合い、時間切れになった
 - 時間切れで出力が空でも、確認の書き方によっては気づかず通ったように見える。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347) では、結果が空のまま push し、PR 本文に通過件数を書いてしまった（回し直して 1123 件の通過を確認した）。`N passed` の行を見てから件数を書く
+
+## Updates — 2026-12-31 確認用のサーバーは、`fetch` が拒む番号のポートで動かさない
+
+- 手元の偽の API を 4190 番で起動すると、`curl` では応答するのに、公開ビューアは `TypeError: fetch failed` で 500 になる。4190 番は、fetch の仕様が接続を禁じているポートの 1 つ。Node の `fetch` では、`error.cause` に `bad port` と出る（2026-12-25 に踏み、2026-12-31 に Node で確かめた）
+- `fetch failed` だけでは、サーバーが落ちている時と見分けがつかない。`error.cause` を見るか、別の番号（この時は 8190 番）に変えて試す。禁じられている番号は [fetch の仕様の一覧](https://fetch.spec.whatwg.org/#port-blocking)にある

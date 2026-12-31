@@ -56,3 +56,7 @@ Cursor の Lauren Tan さんが作った、コーディングエージェント�
 - 2026-12-03: [#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276) を [#1279](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1279)（未 merge）で直した。検証スキルの環境を使い、描画エラーと API の取得失敗で Next.js が渡すエラーの違い（`digest` の有無）を開発モードと本番ビルドの両方で確かめてから実装した
 - 2026-12-04（lint）: [#1277](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1277) は 12-04 に nishio が merge し（`7229e672`）、[#1275](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1275) は閉じた。上の「未 merge」はその前の記録。経緯は [[meeting-report-draft]]
 - 2026-12-29: [#1279](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1279) も 2026-12-04 に merge され、[#1276](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1276) は閉じた
+- 2026-12-31: [#1279](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1279) が `digest` の有無で見分ける理由と限界を足した（2026-12-03 の会話記録による）
+  - 専用のエラークラスを投げて見分ける案は、本番では効かない。サーバーで投げた例外は中身が伏せられ、画面側には `digest` しか届かない
+  - 公開ビューアの部品の描画の例外は、本番ビルドではブラウザで描き直した時の例外（`digest` なし）として届いた。サーバーだけで動く部品の例外は `digest` 付きで届くので、今も「API接続エラー」と表示される
+- 2026-12-31: 試用の現状。12-17 頃に予定していた「残すか外すか」の判断はまだしていない。検証スキルは実験ブランチ `experiment/pstack-verify-skill` に commit 1 つで、この機械の中だけにあり（未 push）、main から 104 commit 遅れている。その後 main には、外部の AI だけを偽物にする通しの E2E が入った（[[testing]]）ので、取り込むかを決める時は役割の重なりも見る

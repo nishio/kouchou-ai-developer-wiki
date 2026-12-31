@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 04:35	filing-back	12 月の作業の報告から、まとめに入っていなかった事実を足した
 2026-12-31 03:30	filing-back	古いレポートの編集・複製で落ちる設定が残っていることを足した
 2026-12-31 03:29	filing-back	Claude を足す PR の点検結果と、Kami の仕事の順番の変更を足した
 2026-12-31 03:25	filing-back	Issue 58 件の棚卸しから見えた 4 つの問いを足した

@@ -70,6 +70,7 @@ StrykerJS 10.2.0（TypeScript）も mutmut 3.8.1（Python）も変異を作る�
 ## Open Questions
 
 - API の `shell_export`（書き出し時の noindex、重複 slug の検出など）に、塞ぐ価値のある穴が残っている
+- 下の Updates（2026-12-31）の「直していない動き」を直すか。どれも Issue にはしていない
 - MCP のテストは `FastMCP` を偽物に差し替えている。実物の `mcp` パッケージとの結合は未確認
 
 ## Updates
@@ -101,3 +102,11 @@ StrykerJS 10.2.0（TypeScript）も mutmut 3.8.1（Python）も変異を作る�
 - 2026-12-29: `hidden_properties` は [#1347](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1347)（2026-12-27 merge）で `hide_original_comments_where` に改名し、旧名も使える。[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) は同じ日に close
 - 2026-12-31: StrykerJS と mutmut がそのまま使えなかった点と回避策を足した
 - 2026-12-31: [#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340)・[#1343](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1343) の後も残っていること。設定ファイル（`configs/<slug>.json`）の無い古いレポートを編集・複製すると、意見の分類・賛否／新規性スコア・`random_seed`・工程ごとのモデルなどの設定は、今も警告なしに落ちる（main `6cc85b90`）。どこまで引き継ぐかを決めずに残したもので、[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340) の本文に書いてある。戻る設定と落ちる設定は [[gotchas]] にまとめた
+- 2026-12-31: 担当のエージェントの報告にあり、まとめに入れていなかったことを足した。2026-12-25〜26 の会話記録による。main `6cc85b90` のコードを読んで今も当てはまるものだけを載せ、画面での再現はしていない
+  - **直していない動き**
+    - 新規作成で、スプレッドシートの「クリア」の処理中に別のタブへ移ると、クリアが終わった時に、移った先の列の候補と選択が消える。取り込みの方は開いているタブを見るように直してあるが、クリア（`useInputData.ts` の `handleClearSpreadsheetData`）は見ていない
+    - グループ数の欄を空にして離れると、元の数に戻らず、0 とみなして下限に変わる（`ClusterSettingsSection.tsx`）
+    - 公開ビューアの FAQ ページ（`app/faq/page.tsx`）は、`metadata.json` の取得が失敗の応答でも、その本文をフッターの情報として使う。トップページは [#1342](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1342) で直したが、このページは対象外だった
+  - **使われていない画面の部品**：管理画面の `DuplicateReportDialog.tsx`（再利用は `/reuse` の画面が担い、使われているのは同じフォルダの `actions` だけ）と、公開ビューアの `ClusterBreadcrumb.tsx`。どこからも呼ばれていないのでテストは足していない。消すかは決めていない
+  - **テストがまだ見ていない所**：読み取り専用 API の 401・404 の応答に付く `Cache-Control: no-store`、推定コストが負や非有限の時に出さない判定、PowerPoint の書き出し中に画面を閉じられないこと
+  - `shell_export` の「気づけなかった」数は、実際の穴より大きく見えている。子プロセスで動かす既存の CLI のテストが、この計測には入らないため

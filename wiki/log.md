@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 04:35] filing-back | 12 月の作業の報告から、まとめに入っていなかった事実を足した
+
+- [[mutation-testing-api-admin-viewer-2026-12-25]]：直していない画面の動き 3 件、使われていない部品、テストがまだ見ていない所
+- [[testing]]：`fetch` が拒むポート番号。[[polis-participant-map-design-2026-11-25]]：共通回答の目安の根拠と計算時間。[[pstack-trial-2026-12-03]]：エラーの見分け方の理由と、試用の判断がまだなこと
+
 ## [2026-12-31 03:30] filing-back | 古いレポートの編集・複製で落ちる設定が残っていることを足した
 
 - [[gotchas]]・[[mutation-testing-api-admin-viewer-2026-12-25]]：設定ファイルの無いレポートでは、意見の分類・`random_seed`・工程ごとのモデルなどが警告なしに落ちる。どこまで引き継ぐかは未決
@@ -976,8 +981,3 @@
 - #1312 の修正は PR #1314。[[plugin-system]] と [[meeting-report-draft]] に反映
 - [[testing]]：static-site-builder は PR の CI で検査されないことを追記（#1300 は CI が緑でも型検査で落ちる）
 - 次は #1313 → #1314 の順の merge と、#1300 のコード対応
-
-## [2026-12-24 04:23] filing-back | 可視化プラグインの docs を点検し、wiki の古い記述を直した
-
-- 本体 main `617e4165` と照合。[[plugin-system]]・[[embedding-public-results]]・[[optional-visualization-plugins-2026-11-25]]・[[open-decisions]] A14・[[design-principles]] に、対立軸ビューが本体に入ったことを反映
-- 本体は docs の PR #1313、可視化設定の不具合の Issue #1312、design の Issue 3 件（#227・#266・#880）への現状コメント。次は #1313 のレビューと #1312 の修正
