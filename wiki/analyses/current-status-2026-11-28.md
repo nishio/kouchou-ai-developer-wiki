@@ -1,7 +1,7 @@
 ---
 title: 広聴AIの開発状況 2026-11-28
 type: analysis
-summary: 11月27日に本体のPR4本（意見検索、輪郭の分割、PowerPoint書き出し、意見の切り直しと共有）がマージされた。残るPRは5本で、全件が承認待ちで競合はない。研究会の運営者がワークショップ由来のIssueに回答した。Dependabotの未対応アラートは11月17日以降に30件まで増え、対応するIssue・PRはまだない。
+summary: 11月27日に本体のPR4本（意見検索、輪郭の分割、PowerPoint書き出し、意見の切り直しと共有）がマージされた。残るPRは5本で、全件が承認待ちで競合はない。研究会の運営者がワークショップ由来のIssueに回答した。Dependabotの未対応アラートは11月17日以降に30件まで増え、対応するIssue・PRはまだない。（11月28日時点。その後、5本のPRは12月25日までにすべてmainに入り、アラートは11月30日に0件になった）
 sources:
   - source-code.md
   - slack-logs-repository.md
@@ -68,13 +68,8 @@ Dependabot の未対応アラートは30件。11月8日に対応を済ませた�
 - Slack は11月27日16:53 JST 同期のミラーで、11月26日06:00 JST 以降の全チャンネルを11月28日に読んだ。[[slack-logs-repository]]より
 - 議事録は11月28日03:55 JST に txt を取り直した。前回の取得分と同じで、先頭は引き続き7月27日だった。[[meeting-minutes]]より
 
-## Open Questions
-
-- Dependabot の30件を、どの順に、誰が塞ぐか。11月8日に範囲指定に揃えた override の後も「Dependabot Updates」が失敗する理由は、まだ確かめていない
-- ブラウザ版の輪郭の既定表示を、本体の分割案に揃えるか（PR #14 を閉じて分割を移植するか）
-- #1272 で、プロンプト以外の AI 設定も読み込むか
-
 ## Updates
 
 - 2026-11-30: 承認待ちだった [#1266](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1266)・[#1272](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1272)・[#1273](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1273) と、この観測の後に出た [#1274](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1274)（Next.js 16.4.6・image-size 2.0.3）を、CI 全通過・CodeRabbit の指摘への対応済み・相互に衝突なしを確かめてから nishio の admin merge で main に入れた（最終 `9887b7b4`、merge 後の CI は全部成功）。[#1262](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1262)・[#1207](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1207)・[#1203](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1203) は close。Dependabot の open alert は 0 件になり、「Dependabot Updates」の失敗理由も分かった（[[security-maintenance]]）。開いている本体 PR はドラフトの [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252)・[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) の 2 本。#1272 はプロンプトだけを読み込む形で入った
 - 2026-12-01: ドラフトだった [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252)（狭い画面の散布図）を nishio の判断でドラフトから外し、main を取り込んで CI 通過を確かめてから admin merge した（`9dfdaec6`）。[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) は close。本体の open PR は [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis、CLI での試用を先に行うためドラフトで保留）の 1 本だけになった。#1248 は #1272 の merge で新規作成画面のファイルが main と衝突するようになった
+- 2026-12-31: Open Questions の 3 件は決着したので外した。Dependabot の 30 件は 11-30 に 0 件。ブラウザ版の輪郭は、隠す案の PR [#14](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/14) を 12-01 に閉じ、本体と同じ分割を PR [#17](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/17) で 12-04 に入れ、[#1259](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1259) も close した。[#1272](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1272) はプロンプトだけを読み込む形で入った。最後に残っていた [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1248) は 12-25 に merge

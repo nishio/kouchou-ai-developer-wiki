@@ -179,7 +179,6 @@ CLI の first slice は次の 3 つに絞る。
 - presentation context は `label_only` / `sibling_label_set` / `label_with_representatives` の 3 種で足りるか。
 - full UI 統合確認は、分解テストで候補を絞った後にどの粒度で行うか。
 - comparison corpus は [[experiment-result-storage-policy-2026-06-02]] の 3 層方針で始めるとして、複数人共有が必要になった時に Google Drive / GitHub release artifact / 別 repo のどれへ移すか。
-- `#881` ラベル品質 tracking issue は、この comparison corpus 作成を first slice に差し替えるべきか。
 - `factor_under_test` の語彙は自由記述で始めるか、`tree_generation` / `labelling_process` / `evidence_policy` / `judge_rubric` などに固定するか。
 
 ## Updates
@@ -194,3 +193,4 @@ CLI の first slice は次の 3 つに絞る。
 - 2026-06-02: 初版作成。nishio の「各種 clustering method の tree と、その tree を入力にした各種 labelling process の label を蓄積・比較する方が先。judge 改善には現状が曖昧すぎる」という指摘を受け、[[cli-pipeline-experiment-roadmap-2026-06-02]] の前段として比較コーパス / 実験台帳を置く方針に補正した。
 
 - 2026-11-07: Open Questions から除去 — 「human preference は `human_preferences.jsonl` として分けるか、`human_observations.jsonl` の subtype として扱うか。」。human_preferences.jsonl を独立ファイルにする first slice が実行され、schema と空の回答ファイルが生成された。（根拠: 0f2ebe6:wiki/sources/llm-grouping-400-tree-label-corpus-2026-06-02.md:116（既存 Updates）；0f2ebe6:wiki/analyses/label-quality-human-preference-improvement-plan-2026-06-03.md:165（Updates））。
+- 2026-12-31: Open Questions から「[#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) を差し替えるべきか」を外した。[#881](https://github.com/digitaldemocracy2030/kouchou-ai/issues/881) は 2026-11-16 に close し、実験と判断の入口は [[label-quality]] になった

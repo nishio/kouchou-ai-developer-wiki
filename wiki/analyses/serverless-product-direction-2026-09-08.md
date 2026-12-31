@@ -58,7 +58,7 @@ sources:
 ## Open Questions
 
 - 入口変更・保守責任・repo移管のチーム判断。今回の修正PRは[#921](https://github.com/digitaldemocracy2030/kouchou-ai/issues/921)を閉じない。
-- 本体の公開 JSON は [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) で元コメント本文をレポート単位の opt-in（既定 off）にした。両版の再分析用データ、対応のない元コメント・多対多関係をどう揃えるかは未決。
+- 本体の公開 JSON は [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) で元コメント本文をレポート単位の opt-in（既定 off）にした。両版の再分析用データと、対応のない元コメントをどう揃えるかは未決。多対多の関係を記録する形は 2026-11-25 に両版でそろい（[#1246](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1246) とブラウザ版の PR [#11](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/11)）、残るのは束ね方（[#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156)）。
 - 初見利用の観測協力者と継続的なフィードバックの受け口。人への依頼は今回送っていない。
 
 ## Updates

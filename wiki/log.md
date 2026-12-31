@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 11:54] filing-back | lint の続き：残りの analysis と主な source を読み、後の記録に追い越された所を 50 ページ直した
+
+- 多くは、PR の merge や Issue の close の後も、本文・summary・Open Questions が前のままだった所。決着した問いは Open Questions から外し、結末を Updates に書いた。PR・Issue の状態は 2026-12-31 に GitHub で確かめた
+- 今の使い方に関わる直し：[[llm-grouping-supervised-classification]]（人が決めたカテゴリは API でも受け取る）、[[extraction-faithfulness]]（パブコメ用の抽出と、意見が取り出されなかった回答の一覧）、[[team-mirai-local-llm-quality-2026-11-10]]（比べた相手は今の既定モデルではない）、[[label-coverage-policy-2026-05-29]]（CLI の既定の件数）
+- 方針の頁：[[long-term-strategy-2026-11-02]] の「11〜12 月に v5.0」は、もう予定ではないと足した
+- 読み切れていない：issue-backlog-audit の大きい 2 ページの表、stale-issue-disposition と other-issue-candidates の一部、event-2026-08-02 の事例の一覧、source の一部。`work/kouchou-ai` の写しが 2026-10-06 で止まっているので、コードは GitHub の main を直した所だけ見た
+
 ## [2026-12-31 10:53] filing-back | lint の続き：前の 2 回で通して読んでいない analysis 61 ページを読み、後の記録に追い越された所を 11 ページ直した
 
 - 直した：[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]、[[fetch-reports-deprecation-and-storage-health-2026-05-26]]、[[mutation-testing-llm-grouping-classification-2026-12-25]]、[[mutation-testing-api-admin-viewer-2026-12-25]]、[[fork-adoption-review-2026-12-29]]、[[sensemaker-comparison-2026-12-29]]、[[kouchou-ai-place-in-civic-ai-2026-12-28]]、[[pubcom-table-trial-2026-12-20]]、[[public-comment-process-and-kouchou-ai]]、[[github-permission-narrowing-2026-12-29]]。多くは、Updates に結果があるのに本文・summary・Open Questions が前のままだった所

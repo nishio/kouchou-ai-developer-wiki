@@ -338,7 +338,7 @@ nishio の「どこまで小さいモデルでOKなのか測って」を受け�
 
 ## 分かったこと
 
-- **30B 級のオープンウェイトなら、この題材では品質は既定のクラウドに劣らない**。抽出は同等以上、ラベルは具体性で上回った。ただしローカル側は強い言い方・意見に無い軸を足す方向に、gpt-4o-mini は漠然・論点の取りこぼしの方向に外れる。負け方の型が違うので、「どちらが良いか」は利用者が見出しに何を求めるかで変わる（[[label-quality]] の「全体傾向を歪めず少数軸も保持する」契約に照らすと、言い過ぎも取りこぼしも違反）
+- **30B 級のオープンウェイトなら、この題材では品質は当時の既定のクラウド（gpt-4o-mini）に劣らない**。抽出は同等以上、ラベルは具体性で上回った。ただしローカル側は強い言い方・意見に無い軸を足す方向に、gpt-4o-mini は漠然・論点の取りこぼしの方向に外れる。負け方の型が違うので、「どちらが良いか」は利用者が見出しに何を求めるかで変わる（[[label-quality]] の「全体傾向を歪めず少数軸も保持する」契約に照らすと、言い過ぎも取りこぼしも違反）
 - **gpt-4o-mini も正解ではない**。抽出の空・まずい分割、ラベルの少数話題の格上げで負けている。基準モデルに似ているかでなく、2 案のどちらが良いかで比べる形にしたのは正しかった
 - **Issue [#471](https://github.com/digitaldemocracy2030/kouchou-ai/issues/471) の本題には、まだ答えていない**。測ったのはサーバーで動く 27〜31B で、普通の PC で動く 8B 級（ELYZA-JP-8B、gemma4:e4b など）ではない（初版時点。下の 3 項で追記）
 - **（追記）普通の PC で動く大きさでも、この題材では品質が gpt-4o-mini に劣らなかった**。gemma-4-E4B は抽出 14 勝 6 敗、ラベルの勝ち点 0.67 で、この大きさのモデルでラベルの区間の下限が 0.5 を超えたのは E4B だけだった（サーバー向けの 31B も 0.51）。[#471](https://github.com/digitaldemocracy2030/kouchou-ai/issues/471) の候補としては、ELYZA-JP-8B より gemma-4-E4B を先に勧める
@@ -403,3 +403,4 @@ nishio の「どこまで小さいモデルでOKなのか測って」を受け�
 - 2026-11-15: PR [#1202](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1202) の CI が通り（build・CodeQL 成功、CodeRabbit は指摘なしの neutral）、未解決の指摘もないことを確認した。merge すると [#471](https://github.com/digitaldemocracy2030/kouchou-ai/issues/471) が閉じるので、merge は nishio の判断待ち。GPU の無い PC で `compose.cpu.yaml` を重ねた実際の起動は未確認（`docker compose config` での展開だけ確認）
 - 2026-11-24: PR [#1202](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1202) を nishio が merge し（`c56eddcf`）、[#471](https://github.com/digitaldemocracy2030/kouchou-ai/issues/471) が閉じた。検証依頼の [#1194](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1194)・[#1195](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1195) も同日、お礼と結果の反映先（[#1193](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1193)・[#1202](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1202)・[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）をコメントして閉じた。GPU の無い PC での `compose.cpu.yaml` の起動は未確認のまま
 - 2026-12-29: 「区間の下限が 0.5 を超えたのは E4B だけ」を訂正した。結果 3 の表では gemma-4-31B の下限も 0.51 で、「普通の PC で動く大きさの中では E4B だけ」が正しい。
+- 2026-12-31: このページの「既定のクラウドモデル」は gpt-4o-mini を指す。OpenAI の既定は 2026-12-25 に gpt-5.6-luna に替わり（[#1319](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1319)）、その出力の質は測っていないので、このページの勝敗を今の既定との比較としては読めない。[[gpt-5-6-luna-cost-and-flex-2026-12-21]]

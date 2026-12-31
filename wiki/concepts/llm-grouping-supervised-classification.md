@@ -1,7 +1,7 @@
 ---
 title: "LLM grouping の指定カテゴリ分類モード"
 type: concept
-summary: "LLM grouping には枠を自動発見するモードと、人間が与えた所与カテゴリへ割り当てる指定カテゴリ分類（supervised）モードがある。後者は必ず「その他」受け皿を自動付与し、非該当意見を押し込めない。現状は CLI 専用で、PyPI 版は 0.2.0 以降で使える"
+summary: "LLM grouping には枠を自動発見するモードと、人間が与えた所与カテゴリへ割り当てる指定カテゴリ分類（supervised）モードがある。後者は必ず「その他」受け皿を自動付与し、非該当意見を押し込めない。CLI と API で指定でき、管理画面の入力フォームはまだ無い。PyPI 版は 0.2.0 以降で使える"
 sources:
   - source-code.md
 ---
@@ -52,8 +52,8 @@ LLM grouping には枠の決め方で2つのモードがある。
 ## 実装とスコープ
 
 - engine は `packages/analysis-core/src/analysis_core/steps/llm_grouping.py`。内部は「枠の発見（`_discover_groups`）→ 各意見の割り当て（`_assign_groups`）」の2段で、指定カテゴリ分類は発見段をスキップして固定枠を割り当て段へ渡す。非該当・無効応答は先頭枠ではなく「その他」へ寄せる。
-- 現状は **CLI 専用**（`kouchou-analyze --config config.json`）。PyPI の 0.1.3（2026-10-12 公開）には入っておらず、`predefined_groups` を渡すと config の検証で `Unknown option 'predefined_groups' for step 'llm_grouping'` として止まった。0.2.0（2026-10-26）以降の PyPI 版には入っている（2026-12-29 時点の最新は 0.4.0）。古い版を入れている場合は上げる（[[cli]] の「PyPI 版は main より遅れる」）。
-- 作成 UI（管理画面）からの指定カテゴリ分類は未対応で、WebUI 統合は Issue [#997](https://github.com/digitaldemocracy2030/kouchou-ai/issues/997) で扱う（カテゴリ入力フォーム・「その他」固定表示・config の prune/round-trip 整合が論点）。
+- 指定できるのは **CLI**（`kouchou-analyze --config config.json`）と、2026-12-28 からは **API**（レポートの作成・複製の要求。[#1364](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1364)）。PyPI の 0.1.3（2026-10-12 公開）には入っておらず、`predefined_groups` を渡すと config の検証で `Unknown option 'predefined_groups' for step 'llm_grouping'` として止まった。0.2.0（2026-10-26）以降の PyPI 版には入っている（2026-12-29 時点の最新は 0.4.0）。古い版を入れている場合は上げる（[[cli]] の「PyPI 版は main より遅れる」）。
+- 作成 UI（管理画面）からの指定カテゴリ分類は未対応で、WebUI 統合は Issue [#997](https://github.com/digitaldemocracy2030/kouchou-ai/issues/997) で扱う（カテゴリ入力フォーム・「その他」固定表示などが残る。API に送ったカテゴリが黙って捨てられる件は [#1364](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1364) で直った）。
 - 由来は Issue [#176](https://github.com/digitaldemocracy2030/kouchou-ai/issues/176)（LLM ベース分類の2方向）。自動グルーピングの作成 UI + API + engine は [#987](https://github.com/digitaldemocracy2030/kouchou-ai/issues/987)、指定カテゴリ分類の CLI 実装は [#994](https://github.com/digitaldemocracy2030/kouchou-ai/issues/994) / PR [#996](https://github.com/digitaldemocracy2030/kouchou-ai/issues/996) で main 入り。
 
 ## Open Questions
@@ -70,3 +70,4 @@ LLM grouping には枠の決め方で2つのモードがある。
 - 2026-11-20: [#994](https://github.com/digitaldemocracy2030/kouchou-ai/issues/994) の残件だった実際の LLM での end-to-end 確認をした（サンプル意見 400 件、指定カテゴリ 5 つ、OpenAI 互換の API の gemma-4-31B-it、埋め込みはローカル）。main のままでは `llm_grouping` だけが全体の `model` を使わず `gpt-4o-mini` を送って失敗した。spec の既定値に `model` が入っていて、全体の `model` の引き継ぎより先に埋まるため。管理画面から LLM 直接グルーピングを選んだ場合も同じ経路（コードからの読み取り、画面での再現はしていない）。修正は PR [#1219](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1219)（未 merge）。修正後は全件がちょうど 1 つのカテゴリに入り、「その他」は 136 件（34%）で、自動運転・環境・国際競争力など 5 つの枠に入らない意見が集まった。一次記録は `raw/experiments/2026-11-20-issue994-predefined-groups/`
 - 2026-11-20: PR [#1219](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1219) を main に merge した（`600479b7`）。LLM 直接グルーピングの段も全体の `model` を使うようになり、段ごとに `model` を書けばそちらが優先される。[#994](https://github.com/digitaldemocracy2030/kouchou-ai/issues/994) も close。管理画面から選んだ場合の動きは、コードの読み取りでは同じ経路で直るはずだが、画面ではまだ確かめていない
 - 2026-12-29: 「PyPI 版には未収録」としていた要約を、0.2.0 以降で使えるという本文に合わせた。PyPI の最新は 0.4.0
+- 2026-12-31: 「CLI 専用」としていた所を直した。API がレポートの作成・複製の要求でカテゴリを受け取り、設定に保つようになった（[#1364](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1364)、2026-12-28 merge）。管理画面の入力フォームは [#997](https://github.com/digitaldemocracy2030/kouchou-ai/issues/997) に残る

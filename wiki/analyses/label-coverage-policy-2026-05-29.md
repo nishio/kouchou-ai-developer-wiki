@@ -74,7 +74,7 @@ sources:
 件数上限は実行経路で違う:
 
 - 管理画面/API 経由の通常レポート作成: `apps/api/src/services/report_launcher.py:42-49` が initial / merge とも `sampling_num = 30` を明示する
-- analysis-core CLI / config default / builtin plugin default: initial / merge とも `sampling_num = 10`
+- analysis-core CLI / config default / builtin plugin default: initial / merge とも `sampling_num = 10`（2026-10-21 訂正：CLI の既定は 3 件。Updates を参照）
 
 - `compat/config_converter.py:120 / 129`: `setdefault("sampling_num", 10)` (initial / merge とも)
 - `plugins/builtin/hierarchical_initial_labelling.py:51`: `step_config.get("sampling_num", 10)`

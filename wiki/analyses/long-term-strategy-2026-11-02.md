@@ -234,7 +234,7 @@ AI エージェントが進められるのは、PR・RC・docs・RFC・計測の
 
 - 書籍の正確な発売日（tokoroten への確認待ち）
 - analysis-core を 1.0 にするか、0.x のまま v5 と並走させるか
-- Maniken「聴くAI」の repo の所在と、本流への還流の可能性
+- Maniken「聴くAI」から本流への還流の可能性（repo の所在は [[kouchou-ai-forks-observation-2026-12-20]] で確認済み）
 - 議事メモ Google Doc を続けるか、Slack ＋ wiki に一本化するか
 - Discussions を有効にすると Slack と分散する懸念をどう扱うか
 
@@ -259,6 +259,7 @@ AI エージェントが進められるのは、PR・RC・docs・RFC・計測の
   - **次の 3 か月の優先順の案**：(1) 書籍と切り離して v5.0.0-rc1 を切り、stable として約束する範囲を docs に書く。(2) 事業者に渡せる「導入の材料」を本体 docs の 1 ページにまとめる（[#1202](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1202) の PC の目安と GPU なし構成、[#1191](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1191) の Bedrock 構成例が部品）。(3) チームみらいデータと [#1198](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1198) で、新しいモデルを人手なしで測り直す流れを作る。(4) 戦略会議を待たず、決めることを「既定の案＋期限」で Issue に出す（例：v5.0 を書籍と切り離すか、Discussions を有効にするか）。やらないことは 4 節のまま
 - 2026-12-24: nishio が 2026-12-23 に、2027 年の進め方についての自分の意見を idobata-bot の「広聴AI2027」に載せた（決定ではない）。このページは AI の叩き台なので、nishio の意見はそちらを見る。[[kami-of-kouchou-ai-charter-2026-12-20]]
 - 2026-12-29: 1-3 の公開事例を訂正。横浜市は、市民の声の「収集」手法を中心にした実証の募集で、広聴AI の利用を確かめた資料がないため外した（[[slack-yokohama-hack-2026-06-26]]）。奈良市は「導入議論」ではなく、アンケートの意見 1,361 件などを広聴AI で分析した結果を市が PDF で公開している。事例の現在の一覧は [[kouchou-ai-use-cases-2026-12-25]]
+- 2026-12-31: 要約・柱 1・直近 90 日の表にある「11〜12 月に v5.0」は、もう予定ではない。v5.0.0 は書籍の発売に合わせる決定で、2026-12-29 には収束フェーズをいったんやめ、実験的に実装するフェーズに移った。[[v5-stable-release-readiness-2026-12-25]]・[[versioning-strategy]]
 
 ### 2026-11-25 利用者が根拠を確かめて説明できるところまで通す
 

@@ -56,7 +56,6 @@ kouchou-ai の PR **[#891](https://github.com/digitaldemocracy2030/kouchou-ai/is
 
 ## Open Questions
 
-- PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) 自体は 130 commits 遅れ・現 main と 4 競合（`EnvironmentCheckDialog.tsx` / public-viewer `[slug]/page.tsx` / `page.tsx` / `ReportView.tsx`）・CLA 未同意・CI は 2026-06 の古い結果のみ・`tmp-embeddable-poc/` を同梱したまま。作者の継続意思を確認して rebase 再挑戦するか、一旦 close して知見だけ本ページに残すかは要判断（人間 attention 領域）。
 - Windows スタンドアロン需要と、既存の Windows 対応施策（[[gotchas]] の「Windows インストール地獄」、[#524](https://github.com/digitaldemocracy2030/kouchou-ai/issues/524) ネイティブ環境等）との優先度関係。
 
 ## Updates

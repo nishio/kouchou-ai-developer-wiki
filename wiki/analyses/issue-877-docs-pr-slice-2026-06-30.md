@@ -1,7 +1,7 @@
 ---
 title: "Issue #877 Windows guide の docs PR 切り出し 2026-06-30"
 type: analysis
-summary: "Issue #877 を本体 docs PR に戻す時の file-by-file slice。Windows guide は Docker Desktop supported path に絞り、対象外環境・API key 前提・troubleshooting 表・developer verification への住み分けを明示する"
+summary: "Issue #877 を本体 docs PR に戻す時の file-by-file slice。Windows guide は Docker Desktop supported path に絞り、対象外環境・API key 前提・troubleshooting 表・developer verification への住み分けを明示する（#877 は PR #929 で 2026-09-09 に close）"
 sources:
   - github-issue-877-live-2026-06-30.md
   - issue-877-windows-setup-guide-scope.md

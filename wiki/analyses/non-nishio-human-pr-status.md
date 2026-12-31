@@ -1,7 +1,7 @@
 ---
 title: "nishio 以外の人間 PR の状況"
 type: analysis
-summary: "nishio 以外の人間が author の PR の状況。2026-05-18 の open PR 整理で古い draft 3 本（#597 / #734 / #735）を close し、#817 は同日 merge。その後 2026-10-21 までに 5 人の PR 10 本が merge され、同日時点で nishio 以外の人間の open PR は 0 本"
+summary: "nishio 以外の人間が author の PR の状況。2026-05-18 の open PR 整理で古い draft 3 本（#597 / #734 / #735）を close し、#817 は同日 merge。その後 2026-12-31 までに 6 人の PR 19 本が merge され、同日時点で nishio 以外の人間の open PR は 2 本（#1422 / #1423）"
 sources:
   - open-pr-snapshot-2026-05-18.md
   - open-pr-observation-2026-05-18.md
@@ -69,3 +69,4 @@ nishio 以外の人間が author の PR が、どう処理されてきたかの�
 
 - 2026-11-07: Open Questions から除去 — 「`#817` の CodeQL / CodeRabbit 設定調整をこのまま取り込むか、それとも current security / review policy に合わせて再整理するか → そのまま 2026-05-18 に merge した。設定は main に残っている（[[security-maintenance]]）」。[#817](https://github.com/digitaldemocracy2030/kouchou-ai/issues/817) は merge 済み、設定維持と問い自体に回答が記録されている。（根拠: 0f2ebe6:wiki/analyses/non-nishio-human-pr-status.md:69（既存 Updates）；kouchou-ai dd9b0b8c（2026-05-18、[#817](https://github.com/digitaldemocracy2030/kouchou-ai/issues/817)））。
 - 2026-12-29: `#597` のスクロール誤操作の課題が [#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) で解決したことを反映
+- 2026-12-31: 2026-10-21 より後の分を GitHub で照合した。merge は 9 本：yasumorishima の [#1061](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1061)・[#1368](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1368)・[#1377](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1377)・[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1384)、shingo-ohki の [#1129](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1129)・[#1183](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1183)・[#1185](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1185)、noritaka1166 の [#1348](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1348)・[#1349](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1349)。[#1184](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1184) は merge せず close。open は noritaka1166 の [#1422](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1422)・[#1423](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1423)。2026-05-18 の整理より後に出た PR の merge は、合わせて 6 人の 19 本になった

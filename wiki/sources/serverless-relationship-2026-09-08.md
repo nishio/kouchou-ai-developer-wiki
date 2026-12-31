@@ -31,7 +31,7 @@ dd2030-wiki の `wiki/overview.md` と `wiki/topics/nl-data-collection-tools-col
 
 ## Open Questions
 
-- 公開 JSON の元コメント本文は PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) でレポート単位の opt-in（既定 off）になった。再分析用データとの区別、対応のない元コメントや多対多関係の共通契約は引き続き未決。
+- 公開 JSON の元コメント本文は PR [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1155) でレポート単位の opt-in（既定 off）になった。再分析用データとの区別、対応のない元コメントの共通契約は引き続き未決。多対多の関係を記録する形は 2026-11-25 に両版でそろい（[#1246](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1246)）、束ね方が [#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) に残る。
 - 端末・データ量・モデル別の処理上限、初見利用者の成功率、実モデル品質は未測定。
 
 ## Updates

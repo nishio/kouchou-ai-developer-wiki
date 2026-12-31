@@ -81,8 +81,6 @@ Slack `#dd_prance_event2026` の 8/2 実践セッション計画は、奈良 / �
 
 - 8/2 で政治色を下げるなら、奈良の代わりに舞鶴2040を viewer demo 第一候補にするか。
 - 奈良市 official document case と `奈良 #全員市長` viewer demo を、8/2 や [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) で同じ「奈良」枠にまとめるか、source strength が違う別事例として出すか。
-- DD2030 website の `kouchou-ai/case` は外部正本として十分か、それとも [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の schema に沿って拡張する必要があるか。
-- 広島県のように `広聴AI` と明記しない broad listening / DD2030 cooperation 事例を、広聴AI事例ページに載せるか、別カテゴリに分けるか。
 - 検索で見えたが 404 だった viewer / PDF の現行 URL を誰が確認するか。
 - Web book 付録由来の候補は、どの順で primary URL direct verification するか。
 - JINS や M-1 のような TTTC / broad listening adjacent cases を [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページに載せるか、技術・歴史 reference に分けるか。
@@ -94,6 +92,7 @@ Slack `#dd_prance_event2026` の 8/2 実践セッション計画は、奈良 / �
 
 ## Updates
 
+- 2026-12-31: Open Questions から 2 件を外した。`kouchou-ai/case` は 2026-12-25 に拡張され、広島県は県の資料などで利用を確かめて載せた。今の一覧は [[kouchou-ai-use-cases-2026-12-25]]
 - 2026-12-29: 追加確認リストの北見に、viewer は確認済みで、残る確認は実施主体と公開許諾だと添えた。その後の北見の事例は [[kouchou-ai-use-cases-2026-12-25]] にある。
 - 2026-12-25: 広聴AIを使った事例に絞り、公開資料を確かめ直した一覧を [[kouchou-ai-use-cases-2026-12-25]] に作った。このページは、ほかのツールを含む国内事例の 6 月時点の分類として残す。
 - 2026-06-30 19:39 JST: 追加公開Web検索で DD2030 公式広聴AIページと西尾 note を確認し、TTTC direct / pre-kouchou lineage と広聴AI confirmed case を分ける根拠として [[public-web-kouchouai-tttc-lineage-2026-06-30]] を追加。

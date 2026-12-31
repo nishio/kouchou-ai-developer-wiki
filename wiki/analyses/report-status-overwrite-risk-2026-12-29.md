@@ -62,6 +62,8 @@ sources:
 | C. 保存先で、上書き前の版を残す（論理削除・版管理） | 防がないが、戻せる。まだ知らない原因にも効く | 環境ごとの設定。残る期間の分の容量。消したレポートのデータも、その期間は残る |
 | D. デプロイ前に確認する（[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1365)） | デプロイの時点で既に起きている障害だけ | デプロイ用の ID に、非公開レポートを含む読み書きの権限が要る |
 
+（修正前の案。採ったのは A ではなく、起動は続けて、一覧を読めるまで 503 を返す形。Updates を参照）
+
 **勧めるのは A と C。** B は次の段階、D は採らない。
 
 - A の中身
@@ -75,7 +77,6 @@ sources:
 
 ## Open Questions
 
-- 再試行の長さ。起動中は `GET /` に応答しないので、死活確認で落とされるまでの時間より短くする必要がある
 - デプロイで新旧の API が重なる間に、古い側が書いた変更を新しい側が上書きしないか。コードからは起こりうるが、試していない。起きるなら B が要る
 - 「一覧」を 1 つのファイルにまとめ、全体を上書きする作りのままでよいか。レポートごとに分ければ、1 回の失敗で全部を失うことはなくなる。大きな作り替えなので、A と C の後で考える
 
@@ -104,3 +105,4 @@ sources:
 - 2026-12-29: [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（`a315e0ae`）と [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365)（`83563d59`）が main に入った。実際の Azure で一覧を読めない状態にした確認と、503 の間もキャッシュ済みの公開ページが残ることの確認は、まだしていない。案 B・C は未着手
   - 「レポートの出力はあるのに一覧が無い」を 503 にするのは、保存先が Azure Blob の時だけ。`local` では、これまでどおり 0 件で起動する
 - 2026-12-29: [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を close した。main の CI とデプロイは成功。実際の Azure での 503 の確認、上書き前の版を残す設定（案 C）、条件つきの書き込み（案 B）は [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ
+- 2026-12-31: Open Questions から「再試行の長さ」を外した。起動時に待つのは 45 秒までとし、独自の再試行は入れない形で決着した（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1391)）。残りの対策は [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398)
