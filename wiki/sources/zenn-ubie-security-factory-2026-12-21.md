@@ -73,3 +73,7 @@ Ubie は、AI で侵入テストをするシステムと、見つかった脆弱
 - alert の件数の確認だけを、週 1 回の `catchup` から切り離して軽く自動で回すか。通知には件数だけを載せ、内容は書かない
 - pnpm を 10.16 以上に上げて `minimumReleaseAge` を設定するか。急ぎの修正で待たずに入れる時の例外を、誰がどう決めるか
 - `apps/api` の `requirements.lock` の作成にも `--exclude-newer` を付けるか
+
+## Updates
+
+- 2027-01-01: 非公開 repo ができた。脆弱性ごとの Issue は、これから始める。[[github-org-permission-cleanup-2027-01-01]]

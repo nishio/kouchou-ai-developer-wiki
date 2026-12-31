@@ -62,3 +62,4 @@ GitHub の environment に秘密の値を置いても、それだけでは使え
 ## Updates
 
 - 2026-12-31: Issue の Status を更新するジョブは、[#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) の後も動いている。担当者の割り当てを受けて Status を In Progress に更新した記録がある（[2026-12-29 01:34 JST の実行](https://github.com/digitaldemocracy2030/kouchou-ai/actions/runs/52338130547)）。Open Questions から外した
+- 2027-01-01: dd2030 の organization で、Owner と基本権限を実際に絞った。きっかけ、外す人を決めた基準、設定を変える順番は [[github-org-permission-cleanup-2027-01-01]]

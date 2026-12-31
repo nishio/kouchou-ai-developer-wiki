@@ -100,4 +100,5 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - 2026-12-29: 公開境界の根拠の参照先を `AGENTS.md` に直した（運用ルールの正本は 2026-11-27 に `CLAUDE.md` から移った）。`pnpm.overrides` の Open Question を決着とした
 - 2026-12-30: Ubie が脆弱性対応を自律的に回している例（[[zenn-ubie-security-factory-2026-12-21]]）と、この repo の運用を見比べた。足りないのは、待ちの項目を進める定期の仕組みと、手作業の lockfile 更新で公開直後の版を避ける設定の 2 つ。後者を Open Questions に足した
 - 2026-12-30: 脆弱性ごとの Issue で対応の経緯を残すやり方は、非公開 repo を作ってから始める（nishio。作るのは 2027-01-01 以降の近いうち）。公開 wiki と公開 repo に書く範囲は変わらない。[[zenn-ubie-security-factory-2026-12-21]]
+- 2027-01-01: 二要素認証を必須にし、organization の基本権限と Owner を絞ったうえで、非公開 repo を作った。脆弱性ごとの Issue は、これからここで始める。[[github-org-permission-cleanup-2027-01-01]]
 - 2026-12-31（2026-10 の作業から補足）: **alert を見張るだけでは、公開直後の勧告を拾えない**。2026-10-22 に公開された、公開ビューアの直接依存の勧告は、10-24 の時点で Dependabot の alert にも自動 PR にも出ていなかった。GitHub Advisory Database と npm の版を直接照らして気づき、[#1127](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1127) で上げた。外に公開しているアプリの直接依存は、alert が 0 件でも Advisory Database を見る。「上流の修正待ち」と書く前に、修正版が出ていないかも確かめる（この時は、修正版があるのに上流待ちに分類されていた）

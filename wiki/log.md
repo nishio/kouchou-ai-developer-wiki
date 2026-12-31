@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-01 00:16] filing-back | GitHub organization の管理者を絞った経緯と基準をまとめた
+
+- [[github-org-permission-cleanup-2027-01-01]] を追加し、[[github-permission-narrowing-2026-12-29]]・[[security-maintenance]]・[[zenn-ubie-security-factory-2026-12-21]] からつないだ
+- 非公開 repo を作る前に、基本権限と Owner を絞る必要があった。外す人は、この 1 年 GitHub で活動がないことだけで決めた
+- 次：脆弱性ごとの Issue を非公開 repo で始める
+
 ## [2026-12-31 16:49] filing-back | 今日足された記述が本文に届いていなかった所を 11 ページで直した
 
 - [[meeting-report-2026-12]]：使わなくなった API キーは、2026-12-30 に失効と設定の削除が済んでいる（website #170 の返信で確かめた）
@@ -953,94 +959,3 @@
 
 - [本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge した。ブラウザ版の 2 本と合わせて、案の反映は終わり。[[serverless-experimental-marker-proposal-2026-12-24]]
 - 次は tokoroten の意見を聞くこと。公開用の変換は、最初の実験を足す時に作る。
-
-## [2026-12-24 23:35] filing-back | Polis のコメントの取り込みを merge した
-
-- [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317)（`comments.csv` をそのまま取り込む）を merge。[#1247](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1247) は散布図などが残るので開いたまま。[[meeting-report-draft]] を更新
-- 次：デモ環境で Polis の `comments.csv` から 1 本作り、公開レポートで票数の絞り込みを確かめる
-
-## [2026-12-24 23:35] filing-back | 実験的な出力の印を、ブラウザ版の main に入れた
-
-- [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) と [ブラウザ版 PR #19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19) を merge した。以後、ブラウザ版だけが足した項目は `experimental` の下に置かない限り CI で止まる。[[serverless-experimental-marker-proposal-2026-12-24]]
-- 次は [本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)（公開契約の docs）の merge と、tokoroten の意見を聞くこと。
-
-## [2026-12-24 22:04] filing-back | どこからも引かれていなかったページに参照を足した
-
-- lint の孤立 1 件（[[yandex-strike-jp-sns-bot-claim-verification-2026-10-13]]）を、X API の料金と取得条件の参照先として [[note-annotakahiro-broadlistening-resources-2025-02-05]] から引いた。広聴AI の開発とは別の話題なので、置き場を移すかは引き続き人が決める。
-
-## [2026-12-24 22:04] filing-back | 実験的な出力の印を、ブラウザ版と本体の 3 本の PR に反映した
-
-- [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18)（検査と README）、[ブラウザ版 PR #19](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/19)（賛否スペクトラムの画面）、[本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318)（公開契約の docs）。いずれも未 merge。[[serverless-experimental-marker-proposal-2026-12-24]]
-- 次はレビューと、印を使う側の tokoroten の意見を聞くこと。本体の PR は #18 の後に merge する。
-
-## [2026-12-24 22:01] filing-back | KJ法のCLI試作を公開データ 1,093 枚で動かした結果
-
-- 11 月 27 日の実行を [[kj-method-broadlistening-framing-2026-05-25]] に追記した。126 束になり、再検討 438 回のうち否決は 2 回、表札の 37 は同じ内容の言い換えだった。
-- 次に見るのは、カードの言い回しを変えると表札が分かれるか。
-
-## [2026-12-24 21:54] filing-back | ブラウザ版の実験的な出力に付ける印の案
-
-- 公開 JSON の形を変えない実験は印なし、項目を足すだけなら `experimental` の下、既存の項目の意味を変えるなら別の形式で包む、という案を [[serverless-experimental-marker-proposal-2026-12-24]] にまとめた（未決）。
-- 旗を立てるだけの方式では、サーバ版が意味の変わった値を黙って読むことを、両版のコードで確かめた。次は tokoroten と案を決める。
-
-## [2026-12-24 21:50] filing-back | ブラウザ版の公開 JSON をサーバ版で読む検査を PR にした
-
-- [ブラウザ版 PR #18](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/18) で、共通契約テストに約束の向きの検査を足した。ブラウザ版だけが項目を足すと失敗することを確かめた。[[serverless-read-compatibility-contract-2026-11-26]]
-- 次は PR のレビューと、experimental の印の書き方の決定。[[meeting-report-draft]] にも記録。
-
-## [2026-12-24 21:36] filing-back | ブラウザ版の結果をサーバ版で読める約束を、両版の最新 main で確かめた
-
-- 通常レポートは本体の検査と公開用変換を通り、`experimental` のキーは両側の変換で落ちる。賛否スペクトラムの保存ファイルは別形式で、本体では読めない。[[serverless-read-compatibility-contract-2026-11-26]]
-- ブラウザ版の公開 JSON を本体のコードに渡す検査は、共通契約テストにまだない。次はこの検査を足すかと、experimental の書き方を本体の `public-result.md` に置くかを決める。
-- AGENTS.md に、push しない commit を溜めないための差分確認と、分かれた時の統合のしかたを足した。
-
-## [2026-12-24 21:30] filing-back | 11-26 の PR 整理・コンフリクト解消と、手元の検証で別の版を拾う罠
-
-- [[pr-conflict-resolution-2026-11-26]] を追加：#1260 を #1271 に置き換えて閉じた判断、衝突しやすいファイル（利用ガイド・`ClientContainer.tsx`）、`config.name` は入力の識別名でタイトルは `config.question`
-- [[testing]] の Updates に、pnpm 9.15.4 と Node 22 以上で回すこと、`npx biome` が無関係なパッケージを拾うので `pnpm exec` を使うこと、`uv run` の openai を `requirements-dev.lock` に合わせることを追記
-
-## [2026-12-24 21:23] filing-back | Polis のコメントの取り込みだけを別の PR に分けた
-
-- [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) から `comments.csv` の取り込みだけを [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) に分けて出した。散布図・推移・グループ別の票数はドラフトに残した。[[meeting-report-draft]] を更新
-- 次：[#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317) のレビューと、実際の AI でのレポート作成の確認
-
-## [2026-12-24 19:57] filing-back | 出典 URL の制限と公開前の設定の確認を merge し、Polis の PR を見直した
-
-- [#1282](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1282)（出典 URL を http(s) に限る）と [#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)（弱い設定のまま Azure に公開しない）を merge。[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)（Polis）はドラフトのまま。[[meeting-report-draft]] を更新
-- 次：[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248) からコメントの取り込みだけを分けるかを nishio が決める
-
-## [2026-12-24 18:31] filing-back | 管理キーの整理と semver・minimatch の更新を merge した
-
-- [#1309](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1309)（管理キーをサーバー側だけで読む）と [#1315](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1315)（間接依存 2 件の更新）を merge。[[meeting-report-draft]]・[[admin-api-key-threat-model-2026-11-11]] を更新
-- 次：デモ環境で、モデル一覧・進捗表示・スプレッドシートの取り込みを確かめる。旧名のキーは v5.0 でなくす（[#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)）
-
-## [2026-12-24 18:17] filing-back | gpt-5.6-luna の費用・精度と Flex への送られ方をまとめた
-
-- 12-21 の問い（Luna の精度は調べたか・費用はどう変わるか・Flex にどう送られるか）の答えを [[gpt-5-6-luna-cost-and-flex-2026-12-21]] にした。精度は未測定、費用は通常単価で gpt-4o-mini の約 1.7 倍・Flex 単価で約 0.84 倍
-- 混雑のエラーコードの修正（[#1307](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1307)）と、すぐ標準処理に切り替える方針のままにした判断も同じページに置いた。[[llm-providers]] と [[pr-934-flex-review-2026-09-09]] からリンク
-- 次：Luna を既定の候補にするなら、ラベルの blind A/B と抽出の忠実性で測る
-
-## [2026-12-24 18:16] filing-back | 2027 年の進め方と Kami の憲章を idobata-bot に載せた
-
-- nishio が 2026-12-23 に「広聴AI2027」を idobata-bot に載せた。2027 年の進め方の意見を前に出し、Kami の導入をその一節に、憲章の全文を付録にした。2027-01-01 0:00 まで意見を募集
-- idobata-bot は箇条書きと表を丸ごと 1 単位にするので、長い箇条書きは段落に分けて載せた。[[kami-of-kouchou-ai-charter-2026-12-20]]・定例下書き・[[long-term-strategy-2026-11-02]] を更新
-
-## [2026-12-24 17:24] filing-back | 表札のある束と単独の意見をKozanebaに渡す例
-
-- [[kj-method-broadlistening-framing-2026-05-25]] に、架空の窓口の意見3枚を使って手で束を組み替えるためのJSON例を追加。
-- Kozanebaの読み込み処理で表札と2枚の内訳、単独の1枚を確認。次は原文に戻って表札に合わない条件を探す。[[meeting-report-draft]]
-
-## [2026-12-24 17:11] filing-back | マンダラートと付箋の試作を共有し再現手順を記録
-
-- 本体の公開ブランチ `codex/optional-report-views` の先端が `47bb3ba2` と一致することを確認。
-- 取得と試し方、本体の表示一覧の共通化を [[optional-visualization-plugins-2026-11-25]] に追記し、[[meeting-report-draft]] を更新。
-
-## [2026-12-24 17:08] filing-back | KJ法のCLI試作を共有し再現手順を記録
-
-- 本体 `codex/kj-bottom-up` の先端 `c808b5ae` を公開ブランチで確認。
-- 取得・実行手順と保存出力の照合を [[kj-method-broadlistening-framing-2026-05-25]] に追記し、[[meeting-report-draft]] を更新。
-
-## [2026-12-24 16:55] filing-back | 階層レポートの件数検証を公開ブランチへ保存
-
-- 本体の検証コミット `d30e7e0c` を `codex/report-count-verification` に公開し、取得先を確認。
-- 診断コマンド、Lean、ビューアの再現手順を [[verification-opportunities-2026-11-25]] に追記し、[[meeting-report-draft]] を更新。
