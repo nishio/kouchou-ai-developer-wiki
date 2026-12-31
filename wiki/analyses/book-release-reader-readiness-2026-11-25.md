@@ -23,7 +23,7 @@ sources:
 
 - [DD2030公式の書籍案内](https://dd2030.org/broad-listening/)はインプレスから発売予定と記載し、具体日は掲載していない。開発議事メモのtxtを同日に再取得し、先頭見出しは2026-07-27だった。Slackのリポジトリで、11月25日07:13 JST同期のmirror（2026-09-11〜11-25 JST、59チャンネル、更新されるmirror）を発売・刊行の語で確認した範囲では、確定日を確認できなかった。[[meeting-minutes]]より [[slack-logs-repository]]より
 - 本体は同期済みのmain `03d07295` を参照。GitHubの最新安定版は[v4.2.0](https://github.com/digitaldemocracy2030/kouchou-ai/releases/tag/v4.2.0)、[M5](https://github.com/digitaldemocracy2030/kouchou-ai/milestone/1)のopenは貢献者一覧の[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)。公開用JSONとビューアの切替は[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)でmainに入っている。[[long-term-strategy-2026-11-02]]より
-- ブラウザ版の初回案内は[ドラフトPR #13](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/13)、本体docsから組織版への案内更新は[PR #1245](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1245)で進行中。初回案内は狭い画面と模擬AIで操作確認済み。初見の読者と実AIでの完走が次の確認になる。[[serverless-onboarding-2026-11-25]]より
+- ブラウザ版の初回案内は[PR #13](https://github.com/digitaldemocracy2030/kouchou-ai-serverless/pull/13)、本体docsから組織版への案内更新は[PR #1245](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1245)で扱い、どちらも 2026-11-25 に merge された。初回案内は狭い画面と模擬AIで操作確認済み。初見の読者と実AIでの完走が次の確認になる。[[serverless-onboarding-2026-11-25]]より
 
 ## Open Questions
 

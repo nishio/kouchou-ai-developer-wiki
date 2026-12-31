@@ -35,7 +35,7 @@ civic.ai は、Audrey Tang と Caroline Green が Oxford の Institute for Ethic
 
 ## やったこと：欠けている所を docs に足した
 
-PR [#1234](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1234)（2026-11-24 作成、未 merge）。
+PR [#1234](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1234)（2026-11-24 作成、同日 merge）。
 
 - **公開した後に、止める・直す・異議を受ける**（Pack 2・4）：公開前に決める 3 点（何に使うか・どこに言えばよいか・言われたら何をするか）、公開設定の 3 区分、削除してもサーバーにファイルが残ること、外に出た静的 HTML は取り消せないこと、入力を直すときは作り直すこと、直した記録を調査概要に残すこと
 - **同じ内容の大量投稿への注意**（Pack 4）：件数は投稿の数で人数ではない、同じ文面は散布図で重なり「濃い意見」に出やすい、公開前に重複を数えて調査概要に書く。機能としては [#345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/345)・[#1156](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1156) で検討中

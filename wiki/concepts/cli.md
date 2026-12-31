@@ -84,7 +84,7 @@ result = orchestrator.run_default()
 
 実行の入口は `orchestrator.run_default()`。`run_workflow()` で workflow を実行する（[[plugin-system]]）。CLI（`__main__.py`）もこれを呼ぶ。旧経路の `orchestrator.run()` は 2026-11-25 に削除された（PR [#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)、[[pipeline]] 参照）。
 
-ただし 2026-05-20 時点の open PR `#840` では、`run_workflow()` 側に初期 `comments` artifact、status 永続化、rerun artifact 再利用まで段階的に持ち込み中であり、CLI default 化に向けた地ならしは進んでいる。[[pr-840-workflow-defaultization-observation-2026-05-20]]より
+`run_workflow()` 側の初期 `comments` artifact、status 永続化、rerun artifact 再利用は、CLI の既定にするための準備として PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/pull/840)（2026-05-21 merge）で入った。[[pr-840-workflow-defaultization-observation-2026-05-20]]より
 
 ## API サーバとの境界
 
@@ -139,6 +139,7 @@ cmd = [sys.executable, "-m", "analysis_core",
 
 ## Updates
 
+- 2026-12-31（lint）: PR [#840](https://github.com/digitaldemocracy2030/kouchou-ai/pull/840) を「open」「持ち込み中」としていた文を、merge 済みに直した
 - 2026-12-29: PyPI の最新を 0.4.0 に、既定のステップ数を 11 個に（PR [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）直した。実行の入口は `run_default()` だけ（PR [#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)）。公開 API が返すのは公開用に絞った JSON で（PR [#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）、API が `analysis_core` を直接 import する箇所は公開レポートの取得や複製にもある。`pyproject.toml` の `Documentation` の URL は PR [#1075](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1075) で公開 docs を指すようになったので、壊れているという記述を外した
 - 2026-12-25: PyPI の最新は 0.4.0（タグ `analysis-core-v0.4.0` = `90a320e7`、[#1325](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1325)）。「PyPI 版は main より遅れる」の 0.3.0 は 2026-11-03 時点の記録。`public_result.json`（[#1179](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1179)）、賛否・新規性のスコアも入り、モデルを省略した時の既定は `gpt-5.6-luna` になった。分析には `[clustering]` が要る（付けずに入れると、`--version` は動くが、クラスタリングや LLM 直接グルーピングの段で止まる）
 - 2026-11-07: 「PyPI 版は main より遅れる」の「main の version 表記も 0.1.3」は 2026-10-21 時点の記録。保存済み main は 2026-10-26 に 0.2.0、2026-10-29 に 0.3.0 へ上がり、`analysis-core-v0.3.0` タグも存在する。PyPI の公開成功・現在の最新版は今回のローカル照合では確認していない（根拠: kouchou-ai commits `b180c145b`（[#1146](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1146)）/ `085366779`（[#1172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1172)）、後者の `packages/analysis-core/pyproject.toml`:3・`src/analysis_core/__init__.py`:22）。

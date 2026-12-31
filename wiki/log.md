@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 09:52] filing-back | lint の続き：前回読まなかったページの「open」「未 merge」「進行中」を、後の記録と GitHub の状態に合わせた
+
+- 本文が後の追記や merge に追い越されていた所を直した：[[plugin-system]]、[[cli]]、[[architecture-overview]]、[[local-dev-setup]]、[[pipeline]]、[[thinking-targets]]、[[gotchas]]、[[open-decisions]] の A7・A14、[[source-code]]、[[dd2030]]、[[issue-939-shell-metadata-2026-09-09]]、[[civic-ai-6pack-docs-mapping-2026-11-24]]、[[verification-opportunities-2026-11-25]]、[[book-release-reader-readiness-2026-11-25]]。PR・Issue の状態は 2026-12-31 に GitHub で確かめた
+- 全ページから、PR・Issue の番号と状態の言葉が同じ文にある所をスクリプトで拾い、GitHub の状態と比べた。日付つきの当時の記録は直していない
+- 読んだ：concept の主なページ（usage-modes、deployment、analysis-stance、contributing、design-principles、testing、security-maintenance、wiki-driven-workflow、experiment-methodology、embedding-public-results など。長い行は途中までの所がある）と、主な entity。一部だけ読んだ：coding-agents、extraction-faithfulness、label-quality、状態を書いている analysis 約 30 ページ
+- 読んでいない：残りの analysis と source の本文、月次報告の本文（スクリプトで拾った所だけ見た）。本体のコードとの照合は、直した所に関わる数か所だけ
+
 ## [2026-12-31 08:49] filing-back | lint：12-24 以降に変わったページを照合し、後の記録に追い越された記述を直した
 
 - [[refactoring-status]]（`static-site-builder` の廃止）、[[open-decisions]] の A15 と [[usage-statistics-collection-2026-12-22]]（要約コマンドの PR が出ていること）、[[meeting-report-2026-12]]（#1365・#1395 は main 済み）、[[meeting-report-draft]] の節の名前
