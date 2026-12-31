@@ -112,7 +112,7 @@ security / dependency 系の話題では、GitHub Security の Dependabot alerts
 
 - Dependabot alerts の具体的な脆弱性詳細は公開 wiki に書かない。確認した事実を残す場合も、対応 issue / PR / 優先度判断 / 担当確認の粒度に留める。
 - Azure デモ環境などのデプロイ詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は載せない。
-- デプロイ詳細の一次置き場は Google Drive の **「広聴AI-Azureデモ環境」**。アクセス権は大木・西尾・小野(moai)。公開 wiki からは、設計判断・公開可能な課題・対応 issue / PR だけを参照する。
+- デプロイ詳細の一次置き場は、organization の非公開 repo。読めるのは Owner と、招待された運用担当だけ。2027-01-01 に Google Drive「広聴AI-Azureデモ環境」から移した。公開 wiki からは、設計判断・公開可能な課題・対応 issue / PR だけを参照する。
 
 これは「観測しない」という意味ではない。AI エージェントやメンテナは必要に応じて live state / private source を確認するが、filing-back する時に公開粒度へ落とす。`CLAUDE.md` より
 
@@ -238,3 +238,4 @@ Issueをまとめて更新する際は、読み取った本文・更新時刻と
 - 2026-12-31: `log.md` の見出しに**実際より先の時刻を書いて `refresh_logs.py` を動かし、後で時刻を直してもう一度動かすと、7 日前の境目にある entry が `log.txt` からも消える**。2026-11-27 に起き、2026-12-31 に小さな例で再現した
   - 仕組み：残す範囲は、いまの時刻ではなく一番新しい entry から数えて 7 日。先の時刻を書くと境目も先へずれ、古い entry が `log.md` から落ちる。時刻を直すと境目が戻り、その entry は「範囲内なのに `log.md` に無い」とみなされて `log.txt` からも除かれる
   - 防ぎ方：時刻は書く直前に `TZ=Asia/Tokyo date` で取る。直した時は、commit の前に `git diff wiki/log.txt` で消えた行が無いかを見る。消えていたら、`git show HEAD:wiki/log.md` からその entry を `log.md` に戻して、もう一度動かす
+- 2027-01-01: デプロイ詳細の一次置き場を、Google Drive から organization の非公開 repo に変えた

@@ -51,7 +51,7 @@ kouchou-ai-developer-wiki/
 ### 公開境界
 - Dependabot alerts の具体的な脆弱性詳細は公開 wiki に書かない。公開 wiki には、対応 issue / PR / 優先度判断 / 担当確認だけを残す
 - デプロイに関する詳細は公開 wiki に書かない。公開 wiki に残すのは設計判断・公開可能な課題・PR/issue の粒度までとし、実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、手順、secret / access 周辺の情報は載せない
-- デプロイ詳細の一次置き場は Google Drive の **「広聴AI-Azureデモ環境」**。アクセス権は大木・西尾・小野(moai)
+- デプロイ詳細の一次置き場は、organization の非公開 repo。読めるのは Owner と、招待された運用担当だけ。2027-01-01 に Google Drive「広聴AI-Azureデモ環境」から移した
 - 公開境界は指示だけでなく `scripts/check_public_boundary.py` でも検査する。CI は push 後に走り、その時点で GitHub 上は公開済みなので、検査は push 前の git hook（`scripts/hooks/pre-push`）で行う。push する commit で足した行と commit メッセージを見る（後の commit で消した語も履歴に残るので止める）
   - 鍵の形・Azure の host 名の形などの一般的な型はスクリプトに書く。語そのものが秘密のもの（デプロイ先の実名、猶予期間中の脆弱性の話題）は gitignored の `raw/boundary/denylist.tsv` に書く
   - 脆弱性の猶予期間のように期限つきで伏せる時は、denylist に `<公開予定日>\t<語>\t<説明>` を足す。期限を過ぎても止めたまま知らせる。公開してよいかは人が決め、決まったら行を消す
@@ -217,7 +217,7 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 - Issue を閉じる前に、起票のきっかけ（本文からリンクされた Slack の投稿や議事録。wiki の `sources/` に要約があることも多い）まで読み、書かれた手段でなく元の目的が満たされたかで判断する。目的が残っていれば、閉じるコメントに書いて新しい Issue に引き継ぐ（例: website の「貢献者一覧」の Issue [#7](https://github.com/digitaldemocracy2030/website/issues/7) は、元の投稿を読まずに閉じた。本来の目的は「誰がやっているのか」を分かるようにすることで、後から [#245](https://github.com/digitaldemocracy2030/website/issues/245) に引き継いだ）
 - Issue本文の一括更新は元の議論を保持し、日付付きで現状・残要件を追記する。書込直前に取得時の更新時刻と照合し、変更があれば再読解する。反映後は本文・状態を再取得して操作結果を確認する。
 - Dependabot alerts (`https://github.com/digitaldemocracy2030/kouchou-ai/security/dependabot`) は main / open PR / issue だけでは拾えない GitHub live state なので、security / dependency の保守対象として定期的に確認する。ただし公開 wiki には脆弱性詳細を転記せず、対応 issue / PR / 優先度判断だけを残す
-- Azure デモ環境などデプロイに関する詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は Google Drive **「広聴AI-Azureデモ環境」** で管理する。公開 wiki では、設計判断・公開可能な課題・対応 issue / PR の粒度に留める
+- Azure デモ環境などデプロイに関する詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は organization の非公開 repo で管理する。公開 wiki では、設計判断・公開可能な課題・対応 issue / PR の粒度に留める
 - DeepWiki は構造把握には有用だが indexed commit が古いことがあるので、実装断定には使わない
 - kouchou-ai の Python テストを docker なしで回す手順と、provider テストの mock の注意（緑でも実 SDK の経路が壊れていることがある）は `wiki/concepts/testing.md` の Updates にある
 - kouchou-ai の機能を提案・実装・レビューする前に、`wiki/concepts/design-principles.md`（機能設計の方針）を読む

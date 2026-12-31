@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-01 00:57	filing-back	デプロイ詳細の置き場を、Google Drive から非公開 repo に変えた
 2027-01-01 00:20	filing-back	月次報告の 12 月分を区切った
 2027-01-01 00:16	filing-back	GitHub organization の管理者を絞った経緯と基準をまとめた
 2026-12-31 16:49	filing-back	今日足された記述が本文に届いていなかった所を 11 ページで直した

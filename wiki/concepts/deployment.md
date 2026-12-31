@@ -1,7 +1,7 @@
 ---
 title: "デプロイの方針と公開境界"
 name: deployment
-summary: "デプロイ — 公開 wiki では方針・課題・PR/issue の粒度に留め、Azure デモ環境の詳細は Google Drive 側で管理する"
+summary: "デプロイ — 公開 wiki では方針・課題・PR/issue の粒度に留め、Azure デモ環境の詳細は organization の非公開 repo で管理する"
 type: concept
 sources:
   - github-dev-docs.md
@@ -12,7 +12,7 @@ sources:
 
 ## Azure（デモ環境・本番運用）
 
-Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は、Google Drive の **「広聴AI-Azureデモ環境」** を一次置き場にする。アクセス権は大木・西尾・小野(moai)。`AGENTS.md` より
+Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL、resource 名・サイズ、revision / run の詳細、ログ、具体手順、secret / access 周辺の情報は、非公開の場所に置く。デプロイ詳細の一次置き場は、organization の非公開 repo。読めるのは Owner と、招待された運用担当だけ。2027-01-01 に Google Drive「広聴AI-Azureデモ環境」から移した。`AGENTS.md` より
 
 公開 wiki に残すのは次の粒度に限定する。
 
@@ -23,7 +23,7 @@ Azure デモ環境の運用詳細は公開 wiki に書かない。実環境 URL�
 
 2026-06-01 の `PR #887` 本番反映では、デプロイ成功判定と実際の反映状態にズレが出うること、また `public-viewer` の起動時 build が運用リスクになることが共有された。公開 wiki では詳細ログや実環境値は扱わず、恒久策の要点だけを残す。build / serve の責務分離（[#888](https://github.com/digitaldemocracy2030/kouchou-ai/pull/888)）と、デプロイ後に新しい版の準備完了と画面の表示を確かめる検査（commit `272459bf`、2026-06-02）は、どちらも実装済み。[[pr-887-production-deploy-observation-2026-06-01]]より [[meeting-minutes]]より
 
-2026-06-05 に viewer 公開 + admin 共用への動線拡張方針が [[azure-demo-public-visibility-proposal-2026-06-04]] / [[azure-demo-visibility-thread-resolution-2026-06-05]] で着地した。実施前提として、デモ環境の API キーの扱いを、利用者が自分のキーを入れて使う形にそろえる必要がある（現在のキー構成やその挙動は公開 wiki には書かず、Google Drive「広聴AI-Azureデモ環境」で扱う）。公開時の明示文言は「共用環境」「個人情報・未公開情報・機微情報を入れない」「データ保存や継続稼働は保証しない」の 3 点。
+2026-06-05 に viewer 公開 + admin 共用への動線拡張方針が [[azure-demo-public-visibility-proposal-2026-06-04]] / [[azure-demo-visibility-thread-resolution-2026-06-05]] で着地した。実施前提として、デモ環境の API キーの扱いを、利用者が自分のキーを入れて使う形にそろえる必要がある（現在のキー構成やその挙動は公開 wiki には書かず、organization の非公開 repo で扱う）。公開時の明示文言は「共用環境」「個人情報・未公開情報・機微情報を入れない」「データ保存や継続稼働は保証しない」の 3 点。
 
 `public-viewer` の起動時 `next build` は、初期 Docker 化で「API 起動後に build したい」という設計から入った。その後の monorepo / pnpm workspace / shared package 化で runtime build の依存が増えたため、container 起動時 build をやめる方向が改善軸になり、2026-06-01 の `73b28cbd` で起動時 build は廃止された（現在の `entrypoint.sh` は `pnpm run start` のみで、build は image build 時に行う）。詳細な実環境観測ではなく、設計上の経緯は [[public-viewer-runtime-build-history-2026-06-01]] に整理する。
 
@@ -91,6 +91,7 @@ PR [#825](https://github.com/digitaldemocracy2030/kouchou-ai/issues/825) で Pyt
 
 ## Updates
 
+- 2027-01-01: デプロイ詳細の一次置き場を、Google Drive から organization の非公開 repo に変えた
 - 2026-12-29: デプロイ後の準備完了の検査は 2026-06-02 に実装済み（`272459bf`）なので、「検討する」という記述を改めた。公開 API が返すのは公開用に絞った JSON（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）。運用ルールの正本の名前を `AGENTS.md` に直した
 - 2026-12-29: 管理画面の HTML 書き出しが API に一本化され、`static-site-builder` が廃止された（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)）ことを「静的サイト書き出し」に反映
 - 2026-12-25（lint）: Makefile から Azure に公開する時、管理キーなどが初期値か空、または Basic 認証が空なら、始める前に止まるようになった（[#1281](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1281)、2026-12-24 merge）。GitHub Actions のデプロイには影響しない。確かめたのは docker を身代わりにしたテストだけで、実際の Azure では試していない。[[meeting-report-draft]]より

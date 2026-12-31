@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-01 00:57] filing-back | デプロイ詳細の置き場を、Google Drive から非公開 repo に変えた
+
+- `AGENTS.md`・[[deployment]]・[[wiki-driven-workflow]] の案内を直した。公開 wiki に書く範囲は変わらない
+- 日付つきの過去の記録にある「Google Drive」は、当時の記述のまま残した
+
 ## [2027-01-01 00:20] filing-back | 月次報告の 12 月分を区切った
 
 - [[meeting-report-draft]] の「今月済んだこと」8 件を [[meeting-report-2026-12]] へ移し、載っていなかった 4 件（v5.0 の進め方の変更、Talk to the City の調査、Ubie との比較、wiki の読み直し）を足した
@@ -960,8 +965,3 @@
 - 内訳: 古くなった記述 9、リンク 3
 - 触った頁: open-decisions、polis-export-input-2026-11-25、serverless-integration-options-2026-11-24、serverless-product-direction-2026-09-08、versioning-strategy、architecture-overview、deployment、embedding-public-results、local-dev-setup、meeting-report-draft、idobata-bot
 - 12-25 の夜の無人の自走で Claude の Agent が読み、起こした側の Claude が 1 件ずつ根拠の頁を開いて確かめた分を当てた
-
-## [2026-12-25 00:26] filing-back | 実験的な出力の扱いを、本体の公開契約にも入れた
-
-- [本体 PR #1318](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1318) を merge した。ブラウザ版の 2 本と合わせて、案の反映は終わり。[[serverless-experimental-marker-proposal-2026-12-24]]
-- 次は tokoroten の意見を聞くこと。公開用の変換は、最初の実験を足す時に作る。
