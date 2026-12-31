@@ -71,7 +71,7 @@ PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038)（202
 
 current `analysis-core` CLI は `--without-html` の default が `False` になり、`hierarchical_visualization` が pure-Python の自己完結型 `report.html` を生成する。つまり **CLI / 手動実行 / coding agent 直実行では、Node や API server なしで HTML を見られる**。[[pr-825-standalone-html-observation-2026-05-19]]より
 
-ただし current Web プロダクトは `apps/api/src/routers/report.py` が `hierarchical_result.json` を返し、`apps/public-viewer` がそれを fetch して描画する構成で、`report_sync.py` も `report.html` を保持対象に含めない。したがって `PR #825` が merge 済みだからといって、**Web 表示が standalone HTML に切り替わった**、あるいは **admin/API 経路で HTML を残すべきはずだ** と考えるとずれる。`report.html` は現状では CLI 向け観察用HTML。[[pr-825-standalone-html-observation-2026-05-19]]より
+ただし current Web プロダクトは `apps/api/src/routers/report.py` が `hierarchical_result.json` から公開用に絞った JSON を作って返し（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)、2026-11-08 merge）、`apps/public-viewer` がそれを fetch して描画する構成で、`report_sync.py` も `report.html` を保持対象に含めない。したがって `PR #825` が merge 済みだからといって、**Web 表示が standalone HTML に切り替わった**、あるいは **admin/API 経路で HTML を残すべきはずだ** と考えるとずれる。`report.html` は現状では CLI 向け観察用HTML。[[pr-825-standalone-html-observation-2026-05-19]]より
 
 ### デプロイ・ホスティング
 
@@ -107,7 +107,7 @@ Issue [#710](https://github.com/digitaldemocracy2030/kouchou-ai/issues/710)：`S
 
 ### 結果 JSON は公開物。設定を丸ごと書き出さず、秘密は出口で落とす
 
-`hierarchical_result.json` は公開ビューアがそのままページに埋め込み、公開 API・静的書き出し・JSON ダウンロードでも外に出る。集計ステップが受け取った設定を丸ごと書き出していたため、後から設定にユーザー API キーが入るようになった時点で、キーが公開ページに出ていた（[[user-api-key-leak-2026-10]]）。秘密を扱う変更では、「どの設定に入りうるか」を追いかけるより、外に出る出口（結果 JSON・status ファイル・応答）で落とし、「公開される出力に出ないこと」をテストで確かめる。
+`hierarchical_result.json` は公開ビューアがそのままページに埋め込み、公開 API・静的書き出し・JSON ダウンロードでも外に出る（2026-10 の漏洩が分かった時点。[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187) からは、公開 API が返すのは公開用に絞った JSON。[[embedding-public-results]]）。集計ステップが受け取った設定を丸ごと書き出していたため、後から設定にユーザー API キーが入るようになった時点で、キーが公開ページに出ていた（[[user-api-key-leak-2026-10]]）。秘密を扱う変更では、「どの設定に入りうるか」を追いかけるより、外に出る出口（結果 JSON・status ファイル・応答）で落とし、「公開される出力に出ないこと」をテストで確かめる。
 
 ### Slack で `embeddings.pkl` が UMAP 後 2D と誤認された
 
@@ -377,7 +377,7 @@ Material for MkDocs の本文中アイコン `:fontawesome-...:` / `:material-..
 
 ### 公開 docs の URL は、末尾に `/` を付けると 404 になる
 
-`https://digitaldemocracy2030.github.io/kouchou-ai/` の下のページは、拡張子なし（`…/user-guide/how-to-use`）か `.html` 付きで開く。末尾に `/` を付けると 404 になる（2026-12-31 に 2 ページで確認）。公開の確認を `/` 付きの URL ですると、公開できているのに失敗と見誤る。README や画面から docs へリンクするときは、拡張子なしで書き、開けることを確かめる。2026-12-29 の main（`6cc85b90`）では、README の日本語・英語・韓国語版にある「結果の信頼性・限界・責任の所在」へのリンクが `/` 付きで、404 になっている。
+`https://digitaldemocracy2030.github.io/kouchou-ai/` の下のページは、拡張子なし（`…/user-guide/how-to-use`）か `.html` 付きで開く。末尾に `/` を付けると 404 になる（2026-12-31 に 2 ページで確認）。公開の確認を `/` 付きの URL ですると、公開できているのに失敗と見誤る。README や画面から docs へリンクするときは、拡張子なしで書き、開けることを確かめる。2026-12-29 の main（`6cc85b90`）では、README の日本語・英語・韓国語版にある「結果の信頼性・限界・責任の所在」へのリンクが `/` 付きで、404 になっている。直す PR は [#1424](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1424)（2026-12-31 時点で未 merge）。
 
 ### `kouchou-ai` 向け PR は、作業元 repo に関係なく CLA 節が必要
 
@@ -466,3 +466,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-31: 「公開 docs の URL は、末尾に `/` を付けると 404 になる」を追加
 - 2026-12-31: 「設定ファイルの無い古いレポートを編集・複製すると、API が知らない設定は落ちる」を追加（[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340) の残り）
 - 2026-12-31: 「工程に設定項目を足す時は、spec の 2 か所に登録し、省略できる項目はワークフロー定義に書かない」を追加（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)・[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) などで繰り返した漏れをまとめた）
+- 2026-12-31（lint）: 公開 API が返す JSON の説明を [#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187) の後の状態に合わせた。README の 404 に、直す PR（[#1424](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1424)）を足した

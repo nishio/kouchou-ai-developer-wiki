@@ -23,7 +23,7 @@ sources:
 ## ワークスペース構成
 
 - `apps/api/`・`apps/public-viewer/`・`apps/admin/` — 上記サービス
-- `apps/shared/` — public-viewer と admin の `next.config.ts` が import する CSP ヘルパ（`csp.ts`）。サービスでも workspace package でもない（api の Dockerfile も、HTML 書き出し用の画面をビルドするためにコピーする）
+- `apps/shared/` — public-viewer と admin の `next.config.ts` が import する CSP ヘルパ（`csp.ts`）と、レポートの表示の一覧（`reportCharts.ts`。管理画面の選択肢と公開ビューアの既定をここから作る）。サービスでも workspace package でもない（api の Dockerfile も、HTML 書き出し用の画面をビルドするためにコピーする）
 - `packages/analysis-core/` — `kouchou-ai-analysis-core` として PyPI 公開している **canonical な解析実装**。CLI (`kouchou-analyze` / `python -m analysis_core`) もここから配信。詳細は [[cli]]。リリース手順は `docs/development/pypi-release.md`
 - `packages/report-schema/` — 共通レポートスキーマ
 - `plugins/*` — `pnpm-workspace.yaml` に宣言だが現状空。input plugin は `apps/api/src/plugins/` 配下（[[plugin-system]] 参照）
@@ -103,6 +103,7 @@ CSV アップロード (admin UI)        ┐
 
 ## Updates
 
+- 2026-12-31（lint）: `apps/shared/` の説明に `reportCharts.ts`（[#1314](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1314)）を足した
 - 2026-12-31: ツールチェインの「corepack」を外した。Node 25 以降は同梱しない（→ [[local-dev-setup]]）
 - 2026-12-29: データフロー図に、既定では無効の `opinion_stance`・`opinion_novelty`（[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)）と、公開用の `public_result.json` を足した。公開 API が返すのは公開用に絞った JSON（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）。API が `analysis_core` を直接 import する箇所に、公開レポートの取得と複製を足した
 - 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）を反映し、4 サービスの構成に改めた。README の図に載っていないという Open Question も、対象がなくなったので外した。[[static-export-without-node-build-2026-12-29]]より

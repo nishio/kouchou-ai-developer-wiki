@@ -122,7 +122,7 @@ sources:
 ## Open Questions
 
 - `extraction.skip: true` オプションの実装（複数回希望されているが未着地、議事メモ 2026-05-18 見出し時点）
-- 散布図の維持／削除：「散布図を見て満足する時代ではない」(ken-san, 2025-10-01) vs [[nishio]]「少なくとも 2026-09 書籍版リリース時点までは温存し、より良い可視化が見つかれば併用→デフォルト切替も可」。未決（詳細は [[open-decisions]] A1）
+- 散布図の維持／削除：「散布図を見て満足する時代ではない」(ken-san, 2025-10-01) vs [[nishio]]「少なくとも 2026-09 書籍版リリース時点までは温存し、より良い可視化が見つかれば併用→デフォルト切替も可」（2026-05 時点の見込み。2026-12-25 時点では発売日は未定）。未決（詳細は [[open-decisions]] A1）
 
 ## Updates
 
@@ -145,3 +145,4 @@ sources:
 - 2026-11-24: `opinion_classification` のラベルを利用者が定義できるようになった（PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232)、main `a775d3d2`）。`labels` に `id`・`name`・`includes`（任意で `excludes`）のオブジェクトを書け、既定のラベル ID と混ぜられる。プロンプトが空か既定のままなら定義から組み立て、誤りは `validate_config` で抽出の前に止まる。経緯は [[municipal-workshop-issues-triage-2026-11-24]]
 - 2026-11-24: 非推奨の `run()`（工程の関数を直接呼ぶ旧経路）と `run_step` / `termination` を削除する PR [#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240) を出し、2026-11-25 に main に merge（`03d07295`）。`run_default()` だけが入口になった。経緯は [[mutation-testing-orchestration-aggregation-2026-11-24]]
 - 2026-12-29: 既定のステップを 9 個から 11 個に直した。PR [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)（2026-11-07 merge）で `opinion_stance` と `opinion_novelty` が入り、どちらも既定では無効。`register_all` が登録する plugin は 12 個。実行の入口を `run_default()` だけに直し（PR [#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)）、公開用の `public_result.json` を出力物に足した（PR [#1179](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1179)・[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）
+- 2026-12-31（lint）: 散布図の維持／削除の「2026-09 書籍版リリース」が当時の見込みであることを書き足した

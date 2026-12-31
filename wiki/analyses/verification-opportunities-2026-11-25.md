@@ -10,7 +10,7 @@ sources:
 
 ## 調査範囲
 
-2026-11-25 に広聴AI本体の `main` [`03d07295`](https://github.com/digitaldemocracy2030/kouchou-ai/commit/03d0729524ff5b8b3d3fc797a5dab98308032521) を読み、GitHub の直近コミットと照合した。依存解決・再実行判定・クラスタの親子関係の Lean 検証は [#1239](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1239)、多対多の出典の検証は [#1246](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1246) で本体に入っている。表示プラグインの登録と選択は進行中の [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250) が扱う。[[source-code]]より [[lean-verification-trial-2026-11-24]]より
+2026-11-25 に広聴AI本体の `main` [`03d07295`](https://github.com/digitaldemocracy2030/kouchou-ai/commit/03d0729524ff5b8b3d3fc797a5dab98308032521) を読み、GitHub の直近コミットと照合した。依存解決・再実行判定・クラスタの親子関係の Lean 検証は [#1239](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1239)、多対多の出典の検証は [#1246](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1246) で本体に入っている。表示プラグインの登録と選択は [#1250](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1250)（調べた時点では進行中。同日 merge）が扱う。[[source-code]]より [[lean-verification-trial-2026-11-24]]より
 
 ## 1. 階層レポートの件数と表示
 
@@ -28,7 +28,7 @@ sources:
 
 ## 3. LLM 直接グルーピングの割当
 
-`_assign_groups` は応答を辞書にまとめ、各入力 ID を順に引いて、欠落や未知のグループを既定枠に割り当てる。進行中の [#1255](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1255) は全件一括の場合に欠落・重複などをエラーにする方針。通常バッチと一括のそれぞれで、合意した規則を実コードに対して確かめる候補になる。[[source-code]]より [割当の実装](https://github.com/digitaldemocracy2030/kouchou-ai/blob/03d0729524ff5b8b3d3fc797a5dab98308032521/packages/analysis-core/src/analysis_core/steps/llm_grouping.py#L267)
+`_assign_groups` は応答を辞書にまとめ、各入力 ID を順に引いて、欠落や未知のグループを既定枠に割り当てる。[#1255](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1255)（調べた時点では進行中。同日 merge）は全件一括の場合に欠落・重複などをエラーにする方針。通常バッチと一括のそれぞれで、合意した規則を実コードに対して確かめる候補になる。[[source-code]]より [割当の実装](https://github.com/digitaldemocracy2030/kouchou-ai/blob/03d0729524ff5b8b3d3fc797a5dab98308032521/packages/analysis-core/src/analysis_core/steps/llm_grouping.py#L267)
 
 LLM の応答を置き換えて、欠落・重複・余分な ID・未知のグループと、バッチの完了順を生成する。成功した出力では入力の各意見が一度だけ既知のグループに属する。欠落等を補った意見がどの枠に入るか、厳格な一括モードならどの応答を拒否するかも検査する。最初はプロパティベーステストで十分。分類やラベルの意味の妥当性は、固定した入力を元の意見と照合して評価する。
 

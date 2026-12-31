@@ -89,9 +89,9 @@ sources:
 [[meeting-minutes]] 2026-01-26：
 
 - **YouTube input plugin**（実装済み）— URL からコメント自動収集
-- **階層リスト view plugin**（outliner 風）
-- **Polis input plugin** — 容易と判定
-- **LLM grouping analysis plugin** — 散布図データが出ない設計上の難点あり
+- **階層リスト view plugin**（outliner 風。`hierarchy-list` として本体に組み込み済み）
+- **Polis input plugin** — 容易と判定。実際には input plugin ではなく、管理画面の作成画面の機能として入った（コメントの取り込みは [#1317](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1317)、参加者の散布図と推移は [#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)。2026-12-24〜25 merge。[[polis-export-input-2026-11-25]]）
+- **LLM grouping analysis plugin** — 散布図データが出ない設計上の難点あり。その後 `analysis_mode=llm_grouping` として実装済み（[[llm-grouping-supervised-classification]]）
 
 `[[slack-dev-kouchouai-2026-q1]]` で補足される設計意図：
 
@@ -125,6 +125,7 @@ YouTube plugin はこの形で壊れていた。`google-api-python-client` は `
 
 ## Updates
 
+- 2026-12-31（lint）: 「v5.0 plugin 例の構想」に、今の実装の状態を書き足した
 - 2026-12-29: `register_all` が登録する builtin を 10 個から 12 個に直した。[#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)（2026-11-07 merge）で `opinion_stance` と `opinion_novelty` が増えた。`run()` の削除（[#1240](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1240)）と、最新タグ v4.2.1 を反映した
 - 2026-12-24: 組み込みの可視化に `opposition` を追記（[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249)、2026-11-25 merge）。表示の一覧と既定値は管理画面と公開ビューアで別々に定義されていて、可視化設定を初めて保存すると「詳細クラスタ」「リスト」「対立」が公開画面から消える。修正は [#1312](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1312)。plugin を足す時は、管理画面の選択肢・ビューアの既定・本体 docs（プラグインガイド、ビューのギャラリー、レポートの読み方）を一緒に確かめる。本体 docs の追従は [#1313](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1313)
 - 2026-11-25: 既存サービスで公開結果を表示する手順と図ごとの入力条件を [[embedding-public-results]] にまとめた。

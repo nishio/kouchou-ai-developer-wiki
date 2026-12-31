@@ -99,7 +99,7 @@ ENV_FILE=../../.env rye run uvicorn src.main:app --reload --port 8000
 `.env.example` を見ること。注意点：
 
 - **Azure OpenAI は `AZURE_CHATCOMPLETION_*` を使う**（`AZURE_OPENAI_*` ではない）— `.env.example` のコメントで警告されている
-- サービス間認証ペア：`PUBLIC_API_KEY` / `NEXT_PUBLIC_PUBLIC_API_KEY`、`ADMIN_API_KEY` / `NEXT_PUBLIC_ADMIN_API_KEY`
+- サービス間認証ペア：`PUBLIC_API_KEY` / `NEXT_PUBLIC_PUBLIC_API_KEY`。管理キーは `ADMIN_API_KEY` だけを設定する（旧名の `NEXT_PUBLIC_ADMIN_API_KEY` は移行期間の予備で、v5.0 でなくす予定。[#1310](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1310)）
 - admin の Basic 認証：`BASIC_AUTH_USERNAME` / `BASIC_AUTH_PASSWORD`
 - `ENVIRONMENT=development|production` — `production` で OpenAPI UI 非表示、GA 有効
 - `STORAGE_TYPE=local|azure_blob`
@@ -139,6 +139,7 @@ AI コーディングエージェントの長期運用では、host machine full
 
 ## Updates
 
+- 2026-12-31（lint）: 「サービス間認証ペア」の本文を、下の 2026-12-25 の追記に合わせた
 - 2026-12-31: pnpm の入れ方を corepack から npm に改めた。必要な Node が 26 以上になり、corepack が付かないため（main `6cc85b90` の Dockerfile で確認）
 - 2026-12-29: 必要な Node を 26 以上と明記した（[#1305](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1305)、2026-12-21 merge）。`OPENAI_API_KEY` は API の起動に必須でなくなった（[#1053](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1053)、2026-10-21 merge）。analysis-core が無いと失敗する処理に、公開レポートの取得を足した（[#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187)）
 - 2026-12-29: `static-site-builder` の廃止（[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384)、main `2b4caf67`）に合わせ、HTML 書き出しの説明を改めた。以前の版から更新した環境では、`docker compose up -d --build --remove-orphans` で古いコンテナを消せる

@@ -46,7 +46,7 @@ sources:
 
 ## 2026-06-30 current overlay
 
-> 2026-06-30 の記録。その後、1 の公開事例ページの置き場所は公式サイトに決まり（2026-12-25 に公開）、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)・[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) も close した。3 の 8/2 は日付を過ぎた。4 の [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08、5 の [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)・[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)・[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-09-08・10-13・12-29 に close した。いまの判断待ちは [[meeting-report-draft]] の議題候補を見る。
+> 2026-06-30 の記録。その後、1 の公開事例ページの置き場所は公式サイトに決まり（2026-12-25 に公開）、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696)・[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) も close した。3 の 8/2 は日付を過ぎた。4 の [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08、5 の [#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877)・[#876](https://github.com/digitaldemocracy2030/kouchou-ai/issues/876)・[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-09-08・10-13・12-29 に close した。いまの判断待ちは [[meeting-report-draft]] の「相談の候補」を見る。
 
 このページ本体は 2026-05 の棚卸しを含むため、下の件数や分類だけで現在地を判断しない。2026-06-30 19:15 JST の `work/kouchou-ai/main@d5c9ece`、GitHub live state、議事録、`work/slack-logs/main@7c17dd3` を合わせると、当時の短期未決は次の 6 つだった。[[current-status-2026-06-30]]より
 
@@ -110,7 +110,7 @@ sources:
 
 [[meeting-minutes]] 2025-07-30（チームみらい 61 レポート運用フィードバック）：30,000 点散布図のスマホ表示は構造的に難しい。当時は「共有時にズーム済みビューを送る」という部分的な解決だけだった。2026-05 には、スマホでは散布図を最初から interactive chart として出さず、静的画像やサムネイルで見せてタップ時だけ全体インタラクティブビューに移る案も出た。[[chart-scroll-ux-decision]]より
 
-PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-09-09 JST merge、Issue [#872](https://github.com/digitaldemocracy2030/kouchou-ai/issues/872) を close）で、**初期表示を指定していないレポートは、幅 600px 以下では階層リストを入口にする** という最小範囲に決まった。本体 docs の `docs/development/mobile-reading.md` は「専用画像の生成や新しいレポート形式は導入しません」と書いており、静的画像の案は採らない。したがってこの項目は A（未定）から外れる。ただし散布図そのものの課題（縦長画面での表示 Issue [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121)、クラスタラベルの重なり Issue [#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)）は別の課題で、2026-10-21 時点で open のまま残っている。
+PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-09-09 JST merge、Issue [#872](https://github.com/digitaldemocracy2030/kouchou-ai/issues/872) を close）で、**初期表示を指定していないレポートは、幅 600px 以下では階層リストを入口にする** という最小範囲に決まった。本体 docs の `docs/development/mobile-reading.md` は「専用画像の生成や新しいレポート形式は導入しません」と書いており、静的画像の案は採らない。したがってこの項目は A（未定）から外れる。ただし散布図そのものの課題（縦長画面での表示 Issue [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121)、クラスタラベルの重なり Issue [#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266)）は別の課題。[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) は [#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252) の merge で 2026-12-01 に close し、[#266](https://github.com/digitaldemocracy2030/kouchou-ai/issues/266) は 2026-12-31 時点で open。
 
 ### A8. パブコメ攻撃対策のステップ 3〜4
 
@@ -159,7 +159,7 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 
 - 2026-10-29: 前段として賛否スコア・新規性スコアを「意見ごとの属性」にする CLI 任意ステップを PR [#1165](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1165)（[#1158](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1158)）で実装（[[post-review-direction-issues-2026-10-29]]）
 - 2026-10-29: nishio の方針。**2 手法（センチメント次元の付与・DivCon）は本体に取り込まず、docs から「成熟していない関連研究」として紹介する形にする。入れるとしても CLI から**。したがって A14 の「本体に入れるか」は当面「入れない」で、残る作業は docs 側の紹介ページ（手法の要点・tokoroten の repo / デモへの pointer・最終確認日・本体の属性ステップとの関係）を書くこと。主担当の確認と評価データの確保は、CLI で試す段階になったら改めて
-- 2026-10-29: 紹介ページを本体 docs の PR [#1174](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1174)（Issue [#1173](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1173)）として作成（未 merge）。`docs/development/related-research.md` に 2 手法と farbrain を「名前 / 一文説明 / 所在 / 状態 / 担当 / 最終確認日」の表と「要点 / 所在 / 本体との関係」で載せ、所在 URL は同日に到達確認。これで A14 の残作業は merge 判断と、tokoroten 本人による書き方の確認だけになる
+- 2026-10-29: 紹介ページを本体 docs の PR [#1174](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1174)（Issue [#1173](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1173)）として作成（2026-11-11 merge）。`docs/development/related-research.md` に 2 手法と farbrain を「名前 / 一文説明 / 所在 / 状態 / 担当 / 最終確認日」の表と「要点 / 所在 / 本体との関係」で載せ、所在 URL は同日に到達確認。これで A14 の残作業は merge 判断と、tokoroten 本人による書き方の確認だけになる
 - 2026-11-08: 本体の判断は変えずに、DivCon を nishio の個人 repo のカタログで試した（[[team-mirai-2025-open-dataset]] の「個人 repo のカタログ」）。広聴AI の上位クラスタをトピックにして Stage 3a〜5 を回す形で、チームみらいのデータの 4 まとまり・2,167 件に軸 12 本。本体に載せるなら、意見ごとの採点は `arguments[].attributes` に入るが、軸の定義を置く省略可能なキーが `public_result.json` に要る（個人 repo の README に提案）
 - 2026-11-08: 同じく本体の判断は変えずに、センチメント次元の付与を個人 repo の賛否スライダーで試した。賛否スコアは本体の `opinion_stance` と同じ形・同じ既定プロンプト。重みを上げるとエネルギー・移民は賛否で分かれ（シルエット 0.7 台）、話題の近さは 1〜2 割落ちる。本体に載せるなら、何への賛否かを `public_result.json` に置く省略可能なキーが要る（個人 repo の README に提案）
 - 2026-11-11: nishio の方針で位置づけを改めた。**「成熟していない関連研究」とは呼ばず、「まだ本体に取り込まれていない周辺の研究・実験」として紹介し、こうした本体外の試みを奨励する**。[#1174](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1174) のページ名を「周辺の研究・実験（本体未収録）」に変え、本体を変えずに `public_result.json` や CLI 出力で試すことを歓迎する節（自分の repo で公開してページに 1 行足せばよい）を足し、nishio の可視化カタログ（nishio/broadlistening-visualizations）をエントリに加えた。[#1158](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1158) が main に入ったので、賛否・新規性スコアは `opinion_stance` / `opinion_novelty` へのリンクにした。main を merge して nav の衝突を解消
@@ -177,6 +177,7 @@ PR [#933](https://github.com/digitaldemocracy2030/kouchou-ai/issues/933)（2026-
 前身の [#104](https://github.com/digitaldemocracy2030/kouchou-ai/issues/104)（利用状況の把握）は、2026-10-12 に「当面見送り、同意・オプトアウトの設計とセットで再検討」として閉じている。**集めるか、既定値（無効か同意制か）、送る項目、送り先、利用者への返し方** が未決。各レポートの `hierarchical_status.json` に provider・model・段ごとの所要時間・token 数が既に残るので、送信せずに手元で要約を出す形から始める案もある（AI の案）。
 
 - 2026-12-22: nishio の判断で #104 は reopen せず、新しい Issue [#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) に整理した。段階案（送信なし → 任意の送信 → 還元）と、決めることのチェックリストを載せた。自動送信には受け取る側のサーバが要る（nishio の指摘）。運用の主体・費用・データの扱いが決まるまでは、GitHub の Issue フォームやフォームで受けて、サーバなしで件数を見る案を Issue に足した。整理は [[usage-statistics-collection-2026-12-22]]
+- 2026-12-31（lint）: 送信せずに手元で要約を出す形は、CLI の `kouchou-usage-summary` として PR [#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401) になっている（2026-12-29 作成、12-31 03:28 時点で未 merge）。未決なのは、集めるか、集め方、返し方。[[remaining-five-issues-design-2026-12-28]]より
 
 ## B. 方針決定済み・未着手
 
@@ -328,3 +329,4 @@ PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038)（202
 - 2026-11-08: A14 に、DivCon を個人 repo のカタログで試した結果と `public_result.json` に足りない項目を追記（方針は不変）
 - 2026-11-11: A13 に、試作は今の契約の中で描き、試作の段階では本体の契約の変更を提案しないという nishio の方針の確認を追記
 - 2026-12-29: 冒頭の 2026-06-30 の短期未決に、決着した項目を書き足した。A10・B14 の見出しに前提の変化を示し、A13 に [#60](https://github.com/digitaldemocracy2030/kouchou-ai/issues/60)・[#250](https://github.com/digitaldemocracy2030/kouchou-ai/issues/250) の close を追記。A1 の書籍の発売見込みに時点を付けた
+- 2026-12-31（lint）: A7 の [#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121)（close）と、A14 の [#1174](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1174)（merge 済み）の状態を直した
