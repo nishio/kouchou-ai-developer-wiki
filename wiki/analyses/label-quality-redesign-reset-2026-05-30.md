@@ -37,7 +37,7 @@ label refinement 実験から始まった一連の調査は、現行 `hierarchic
 `codex/remaining-experiment-wip` の label refinement は、現時点では「良い改善」として main 昇格を目指す段階ではない。理由は次の通り。
 
 - refinement は rep args を入力に取らず、上流 label / description / children label だけを polish する。中身と照らして誤ラベルを直せない。[[label-refinement-input-scope-2026-05-29]]より
-- ラベル付けそのものの入力 sampling は、API 経由で最大 30 件、analysis-core default で 10 件の random sample であり、大規模クラスタでは上流ラベルがランダムに引っ張られる。[[label-coverage-policy-2026-05-29]]より
+- ラベル付けそのものの入力 sampling は、API 経由で最大 30 件、CLI の既定で 3 件の random sample であり、大規模クラスタでは上流ラベルがランダムに引っ張られる。[[label-coverage-policy-2026-05-29]]より
 - UI の個別データ表示は representative selection ではなく配列先頭 10 件なので、ユーザが見る例もラベル品質 judge が見る例も設計された代表例ではない。[[source-code]]より
 - rubric judge v0 は過去出力 4 候補を再評価してもほぼ満点になり、人間 / Claude judge が見つけたズレを十分に検出できていない。[[label-quality-rubric-evaluation-2026-05-29]]より
 

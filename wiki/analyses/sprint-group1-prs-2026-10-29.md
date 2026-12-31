@@ -1,7 +1,7 @@
 ---
 title: "スプリント第 1 群 4 件の実装 PR と判断点 2026-10-29"
 type: analysis
-summary: "10-28 棚卸しの第 1 群 5 件のうち 4 件（#79 費用概算、#292 課金と 429 の docs、#493 散布図ホイール、#1130 接続チェックのエラー詳細）を PR #1161〜#1164 にした。#1128 は別作業の #1154 で本体修正済み。各 PR で AI が置いた仮定と、人間に確かめてほしい点を記録する"
+summary: "10-28 棚卸しの第 1 群 5 件のうち 4 件（#79 費用概算、#292 課金と 429 の docs、#493 散布図ホイール、#1130 接続チェックのエラー詳細）を PR #1161〜#1164 にした（4 本とも 2026-11 に merge 済み）。#1128 は別作業の #1154 で本体修正済み。各 PR で AI が置いた仮定と、人間に確かめてほしい点を記録する"
 sources:
   - issue-audit-2026-10-28-sprint.md
 ---
@@ -60,7 +60,6 @@ sources:
 
 ## Open Questions
 
-- [#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) の操作感（600ms、文言、カーソル）をデモ環境で誰が確認するか。UtkNggc のデザイン確認を頼むか
 - [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) の係数を実レポートで較正する手順。CLI で数件回して `estimated_cost` と比べるのが早い
 
 ## Updates
@@ -70,3 +69,4 @@ sources:
 - 2026-11-02: 4 本とも未 merge。CI green で人間コメントなし。[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) は [#1155](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1155) の merge で public-viewer の翻訳ファイルが衝突し rebase 待ち。[#1161](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1161) の指摘 5 件は解決済みと GitHub 上で確認（[[open-pr-status-2026-11-02]]）
 - 2026-11-07: GitHub と照合。[#1128](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1128) の「関連して残っている点」のうち、JSON の形で返る拒否が形式不正として送り直される件は 11-03 に Issue [#1181](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1181) になった。finish_reason を専用の例外にする件は、[#1141](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1141)・[#1150](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1150) で大部分が済んでいると [#1181](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1181) に書かれている。[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) と [#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) は 11-07 に main を取り込み、[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) の衝突は解けた。ただし 2 本とも CI が Playwright の Chromium を入れる手順（Ubuntu 26.04 で失敗）で落ちている。中身の失敗ではない（[[testing]]）。4 本とも未 merge
 - 2026-12-29: 4 本とも main に入った。[#1161](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1161)・[#1163](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1163)・[#1164](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1164) は 2026-11-07、[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1162) は 2026-11-11 に merge。[#1130](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1130)・[#79](https://github.com/digitaldemocracy2030/kouchou-ai/issues/79)・[#493](https://github.com/digitaldemocracy2030/kouchou-ai/issues/493)・[#292](https://github.com/digitaldemocracy2030/kouchou-ai/issues/292) も close
+- 2026-12-31: [#1162](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1162) の操作感を誰が確認するかの問いを外した。[#1162](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1162) は 2026-11-11 に merge され、[#493](https://github.com/digitaldemocracy2030/kouchou-ai/issues/493) も 11-16 に close した。デモ環境で操作して確かめた記録は見つけていない

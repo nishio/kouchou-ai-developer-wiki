@@ -1,7 +1,7 @@
 ---
 title: "Issue #877 Windows セットアップガイドの scope"
 type: analysis
-summary: "Issue #877 は Windows setup guide の文言修正だけでなく、Docker Desktop を標準入口にする範囲、組織管理端末で動かない場合の非サポート境界、WSL2 + Docker Engine を別ルートにするかを切り分ける issue として扱うのが妥当"
+summary: "Issue #877 は Windows setup guide の文言修正だけでなく、Docker Desktop を標準入口にする範囲、組織管理端末で動かない場合の非サポート境界、WSL2 + Docker Engine を別ルートにするかを切り分ける issue として扱うのが妥当（#877 は PR #929 で 2026-09-09 に close）"
 sources:
   - issue-877-windows-setup-guide-scope-2026-05-29.md
   - docker-desktop-license-2026-05-29.md

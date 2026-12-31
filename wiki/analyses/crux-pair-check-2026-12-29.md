@@ -59,7 +59,7 @@ sources:
 
 ## CLI に入れた形
 
-ブランチ `feat/cruxes`（未 merge、PR は未作成）。
+ブランチ `feat/cruxes`（draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419)、未 merge）。
 
 - 既定では争点を外さない。両立しない組の数と、ぶつかる組の例を最大 3 つ、一覧に載せる
 - `--separate-compatible` を付けた時だけ、両立する組が多い文を別に並べる

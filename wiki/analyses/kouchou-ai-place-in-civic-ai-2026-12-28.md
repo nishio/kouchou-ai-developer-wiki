@@ -71,7 +71,7 @@ adopt-or-explain は、提言を採り入れるか、採らない理由を公表
 
 つまり日本のパブリックコメントには、**返事をする制度がすでにある**。返事の仕組みを一から作らずに済むので、広聴AI が「聞く」の先へ進むならここが足場になる。
 
-- 前提は、声を落とさないこと。今の既定の抽出は、質問を落としたり要望に書き換えたりする。パブコメ用の設定（[#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)）が先である
+- 前提は、声を落とさないこと。今の既定の抽出は、質問を落としたり要望に書き換えたりする。パブコメ用の設定（[#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)）が先である。抽出の部分は、CLI の設定 `"purpose": "public_comment"` として main に入った（[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1381)）
 - その次に、「意見・考え方・案を直したか」を並べた表の空欄までを出す。考え方の中身は AI に書かせない。書いて責任を負うのは発行者である
 
 ### 3. 投稿者が、自分の声の行き先を確かめて直せるようにする（Pack 1・4）
@@ -84,7 +84,7 @@ perspective receipts は、投稿者が自分の言葉の扱われ方を見つ�
 
 representation gap は、影響を受けるのに記録にいない人は誰か、という指標である。広聴AI は**入力に無い声を検出できない**。できるのは、発行者が「聞きたかった相手」を書き、届いた声の属性と並べることまでである。
 
-まず docs に、調査概要へ書く項目のひな形を足せば足りる。聞きたかった相手、届いていない相手、結果の使い道、返事をする場所と時期の 4 つである。AI に「いない人の意見」を作らせて地図に混ぜることはしない。
+まず docs に、調査概要へ書く項目のひな形を足せば足りる（[#1374](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1374) で足した）。聞きたかった相手、届いていない相手、結果の使い道、返事をする場所と時期の 4 つである。AI に「いない人の意見」を作らせて地図に混ぜることはしない。
 
 ## 本体に入れないもの
 
@@ -107,9 +107,9 @@ civic.ai に広聴AI の名前は無い。ただしサイト全体では、安�
 
 ## 次の一手
 
-1. docs に、調査概要へ書く 4 項目のひな形を足す（小さく、すぐできる）
+1. docs に、調査概要へ書く 4 項目のひな形を足す（済み、[#1374](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1374)）
 2. [#172](https://github.com/digitaldemocracy2030/kouchou-ai/issues/172) で、根拠を後から付けるか、対立を先に見つけて説明文に書かせるかを決める
-3. [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302) の CLI 設定を実装し、その後で「考え方」の空欄つきの表を試す
+3. [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302) の「考え方」の空欄つきの表を試す（前提だった CLI の抽出の設定は [#1381](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1381) で入った）
 4. 受付番号ごとの控えを、CLI の試作で 1 つのデータに当てる
 
 ## Open Questions
@@ -128,3 +128,4 @@ civic.ai に広聴AI の名前は無い。ただしサイト全体では、安�
 - 2026-12-28：[#1374](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1374)（調査概要のひな形）と [#1376](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1376)（集計後のキャッシュ消去）が main に入った
 - 2026-12-29：[#1376](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1376) は手元の環境で確かめたところまで。クラウドのように結果の保存に時間がかかる環境での反映は未確認で、確認は保留にした。手元での確かめ方と注意は [[testing]] に書いた
 - 2026-12-29：意見が取り出されなかった回答を理由つきで残す [#1362](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1362) は 2026-12-28 に main に入った
+- 2026-12-31：パブコメ用の抽出の設定（[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1381)、2026-12-28 merge）を、方向 2 と「次の一手」の 3 に反映した。既定の抽出は変わっていない。[[pubcom-table-trial-2026-12-20]]

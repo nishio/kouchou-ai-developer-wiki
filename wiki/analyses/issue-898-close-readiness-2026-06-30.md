@@ -45,9 +45,10 @@ close 判定に必要な根拠は次のどれか：
 
 ## Open Questions
 
-- aarch64 Docker の再現環境を誰が持っているか。Apple Silicon local Docker で十分か、Linux/aarch64 container まで必要か。
+- Apple Silicon の Mac で確かめられる人は誰か。
 - `NUMBA_CPU_NAME=generic` による性能影響をどこまで見るか。今回の close 条件はまず crash 回避でよいのか。
 
 ## Updates
 
 - 2026-06-30: 初回作成。issue [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898)、PR [#899](https://github.com/digitaldemocracy2030/kouchou-ai/issues/899)、`work/kouchou-ai/main@d5c9ece` の `NUMBA_CPU_NAME` 反映箇所を確認した。
+- 2026-12-31: Linux の aarch64（Neoverse-N1）では 2026-12-26 に確かめた。`NUMBA_CPU_NAME` を設定しなくても元のエラーは出ず、[#899](https://github.com/digitaldemocracy2030/kouchou-ai/issues/899) の修正が効いているかはこの環境では判断できない。残るのは Apple Silicon の Mac での確認で、手順は [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) のコメントにある

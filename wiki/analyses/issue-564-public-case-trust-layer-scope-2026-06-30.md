@@ -117,8 +117,6 @@ Slack `#2_広報_pr` の 2026-03/04 raw では、website FAQ の読者分離、H
 
 ## Open Questions
 
-- [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の正本は dd2030 website か、kouchou-ai docs か、8/2 event material か。
-- [#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696) / [#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) の minimum wording は誰が承認するか。技術的正確性だけでなく、法務・運営・渉外の判断が要る。
 - 事例 schema の field を全部埋められない public artifact を、事例として出すか、リンク集に留めるか。
 - #1_事例紹介_全体 channel や Drive にある素材を、誰が公開可否で scrub するか。
 - 事例 map / case intake / user group は [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) first slice に含めるか、future section に留めるか。
@@ -136,3 +134,4 @@ Slack `#2_広報_pr` の 2026-03/04 raw では、website FAQ の読者分離、H
 - 2026-06-30: [[public-case-page-skeleton-2026-06-30]] を追加し、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の公開事例ページを「最初に見る 3 事例 / 事例一覧 / 詳細テンプレート / レポートの読み方 / first slice」に分解した。
 - 2026-06-30: [[public-web-broadlistening-japan-use-cases-2026-06-30]] / [[japan-broadlistening-use-case-map-2026-06-30]] を追加し、[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) の事例 schema に classification / source strength / tool lineage を加える必要があると整理。
 - 2026-06-30: 初回作成。Issue [#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) を 8/2 公開事例棚卸しと接続し、[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696) / [#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) を含む trust layer として次 scope を整理した。
+- 2026-12-31: Open Questions から 2 件を外した。事例の正本は DD2030 website の `kouchou-ai/case` に決まった（2026-12-25、[[public-case-page-skeleton-2026-06-30]]）。[#696](https://github.com/digitaldemocracy2030/kouchou-ai/issues/696) は 2026-09-08、[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) は 2026-10-13 に close した。[#564](https://github.com/digitaldemocracy2030/kouchou-ai/issues/564) は open のまま

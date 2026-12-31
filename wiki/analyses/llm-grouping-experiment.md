@@ -88,7 +88,6 @@ source や属性列は無くても、今回の first experiment には支障が�
 ## Open Questions
 
 - `sample_comments.csv` はテーマが AI 周辺に偏っているので、LLM grouping での「対立軸発見」の観察には十分か
-- 400 行を 1 回で group discovery させるより、先に sampling して top-level groups を決める今の実装で十分か
 - 実験 2 本目は `example-polis.csv` のような英語・実データ寄りサンプルに広げるべきか
 
 ## Updates
@@ -111,3 +110,4 @@ source や属性列は無くても、今回の first experiment には支障が�
 - 2026-11-25: 全件で作った分類枠を固定し、割り当てだけ25件ずつにした。テーマを明示した分類に入った意見は27/39件から29/39件（防災・エネルギーが各1件増）になり、総トークンは28,060から40,493（44%増）。[[llm-grouping-input-size-experiment-2026-11-25]]より
 - 2026-11-25: 新規実行の初期値を200件・25件にする判断を追記し、件数指定と全件一括をドラフト[PR #1255](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1255)に提出した。[[llm-grouping-input-size-experiment-2026-11-25]]より
 - 2026-12-29: [#1255](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1255) は 2026-11-25 に merge された。新規実行の既定は、分類枠を作るサンプルが 200 件、割り当てが 25 件ずつになった。全件一括も選べる。
+- 2026-12-31: Open Questions から「サンプル 80 件で十分か」を外した。80 件・200 件・全件一括を比べ、新規実行の既定を 200 件に上げ、全件一括も選べるようにした（[#1255](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1255)、2026-11-25 merge）。200 件は暫定値で、別のモデル・データで再現するかは [[llm-grouping-input-size-experiment-2026-11-25]] に残る

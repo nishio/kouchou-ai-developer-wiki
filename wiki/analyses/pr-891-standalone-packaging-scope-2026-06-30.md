@@ -1,7 +1,7 @@
 ---
 title: "PR #891 Windows standalone の位置づけ 2026-06-30"
 type: analysis
-summary: "PR #891 Windows standalone draft を #885 / #877 / Windows distribution docs の中でどう読むか。#891 は prebuilt viewer/admin assets + embeddable Python の prototype だが、draft / stale / readiness risk があり current supported path とは分けて扱う"
+summary: "（PR #891 は 2026-10-13 に merge せず close）PR #891 Windows standalone draft を #885 / #877 / Windows distribution docs の中でどう読むか。#891 は prebuilt viewer/admin assets + embeddable Python の prototype だが、draft / stale / readiness risk があり current supported path とは分けて扱う"
 sources:
   - github-pr-891-live-2026-06-30.md
   - github-issue-885-pr-903-live-2026-06-30.md
@@ -65,7 +65,6 @@ PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) は adm
 
 ## Open Questions
 
-- PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) を [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の child issue / PR として明示的に link するか。
 - `standalone-prep.mjs` を main に入れるなら、source mutation ではなく dedicated standalone source entry を持つべきか。
 - LM Studio route の required model / embedding model / expected latency / quality warning をどこで定義するか。
 - standalone bundle の target user は「技術者が試す prototype」か「非専門家が使う installer」か。
@@ -73,3 +72,4 @@ PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) は adm
 ## Updates
 
 - 2026-06-30: 初回作成。PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) を [#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) の runtime Node free / packaging prototype として読み直し、[#877](https://github.com/digitaldemocracy2030/kouchou-ai/issues/877) current Windows setup docs とは分けて扱う必要、readiness risk、次 slice を整理した。
+- 2026-12-31: PR [#891](https://github.com/digitaldemocracy2030/kouchou-ai/issues/891) は 2026-10-13 に作者が merge せず close し、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) も 2026-12-29 に close した。「Suggested Next Slice」は当時の計画。このうち subprocess の interpreter は [#995](https://github.com/digitaldemocracy2030/kouchou-ai/issues/995) で `sys.executable` に直り、HTML の書き出しは API が組み立てる形になって static-site-builder は廃止された（[[static-export-without-node-build-2026-12-29]]）。Windows 向けの配布の検討は [#289](https://github.com/digitaldemocracy2030/kouchou-ai/issues/289) に続く

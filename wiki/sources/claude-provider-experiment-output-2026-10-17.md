@@ -85,3 +85,7 @@ sources:
 - 考察・意思決定: [[claude-provider-connection-proposal-2026-10-17]]
 - provider 一覧と埋め込みの壁: [[llm-providers]]
 - キー不要のローカル経路: [[offline-local-clustering]] / [[cli]]
+
+## Updates
+
+- 2026-12-31: JSON の応答は、スキーマを system に書く方式をやめ、Anthropic の正式な構造化出力（`output_config.format`）を使う方針になった。この試作のコードは使わない。[[claude-provider-connection-proposal-2026-10-17]]・[[llm-providers]]

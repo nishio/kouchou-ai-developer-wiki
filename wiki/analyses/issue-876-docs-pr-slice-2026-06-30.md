@@ -1,7 +1,7 @@
 ---
 title: "Issue #876 docs PR の最初の切り出し範囲 2026-06-30"
 type: analysis
-summary: "Issue #876 を次に本体 docs PR へ戻す時の file-by-file first slice。developer-quickstart 単体追加ではなく、mkdocs nav、README、docs/index、getting-started/quickstart の役割を同時に下げ、setup-first 入口を最小限に緩和する"
+summary: "Issue #876 を次に本体 docs PR へ戻す時の file-by-file first slice。developer-quickstart 単体追加ではなく、mkdocs nav、README、docs/index、getting-started/quickstart の役割を同時に下げ、setup-first 入口を最小限に緩和する（6 月時点の記録。#876 は 2026-10-13 に close、残りは #1012）"
 sources:
   - github-issue-876-live-2026-06-30.md
   - issue-876-developer-docs-gap-audit-2026-06-30.md

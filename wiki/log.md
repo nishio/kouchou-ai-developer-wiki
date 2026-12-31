@@ -3,6 +3,30 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 15:09] filing-back | 頁末でだけ訂正されていた「ラベル付けに渡す件数の既定は 10 件」を、5 ページの本文でも直した
+
+- CLI の既定は 3 件、管理画面/API は 30 件。main `0c294da`（当時）と手元の写し `a12d68e2` の `specs/hierarchical_specs.json` で、どちらも 3 と確かめた。10 件になる経路は [[label-quality]] のとおり
+- 直したページ：[[label-quality-redesign-reset-2026-05-30]]・[[label-quality-rubric-evaluation-2026-05-29]]・[[remaining-issue-priority-2026-05-29]]・[[meeting-report-2026-06-01]]・[[slack-label-algorithm-improvement-2026-05-30]]
+- [[code-health-review-2026-10-18]]：#1022 の merge を 2026-10-16 に直した（GitHub で確かめた）
+
+## [2026-12-31 11:54] filing-back | lint の続き：残りの analysis と主な source を読み、後の記録に追い越された所を 50 ページ直した
+
+- 多くは、PR の merge や Issue の close の後も、本文・summary・Open Questions が前のままだった所。決着した問いは Open Questions から外し、結末を Updates に書いた。PR・Issue の状態は 2026-12-31 に GitHub で確かめた
+- 今の使い方に関わる直し：[[llm-grouping-supervised-classification]]（人が決めたカテゴリは API でも受け取る）、[[extraction-faithfulness]]（パブコメ用の抽出と、意見が取り出されなかった回答の一覧）、[[team-mirai-local-llm-quality-2026-11-10]]（比べた相手は今の既定モデルではない）、[[label-coverage-policy-2026-05-29]]（CLI の既定の件数）
+- 方針の頁：[[long-term-strategy-2026-11-02]] の「11〜12 月に v5.0」は、もう予定ではないと足した
+- 読み切れていない：issue-backlog-audit の大きい 2 ページの表、stale-issue-disposition と other-issue-candidates の一部、event-2026-08-02 の事例の一覧、source の一部。`work/kouchou-ai` の写しが 2026-10-06 で止まっているので、コードは GitHub の main を直した所だけ見た
+
+## [2026-12-31 10:53] filing-back | lint の続き：前の 2 回で通して読んでいない analysis 61 ページを読み、後の記録に追い越された所を 11 ページ直した
+
+- 直した：[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]、[[fetch-reports-deprecation-and-storage-health-2026-05-26]]、[[mutation-testing-llm-grouping-classification-2026-12-25]]、[[mutation-testing-api-admin-viewer-2026-12-25]]、[[fork-adoption-review-2026-12-29]]、[[sensemaker-comparison-2026-12-29]]、[[kouchou-ai-place-in-civic-ai-2026-12-28]]、[[pubcom-table-trial-2026-12-20]]、[[public-comment-process-and-kouchou-ai]]、[[github-permission-narrowing-2026-12-29]]。多くは、Updates に結果があるのに本文・summary・Open Questions が前のままだった所
+- パブコメ用の抽出の設定（#1381）が、パブコメの手続きのページに届いていなかった。Issue の Status を更新するジョブが #1382 の後も動いていることは、GitHub の実行ログで確かめた
+- 残りの 50 ページは直していない。Issue・PR の状態は、直した所に関わるものを GitHub で確かめた。本体のコードとは照合していない
+- 読んでいない：月次・current-status・daily-report・issue-backlog-audit、label-quality、team-mirai、event-2026-08、long-term-strategy、serverless-implementation、kami の憲章、code review と pr-* の系統の analysisなど、source と月次報告の本文
+
+## [2026-12-31 10:46] filing-back | Polis の地図の PCA の精度は、コメントの並び順で変わると分かった
+
+- 公開 20 会話で 3 通りの並びを比べ、第 2 軸の一致度の最低は 0.9983〜0.99998。共通回答 0 件の割合への影響は最大 0.26 ポイント。[[polis-participant-map-design-2026-11-25]] の Updates に
+
 ## [2026-12-31 10:44] filing-back | 本体の gotchas を 6 件足し、作業ログから消えていた 2 件を戻した
 
 - [[gotchas]]：Server Action の本文のもう 1 つの上限、リダイレクトで作成が失敗する件、emotion の hydration エラー、API の 1 プロセスの前提、Azure に渡る鍵、2 つの lock。[[cli]]：翻訳の訳の持ち方
@@ -1010,13 +1034,3 @@
 
 - 本体の検証コミット `d30e7e0c` を `codex/report-count-verification` に公開し、取得先を確認。
 - 診断コマンド、Lean、ビューアの再現手順を [[verification-opportunities-2026-11-25]] に追記し、[[meeting-report-draft]] を更新。
-
-## [2026-12-24 12:53] filing-back | 苫小牧市の公表 PDF から 42 件を取り出すスクリプトを repo に置いた
-
-- 一時フォルダだけにあったものを `scripts/pubcom_parse_tomakomai.py` に移した。PDF から作り直して、当時の 42 件と一致した。[[pubcom-table-trial-2026-12-20]] から参照
-
-## [2026-12-24 12:16] filing-back | 可視化設定の修正と依存更新の PR を main に入れた記録
-
-- #1313・#1314・#1295・#1306・#1299・#1298・#1300 が merge 済み。[[meeting-report-draft]]・[[plugin-system]] の「進行中」を直した
-- [[testing]]：static-site-builder の型検査が CI に入ったこと、lock を作り直す時の公開日の確認、Jest の同時実行によるタイムアウト
-- 次は、実際のレポートでの静的サイト書き出しの確認

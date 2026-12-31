@@ -1,7 +1,7 @@
 ---
 title: 意見と元コメントの多対多契約をLeanで仕様化する案 2026-11-25
 type: analysis
-summary: "Issue #1156を出典の多対多関係と束ね方に分け、Leanで決定的な規則を仕様化し、PythonとTSの実コードを正規化後の関係・型・件数・公開範囲で照合する案"
+summary: "Issue #1156を出典の多対多関係と束ね方に分け、Leanで決定的な規則を仕様化し、PythonとTSの実コードを正規化後の関係・型・件数・公開範囲で照合する案。出典の複数参照は公開 JSON v2 として 2026-11-25 に main に入り、束ね方・属性の扱い・件数の表示が残る"
 sources:
   - source-code.md
   - issue-56-original-comments-opt-in-2026-10-29.md

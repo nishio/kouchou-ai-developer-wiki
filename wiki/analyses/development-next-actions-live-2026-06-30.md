@@ -1,7 +1,7 @@
 ---
 title: "開発の次アクション候補 2026-06-30"
 type: analysis
-summary: "2026-06-30 19:30 JST 時点の開発 next action 候補。open PR / high priority issue / nishio assigned issue を live 確認し、#884 作成前確認パネルを第一候補、#903 review comment を低リスク補助、#885 prototype と #898 validation を次点として整理する"
+summary: "2026-06-30 19:30 JST 時点の開発 next action 候補。open PR / high priority issue / nishio assigned issue を live 確認し、#884 作成前確認パネルを第一候補、#903 review comment を低リスク補助、#885 prototype と #898 validation を次点として整理する。2026-12-31 時点で、この中で残るのは #898 だけ"
 last_checked: 2026-06-30 19:30 JST
 sources:
   - current-status-2026-06-30.md
@@ -65,11 +65,6 @@ first PR は「既存 confirm の見た目改善」ではなく、CSV / Spreadsh
 
 [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) は nishio assigned で残っているが、PR [#899](https://github.com/digitaldemocracy2030/kouchou-ai/issues/899) は main 済みで、残りは aarch64 Docker 実機確認または close 判断である。実機がない場合は実装 PR より issue 上の pending validation 整理が中心になる。[[issue-898-close-readiness-2026-06-30]]より
 
-## Open Questions
-
-- [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) 着手時に、sample-first / reuse はリンクだけにするか、review dialog 内の選択肢にするか。
-- PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) review comment は AI が投稿してよいか、人間が文面を確認して投稿するか。
-
 ## Updates
 
 - 2026-06-30 19:15 JST: GitHub live state を再確認し、open PR 2 本 / high priority issue 3 件 / nishio assigned 6 件は 18:44 JST から変化なし。[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は引き続き open / high priority / unassigned。
@@ -79,3 +74,4 @@ first PR は「既存 confirm の見た目改善」ではなく、CSV / Spreadsh
 
 - 2026-11-07: Open Questions から除去 — 「[#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) の API check status は、`authentication_error` / `insufficient_quota` を hard block にするか、警告付き続行にするか。」。認証・残高エラーでも明示した上で続行できる実装で決着。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:152）。
 - 2026-11-07: Open Questions から除去 — 「費用 / 時間は first slice で placeholder に留めるか、粗い bucket まで入れるか。」。first slice は費用・時間とも「目安なし」の表示で実装された。見積もり自体は残件。（根拠: kouchou-ai upstream/main@085366779（2026-10-29） apps/admin/app/create/components/CreateReportConfirmation.tsx:142）。
+- 2026-12-31: 候補のうち [#884](https://github.com/digitaldemocracy2030/kouchou-ai/issues/884) は 2026-09-08、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) は 2026-12-29 に close し、[#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) は 2026-09-08 に merge された。残るのは [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) の Apple Silicon での確認。Open Questions の 2 件は対象が終わったので外した

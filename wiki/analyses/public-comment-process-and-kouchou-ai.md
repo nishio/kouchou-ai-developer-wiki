@@ -109,7 +109,7 @@ sources:
 
 ### 名前と実態
 
-本体 docs の `docs/index.md` は「パブリックコメント用分析機能」を予定機能として挙げている。実際に入っているのは、2025-03 の [#105](https://github.com/digitaldemocracy2030/kouchou-ai/issues/105) で作った CSV 出力（`is_pubcom`）だけ。管理画面での表示名は「csv出力モード」（新規作成時の既定は ON）で、設定キーは `is_pubcom` のまま残っている。[[source-code]]より
+本体 docs の `docs/index.md` は「パブリックコメント用分析機能」を予定機能として挙げている。実際に入っているのは、2025-03 の [#105](https://github.com/digitaldemocracy2030/kouchou-ai/issues/105) で作った CSV 出力（`is_pubcom`）と、2026-12-28 に CLI に入った実験的な設定 `"purpose": "public_comment"`（質問を落としにくい抽出プロンプトに切り替える、[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1381)）。CSV 出力の管理画面での表示名は「csv出力モード」（新規作成時の既定は ON）で、設定キーは `is_pubcom` のまま残っている。[[source-code]]より
 
 ## 次に確かめること
 
@@ -133,6 +133,7 @@ sources:
 
 ## Updates
 
+- 2026-12-31: 「名前と実態」に、CLI のパブコメ用の抽出の設定（[#1381](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1381)）を足した。管理画面からは選べず、公表表の型もまだ無い（[#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302)）。[[pubcom-table-trial-2026-12-20]]
 - 2026-12-29: 件数の説明を直した。例に挙げた国のパブコメは千件台なので「千件を超える」とし、電力政策の約 1,000 件は書籍の実験で使った件数だと明記した。広島県の募集は、途中の 2,549 件に加えて、最終的に分析した 2,953 件を添えた（[[kouchou-ai-use-cases-2026-12-25]]）
 - 2026-12-20: パブコメモードの案を本体の Issue [#1302](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1302) にした
 - 2026-12-20: nishio が Slack で、csv出力モードを、意見・質問を処理する用途のプロンプトと設定にワンクリックで切り替わる「パブコメモード」にする案を出した。経緯と論点（既定で ON になっていること）は [[pubcom-table-trial-2026-12-20]] の Updates に記録した

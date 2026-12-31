@@ -1,7 +1,7 @@
 ---
 title: "PR #814 merge 可否の評価"
 type: analysis
-summary: "`PR #814` は問題意識に沿った小さな修正だが、2026-05-19 時点では draft / review 未充足で即 merge ではなく、`BUILD_SLUGS` 経路の誤診断を先に詰めたい"
+summary: "（PR #814 は 2026-05-19 に merge 済み）`PR #814` は問題意識に沿った小さな修正だが、2026-05-19 時点では draft / review 未充足で即 merge ではなく、`BUILD_SLUGS` 経路の誤診断を先に詰めたい"
 sources:
   - pr-814-static-export-error-observation-2026-05-19.md
   - source-code.md
@@ -33,13 +33,9 @@ repo 内に `process.exit()` は既に `apps/public-viewer/scripts/rename-file.m
 - merge するなら、まず draft を外し、`BUILD_SLUGS` で 0 件になったケースを別メッセージに分けるか仕様として明文化する
 - その上で human review 1 本を通し、static export の運用意図と `process.exit(1)` 許容を確認してから merge 判断する
 
-## Open Questions
-
-- static-site-builder の caller は `slugs=[]` や typo slug を実際に送りうるのか
-- build failure の表現は `process.exit(1)` と `throw new Error` のどちらが CI / logs / API caller にとって扱いやすいか
-
 ## Updates
 
 - 2026-05-19: 初版作成
 - 2026-05-19: `PR #835` で、ここで懸念していた `BUILD_SLUGS` 誤診断を分ける helper ベース実装が clean worktree で再実装され、draft PR 化された
 - 2026-10-21: PR [#814](https://github.com/digitaldemocracy2030/kouchou-ai/issues/814) は 2026-05-19 11:15（JST）に merge された（判定の「そのまま即 merge する判断は弱い」とは逆の結果）。PR [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835) も同日 16:47（JST）に merge 済みで、2026-05-19 の Update にある「draft PR 化された」は、その時点で既に古かった
+- 2026-12-31: Open Questions の 2 件を外した。失敗の表し方は [#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835) でエラーを投げる形になり、static-site-builder は [#1384](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1384)（2026-12-29 merge）で廃止された

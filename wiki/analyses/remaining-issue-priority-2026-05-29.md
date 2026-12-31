@@ -96,7 +96,7 @@ open issue のうち `bug` ラベルは `#731`, `#700`, `#477` の 3 件。た�
 
 ## Tactical Priority 3: Label Quality Experiments
 
-`#881` を上位トラッキングとして、少なくとも 1 本の固定条件つき実験を先に回すべきである。現状の論点は、label refinement を PR 化するかだけではなく、上流 `hierarchical_initial_labelling` / `hierarchical_merge_labelling` の `sampling_num=10` ランダムサンプリングがラベルのカバレッジを落としている可能性に移っている。[[label-coverage-policy-2026-05-29]]より
+`#881` を上位トラッキングとして、少なくとも 1 本の固定条件つき実験を先に回すべきである。現状の論点は、label refinement を PR 化するかだけではなく、上流 `hierarchical_initial_labelling` / `hierarchical_merge_labelling` のランダムサンプリング（CLI の既定は 3 件、管理画面/API は 30 件）がラベルのカバレッジを落としている可能性に移っている。[[label-coverage-policy-2026-05-29]]より
 
 順序としては、`#869` の label refinement PR を default-on に近づける前に、`sampling_num` を実質無効化して全件をラベリング LLM に渡す比較を行うのがよい。そのうえで `#882` の KJ prompt 比較は、baseline / KJ prompt / neutral structured prompt の差を同一 hierarchy で見る。これにより「KJ法という語が効いた」のか「代表性・カバレッジを明示した構造化 prompt が効いた」のかを分けられる。[[label-coverage-policy-2026-05-29]]より [[label-refinement-input-scope-2026-05-29]]より
 

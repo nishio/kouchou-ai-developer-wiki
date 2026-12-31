@@ -1,7 +1,7 @@
 ---
 title: "Issue #876 開発者 docs の gap 監査 2026-06-30"
 type: analysis
-summary: "Issue #876 の developer quickstart 草案を 2026-06-30 current main と 6月の docs spine 議論に照合した gap audit。草案は 5 読者像 / Mode 1 default 廃止を満たすが、README / docs index / quickstart / mkdocs nav はまだ setup 起点で、#876 を閉じるには周辺 docs の役割分担も触る必要がある"
+summary: "Issue #876 の developer quickstart 草案を 2026-06-30 current main と 6月の docs spine 議論に照合した gap audit。草案は 5 読者像 / Mode 1 default 廃止を満たすが、README / docs index / quickstart / mkdocs nav はまだ setup 起点で、#876 を閉じるには周辺 docs の役割分担も触る必要がある（6 月時点の記録。#876 は 2026-10-13 に close、残りは #1012）"
 sources:
   - pr-883-restructuring-2026-05-31.md
   - pr-883-developer-quickstart-draft-2026-05-31.md

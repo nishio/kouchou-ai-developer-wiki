@@ -29,9 +29,9 @@ current `apps/public-viewer/app/utils/api.ts` は server-side で `API_BASEPATH`
 ## Open Questions
 
 - `client/` 時代の branch では API base URL の canonical な取り方がどこだったか
-- static build の事前検証を script に置くか app code に置くか、どちらが将来の repo 再編に耐えるか
 
 ## Updates
 
 - 2026-05-19: 初版作成
 - 2026-10-21: PR [#727](https://github.com/digitaldemocracy2030/kouchou-ai/issues/727) は 2026-05-19 に merge されずに close された
+- 2026-12-31: Open Questions から事前検証の置き場を外した。[#835](https://github.com/digitaldemocracy2030/kouchou-ai/issues/835) が app code の `generateStaticParams()` の側に入れた

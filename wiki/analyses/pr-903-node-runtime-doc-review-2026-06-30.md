@@ -39,10 +39,6 @@ PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) は `#8
 - 人間が対応するなら、[[pr-903-review-comment-draft-2026-06-30]] のコメント案を使い、CodeRabbit 3 点に加え、CSV / JSON download server actions を inventory に入れるか対象外理由を追記する。
 - AI が対応する場合も、まず「docs-only で小さく直してよいか」を確認してから、PR branch ではなく必要なら別 PR / コメント案で進める。
 
-## Open Questions
-
-- Node runtime 排除案では CSV / JSON を client fetch + response.blob() で受け取る方針に更新済み。現在の download Server Action はまだ残っており、置換実装と Windows Excel 向けの確認は未了。
-
 ## Updates
 
 - 2026-06-30: 初回作成。PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) metadata、CodeRabbit 指摘、`work/kouchou-ai/main@d5c9ece` の static-site-builder / admin server actions を確認した。
@@ -50,3 +46,4 @@ PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) は `#8
 
 - 2026-11-07: Open Questions から除去 — 「`#885` の完了条件として、admin の `"use server"` action は全件 inventory する必要があるのか、それとも Node runtime 排除の blocker になるものだけでよいのか。」。CSV/JSON downloadを含むServer Action全件がinventoryに明記された。（根拠: kouchou-ai f422dcc65 / 109049ad3；kouchou-ai upstream/main@085366779（2026-10-29） docs/development/web-ui-node-runtime-dependencies.md:21）。
 - 2026-11-07: Open Questions の現状を更新 — 「CSV / JSON download は client fetch + Blob で置き換える方が自然か、Windows Excel BOM 対応や filename handling のために別 route / API helper を残すべきか。」。Node排除案はclient fetch + response.blobへ修正済みだが、現在のServer Action置換は未実装。（根拠: kouchou-ai 109049ad3（commit本文）；kouchou-ai upstream/main@085366779（2026-10-29） docs/development/web-ui-node-runtime-dependencies.md:21）。
+- 2026-12-31: PR [#903](https://github.com/digitaldemocracy2030/kouchou-ai/issues/903) は 2026-09-08 に merge された。ここで挙げた CSV / JSON の Server Action 2 本の漏れは [#1061](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1061)（2026-10-24 merge）が補った。download を client fetch に置き換える件は Open Questions から外した。管理画面はサーバー経由の形を保つと決まり（[#1197](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1197)、2026-12-28 close）、[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) も 2026-12-29 に close したため

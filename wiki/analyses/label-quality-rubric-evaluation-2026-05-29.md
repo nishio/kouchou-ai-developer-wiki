@@ -23,7 +23,7 @@ sources:
 
 一方で、人間判断では「ラベルは目次ではなく要約」「欠落より冗長を取る」「上位 2-3 軸までカバーする」という product 方針が出ている。したがって judge も「読みやすい短さ」だけでなく、**重要軸の欠落を fatal 寄りに扱う**必要がある。[[label-coverage-policy-2026-05-29]]より
 
-また current main `0c294da` では、`hierarchical_initial_labelling` と `hierarchical_merge_labelling` がどちらも `sampling_num=10` default で、cluster 内 argument をランダム sample してラベル付けしている。大きな cluster ではラベル品質の問題が「judge」だけでなく「入力に見えていない」ことからも起きる。[[source-code]]より
+また current main `0c294da` では、`hierarchical_initial_labelling` と `hierarchical_merge_labelling` がどちらも `sampling_num` 件（CLI の既定は 3 件、管理画面/API は 30 件）だけを使い、cluster 内 argument をランダム sample してラベル付けしている。大きな cluster ではラベル品質の問題が「judge」だけでなく「入力に見えていない」ことからも起きる。[[source-code]]より
 
 ## Proposed Rubric Shape
 
@@ -95,7 +95,7 @@ judge に渡す材料は 3 層に分ける。
 2. `representative arguments`
 3. `sibling labels`
 
-ただし current main のラベリング自体がランダム 10 件に依存しているので、judge にも同じ 3 件だけを見せると誤判定しやすい。まずは既存の [[label-refinement-judge-bundle-2026-05-25]] で較正し、その後、all-args 入力と sample 入力で judge 結果がどう変わるかを見る。[[label-refinement-judge-bundle-2026-05-25]]より [[source-code]]より
+ただし current main のラベリング自体がランダムに選んだ一部（CLI の既定は 3 件、管理画面/API は 30 件）に依存しているので、judge にも同じ 3 件だけを見せると誤判定しやすい。まずは既存の [[label-refinement-judge-bundle-2026-05-25]] で較正し、その後、all-args 入力と sample 入力で judge 結果がどう変わるかを見る。[[label-refinement-judge-bundle-2026-05-25]]より [[source-code]]より
 
 ## Experimental Plan
 

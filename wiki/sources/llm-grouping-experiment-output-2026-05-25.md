@@ -220,7 +220,6 @@ sources:
 ## Open Questions
 
 - 日本語 400 件という比較的素直なデータでも 2D 分離が弱いので、英語の実データや対立の強いデータではさらに崩れるか
-- top-level group discovery の sample size `80` は十分か、それとも group 定義自体がやや generic になりすぎているか
 - `analysis_capabilities` と viewer plugin `requirements` を入れた時、scatter を default から外す UX にどこまで踏み込むべきか
 
 ## Updates
@@ -237,3 +236,4 @@ sources:
 - 2026-05-25: ここまでの judge が OpenAI/GPT ベースで、生成側も同系統 LLM であることを明示した。cluster 平均点と direct judge で winner が繰り返し割れているため、judge を信じて refinement mode を増やし続ける前に、[[label-judge-mechanism-2026-05-25]] で評価器の仕組みと限界を説明し、[[label-refinement-judge-bundle-2026-05-25]] を出して Claude / 人間 judge で較正する段階へ移る。[[source-code]]より
 - 2026-12-29: `balanced` の説明を訂正した。「短さより領域保持を優先する」と書いていたが、保存された prompt は `setwise_refine_short`・18 文字以内で、短さが主、領域名を残すのは補助の条件だった。
 - 2026-12-29: 出力の置き場所の実名は、保存先の branch `codex/remaining-experiment-artifacts-2026-05-29` では `jigsaw_sample_comments_400_*`（設定ファイルも同じ）。このページの `llm_grouping_sample_comments_400_*` は、同じものを一般名で書き直した表記。
+- 2026-12-31: Open Questions から「サンプル 80 件で十分か」を外した。80 件・200 件・全件一括を比べ、新規実行の既定を 200 件に上げ、全件一括も選べるようにした（[#1255](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1255)、2026-11-25 merge）。200 件は暫定値で、別のモデル・データで再現するかは [[llm-grouping-input-size-experiment-2026-11-25]] に残る

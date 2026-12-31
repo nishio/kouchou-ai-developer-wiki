@@ -1,7 +1,7 @@
 ---
 title: "残存 BUG issue の見直し 2026-05-26"
 type: analysis
-summary: "2026-05-26 時点で open の `[BUG]` タイトル issue と周辺ラベルを current `origin/main@e5ed74380b6a18bb3d1e7d5f6408c7f4b3b55381` で見直すと、`#741` だけが `bug` ラベルを保ち、`#121` `#283` `#478` は上位検討 issue `#872` の参考課題として bug ラベルを外し、`#731` は stale 寄りで再観測または close 判断が必要"
+summary: "2026-05-26 時点で open の `[BUG]` タイトル issue と周辺ラベルを current `origin/main@e5ed74380b6a18bb3d1e7d5f6408c7f4b3b55381` で見直すと、`#741` だけが `bug` ラベルを保ち、`#121` `#283` `#478` は上位検討 issue `#872` の参考課題として bug ラベルを外し、`#731` は stale 寄りで再観測または close 判断が必要。その後、5 件とも close 済み（最後は #121 の 2026-12-01）"
 sources:
   - source-code.md
   - github-dev-docs.md
@@ -79,12 +79,6 @@ Browser で `http://localhost:3000/example` を fullscreen 表示し、`390x844`
 
 利用者向け UI bug と同じ棚で考えるより、GitHub Actions の flakiness 改善として retry / timeout / 並列度を評価する方が筋がよい。`#871` と合わせて deploy safety の残課題群として見ると整理しやすい。[[github-dev-docs]]より [[source-code]]より
 
-## Open Questions
-
-- `#478` は title の `[BUG]` まで直すか、それとも label だけ外して issue 本文は据え置くか
-- `#121` と `#283` は Plotly の layout 設定でどこまで解けるか、あるいは fullscreen UI のボタン配置変更が先か
-- `#741` は retry 設定追加で十分か、それとも build/push 並列度を下げるべきか
-
 ## Updates
 
 - 2026-05-26: GitHub live state と current `origin/main@e5ed74380b6a18bb3d1e7d5f6408c7f4b3b55381` を照合し、残存 `[BUG]` 5 件のうち `#731` が stale 寄りで、他 4 件が現役論点として残ることを整理
@@ -96,3 +90,4 @@ Browser で `http://localhost:3000/example` を fullscreen 表示し、`390x844`
 - 2026-05-26: 上位検討 issue `#872` を立てたのに合わせて、`#121` と `#283` からも `bug` ラベルを外し、mobile/scatter UX の参考課題として位置づけ直した
 
 - 2026-11-07: Open Questions から除去 — 「`#731` は current main の英語化だけで close してよいか、それとも日本語 UX の回復まで bug fix の完了条件に含めるか」。[#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) は PowerShell 分離 [#863](https://github.com/digitaldemocracy2030/kouchou-ai/issues/863) の merge により close 済み。英語化だけで完了としたわけではない。（根拠: 0f2ebe6:wiki/analyses/windows-distribution-options.md:146（既存 Updates）；kouchou-ai 3c5d1f02（[#863](https://github.com/digitaldemocracy2030/kouchou-ai/issues/863)））。
+- 2026-12-31: 挙げた 5 件はすべて close 済みなので、Open Questions を外した。[#741](https://github.com/digitaldemocracy2030/kouchou-ai/issues/741) は 2026-05-28（デプロイの直列化 [#873](https://github.com/digitaldemocracy2030/kouchou-ai/issues/873)）、[#731](https://github.com/digitaldemocracy2030/kouchou-ai/issues/731) は 06-02、[#283](https://github.com/digitaldemocracy2030/kouchou-ai/issues/283)・[#478](https://github.com/digitaldemocracy2030/kouchou-ai/issues/478) と上位の [#872](https://github.com/digitaldemocracy2030/kouchou-ai/issues/872) は 09-09、[#121](https://github.com/digitaldemocracy2030/kouchou-ai/issues/121) は 12-01（[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1252)）

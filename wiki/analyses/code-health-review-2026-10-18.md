@@ -11,9 +11,9 @@ sources:
 
 ## 位置づけ
 
-nishio「ソースコードと Wiki を読んで物事を把握して、改善すべきことがないか考えて」→「やると良いと思う順番で進めて」を受けた棚卸し。観測時点は kouchou-ai main `083593ba`（2026-10-17 の [#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) merge 後）、open Issue 90 件・open PR 2 件（[#1024](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1024) / [#1025](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1025)）。[[source-review-findings-2026-10-16]] で確定・修正済みの 10 件（[#1015](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1015)–[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) と [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023)）は対象外。調査は 3 並列（コード健全性 / wiki と main の照合 / Issue トリアージ）で行い、コードの指摘は PR 化の前に手元で再確認した。[[source-code]]より
+nishio「ソースコードと Wiki を読んで物事を把握して、改善すべきことがないか考えて」→「やると良いと思う順番で進めて」を受けた棚卸し。観測時点は kouchou-ai main `083593ba`（2026-10-16 の [#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) merge 後）、open Issue 90 件・open PR 2 件（[#1024](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1024) / [#1025](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1025)）。[[source-review-findings-2026-10-16]] で確定・修正済みの 10 件（[#1015](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1015)–[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) と [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023)）は対象外。調査は 3 並列（コード健全性 / wiki と main の照合 / Issue トリアージ）で行い、コードの指摘は PR 化の前に手元で再確認した。[[source-code]]より
 
-## コード: PR 化したもの（2026-10-18・全件未 merge）
+## コード: PR 化したもの（2026-10-18。翌日に全件 merge）
 
 | PR | 内容 | 確認 |
 |---|---|---|
@@ -72,3 +72,4 @@ nishio「ソースコードと Wiki を読んで物事を把握して、改善�
   - **進行中**：LLM 直接グルーピングの割り当て欠落（[#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399)、未 merge）
   - **残っている**：admin の build / jest が `packages/report-schema` の変更で起動しない。analysis-core / server の CI が `specs/*.json` だけの変更で起動しない。Gemini のチャットは 5xx を自前では再試行しない（SDK 側の再試行の有無は未確認）。API の schema に `cluster` と `workers` の値の検査が無い。「小さめのもの」の残りの 4 つ（`/test-error`、パスの判定、root の古いファイル、`ReportStatus` のずれ）
   - **未照合**：集計だけの失敗をレポート全体の error と分けるかどうかの設計判断
+- 2026-12-31: 「未着手の backlog」のうち、その後動いたもの。再現性は、CLI で乱数の種を指定できるようになった（[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1254)、2026-11-25 merge。既定は種なし）。LLM 直接グルーピングの割り当ての欠落は [#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) と PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1399)（未 merge）。static-site-builder の 2 点は、[#1384](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1384) で廃止されて対象が無くなった。ほかの項目は確かめていない
