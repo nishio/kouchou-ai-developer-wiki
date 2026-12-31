@@ -207,6 +207,16 @@ CI と Docker イメージは lock で入れるが、`pip install kouchou-ai-ana
 
 2026-05-18 の `analysis-core-v0.1.1` publish 実験では、workflow 自体は起動したが `tests/test_cli.py` と `tests/test_imports.py` が `0.1.0` を hardcode していたため `pytest` が failure になり、`Publish to PyPI` step が skip された。release 向け package では、**version bump のたびに壊れる assertion を test に埋めると自動 publish の gate で自滅する**。`0.1.2` ではこの test を修正して publish success。[[pypi-release-observation-2026-05-19]]より
 
+### 工程に設定項目を足す時は、spec の 2 か所に登録し、省略できる項目はワークフロー定義に書かない
+
+`steps/` の実装とプラグインに設定を足しただけでは、CLI からも管理画面からも使えない。工程の関数を直接呼ぶテストは設定検査とワークフローを通らないので、全部緑でもこの漏れに気づけない。
+
+1. **`specs/*_specs.json` の `options`**：無いと `validate_config` が `Unknown option` で止める。CLI と API は同じ初期化を通るので、両方が落ちる。UMAP の使い回し（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)）の最初の試作は、269 件のテストが通ったのにここで止まり、一度も動かない状態だった
+2. **同じ spec の `dependencies.params`**：無いと、値を変えて同じ出力先で再実行しても「変更なし」として工程が飛ばされ、古い結果が残る。`reuse_umap_model` と `predefined_groups`（[[source-review-findings-2026-10-16]]）の両方で漏れた
+3. **ワークフロー定義（`workflows/`）の `${config.…}`**：未定義のキーはエラーになる。省略できる項目をここに書くと、その項目を書いていない普通の設定が全部止まる。プラグインの中で `inputs.config` から直接読む（`random_seed` の [#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) でも同じ所で止まり、直接読む形に直した）
+
+テストは、実際の spec で `validate_config` を通すもの、値だけを変えて再実行の判定を見るもの、項目を省略した設定辞書をオーケストレーターに渡すものの 3 つを置く。管理画面からも使う項目なら、下の「設定ファイルの無い古いレポート…」の関数にも足すかを決める。
+
 ### 各ステップの `prompt_file` は設定検査を通るが、どこからも読まれない
 
 `validate_config`（`core/orchestration.py`）は LLM を使うステップの設定項目として `prompt`・`model`・`prompt_file` を受け付けるが、2026-11-24 の main（`a775d3d2`）で `prompt_file` を読むコードは無い。書いてもエラーにならず、既定のプロンプトのまま走る。プロンプトを差し替える時は `prompt` に本文を書く。PR [#1232](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1232) の作業中に気づいた（未対応）。
@@ -455,3 +465,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-29: 「再実行の判定は、`true` と `1` の書き換えを「変更なし」と見る」を追加（[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347) のレビューより）
 - 2026-12-31: 「公開 docs の URL は、末尾に `/` を付けると 404 になる」を追加
 - 2026-12-31: 「設定ファイルの無い古いレポートを編集・複製すると、API が知らない設定は落ちる」を追加（[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340) の残り）
+- 2026-12-31: 「工程に設定項目を足す時は、spec の 2 か所に登録し、省略できる項目はワークフロー定義に書かない」を追加（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)・[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) などで繰り返した漏れをまとめた）

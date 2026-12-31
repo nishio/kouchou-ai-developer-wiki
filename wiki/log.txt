@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 10:38	filing-back	10 月の会話記録の読み直しから、設定項目の足し方と、出どころ・原因の誤りの訂正を書いた
 2026-12-31 10:38	filing-back	11 月の作業の会話から、経緯と罠の書き漏れを足した
 2026-12-31 10:37	filing-back	機能設計の方針を 2 つ足し、画面テストと wiki 全体の点検の進め方を書いた
 2026-12-31 04:35	filing-back	12 月の作業の報告から、まとめに入っていなかった事実を足した

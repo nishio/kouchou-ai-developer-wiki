@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:38] filing-back | 10 月の会話記録の読み直しから、設定項目の足し方と、出どころ・原因の誤りの訂正を書いた
+
+- [[gotchas]]：analysis-core の工程に設定項目を足す時の登録場所。spec の `options` と `dependencies.params` の漏れは、工程を直接呼ぶテストでは見つからない
+- [[code-health-review-2026-10-18]]：未着手の一覧を今の main と照合し、済んだものと残るものを分けた
+- [[docs-persona-review-2026-10-13]] ほか 2 ページ：免責の 3 レイヤーは AI が出して人が承認した案、と出どころを訂正
+- [[issue-backlog-audit-2026-10-12]]：#988 の merge が 1 回目に通らなかった理由の誤りを取り消した
+
 ## [2026-12-31 10:38] filing-back | 11 月の作業の会話から、経緯と罠の書き漏れを足した
 
 - [[llm-providers]]：LocalLLM には出力の上限を送っておらず、繰り返しと例文の写しへの手当てが本体にまだ無いこと。[[team-mirai-local-llm-quality-2026-11-10]]：26B-A4B は測り直さないと決めていたこと、10 月のハーネスは残っていないこと

@@ -37,7 +37,7 @@ docs 大掃除（Tier 0 + T1、[[kouchou-ai-docs-improvement-roadmap-2026-10-13]
 4. **閲覧者向け『渡されたレポートの読み方』独立ページ**: 現 `how-to-use.md` は冒頭「アプリを立ち上げた後」前提で、閲覧者本文の前に admin/CSV/AI詳細設定（L17-43）、後半に metadata.json/TSX（L84-121）が同居し、非技術者が難語と無関係情報に埋もれる。閲覧者専用ページを作り、「1 点/1 クラスタとは何か・近さと数字（件数/割合）の意味・結果を鵜呑みにしない」を専門用語抜きで。作成者・発行者向けは別ページへ分離。
 5. **閲覧者・実務者向け FAQ 新設**（用語の意味 / 信頼性 / 数字の読み方 / 費用 / 個人情報 / 元発言への遡及 / 責任者）。公開ビューアの「よくあるご質問」メニュー（how-to-use が存在を約束）とユーザーガイド双方から導線。
 6. **導入検討者（自治体・非技術者）向けページ新設**＋目的別ガイドに行追加。3 点に平易回答: (1) データの扱い＝既定で外部 LLM API 送信 / ollama で手元完結 / PII は庁内規程確認、(2) 費用＝無料 OSS＋API 従量課金の概算目安 / local は追加課金なし（OS ガイド間の課金注記不統一も是正）、(3) 相談先＝serverless 版・非技術者歓迎の窓口・支援者の探し方。`license.md` 冒頭に「利用自体にライセンス料は不要、発生し得るのは API 利用料・インフラ費のみ」の調達向け一文。
-7. **信頼性・限界・倫理・責任所在ページ新設**（＝ [[kouchou-ai-docs-policy-history]] の [#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) レーンの正統な拡張）。開発者タブ奥に死蔵された優れた注意書き（`opinion-classification` の「読み方の注意」＝サンプリングは代表でない・人手未検証・モデル間比較禁止、`extraction-prompts` の抽出失敗様式）を実務者語で昇格。トレーサビリティ（元発言遡及・原文不改変・全件保持）を信頼の根拠として明示。責任所在は **3 レイヤー**（OSS 開発者 / サービス運営者 / レポート作成者）で記述（[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) の nishio 整理）。「濃い（密度）」の定義と閾値トレードオフも注記。
+7. **信頼性・限界・倫理・責任所在ページ新設**（＝ [[kouchou-ai-docs-policy-history]] の [#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) レーンの正統な拡張）。開発者タブ奥に死蔵された優れた注意書き（`opinion-classification` の「読み方の注意」＝サンプリングは代表でない・人手未検証・モデル間比較禁止、`extraction-prompts` の抽出失敗様式）を実務者語で昇格。トレーサビリティ（元発言遡及・原文不改変・全件保持）を信頼の根拠として明示。責任所在は **3 レイヤー**（OSS 開発者 / サービス運営者 / レポート作成者）で記述（[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) の文面を作る中で AI が出した案。人が選択肢から選んで採用した）。「濃い（密度）」の定義と閾値トレードオフも注記。
 
 ## 中インパクト
 
@@ -80,3 +80,4 @@ persona レビューは **Tier 3 の優先順位を揺さぶる**。[[kouchou-ai
 
 - 2026-11-07: Open Questions から除去 — 「閲覧者向け読み方ページ / 実務者 FAQ / 導入検討ページ / 信頼性・責任ページは、それぞれ独立ページか、1 つの「使う前に知る」束か。目的別ガイドの行をどこまで増やすか（router 肥大化の懸念）。」。読み方・導入検討・信頼性責任の独立ページと FAQ 刷新、目的別ガイド拡充が [#1003](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1003) で採用・merge された。（根拠: kouchou-ai 8fab0ab9b（2026-10-13、[#1003](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1003)））。
 - 2026-12-29: 2026-10-14 の追記の版を訂正。PR [#1004](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1004)–[#1010](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1010) は v4.1.0（`6ad727ee`）より後の merge で、最初に入った版は v4.2.0（根拠: 本体のタグ）。
+- 2026-12-31: 責任所在の 3 レイヤーの出どころを訂正。「nishio 整理」と書いていたが、[#542](https://github.com/digitaldemocracy2030/kouchou-ai/issues/542) の文面を作る中で AI が出した切り分けで、人は選択肢から選んで承認した（会話記録による）。文面を見直す時は、人が先に決めた前提としてではなく、AI の案として見直してよい
