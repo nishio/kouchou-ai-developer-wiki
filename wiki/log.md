@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:46] filing-back | Polis の地図の PCA の精度は、コメントの並び順で変わると分かった
+
+- 公開 20 会話で 3 通りの並びを比べ、第 2 軸の一致度の最低は 0.9983〜0.99998。共通回答 0 件の割合への影響は最大 0.26 ポイント。[[polis-participant-map-design-2026-11-25]] の Updates に
+
 ## [2026-12-31 09:52] filing-back | lint の続き：前回読まなかったページの「open」「未 merge」「進行中」を、後の記録と GitHub の状態に合わせた
 
 - 本文が後の追記や merge に追い越されていた所を直した：[[plugin-system]]、[[cli]]、[[architecture-overview]]、[[local-dev-setup]]、[[pipeline]]、[[thinking-targets]]、[[gotchas]]、[[open-decisions]] の A7・A14、[[source-code]]、[[dd2030]]、[[issue-939-shell-metadata-2026-09-09]]、[[civic-ai-6pack-docs-mapping-2026-11-24]]、[[verification-opportunities-2026-11-25]]、[[book-release-reader-readiness-2026-11-25]]。PR・Issue の状態は 2026-12-31 に GitHub で確かめた
