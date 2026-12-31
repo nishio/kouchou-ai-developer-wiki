@@ -197,3 +197,10 @@ sources:
 - 2026-11-07: Open Questions から除去 — 「挙動・見た目の判断が要る PR（詳細は各 PR 本文）」。6件とも対応するPRが10月24日に main 入りし、当時の採否待ちは解消。Web の UMAP 再利用 [#989](https://github.com/digitaldemocracy2030/kouchou-ai/issues/989) 全体の完了とはしない。（根拠: kouchou-ai 4262aec69 / a9a378465 / a0e7f1621 / c342e51b5 / 6c4af54a2 / 9a924e2f1）。
 - 2026-11-07: Open Questions の現状を更新 — 「修正しなかった確定指摘。どれも設計の判断が要る。」。割当の並列化 [#1118](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1118)、抽出の再試行 [#1119](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1119)、複製時警告 [#1120](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1120) が後続実装された。途中保存や抽出の最終失敗時の扱いは残る。（根拠: kouchou-ai cdca53e71 / 5e4850572 / b775d64e2（2026-10-24）；kouchou-ai 769dfbc08（2026-10-27、コンテンツフィルタ時の継続））。
 - 2026-12-29: summary と見出しの「未 merge」を、65 本すべて merge 済みに改めた
+- 2026-12-31: 本文と 10-23 の項で「後日出す」とした修正は、2026-10-26 に merge 済みで、v4.2.0 に入っている。出す順序を合わせていた相手は [[user-api-key-leak-2026-10]] の修正
+  - [#1134](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1134)：YouTube 取り込みのエラー文と、`report.html` のリンク・埋め込み JSON の扱い
+  - [#1135](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1135)：公開範囲の変更・削除と、公開ページのキャッシュ
+  - [#1138](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1138)：埋め込みを実行する計画なら、開始前に埋め込み側の設定も確かめる
+  - [#1139](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1139)：ローカル LLM の鍵を送る接続先を絞る
+  - [#1141](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1141)：抽出・ラベル生成・意見分類の失敗理由を、伏せ字つきでログに残す
+- 2026-12-31: [#1106](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1106) は、既定値 1000 を変えずに、切り詰めた件数を警告する形で入った。全件を分析するには、件数以上の `extraction.limit` を書く

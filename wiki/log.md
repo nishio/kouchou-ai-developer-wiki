@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:39] filing-back | 2026-10 のレビューとリリースの作業から、書き残していなかった事実を足した
+
+- [[llm-providers]]・[[versioning-strategy]]・[[security-maintenance]]：ローカル LLM の鍵の送り先、PyPI の版の決め方、alert が遅れる件
+- [[code-review-r3-continuation-2026-10-23]]・[[post-review-direction-issues-2026-10-29]]：「後日出す」の結末と、ギャラリーに残っている「準備中」
+
 ## [2026-12-31 10:38] filing-back | 作業の会話に残っていた、Gemini 2.5 Pro の終了などの 3 点を足した
 
 - [[llm-providers]]：Gemini 2.5 Pro も 2026-12-01 に終了して別モデルへ転送されるが、本体で選べなくしたのは 2.5 Flash だけ

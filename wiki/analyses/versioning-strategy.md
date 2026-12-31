@@ -102,3 +102,4 @@ sources:
   - **PR で CI が走らない**：workflow が `branches: [main]` 限定だった。必要な workflow に `"release/**"` を足した。main `6cc85b90` でも、PR で動く 21 本はすべて main 限定なので、main から新しく切る時にも要る
   - **Action が拒否される**：repo の設定が、commit SHA で固定していない Action を拒否した（2026-12-25 時点の観測）。`@v4` のような指定を、同じメジャー版の SHA に置き換えた（`27575aa6`）。main の workflow は固定済み
   - **Playwright が Chromium を入れられない**：`ubuntu-latest` が 26.04 に移り、v4.2 系の Playwright は対応していなかった。Playwright を使う 2 本を `ubuntu-24.04` にした（`d0dbd082`）。main は対応済みで、手当てが要るのは古いタグから切る時（main 側の経緯は [[testing]]）
+- 2026-12-31: Open Questions の「マイナー / メジャーの切り方の基準は明文化されていない」は、本体の `v*` の話。PyPI の analysis-core には規則がある（本体の `docs/development/pypi-release.md`。バグ修正と docs はパッチ、後方互換の新機能はマイナー）。2026-10 の 2 回はどちらもパッチ版の予定だったが、前の版の後に main に入った新機能を数えて、0.1.4 を 0.2.0 に、0.2.1 を 0.3.0 に変えた。版を決める前に、前のタグからの差分に新機能が無いかを見る

@@ -50,6 +50,9 @@ Phi Silica / Windows AI APIs は Copilot+ PC / NPU 向けの Windows native loca
 - PR [#824](https://github.com/digitaldemocracy2030/kouchou-ai/issues/824)（2026-05-18 merge）: パイプラインが `https://...` のような完全な URL と、接続先に送る API キー `LOCAL_LLM_API_KEY` に対応した
 - PR [#1037](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1037)（2026-10-19 merge）: `host[:port]` の解析を厳密にした。解析できないアドレスを `localhost:11434` に黙って差し替えず、エラー（`ValueError`）にする
 - PR [#1038](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1038)（2026-10-19 merge）: 管理画面の「モデル取得」（`/admin/models`）も、パイプラインと同じ `resolve_local_llm_base_url`（旧名 `_resolve_local_llm_base_url` は別名として残る）と `LOCAL_LLM_API_KEY` を使うようになった。解析できないアドレスは 400 エラーで返る
+- PR [#1139](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1139)（2026-10-26 merge、v4.2.0）: `LOCAL_LLM_API_KEY` を、`LOCAL_LLM_ALLOWED_BASE_URLS` に書いた接続先にだけ送れるようにした。管理画面は入力途中のアドレスでもモデル一覧を自動で取りに行くので、打ち間違えた先へ鍵が届きえた。モデル一覧・接続確認・チャット・埋め込みが同じ判定（`resolve_local_llm_api_key`）を通る
+  - **空のままだと、どの接続先にも鍵を付け、ログで警告する**。閉じる側を既定にすると、組織内のゲートウェイで使っている環境が、更新しただけで認証エラーになるため。鍵を使うなら必ず設定する
+  - `,` のような区切りだけの値は空とみなさず、どこにも送らない。読めない項目は、値に認証情報が混ざりうるので、ログには番号だけを出す
 
 main での接続先の決め方は、`host[:port]` なら `http://host:port/v1`（port を省くと 11434）、`scheme://...` ならそのまま使い、末尾に `/v1` が無ければ補う。したがって main では、分析とモデル一覧の両方で HTTPS の OpenAI 互換ゲートウェイを扱える。ただし作成画面の入力欄の例と説明は、今も `ollama:11434` のような `host:port` 形式だけを案内している。
 
@@ -91,6 +94,7 @@ OpenAI の **Sign in with ChatGPT (SIWC)** は、OSS / local-hosted アプリが
   - 意見の抽出には自由記述の欄が無いが、ラベル付けの `description` は自由記述なので起こりうる。本体のラベル付けで実際に起きた例は確かめていない
   - いまの手当ては、配信する側で上限を付けること（`llama-server` なら `-n 2048`）。上限で切れた応答は JSON が閉じず、本体はそのクラスタだけを送り直し、3 回とも切れるとラベル付けが止まる
   - 小さいモデルがプロンプトの入出力例を出力に写す誤りも、本体には検知する仕組みが無い。どちらも本体で直すための Issue は見当たらない（2026-12-31 に検索）
+- 2026-12-31: `LOCAL_LLM_ALLOWED_BASE_URLS`（[#1139](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1139)）の判定と、空の時に互換の動きを残した理由を「LOCAL LLM」の節に追記
 - 2026-12-30: Claude を足す PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415) を、偽の応答で点検した（2026-12-31 03:28 時点で未 merge、実際の API は未確認）：
   - **拒否された回答だけを除いて続けるのは、意見の抽出だけ**。`opinion_stance` は、3 件中 1 件が拒否されると分析全体が止まった。`opinion_classification` も、途中で切れた応答が 1 件あると止まった（拒否では試していない）。工程の作りはほかのプロバイダでも同じ
   - **1 回の応答は 16,000 token まで**。`llm_grouping.use_all_arguments: true` で件数が多いと、割り当ての応答が途中で切れて止まり、その token は集計に入らない。止まり始める件数は測っていない。既定（25 件ずつ）に戻せば避けられる見込み
