@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:44] filing-back | 本体の gotchas を 6 件足し、作業ログから消えていた 2 件を戻した
+
+- [[gotchas]]：Server Action の本文のもう 1 つの上限、リダイレクトで作成が失敗する件、emotion の hydration エラー、API の 1 プロセスの前提、Azure に渡る鍵、2 つの lock。[[cli]]：翻訳の訳の持ち方
+- [[meeting-report-draft]]：済んだ website の API キーの返信待ちを外した
+- `log.txt`：2026-05-28 12:45 と 2026-10-16 20:52 の見出しを git の履歴から戻した。どちらも、次の entry を足した commit で見出しごと消えていた
+
 ## [2026-12-31 10:39] filing-back | 2026-10 のレビューとリリースの作業から、書き残していなかった事実を足した
 
 - [[llm-providers]]・[[versioning-strategy]]・[[security-maintenance]]：ローカル LLM の鍵の送り先、PyPI の版の決め方、alert が遅れる件

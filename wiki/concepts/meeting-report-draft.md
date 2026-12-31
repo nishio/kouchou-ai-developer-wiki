@@ -69,7 +69,6 @@ sources:
 - **公式サイト**
   - 「いどばた2027」の意見募集（12-31 まで）の結果と、いどばたのページの書き方が食い違わないか
   - 未決の Issue：プライバシーポリシーと利用規約（[website #117](https://github.com/digitaldemocracy2030/website/issues/117)）、About（[website #245](https://github.com/digitaldemocracy2030/website/issues/245)）、`SECURITY.md`（[website #220](https://github.com/digitaldemocracy2030/website/issues/220)）
-  - 使わなくなった API キーの件での大木さんの返信（[website #170](https://github.com/digitaldemocracy2030/website/issues/170)）
 - **v5.0 と書籍に向けて**
   - 「これまでの貢献者」のページの作成（[#1199](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1199)）
   - 書籍 Web 版から広聴AIの入口ページへのリンクの依頼（人が行う）。[[book-reader-entry-2026-11-25]]
@@ -121,3 +120,4 @@ sources:
 
 - 2026-12-29: 6 月〜10-17 の過去の報告も、月ごとのページに分け直した
 - 2026-12-29: 毎週の会が続いていないので、会ごとでなく月ごとに区切る形に変えた。12-29 までに済んだ項目とこれまでの記録を、[[meeting-report-2026-10]]・[[meeting-report-2026-11]]・[[meeting-report-2026-12]] へ移した
+- 2026-12-31: 「これから確かめること」から、使わなくなった API キーの返信待ちを外した。2026-12-30 に、発行者がキーの失効と設定の削除を済ませている（[website #170](https://github.com/digitaldemocracy2030/website/issues/170) の返信）

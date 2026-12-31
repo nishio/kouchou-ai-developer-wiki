@@ -61,6 +61,25 @@ API の場所を示す環境変数は 2 つある。ブラウザが使う `NEXT_
 
 **API では、本当に存在しない・公開していない時だけ 404 を返す**。読めない、準備中、といった一時的な状態は 503 にする。一覧のページと、公開画面を再起動した直後はキャッシュが無いので、503 ではエラー画面になる。[[report-status-overwrite-risk-2026-12-29]]より
 
+### middleware があると、Server Action の本文は `bodySizeLimit` とは別の上限でも切られる
+
+管理画面の `next.config.ts` は、大きな CSV のために `serverActions.bodySizeLimit` を 100MB にしていた。それでも約 10MB を超える CSV からはレポートを作れなかった。Basic 認証の `middleware.ts` が全パスで走り、Next.js 16 は middleware に渡すために本文を複製して、`proxyClientMaxBodySize`（既定 10MB）で打ち切る。残りが欠けた JSON の解析エラーになる。認証を設定していなくても起きる。[#1124](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1124)（2026-10-24 merge）で直した。
+
+- 2 つの上限は `apps/admin/app/utils/requestBodyLimit.ts` の 1 つの値から決める。複製の上限は 1MB だけ大きくする。同じ値だと、超えた本文がちょうど上限で切られて Server Action の検査を通り、原因の分からない解析エラーになる
+- 旧名の `middlewareClientMaxBodySize` と同時に書くと、設定の読み込みで例外になる
+- 1 リクエストで上限の 2 倍ほどのメモリを使いうる。上げる時はコンテナのメモリと合わせて決める
+- jest と dummy-server の E2E では見えず、本番ビルドを実ブラウザで操作して見つかった。[[code-review-r3-continuation-2026-10-23]]より
+
+### API の URL がリダイレクトを返すと、レポートの作成・複製が失敗する（v4.2.0 から）
+
+作成・複製・接続確認の要求は、利用者が入力した API キーを `x-user-api-key` ヘッダーで送る。`fetch` は独自ヘッダーをリダイレクト先にも送るので、[#1136](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1136) から `redirect: "error"` を付け、転送せずに失敗させている。管理画面に渡す API の URL には、http から https への転送などを挟まない最終の URL を書く。
+
+### Chakra UI（emotion）のスタイルを head に出さないと、本番ビルドだけで hydration エラー（React 418）になる
+
+キャッシュを渡さないと、emotion はサーバー描画で `<style>` を body の中に出し、ブラウザで head へ移す。Turbopack の本番ビルドではこの移動が hydration の途中に起き、React が照合する DOM と食い違う。`next dev` や webpack のビルドでは出ない。公開ビューアは [#1143](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1143)（2026-10-26 merge）の `components/ui/emotion-registry.tsx` で直した。日付や locale の不一致を疑う前に、body の中の `<style data-emotion>` を見る。
+
+管理画面も同じ `ChakraProvider` を使うが、一覧を開いた確認では出なかったので、この対策は入れていない（main `6cc85b90`）。管理画面で同じエラーが出たら、まずこれを試す。
+
 ### LOCAL LLM は「HTTP の `host:port`」前提を埋め込みやすい
 
 PR [#824](https://github.com/digitaldemocracy2030/kouchou-ai/issues/824)（2026-05-18 merge）で、analysis-core の LLM 呼び出しは `https://gateway.example.com` のような完全な URL と `LOCAL_LLM_API_KEY` を受け取れるようになった。ところが admin の `/admin/models` によるモデル一覧取得は、`host:port` を `http://.../v1` に組み立てる旧前提のまま残った。そのため「設定画面ではモデル一覧が取れないのに、分析そのものは通る」というずれが続いた。[[pr-824-local-llm-https-observation-2026-05-19]]より
@@ -78,6 +97,14 @@ current `analysis-core` CLI は `--without-html` の default が `False` にな�
 ### 静的書き出し HTML の置き場問題
 
 非エンジニアユーザが kouchou-ai の出力 HTML をどこに置くか — 2025-04 から 2026-05 まで毎回議論されながら未解決。候補：SaaS ホスト `kouchou-ai.dd2030.org`、埋め込み fetch 型、BASIC 認証付き Azure。
+
+### API は 1 プロセスで動く前提で書かれている
+
+レポートの一覧はプロセスのメモリに持ち、同時の更新は `report_status.py` のプロセス内のロックで守っている。[#1133](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1133) で足した、取り込みの間に同じ ID のレポートが作られても入力 CSV を上書きしない守りも、同じロックに乗せた。プロセス間のロックは、本番イメージが uvicorn 1 プロセスなので入れなかった。`--workers` を増やす、API を複数並べる、といった変更は、先にこの前提を外す設計が要る。[[source-code]]より
+
+### Azure へのデプロイが API に渡す LLM の鍵は、OpenAI のものだけ
+
+`Makefile` の環境変数の更新も `azure-deploy.yml` も、API に渡す LLM の鍵は `OPENAI_API_KEY` だけで、Gemini・OpenRouter・Azure OpenAI の変数は渡さない（main `6cc85b90`）。手元の設定ファイルに書いても届かない。ほかのプロバイダを使うには、手で環境変数を足すか、作成画面で利用者がキーを入れる（Azure OpenAI には欄が無い）。両方で渡す、`Makefile` だけ直す、渡さないと docs に書く、の 3 案があり、決まっていない。
 
 ### クラウドのコンテナ内に置いたレポートは再デプロイで消える（ローカルの compose では消えない）
 
@@ -363,6 +390,10 @@ root `package.json` の `pnpm.overrides` で `"follow-redirects": "1.16.1"` の�
 
 修正版が新しいメジャー版にしか無く、依存元の最新版も古いメジャー版を要求している場合は、override でメジャー版を上げるしかない。2026-10-29 の zod（3 系に修正版がなく、`@chakra-ui/cli` の最新版も zod 3 に依存）では、zod 4 に上げたうえで、この repo が使う `typegen` の出力を zod 3 のときと `diff -r` で比べて同一と確かめ、使っていないコマンド（`snippet`・`blocks`）も動くことを見た（PR [#1153](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1153)）。どの workspace のどの道具経由か（`pnpm why -r <pkg>`）を先に見ると、確かめる範囲が決まる。本番の依存経由なら、その経路の動作も見る（qs は static-site-builder の express 経由だったので、クエリと body の解析を確かめた。PR [#1157](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1157)）。
 
+### API の依存を上げる時は、`requirements.lock` と `requirements-dev.lock` を同じ版にそろえる
+
+CI の API テストは `requirements-dev.lock` で入れ、本番イメージは `requirements.lock` で入れる。本番側だけ上げると、CI は古い版のまま緑になり、新しい版でテストしていない状態になる。[#1137](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1137) の前は、dev 側が本番より古かった。Docker の依存を見る CI（`api-docker-dependency-smoke.yml`）は import できるかを見るだけで、テストは回さない。FastAPI や Starlette のように上げ幅が大きい時は、API を起動して作成・公開・ダウンロードまで通す。
+
 ### ドキュメント・運用
 
 ### `docs/` の例が AI に伝播する
@@ -467,3 +498,4 @@ Codex が GitHub 上で review / approval を行うと、PR タイムライン�
 - 2026-12-31: 「設定ファイルの無い古いレポートを編集・複製すると、API が知らない設定は落ちる」を追加（[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1340) の残り）
 - 2026-12-31: 「工程に設定項目を足す時は、spec の 2 か所に登録し、省略できる項目はワークフロー定義に書かない」を追加（[#515](https://github.com/digitaldemocracy2030/kouchou-ai/issues/515)・[#1254](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1254) などで繰り返した漏れをまとめた）
 - 2026-12-31（lint）: 公開 API が返す JSON の説明を [#1187](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1187) の後の状態に合わせた。README の 404 に、直す PR（[#1424](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1424)）を足した
+- 2026-12-31: 2026-10 のレビューとリリースの作業から、本文の上限（[#1124](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1124)）、リダイレクト（[#1136](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1136)）、emotion の hydration エラー（[#1143](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1143)）、1 プロセスの前提（[#1133](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1133)）、Azure に渡る鍵、2 つの lock（[#1137](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1137)）の 6 項目を追加。コードは main `6cc85b90` で確かめた

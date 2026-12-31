@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 10:44	filing-back	本体の gotchas を 6 件足し、作業ログから消えていた 2 件を戻した
 2026-12-31 10:39	filing-back	2026-10 のレビューとリリースの作業から、書き残していなかった事実を足した
 2026-12-31 10:38	filing-back	作業の会話に残っていた、Gemini 2.5 Pro の終了などの 3 点を足した
 2026-12-31 10:38	filing-back	10 月の会話記録の読み直しから、設定項目の足し方と、出どころ・原因の誤りの訂正を書いた
@@ -550,6 +551,7 @@
 2026-10-17 19:58	filing-back	直近 Slack の「Claude Code を接続する案」を考察
 2026-10-17 01:10	filing-back	レビュー backlog の独立 8 PR を admin merge（nishio 明示指示）
 2026-10-16 21:32	filing-back	H の比較スクショを生成し Issue #1023 / PR #1024・#1025 に添付
+2026-10-16 20:52	filing-back	backlog H を両案 PR 化し Issue #1023 で挙動を質問（確定10件すべて着手）
 2026-10-16 20:38	filing-back	backlog D を fail-fast 化で PR #1022（nishio 指摘を反映）
 2026-10-16 19:35	filing-back	事実訂正（コードで裏取り）: backlog D は「混在次元で silent 破損」ではなく crash
 2026-10-16 18:17	filing-back	レビュー backlog 6件を追加PR化（#1017〜#1021）— #450後始末/Azure temperature/cluster_nums/slug/status atomic
@@ -933,6 +935,7 @@
 2026-05-29 03:00	filing-back	niizuma-thread-algorithm-critique の違和感マーカー 2 件を反映
 2026-05-28 17:41	filing-back	`#874` を標準 8 step contract 維持へ修正
 2026-05-28 13:25	filing-back	Quartz + GitHub Pages project-site の新 Gist を作成
+2026-05-28 12:45	filing-back	`#874` の source code 実装確認を追記
 2026-05-28 12:38	filing-back	developer-wiki Pages の subpath link check を追加
 2026-05-28 12:33	filing-back	`#874` は実験的機能なので標準パイプラインに追加しない判断へ修正
 2026-05-28 10:54	filing-back	pipeline step 追加設計のメンテナー議論用 brief を追加
