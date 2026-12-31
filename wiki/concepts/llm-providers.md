@@ -87,6 +87,10 @@ OpenAI の **Sign in with ChatGPT (SIWC)** は、OSS / local-hosted アプリが
 - Foundry Local を `provider="local"` の単なる endpoint として扱うか、first-class provider として model download/cache/progress UI まで持つか
 
 ## Updates
+- 2026-12-31: LocalLLM では、**本体は出力の上限（`max_tokens`）を送らない**（main `6cc85b90` の `request_to_local_llm` で確認。`temperature` 0・`seed` 0 は固定で送る）。gemma-4 は温度 0 で、自由記述の欄に同じ文を書き続けて止まらなくなることがある（[[team-mirai-local-llm-quality-2026-11-10]] の「温度 0 での繰り返しのループ」）
+  - 意見の抽出には自由記述の欄が無いが、ラベル付けの `description` は自由記述なので起こりうる。本体のラベル付けで実際に起きた例は確かめていない
+  - いまの手当ては、配信する側で上限を付けること（`llama-server` なら `-n 2048`）。上限で切れた応答は JSON が閉じず、本体はそのクラスタだけを送り直し、3 回とも切れるとラベル付けが止まる
+  - 小さいモデルがプロンプトの入出力例を出力に写す誤りも、本体には検知する仕組みが無い。どちらも本体で直すための Issue は見当たらない（2026-12-31 に検索）
 - 2026-12-30: Claude を足す PR [#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415) を、偽の応答で点検した（2026-12-31 03:28 時点で未 merge、実際の API は未確認）：
   - **拒否された回答だけを除いて続けるのは、意見の抽出だけ**。`opinion_stance` は、3 件中 1 件が拒否されると分析全体が止まった。`opinion_classification` も、途中で切れた応答が 1 件あると止まった（拒否では試していない）。工程の作りはほかのプロバイダでも同じ
   - **1 回の応答は 16,000 token まで**。`llm_grouping.use_all_arguments: true` で件数が多いと、割り当ての応答が途中で切れて止まり、その token は集計に入らない。止まり始める件数は測っていない。既定（25 件ずつ）に戻せば避けられる見込み

@@ -24,6 +24,11 @@ main をマージする形で解いた（rebase して force push はしない�
 - **公開ビューアの `ClientContainer.tsx` / `Chart.tsx`**：[#1252](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1252)（狭い画面の散布図）の時点で、main 側は表示モードの選び方（`chartPreference` と `resolveChartSelection`）と、ツリーマップの密度切り替えを作り直していた。衝突箇所を 1 つずつ選ぶのでなく、main のファイルを土台にして PR 自身の差分（`git diff <merge-base> HEAD -- <file>` で取り出したもの）を載せ直した。散布図・グループ名の表示を変える PR は、この 2 ファイルで互いに衝突する
 - **管理画面の作成ボタン**（[#1248](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1248)）：PR 側のスマホ向けの幅指定と、main 側の「グルーピング設定が不正なら押せない」を両方残した
 
+前日（2026-11-25）に、溜まっていた PR 12 本を続けて入れた時に分かったこと（2026-12-31 追記、会話記録による）：
+
+- **`git checkout --theirs <file>` は、衝突した箇所だけでなくファイル全体を相手側に置き換える**。[#1249](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1249) の `Chart.tsx` でこれを使うと、衝突していなかった PR 自身の追加まで消えた。型検査で気づいた。`git checkout -m <file>` で衝突の印が付いた状態に戻し、衝突箇所だけを選び直す。戻した後の印の名前は `HEAD` / `origin/main` でなく `ours` / `theirs` になるので、印を文字列で探すスクリプトは合わなくなる
+- **入れる順は、捨ててよい worktree で決める**。main から切り離した worktree に PR の head を 1 本ずつ `git merge` し、衝突したら記録して `git merge --abort` で飛ばす。衝突しない 9 本と、main を取り込み直す 3 本に分けられた。重ねた状態で analysis-core と公開ビューアのテストを 1 回回してから、順に入れた
+
 手元で型検査・Jest・Biome、#1266 は API のテスト 600 件も通し、push 後の CI も 3 本すべて成功した。手元の検証で踏んだ版の違いは [[testing]] の 2026-11-26 の Updates にある。
 
 ## CodeRabbit の指摘から分かったこと

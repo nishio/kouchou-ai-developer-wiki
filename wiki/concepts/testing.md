@@ -273,6 +273,7 @@ sources:
 
 **Python のテストと ruff は通るのに落ちた CI**
 - **docs のビルド**：README は `docs/repo-readmes/` に写されてからビルドされる。その時に直されるのは、`scripts/docs_hooks.py` の `LINK_TRANSFORMS` に登録したリンクだけで、文字列の完全一致で探す。新しいページへのリンクや、登録済みのページに `#見出し` を付けたリンクは直されず、strict で落ちる。登録を足すか、見出しなしでリンクして節の名前を文で書く。手元では `uv pip install -r docs/requirements.txt` した環境で `mkdocs build --strict -d <repo の外>` を回せば分かる
+- **docs に写す README を増やした時**：`scripts/docs_hooks.py` の `FILE_MAPPINGS` に足したら、`.github/workflows/docs.yml` の `paths` にも、push と pull_request の両方に同じファイルを足す。忘れると `scripts/check_docs_workflow_paths.py` で落ちる。手元の `mkdocs build --strict` だけでは分からない（[#1198](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1198) で落ちた。2026-12-31 追記）
 - **CodeQL の `py/clear-text-logging-sensitive-data`** は、値の中身でなく変数名にも反応する。固定の案内文を入れた定数 `BILLING_HINT` をログに出しただけで警告になった。直す前に、警告の行だけでなく列（`gh api repos/<owner>/<repo>/code-scanning/alerts/<n>` の `start_column`）で、どの式かを確かめる。行だけを見て API キーのログだと思い込み、1 回むだに直した
 
 ## Updates — 2026-12-29 設定の名前を変える時は、前回の結果との比較まで旧名で確かめる

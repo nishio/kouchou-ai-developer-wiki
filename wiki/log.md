@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:38] filing-back | 11 月の作業の会話から、経緯と罠の書き漏れを足した
+
+- [[llm-providers]]：LocalLLM には出力の上限を送っておらず、繰り返しと例文の写しへの手当てが本体にまだ無いこと。[[team-mirai-local-llm-quality-2026-11-10]]：26B-A4B は測り直さないと決めていたこと、10 月のハーネスは残っていないこと
+- [[pr-conflict-resolution-2026-11-26]]：`git checkout --theirs` で PR の追加が消えた件と、入れる順の決め方。[[testing]]：docs に写す README を増やす時の `docs.yml`。[[wiki-driven-workflow]]：見出しの時刻を後で直すと `log.txt` の古い entry が消える件
+
 ## [2026-12-31 10:37] filing-back | 機能設計の方針を 2 つ足し、画面テストと wiki 全体の点検の進め方を書いた
 
 - [[design-principles]]：入力の問題は CLI では止め、画面では直して続ける。図の読み違えを注意書きの追加で防ごうとしない
