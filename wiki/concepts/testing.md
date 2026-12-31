@@ -299,3 +299,12 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 pytest -n 7 --dist 
 
 - 手元の偽の API を 4190 番で起動すると、`curl` では応答するのに、公開ビューアは `TypeError: fetch failed` で 500 になる。4190 番は、fetch の仕様が接続を禁じているポートの 1 つ。Node の `fetch` では、`error.cause` に `bad port` と出る（2026-12-25 に踏み、2026-12-31 に Node で確かめた）
 - `fetch failed` だけでは、サーバーが落ちている時と見分けがつかない。`error.cause` を見るか、別の番号（この時は 8190 番）に変えて試す。禁じられている番号は [fetch の仕様の一覧](https://fetch.spec.whatwg.org/#port-blocking)にある
+
+## Updates — 2026-12-31 公開ビューアの表示を変えたら、画面テストも手元で回す
+
+散布図の下に 1 行の説明を足した [#1366](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1366) は、単体テストとブラウザでの目視は通ったのに、CI の画面テスト（viewer states）で落ちた。
+
+- **原因**：説明を図の枠の中に置いたので、図がその分だけ縮んだ。スマホ幅で正方形のはずの図の高さが、44px 足りなくなっていた。jsdom は寸法を計算せず、目視でも気づかなかった
+- **直し方**：図のまわりに足すものは、`ScatterChart` の枠の中でなく、外側の `Chart.tsx` に置く
+- **手元での回し方**：`test/e2e` で `CI=1 pnpm exec playwright test -c playwright.viewer-states.config.ts`。API は要らない。`next dev` が作るファイルは commit に入れない
+- スマホ幅は、最初はリスト表示になる。散布図を確かめる時は、表示を切り替えてから見る

@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:37] filing-back | 機能設計の方針を 2 つ足し、画面テストと wiki 全体の点検の進め方を書いた
+
+- [[design-principles]]：入力の問題は CLI では止め、画面では直して続ける。図の読み違えを注意書きの追加で防ごうとしない
+- [[testing]]：公開ビューアの表示を変えたら、viewer states の画面テストを手元で回す
+- [[coding-agents]]：446 ページの整合性チェックの進め方。[[takeaway-grounding-prototype-2026-12-28]] に「支える」の件数が多めに出ることを足した
+- 次に見ること：[[issue-triage-2026-12-28]] のブラウザ版の役割分担を、会が無い中でどこで確かめるか
+
 ## [2026-12-31 04:35] filing-back | 12 月の作業の報告から、まとめに入っていなかった事実を足した
 
 - [[mutation-testing-api-admin-viewer-2026-12-25]]：直していない画面の動き 3 件、使われていない部品、テストがまだ見ていない所
@@ -969,15 +976,3 @@
 - #1313・#1314・#1295・#1306・#1299・#1298・#1300 が merge 済み。[[meeting-report-draft]]・[[plugin-system]] の「進行中」を直した
 - [[testing]]：static-site-builder の型検査が CI に入ったこと、lock を作り直す時の公開日の確認、Jest の同時実行によるタイムアウト
 - 次は、実際のレポートでの静的サイト書き出しの確認
-
-## [2026-12-24 06:19] filing-back | 点検で見つけた古い記述・食い違いの 9 件を直した
-
-- 内訳: 古くなった記述 3、リンク 3、頁どうしの食い違い 2、索引 1
-- 触った頁: issue-1156-opinion-comment-contract-2026-11-25、open-decisions、pr-934-flex-review-2026-09-09、report-generator-provenance-2026-12-19、versioning-strategy、broadlistening、extraction-faithfulness、llm-providers、index、public-comment-results-sample-2026-12-20
-- 12-24 の夜に Claude が読み、別の担当が 1 件ずつ根拠の頁を開いて確かめた分だけを当てた（西尾の go の後）
-
-## [2026-12-24 05:10] filing-back | 可視化設定の不具合を直す PR を出し、依存更新の PR 6 本を確認した
-
-- #1312 の修正は PR #1314。[[plugin-system]] と [[meeting-report-draft]] に反映
-- [[testing]]：static-site-builder は PR の CI で検査されないことを追記（#1300 は CI が緑でも型検査で落ちる）
-- 次は #1313 → #1314 の順の merge と、#1300 のコード対応
