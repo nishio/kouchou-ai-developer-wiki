@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:53] filing-back | lint の続き：前の 2 回で通して読んでいない analysis 61 ページを読み、後の記録に追い越された所を 11 ページ直した
+
+- 直した：[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]、[[fetch-reports-deprecation-and-storage-health-2026-05-26]]、[[mutation-testing-llm-grouping-classification-2026-12-25]]、[[mutation-testing-api-admin-viewer-2026-12-25]]、[[fork-adoption-review-2026-12-29]]、[[sensemaker-comparison-2026-12-29]]、[[kouchou-ai-place-in-civic-ai-2026-12-28]]、[[pubcom-table-trial-2026-12-20]]、[[public-comment-process-and-kouchou-ai]]、[[github-permission-narrowing-2026-12-29]]。多くは、Updates に結果があるのに本文・summary・Open Questions が前のままだった所
+- パブコメ用の抽出の設定（#1381）が、パブコメの手続きのページに届いていなかった。Issue の Status を更新するジョブが #1382 の後も動いていることは、GitHub の実行ログで確かめた
+- 残りの 50 ページは直していない。Issue・PR の状態は、直した所に関わるものを GitHub で確かめた。本体のコードとは照合していない
+- 読んでいない：月次・current-status・daily-report・issue-backlog-audit、label-quality、team-mirai、event-2026-08、long-term-strategy、serverless-implementation、kami の憲章、code review と pr-* の系統の analysisなど、source と月次報告の本文
+
 ## [2026-12-31 10:46] filing-back | Polis の地図の PCA の精度は、コメントの並び順で変わると分かった
 
 - 公開 20 会話で 3 通りの並びを比べ、第 2 軸の一致度の最低は 0.9983〜0.99998。共通回答 0 件の割合への影響は最大 0.26 ポイント。[[polis-participant-map-design-2026-11-25]] の Updates に

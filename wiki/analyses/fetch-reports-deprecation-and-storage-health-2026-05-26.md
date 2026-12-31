@@ -1,7 +1,7 @@
 ---
 title: "fetch_reports 廃止とストレージ健全性確認 2026-05-26"
 type: analysis
-summary: "`fetch_reports.py` はストレージ機能が無かった時期の移行用バックアップとしては理解できるが、2026-05-26 時点の current main では Azure Blob sync/download が本線になっており、deploy 前バックアップの常設手段として残すより storage health check へ置き換える方が筋がよい"
+summary: "`fetch_reports.py` はストレージ機能が無かった時期の移行用バックアップとしては理解できるが、2026-05-26 時点の current main では Azure Blob sync/download が本線になっており、deploy 前バックアップの常設手段として残すより storage health check へ置き換える方が筋がよい、と判断した。その後、デプロイの workflow から確認の step を外し、一覧の上書きは API 側で防ぐ形になった（2026-12-29、#1365・#1391）"
 sources:
   - source-code.md
   - github-dev-docs.md
@@ -49,7 +49,7 @@ sources:
 
 ## Open Questions
 
-- storage health check の導入は完了。status / report artifact の read-back と判断理由の docs は [#871](https://github.com/digitaldemocracy2030/kouchou-ai/issues/871) の残件として [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) に分離された。[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の目的は「更新・再起動でレポートの一覧を失わない」に書き直され、API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)（2026-12-29 時点で未 merge）で直す。[[report-status-overwrite-risk-2026-12-29]]
+- 実際の Azure での 503 の確認、上書き前の版を残す設定、条件つきの書き込みをどうするか（[#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398)）。[[report-status-overwrite-risk-2026-12-29]]
 - storage を canonical と言い切るなら、deploy 前 backup の発想そのものを docs から外し、「起動時 restore が通ること」を保証対象に切り替えるべきか
 
 ## Updates
@@ -64,3 +64,4 @@ sources:
 - 2026-12-29: 直し方が決まった。[#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) は手動の確認用のスクリプトの修正に縮め、デプロイの workflow からは確認の step を外す。一覧の上書きは API 側の [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) で防ぐ（どちらも未 merge）。[[report-status-overwrite-risk-2026-12-29]]
 - 2026-12-29: 上の [#1365](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1365) と [#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391) は、どちらも main に入った
 - 2026-12-29: [#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) を close した。main の CI とデプロイは成功。実際の Azure での 503 の確認、上書き前の版を残す設定（案 C）、条件つきの書き込み（案 B）は [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) に引き継いだ
+- 2026-12-31: Open Questions の 1 つ目を、[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) の close 後に残っている [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) の内容に置き換えた

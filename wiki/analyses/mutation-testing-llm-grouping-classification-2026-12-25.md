@@ -53,11 +53,6 @@ timeout は 0 件。
 - mutmut は `mutants/` に複製して走るので、`Path(__file__).parents[3]` で repo のルートを見るテストの参照先が 1 段ずれる。実験用の worktree の `packages/` に `scripts` と `utils` への symlink を置くと揃う
 - テストを足した後は、mutmut を全部回し直さなくてよい。`PYTHONPATH=mutants/src` と環境変数 `MUTANT_UNDER_TEST=<変異の名前>` を付けて、足したテストだけを流す。1 つのプロセスの中で変異を切り替えると、404 件が 5 並列で 1 分半で済んだ
 
-## Open Questions
-
-- `orchestration.py` と `hierarchical_aggregation.py` は前回の後に変わっている。変わった関数だけをかけ直すか
-- API（`apps/api`）と、管理画面・公開ビューアの TypeScript にはまだかけていない
-
 ## Updates
 
 - 2026-12-25: [#1321](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1321) を merge した（main `f5e597c9`）。直前に入った [#1319](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1319)（既定モデルの変更）と合わせた状態で 1072 passed、merge 後の main でも Analysis Core CI・Server Tests・CodeQL が success
@@ -67,3 +62,4 @@ timeout は 0 件。
   - 変わった関数だけに絞るには、`mutmut run` に `analysis_core.core.orchestration.x_<関数名>__mutmut_*` の形で名前を渡す
 - 2026-12-25: [#1323](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1323) を merge した（main `1bbcca6d`）。残る候補は、まだかけていない API（`apps/api`）と TypeScript 側
 - 2026-12-25: 残る候補だった API・管理画面・公開ビューアにもかけた。結果は [[mutation-testing-api-admin-viewer-2026-12-25]]
+- 2026-12-31: Open Questions の 2 件（変わった関数のかけ直し、API と TypeScript への適用）は、上のとおり両方とも実施済みなので外した

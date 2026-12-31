@@ -59,6 +59,6 @@ GitHub の environment に秘密の値を置いても、それだけでは使え
 - 人の「設定していないはず」という記憶は、設定そのものを読んで確かめる。名前だけを読めば、秘密の値を見ずに有無が分かる
 - 点検の結果は、対策が済むまで公開の場所に置かない（[[security-maintenance]] の公開境界）
 
-## Open Questions
+## Updates
 
-- Issue の Status を更新するジョブは、[#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) の後にまだ動いていない。次に担当者を変えた時に確かめる
+- 2026-12-31: Issue の Status を更新するジョブは、[#1382](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1382) の後も動いている。担当者の割り当てを受けて Status を In Progress に更新した記録がある（[2026-12-29 01:34 JST の実行](https://github.com/digitaldemocracy2030/kouchou-ai/actions/runs/52338130547)）。Open Questions から外した

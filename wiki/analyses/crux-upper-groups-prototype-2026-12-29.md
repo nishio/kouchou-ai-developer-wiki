@@ -18,7 +18,7 @@ sources:
 
 ## 試作したもの
 
-本体のブランチ [`feat/cruxes`](https://github.com/digitaldemocracy2030/kouchou-ai/tree/feat/cruxes) にある `kouchou-cruxes`（未 merge、PR は出していない）。分析が終わった結果 JSON を読み、確認用の一覧（`cruxes.md`）と全員分の立場（`cruxes.json`）を書き出す。結果 JSON は変えない。
+本体のブランチ [`feat/cruxes`](https://github.com/digitaldemocracy2030/kouchou-ai/tree/feat/cruxes) にある `kouchou-cruxes`（draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419)、未 merge）。分析が終わった結果 JSON を読み、確認用の一覧（`cruxes.md`）と全員分の立場（`cruxes.json`）を書き出す。結果 JSON は変えない。
 
 [[t3c-crux-japanese-trial-2026-12-29]] で見つけた弱点に、次のように対応した。
 
@@ -78,7 +78,7 @@ Bowling Green では、同じ人が多くの文に投票している。争点の
 2. 賛成側と反対側の意見を組にして、「両方に賛成できるか」を LLM に確かめさせ、両立するものを外す。Bowling Green の投票で効果を測れる。
 3. 言い換えの文は、全員に広げる前にまとめる。
 
-PR にするかは決めていない。似た目的の `kouchou-vote-candidates`（[[common-ground-statement-design-2026-12-29]]）と、結果の読み込みや LLM への聞き直しの処理が重なるので、両方を入れるなら共通にする。
+いまは試作として draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419) に置き、analysis-core には入れない。似た目的の `kouchou-vote-candidates`（[[common-ground-statement-design-2026-12-29]]）と、結果の読み込みや LLM への聞き直しの処理が重なるので、両方を入れるなら共通にする。
 
 ## 限界
 
