@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 15:09	filing-back	頁末でだけ訂正されていた「ラベル付けに渡す件数の既定は 10 件」を、5 ページの本文でも直した
 2026-12-31 11:54	filing-back	lint の続き：残りの analysis と主な source を読み、後の記録に追い越された所を 50 ページ直した
 2026-12-31 10:53	filing-back	lint の続き：前の 2 回で通して読んでいない analysis 61 ページを読み、後の記録に追い越された所を 11 ページ直した
 2026-12-31 10:46	filing-back	Polis の地図の PCA の精度は、コメントの並び順で変わると分かった

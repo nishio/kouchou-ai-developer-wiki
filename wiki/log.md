@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 15:09] filing-back | 頁末でだけ訂正されていた「ラベル付けに渡す件数の既定は 10 件」を、5 ページの本文でも直した
+
+- CLI の既定は 3 件、管理画面/API は 30 件。main `0c294da`（当時）と手元の写し `a12d68e2` の `specs/hierarchical_specs.json` で、どちらも 3 と確かめた。10 件になる経路は [[label-quality]] のとおり
+- 直したページ：[[label-quality-redesign-reset-2026-05-30]]・[[label-quality-rubric-evaluation-2026-05-29]]・[[remaining-issue-priority-2026-05-29]]・[[meeting-report-2026-06-01]]・[[slack-label-algorithm-improvement-2026-05-30]]
+- [[code-health-review-2026-10-18]]：#1022 の merge を 2026-10-16 に直した（GitHub で確かめた）
+
 ## [2026-12-31 11:54] filing-back | lint の続き：残りの analysis と主な source を読み、後の記録に追い越された所を 50 ページ直した
 
 - 多くは、PR の merge や Issue の close の後も、本文・summary・Open Questions が前のままだった所。決着した問いは Open Questions から外し、結末を Updates に書いた。PR・Issue の状態は 2026-12-31 に GitHub で確かめた
@@ -986,13 +992,3 @@
 
 - 本体の検証コミット `d30e7e0c` を `codex/report-count-verification` に公開し、取得先を確認。
 - 診断コマンド、Lean、ビューアの再現手順を [[verification-opportunities-2026-11-25]] に追記し、[[meeting-report-draft]] を更新。
-
-## [2026-12-24 12:53] filing-back | 苫小牧市の公表 PDF から 42 件を取り出すスクリプトを repo に置いた
-
-- 一時フォルダだけにあったものを `scripts/pubcom_parse_tomakomai.py` に移した。PDF から作り直して、当時の 42 件と一致した。[[pubcom-table-trial-2026-12-20]] から参照
-
-## [2026-12-24 12:16] filing-back | 可視化設定の修正と依存更新の PR を main に入れた記録
-
-- #1313・#1314・#1295・#1306・#1299・#1298・#1300 が merge 済み。[[meeting-report-draft]]・[[plugin-system]] の「進行中」を直した
-- [[testing]]：static-site-builder の型検査が CI に入ったこと、lock を作り直す時の公開日の確認、Jest の同時実行によるタイムアウト
-- 次は、実際のレポートでの静的サイト書き出しの確認

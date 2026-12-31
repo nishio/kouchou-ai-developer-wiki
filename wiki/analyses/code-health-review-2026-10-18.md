@@ -11,7 +11,7 @@ sources:
 
 ## 位置づけ
 
-nishio「ソースコードと Wiki を読んで物事を把握して、改善すべきことがないか考えて」→「やると良いと思う順番で進めて」を受けた棚卸し。観測時点は kouchou-ai main `083593ba`（2026-10-17 の [#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) merge 後）、open Issue 90 件・open PR 2 件（[#1024](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1024) / [#1025](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1025)）。[[source-review-findings-2026-10-16]] で確定・修正済みの 10 件（[#1015](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1015)–[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) と [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023)）は対象外。調査は 3 並列（コード健全性 / wiki と main の照合 / Issue トリアージ）で行い、コードの指摘は PR 化の前に手元で再確認した。[[source-code]]より
+nishio「ソースコードと Wiki を読んで物事を把握して、改善すべきことがないか考えて」→「やると良いと思う順番で進めて」を受けた棚卸し。観測時点は kouchou-ai main `083593ba`（2026-10-16 の [#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) merge 後）、open Issue 90 件・open PR 2 件（[#1024](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1024) / [#1025](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1025)）。[[source-review-findings-2026-10-16]] で確定・修正済みの 10 件（[#1015](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1015)–[#1022](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1022) と [#1023](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1023)）は対象外。調査は 3 並列（コード健全性 / wiki と main の照合 / Issue トリアージ）で行い、コードの指摘は PR 化の前に手元で再確認した。[[source-code]]より
 
 ## コード: PR 化したもの（2026-10-18。翌日に全件 merge）
 

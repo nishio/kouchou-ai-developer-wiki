@@ -69,7 +69,7 @@ Codex (= 私) が今回初めて「status 報告」と分けて「議題候補�
 
 - Slack `#2_開発_広聴ai` 2026-05-29〜30 の議論を受けたユースケース契約は、nishio との対話で **「全体傾向把握ユースケース」一本** に確定 (詳細 [[label-quality-redesign-reset-2026-05-30]])。Web UI には契約選択を露出せず、CLI = 分析者が「重要」を prompt に書く責務、minority residual artifact なし、`analysis_mode` は契約と直交。次の実験以降は全体傾向把握最適化で sampling / rep args / judge を固める。[[slack-label-algorithm-improvement-2026-05-30]]より
 - 現行 `hierarchical_label_refinement` の責務範囲を確認した結果、refinement は rep args を入力に取らず current_label + children labels だけで polish しており、`整った嘘` リスクがある polish-only 仕様だと分かった。default-off で main 同梱は OK だが、default-on 昇格を語る前段の整理が必要。[[label-refinement-input-scope-2026-05-29]]より
-- 上流のラベル付け時 sampling は、API 通常経路で最大 30 件、analysis-core CLI/default で 10 件、いずれも Polars の seed なし random sample。最大被覆 / FPS / k-medoids / 適合度選択は入っていない。UI の階層リストも representative selection ではなく配列先頭 10 件である。改善の本丸は refinement より上流にある可能性が高い。[[label-coverage-policy-2026-05-29]]より
+- 上流のラベル付け時 sampling は、API 通常経路で最大 30 件、CLI の既定で 3 件、いずれも Polars の seed なし random sample。最大被覆 / FPS / k-medoids / 適合度選択は入っていない。UI の階層リストも representative selection ではなく配列先頭 10 件である。改善の本丸は refinement より上流にある可能性が高い。[[label-coverage-policy-2026-05-29]]より
 - 実装した rubric judge を退避済み過去出力 4 候補に当てると `none / setwise / balanced` が score_rate 1.0、`contrast` が 0.9766、fatal flag 0 件で、人間 / Claude judge が拾ったズレを v0 rubric は検出できていない。判定そのものを較正する必要がある。総コストは 174,839 tokens / 概算 \$0.0394。[[label-quality-rubric-evaluation-2026-05-29]]より
 - 次の slice は (1) `sampling_num` を外して全件入力にしてラベル品質が上がるか、(2) `典型例 / 幅 / 境界` に分けた rep args artifact を生成、(3) UI / judge の入力をその artifact に揃える、(4) rubric criteria を厳格化する、を別々に切る。仕切り直しの全体像は [[label-quality-redesign-reset-2026-05-30]] に。
 - 議論が散らないよう、上位トラッキング issue `#881` と KJ法的 prompt 比較実験 issue `#882` を起票し、既存 `#869` から辿れるように接続した。
