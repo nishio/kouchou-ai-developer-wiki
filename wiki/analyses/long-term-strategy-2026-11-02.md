@@ -284,3 +284,4 @@ AI エージェントが進められるのは、PR・RC・docs・RFC・計測の
 - 「綺麗にする」の中身（何を満たしたら出せるか）はまだ決めていない
 - 2026-12-25：その中身の案を [[v5-stable-release-readiness-2026-12-25]] に洗い出した（未決）
 - 2026-12-28：「branch protection を実態に合わせる」のうち、必須チェックを入れた。[#1367](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1367) の `merge-gate` で、CodeRabbit は含めていない。1 件の承認と admin の迂回は元のまま。[[testing]]
+- 2026-12-31：2-c「判断待ちの行列が伸びている」の実例。[#885](https://github.com/digitaldemocracy2030/kouchou-ai/issues/885) では、10-23 に出た実装計画への返答に 2 か月以上かかり、12-28 に返答すると約 6 時間後に実装の PR（[#1368](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1368)）が出た。待っていたのは実装ではなく返答だった。AI のレビューも追いついていない。12-19 から 12-28 昼までのメンテナーの PR 52 本のうち 20 本は、最後の commit への CodeRabbit のレビューが、利用上限などで終わっていなかった。[[v5-stable-release-readiness-2026-12-25]] の「リリース前の監査」は、この分も埋めるものになる

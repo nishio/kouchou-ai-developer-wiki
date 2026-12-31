@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 10:38] filing-back | 作業の会話に残っていた、Gemini 2.5 Pro の終了などの 3 点を足した
+
+- [[llm-providers]]：Gemini 2.5 Pro も 2026-12-01 に終了して別モデルへ転送されるが、本体で選べなくしたのは 2.5 Flash だけ
+- [[kami-of-kouchou-ai-charter-2026-12-20]]：Devin から短く頼む入口は、まだ実際に試していない。週 1 回のチェックの起動方法の候補
+- [[long-term-strategy-2026-11-02]]：返答を 2 か月待った計画が、返答の約 6 時間後に PR になった例
+- 次：2.5 Pro を選べなくするかを決める
+
 ## [2026-12-31 10:38] filing-back | 10 月の会話記録の読み直しから、設定項目の足し方と、出どころ・原因の誤りの訂正を書いた
 
 - [[gotchas]]：analysis-core の工程に設定項目を足す時の登録場所。spec の `options` と `dependencies.params` の漏れは、工程を直接呼ぶテストでは見つからない
