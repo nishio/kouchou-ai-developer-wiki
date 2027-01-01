@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-02 03:40	filing-back	Kami を入れる経緯を記録と照合し、返事の遅れを測った
 2027-01-02 03:04	filing-back	Kami の経緯の時期と、デプロイの記事の「誰も触れずにいた」を記録に合わせた
 2027-01-02 02:49	filing-back	Kami とこの wiki の違い（知識と、行動の方針）を書いた
 2027-01-02 02:06	filing-back	意見 11 件で Kami の憲章を直し、Devin で 1 日 1 回の知らせを始めた
