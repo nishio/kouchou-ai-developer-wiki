@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 03:04] filing-back | Kami の経緯の時期と、デプロイの記事の「誰も触れずにいた」を記録に合わせた
+
+- 開発の加速は秋以降（7・8 月の merge は 0 本）、Kami との関係を考えたのは 11 月末、始めたのは 12 月 20 日。古い設計は、触られなかったのでなく、根本から見直されなかった
+- 更新: [[kami-of-kouchou-ai-charter-2026-12-20]]、[[deploy-success-but-nothing-changed-story-2026-06-01]]
+
 ## [2027-01-02 02:49] filing-back | Kami とこの wiki の違い（知識と、行動の方針）を書いた
 
 - nishio が Slack に書いた経緯から。現場の視点が憲章だけにあり、約束と毎日の手順に届いていなかったことも残した
