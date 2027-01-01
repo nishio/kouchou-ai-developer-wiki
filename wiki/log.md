@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 04:53] filing-back | 言葉の雲とボロノイツリーマップを個人 repo のカタログに足した
+
+- 分析でなく見た目の価値を足す試作。どちらも押すと意見と出典に降りられ、画像として保存できる
+- 更新: [[team-mirai-2025-open-dataset]]、[[meeting-report-draft]]。次に見ること：本体に画像保存ボタンと短い言葉を入れるか
+
 ## [2027-01-02 04:30] filing-back | Kami の毎日の手順に現場の視点を足したことと、動機の説明を AI が書き切れなかったことを書いた
 
 - 更新: [[kami-daily-notice-with-devin-2027-01-01]]、[[kami-of-kouchou-ai-charter-2026-12-20]]
