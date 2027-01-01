@@ -146,6 +146,8 @@ PR を出し、自動レビューが「ここはもっと良くできる」と�
 
 このエピソードで動いている「Wiki つき Coding Agent」の働き方自体を解説しているのは [[wiki-driven-workflow]]。この repo がなぜ本体 repo と別に存在し、`raw/` / `wiki/` / `work/` の三層がどう連携しているか、ingest と filing-back がどう回るか、を概念ページとしてまとめている。
 
+同じ形の物語がほかに 3 つあり、[[knowledge-base-usefulness-2026]] でまとめている。
+
 ### このエピソードの技術詳細を追いたければ
 
 ストーリーは技術詳細を意図的に省いている。PR 番号・検証コマンド・revision 名込みの資料版は [[pr-887-pr-888-runtime-build-removal-episode-2026-06-01]] に置いた。さらに掘り下げると、以下に分かれている。

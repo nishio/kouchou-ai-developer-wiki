@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 04:23] filing-back | AI が書く知識ベースの有用性を、物語 3 本とまとめ 1 本にした
+
+- 助かったのは nishio と手元の AI。ほかの開発者が作業に使った記録は見つからず、速くなったかも測れていない
+- 新規: [[knowledge-base-usefulness-2026]]、[[back-after-two-months-story-2026-09-07]]、[[license-nobody-decided-story-2026-10-12]]、[[overlapping-outlines-story-2026-11-25]]
+- 次に見ること：ほかの人に使われないのは、知られていないからか、読みにくいからか、必要がないからか
+
 ## [2027-01-02 03:40] filing-back | Kami を入れる経緯を記録と照合し、返事の遅れを測った
 
 - ほかの人のコメントへの返事が 128 日後・59 日後だった例がある。開発の加速がこの wiki のおかげかは、数字からは言えない

@@ -181,6 +181,7 @@ Wiki repo の `work/` は「補助 repo の中に本体 repo の local clone を
 - [[worktree-hygiene]] — 別 worktree の作り方と後片付け
 - [[contributing]] — 最終的に本体 repo へ PR を出す時のルール
 - [[coding-agents]] — AI エージェント運用時の注意
+- [[knowledge-base-usefulness-2026]] — この運用で何が助かり、何がうまくいかなかったか
 
 ## Open Questions
 

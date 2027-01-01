@@ -99,6 +99,7 @@ summary: 公開レポートの実例から広聴AIの使い方を知り、開発
 - [開発日報 — 2026年9月8日〜9日未明](analyses/daily-report-2026-09-09.md) — 本体とServerlessの実装・merge・Issue整理を、利用者に起きる変化と残課題から振り返る
 - [wiki-driven-workflow](concepts/wiki-driven-workflow.md) — Wiki repo で整理しつつ `work/kouchou-ai/` を読み、本体 repo に PR を出す二層運用。議事録 / Slack の鮮度基準もここを見る
 - [deploy-success-but-nothing-changed-story-2026-06-01](analyses/deploy-success-but-nothing-changed-story-2026-06-01.md) — wiki-driven-workflow が実際にどう動くかの一日エピソード (前提知識ゼロ向け narrative)
+- [AI が書く知識ベースは、誰をどう助けたか](analyses/knowledge-base-usefulness-2026.md) — この wiki を 7 か月あまり使って分かったこと。4 つの物語（デプロイ・復帰・ライセンス・輪郭）から、効いた所と、うまくいかなかった所をまとめる
 - [meeting-minutes](sources/meeting-minutes.md) — 議事メモ Google Doc (2025-03 〜)、ingest 時の refresh protocol
 - [slack-logs-repository](sources/slack-logs-repository.md) — dd2030 Slack public channel log の新しい一次置き場。直近は mirror（raw の最新月と重なる rolling window。2026-10 時点で 75 日）、それより古い月は raw canonical（約 2 か月遅れ）を読む
 - [slack-dev-kouchouai-2026-q1](sources/slack-dev-kouchouai-2026-q1.md) など — `#2_開発_広聴ai` の Slack ログ source（他 quarter / channel は index.txt で `slack-` 検索）
