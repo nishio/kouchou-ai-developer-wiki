@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 02:49] filing-back | Kami とこの wiki の違い（知識と、行動の方針）を書いた
+
+- nishio が Slack に書いた経緯から。現場の視点が憲章だけにあり、約束と毎日の手順に届いていなかったことも残した
+- 更新: [[kami-of-kouchou-ai-charter-2026-12-20]]
+
 ## [2027-01-02 02:06] filing-back | 意見 11 件で Kami の憲章を直し、Devin で 1 日 1 回の知らせを始めた
 
 - 「広聴AI2027」の締め切り後の意見を読み、入れる理由とキーパーの仕事を書き直した。nishio「みんなボランティアなのでそんなことを保証することはできない」で、義務をなくした
