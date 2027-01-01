@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-02 02:06	filing-back	意見 11 件で Kami の憲章を直し、Devin で 1 日 1 回の知らせを始めた
 2027-01-01 00:57	filing-back	デプロイ詳細の置き場を、Google Drive から非公開 repo に変えた
 2027-01-01 00:20	filing-back	月次報告の 12 月分を区切った
 2027-01-01 00:16	filing-back	GitHub organization の管理者を絞った経緯と基準をまとめた
