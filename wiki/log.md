@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 04:30] filing-back | Kami の毎日の手順に現場の視点を足したことと、動機の説明を AI が書き切れなかったことを書いた
+
+- 更新: [[kami-daily-notice-with-devin-2027-01-01]]、[[kami-of-kouchou-ai-charter-2026-12-20]]
+
 ## [2027-01-02 04:23] filing-back | AI が書く知識ベースの有用性を、物語 3 本とまとめ 1 本にした
 
 - 助かったのは nishio と手元の AI。ほかの開発者が作業に使った記録は見つからず、速くなったかも測れていない
