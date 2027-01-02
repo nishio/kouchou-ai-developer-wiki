@@ -131,3 +131,4 @@ Jigsaw の CEO は、来年 30 の都市・地域に広げると [Fortune への
 - 2026-12-29: [#1397](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1397) の修正 PR [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を出した（未 merge）。同じ英語データで割り当てをやり直すと、欠けた 25 件が聞き直しですべて決まり、V-measure・ARI とも 1.0 になった（1 回だけの実行）。
 - 2026-12-29: 模擬陪審を実際の投票と比べた数字（[PR 126](https://github.com/Jigsaw-Code/sensemaking-tools/pull/126)）を反映した。採らないという判断は変わらない。
 - 2026-12-29: 割り当ての欠落の頻度を [[decision-model-assignment-2026-12-29]] で測り、反映した。
+- 2027-01-01: [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399) を merge した（main `a0937078`）。「未分類」の画面での見え方は [[llm-grouping-unassigned-view-check-2027-01-01]]。

@@ -309,3 +309,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 pytest -n 7 --dist 
 - **直し方**：図のまわりに足すものは、`ScatterChart` の枠の中でなく、外側の `Chart.tsx` に置く
 - **手元での回し方**：`test/e2e` で `CI=1 pnpm exec playwright test -c playwright.viewer-states.config.ts`。API は要らない。`next dev` が作るファイルは commit に入れない
 - スマホ幅は、最初はリスト表示になる。散布図を確かめる時は、表示を切り替えてから見る
+
+## Updates — 2027-01-02 LLM の応答の欠落を、偽の LLM サーバーで起こして画面まで確かめる
+
+- CLI の接続先を手元の偽のサーバーに向けると、外部の AI を呼ばずに、抽出から公開ビューアの表示まで通せる。応答を一部抜けば、欠落も起こせる。手順と注意は [[llm-grouping-unassigned-view-check-2027-01-01]]

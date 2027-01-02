@@ -39,7 +39,6 @@ sources:
   - 次に見ること：年表 10 件と月ごとの一行要約の、選び方と文面。年表の PR の merge 後に英語版（段階 3）へ進む
 - **KJ法のグループ編成（2026-12-24、進行中 `codex/kj-bottom-up`）**。一次判定と大きな束の再検討を分けたCLI試作を本体の公開ブランチに保存し、取得・実行手順を追記した。公開データ 1,093 枚での実行（2026-11-27）の結果も記録した。126 束になり、再検討 438 回のうち否決は 2 回、表札は 126 のうち 37 が同じ内容の言い換えだった。束の良し悪しは、人がまだ評価していない。[[kj-method-broadlistening-framing-2026-05-25]]
   - 手作業で束を組み替える案では、架空の窓口の意見3枚をKozanebaに渡し、表札つきの2枚と単独の1枚を読み込めることを確認した。広聴AIからの自動出力は未実装。
-- **処理時間と token 数の要約を表示するコマンド（[#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)、[#1308](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1308) の一部、2026-12-29、未 merge）**：`kouchou-usage-summary` で、モデルごとの処理時間と token 数を、共有できる形で表示する。保存も送信もしない。組織が分かる値は出さず、数字は丸める。次は merge と、PyPI への公開後の募集
 - **CLI で Claude を使う（[#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415)、[#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042) の最初の PR、2026-12-29、未 merge）**：抽出・ラベル・要約を Claude で行い、埋め込みは手元で計算する。管理画面からは選べない。設定が足りなければ、料金がかかる前に止まる。実際の Anthropic の API では未確認で、[#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414) で確認をお願いしている
 - **争点を探す CLI の試作（2026-12-29、試作扱い、draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419)）**：分析結果から、参加者の賛否が割れる点を探す。立場の分かっている 60 人では最大の対立を見つけ、賛否の取り違えは 0 人。実際の投票がある英語データでは、争点 6 件のうち 3 件が見かけの対立だった。両立する意見が多い争点を外す確認も試したが、別の 17 会話では外した 20 件中 18 件が本物の対立だったので、既定では外さず、ぶつかる意見の組を根拠として見せる形にした。同じ 17 会話では、争点 52 件中 47 件が投票でも逆向きだった。analysis-core には入れず、いったん試作として draft のまま置く（nishio の判断）。[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]
 
@@ -47,6 +46,8 @@ sources:
 
 2026-12 までの分は [[meeting-report-2026-12]] に移した。
 
+- **PR を 6 本 merge した（2027-01-01）**：外部からの [#1422](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1422)・[#1423](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1423)、README のリンク切れ [#1424](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1424)、依存の更新 [#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426)、処理時間と token 数の要約を表示する `kouchou-usage-summary`（[#1401](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1401)、送信も保存もしない）、割り当てが欠けた意見を聞き直す修正（[#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399)）。main の CI は成功。次は、要約のコマンドを PyPI に公開してからの募集
+- **「未分類」の画面を確かめ、階層図の絞り込みの不具合を Issue にした（2027-01-01）**：[#1427](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1427)。次に見ること：直し方の選択。[[llm-grouping-unassigned-view-check-2027-01-01]]
 - **見た目のための可視化を 2 つ試作（2027-01-02、個人 repo で公開）**。LLM が付けた短い言葉を並べる「言葉の雲」と、ボロノイツリーマップ。押すと意見に降りられ、画像として保存できる。本体に入れるかは未判断。次に見ること：本体の散布図などに画像保存ボタンを付けるか。[[team-mirai-2025-open-dataset]]
 - **依存ライブラリの alert 11 件を塞いだ（[#1425](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1425)・[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426)、2027-01-01 に main 済み）**：open は 0 件になった。修正版が出るたびに手で上げる形は変わらない。セキュリティ点検で残った対策の一覧は、非公開 repo に移した。次に見ること：担当の決まっていない対策を、誰が引き受けるか。[[security-maintenance]]
 - **GitHub organization の管理者を絞り、非公開の情報を置く repo を作った（2027-01-01）**：12-19 のセキュリティ点検がきっかけ。二要素認証を必須にし、基本権限を No permission に下げ、Owner を 11 人から 4 人にした。外す人は、この 1 年 GitHub で活動がないことだけで決めた。残りは、Team 作りと外部コラボレーターの見直し。[[github-org-permission-cleanup-2027-01-01]]
@@ -76,6 +77,7 @@ sources:
 
 ## 相談の候補
 
+- **OpenRouter 経由の 3 モデルを選べなくするか（2027-01-01、期限は 1 月 14 日）**：1 つは既に無く、1 つは OpenAI の終了と同時に使えなくなりそう。管理画面の初期値と接続確認の既定も含む。[#1304](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1304)、[[model-deprecation-check-2027-01-01]]
 - **12 月の調査と修正から残った判断**
   - 使ってよい AI プロバイダをサーバー側で制限する設定を作るか。[[fork-adoption-review-2026-12-29]]
   - ラベルを意見の文で書く案を [#882](https://github.com/digitaldemocracy2030/kouchou-ai/issues/882) の比較に足すか。[[sensemaker-comparison-2026-12-29]]
