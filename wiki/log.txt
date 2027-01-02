@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-02 15:41	filing-back	Kami が頼まれても Issue を作らなかった原因と、決まりの直し方を書いた
 2027-01-02 15:22	filing-back	意見をまとめる道具の透明性を 4 つの問いで比べ、Kami の最初の定期実行で分かったことを書いた
 2027-01-02 14:15	filing-back	モデルの提供終了の確認と、「未分類」の画面の確認を書いた
 2027-01-02 14:14	filing-back	依存の alert 11 件の対応と、override の説明の誤りを記録した

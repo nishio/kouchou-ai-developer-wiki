@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 15:41] filing-back | Kami が頼まれても Issue を作らなかった原因と、決まりの直し方を書いた
+
+- 止める文が 3 か所にあった。許可の一覧は 1 か所に置き、登録した指示には写しを書かない
+- 更新: [[kami-daily-notice-with-devin-2027-01-01]]
+
 ## [2027-01-02 15:22] filing-back | 意見をまとめる道具の透明性を 4 つの問いで比べ、Kami の最初の定期実行で分かったことを書いた
 
 - シン東京2050 で使われたのは Talk to the City であることを、GovTech東京の記事で確かめた
