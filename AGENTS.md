@@ -46,6 +46,8 @@ kouchou-ai-developer-wiki/
 - kouchou-ai の PR / Issue 番号は `[#NNN](https://github.com/digitaldemocracy2030/kouchou-ai/issues/NNN)` のリンクで書く。素の `#NNN` は Quartz がタグとして描画する。まとめて直す時は `python3 scripts/linkify_github_refs.py <自分のファイル>`（確認後 `--apply`。引数なしだと wiki 全体を書き換えるので、自分のファイルだけを引数で渡す）。log.md と frontmatter の `summary` には使わない
 - 「本物の API」のように、何を指すか複数に読める語は、対象の名前で書く（「広聴AI の API サーバー」「OpenAI の API」）。テストや CI の説明では、外部の AI を呼ぶか、利用料がかかるかも書く（「本物の API を通す E2E」が、有料の API を呼ぶテストに読めた）
 - 地の文に `<base>` のような山括弧の語を書くと、Quartz が HTML タグとして出力して CI（check_pages_links）が落ちる。山括弧を含む語はバッククォートで囲む
+- 表の中に、表示名つきの wikilink（`[[page\|表示名]]`）を書かない。`lint_wiki.py` が壊れたリンクとして数える。表示名が要る時は、表でなく箇条書きにする
+- 読み物で人の発言を引用する時は、Slack の原文や会話の記録を先に開いて写す。要約した言い方と引用を分け、「忘れていた」「誰も気づかなかった」のような内心や不在の断定は、確かめた範囲に直す
 - リリース記事や振り返りに「前の版との違い」「増えている」のような比較・傾向を書く時は、前の版の同じデータと照合してから書き、照合していなければ今回の事実だけを書く。GitHub の New Contributors 欄は、既存の貢献者が Copilot と併用した PR も初回として拾うことがあるので、それだけを新規の貢献者の根拠にしない
 
 ### 公開境界
@@ -169,7 +171,7 @@ CLI / analysis-core の pipeline 実験は、探索 corpus と採用判断用の
 **なぜ分離するか**: AI / LLM がナビゲーションに使うカタログは Markdown である必要がなく、機械可読な text で十分。一方で人間向けの index は curation の自由度が要り、増えるたびに onboarding 導線が埋もれない量に保ちたい。両者を 1 ファイルに同居させると、片方の都合がもう片方を圧迫する。
 
 ### Lint（健全性チェック）
-1. 機械的: `python3 scripts/lint_wiki.py`（孤立・壊れたリンク・未登録など）
+1. 機械的: `python3 scripts/lint_wiki.py`（孤立・壊れたリンク・未登録など）。問題を見つけても終了コードは 0 なので、`&&` や `set -e` では止まらない。push の前に、出力の「壊れたwikilink」が 0 かを見る（2027-01-02 に、4 件出ているのを見る前に push した）
 2. 意味的: 矛盾・stale claim・概念ページ不足・新質問の提案
 3. **無検出 lint は log に記録しない**。lint で実際に問題を検出して直した場合のみ、何を直したかを `filing-back` として log.md に書く。`scripts/refresh_logs.py` は `type=lint` の entry を自動で除外するので、間違って書いても次回 refresh で消える
 

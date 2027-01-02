@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 14:13] filing-back | 「重なる輪郭」の解釈を本人に確かめ、lint と引用の注意を AGENTS.md に足した
+
+- 採用した方式が当時の二人の言い分を両方満たす、という見方は、nishio も合っていると確認した。[[overlapping-outlines-story-2026-11-25]]
+- lint は壊れたリンクがあっても終了コード 0 で終わる。push の前に出力を見る
+
 ## [2027-01-02 04:53] filing-back | 言葉の雲とボロノイツリーマップを個人 repo のカタログに足した
 
 - 分析でなく見た目の価値を足す試作。どちらも押すと意見と出典に降りられ、画像として保存できる
@@ -767,38 +772,3 @@
 
 - [#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) を作り、[#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) に Linux での確認結果と Mac での手順をコメントした。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
 - 次：[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) で、本文だけを隠すか、意見ごと隠すかを決める
-
-## [2026-12-26 14:12] filing-back | 古いレポートの複製で hidden_properties が消える件の修正が main に入った
-
-- [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343)（`b17b1b13`）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
-- [#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) を Linux の aarch64（Neoverse-N1）の Docker で試した。`NUMBA_CPU_NAME=generic` の有無によらずレポート作成が通り、元のエラーは再現しなかった。次は Apple Silicon の Mac での確認
-
-## [2026-12-26 13:58] filing-back | 古いレポートの複製で hidden_properties が消えるのを直す PR を出した
-
-- [#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：`hidden_properties` を指定した新しい分析が集計でエラーになる件を、[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) と合わせてどう直すかを決める
-
-## [2026-12-26 13:57] filing-back | 次のリリースノートの下書きを本体の GitHub Releases に作った
-
-- 入力プラグインに有効化の設定が要ること（[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1341)）を「更新時の注意」に書いた。下書きは非公開で、タグ名は仮。[[meeting-report-draft]] を更新
-- 次：リリース時に正しい版のタグ名に直し、ほかの変更点と [#1178](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1178) の告知文を足す
-
-## [2026-12-26 13:56] filing-back | website の週次レポートに見出しを付け、サイト内検索から外す PR を出した
-
-- [website PR #249](https://github.com/digitaldemocracy2030/website/pull/249)（未 merge）。[website #246](https://github.com/digitaldemocracy2030/website/issues/246) の段階 2。検索から外す指定は、メニューやフッターの語でも当たるので、本文だけでなくページ全体に付けた。[[meeting-report-draft]] を更新
-- 次：年表の [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247) が入ったら、英語版（段階 3）へ進む
-
-## [2026-12-26 13:52] filing-back | 狭い画面の崩れとコンテナに渡る値の確かめ方をテストのページに書いた
-
-- [#1337](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1337) と [#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) の確認で使った方法を [[testing]] に追記。[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) はガイドの修正が済み、merge 前に残るのは本物の 1Password での Docker 版の確認だけ。[[meeting-report-draft]] を更新
-- 次：Docker 版の確認の結果を見て、[#1322](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1322) を merge するかを決める
-
-## [2026-12-26 13:43] filing-back | テスト追加で見つかった不具合の修正がすべて main に入った
-
-- [#1338](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1338)・[#1339](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1339)・[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1340)・[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1341)・[#1342](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1342) を merge（`aa609b9b`）し、[#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) を閉じた。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：リリースノートに、YouTube の取り込みに有効化の設定が要ることを書く
-
-## [2026-12-26 05:32] filing-back | テスト追加で見つかった不具合の残り 19 件に、修正 PR を 5 本出した
-
-- [#1333](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1333)・[#1334](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1334)・[#1335](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1335) の分。[#1338](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1338)・[#1339](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1339)・[#1340](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1340)・[#1341](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1341)・[#1342](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1342)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：CI とレビューの指摘を見て merge するかを決める。提供終了のモデルのままの再利用を止める仕様でよいかも確かめる

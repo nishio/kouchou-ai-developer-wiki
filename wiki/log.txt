@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-02 14:13	filing-back	「重なる輪郭」の解釈を本人に確かめ、lint と引用の注意を AGENTS.md に足した
 2027-01-02 04:53	filing-back	言葉の雲とボロノイツリーマップを個人 repo のカタログに足した
 2027-01-02 04:30	filing-back	Kami の毎日の手順に現場の視点を足したことと、動機の説明を AI が書き切れなかったことを書いた
 2027-01-02 04:23	filing-back	AI が書く知識ベースの有用性を、物語 3 本とまとめ 1 本にした
