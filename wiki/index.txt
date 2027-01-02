@@ -457,6 +457,7 @@ team-mirai-local-llm-quality-2026-11-10	analysis	analyses/team-mirai-local-llm-q
 three-issues-progress-2026-09-09	analysis	analyses/three-issues-progress-2026-09-09.md	未担当の#130・#518・#395を選び、貢献ガイド#941・静的artifact#942・エラー復帰E2E#943を作成。3件とも2026-10-05にmerge済み。残件を区別して記録
 tokoroten-algorithm-discussion-retrospective	analysis	analyses/tokoroten-algorithm-discussion-retrospective.md	tokoroten とのアルゴリズム議論は、クラスタリング手法の優劣ではなく、散布図プロダクト・深い分析・説明責務・運用ワークフローを分け直す議論だった
 tokoroten-spectral-clustering-reading	analysis	analyses/tokoroten-spectral-clustering-reading.md	tokoroten の spectral clustering メモは、TTTC を『高次元で正しく切る手法』ではなく『UMAP が作る 2D 形状を前提に切る散布図寄りの手法』として理解していた点が重要
+transparency-of-opinion-tools-2027-01-02	analysis	analyses/transparency-of-opinion-tools-2027-01-02.md	結果を見られるか、まとめから元の意見へたどれるか、選ぶ基準が書かれているか、直せるか、の4つの問いで、広聴AI・いどばた政策・いどばたビジョン・みらい議会を、公開のコードと資料で比べた。シン東京2050 で使われたのは広聴AI ではなく Talk to the City であることも、一次資料で確かめた
 trial-and-error-burden-reduction-2026-05-29	analysis	analyses/trial-and-error-burden-reduction-2026-05-29.md	`#221` 系は単一機能ではなく、作成前確認、API/billing preflight、入力検証、進捗可視化、再利用の5面で「怖くて試せない」「失敗理由が分からない」「やり直しが高い」を減らすテーマである
 tttc-to-analysis-core-history	analysis	analyses/tttc-to-analysis-core-history.md	TTTC の clone / CUI 前提から、Web UI で包んだ広聴AI、さらに PyPI の analysis-core をサーバが呼ぶ現在形までの入口設計の変遷
 umap-seed-history	analysis	analyses/umap-seed-history.md	UMAP / k-means の seed 固定は「完全再現性を実現した仕組み」ではなく、「見た目の揺れを少しでも抑えたい要求」から生まれ、後に並列性とのトレードオフとして見直された

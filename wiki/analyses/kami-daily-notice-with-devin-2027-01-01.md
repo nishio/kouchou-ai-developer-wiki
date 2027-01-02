@@ -70,11 +70,21 @@ API から起動したセッションは repo を読めたのに、同じ仕事�
 
 **憲章に価値観を書いても、毎日の行動には自動で届かない。** エージェントは憲章も読むが、実際に選ぶときに当てはめるのは手順に書いた基準になりやすい（解釈）。
 
+## 最初の定期実行（2027-01-02 9:04）と、その日に分かったこと
+
+[記録](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/blob/main/daily/2027-01-02.md)。[#1420](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1420)、[#1421](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1421)、[#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414) を挙げた。
+
+- **Slack だけに書いた返事が、次の回に反映された。** nishio が前日のスレッドに書いた「AI が確認できるのでは」「無機質すぎる」を受け、[#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396) を外し、口調をやわらげた。前日に挙げたものは繰り返さなかった
+- **答えが Issue に届かず、止まった。** Kami は「Slack で返事があった」として候補から外すだけで、Issue を見た人には返事が無いように見える。そこで、Slack で出た答えの要約とリンクを Issue にコメントすることを、試しに認めた（nishio の判断、[`d45b006`](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/commit/d45b006)。2027-01-03 の回から）
+- **足した価値観が、飾りの言葉になった。** 「現場の困りごとを先に」と手順に足すと、開発の参加者の思いつきを「現場からの提案」と呼んだ。だれのどんな困りごとかが書いてある時だけ使う、と直した
+- **了承を「決定ではない」と書いた。** コメントの文案を、何も書き込まない試しで作らせると、メンテナーの「実装して merge まで進めてよい」まで「決定ではなく、Slack で出た考えです」としていた。手順の書き方が原因で、2027-01-02 の時点ではまだ直していない
+- **「進めてよい」と言われても、動く人がいない。** Kami は本体のコードを触れない決まりなので、[#1420](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1420) と [#1421](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1421) は了承の後も止まっている
+- **利用量が分からない。** 2 日で 7 回動かし、うち 5 回は動作確認だった。API の表示はどれも 0 で、金額はつかめていない。Devin は団体の従量課金なので、動作確認の回数も費用になる。把握する道具の [Issue](https://github.com/digitaldemocracy2030/kami-of-kouchou-ai/issues/1) がある
+
 ## Open Questions
 
 - 知らせがきっかけで、止まっていた返事や判断が進むか。3 月末に続けるかを決める材料になる
 - 毎日出すと、読まれなくならないか
-- Slack のスレッドに書いた「要らない」「ちがう」が、次の回に本当に反映されるか（手順には書いたが、試していない）
 - [#1304](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1304)（モデルの提供終了の検知）を、GitHub Actions で作るか、Kami の仕事として試すか
 - サービスユーザーの鍵の期限が切れたとき、そのユーザーが作った定期実行も止まるか（確かめていない）
 
@@ -82,3 +92,4 @@ API から起動したセッションは repo を読めたのに、同じ仕事�
 
 - 2027-01-02: 初回作成。定期実行の最初の回（2027-01-02 9:00）より前の記録
 - 2027-01-02: 「手順に足した価値観」の節を足した。まだ最初の回（9:00）の前
+- 2027-01-02: 「最初の定期実行」の節を足した。スレッドへの返事が次の回に反映されるかは、反映されたので Open Questions から外した

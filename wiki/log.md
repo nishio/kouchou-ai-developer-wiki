@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 15:22] filing-back | 意見をまとめる道具の透明性を 4 つの問いで比べ、Kami の最初の定期実行で分かったことを書いた
+
+- シン東京2050 で使われたのは Talk to the City であることを、GovTech東京の記事で確かめた
+- 広聴AI 2027 の次の募集は、だれに何を聞くかを考えている途中で、保留
+- 新規: [[transparency-of-opinion-tools-2027-01-02]]。更新: [[kami-daily-notice-with-devin-2027-01-01]]、[[idobata-bot]]
+
 ## [2027-01-02 14:15] filing-back | モデルの提供終了の確認と、「未分類」の画面の確認を書いた
 
 - 新規: [[model-deprecation-check-2027-01-01]]、[[llm-grouping-unassigned-view-check-2027-01-01]]。2027-01-01 の merge 6 本を [[meeting-report-draft]] などに反映した
@@ -763,23 +769,3 @@
 
 - [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を merge。[[meeting-report-draft]]・[[mutation-testing-api-admin-viewer-2026-12-25]]・[[v5-stable-release-readiness-2026-12-25]] を main 済みに更新
 - 次：[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) の改名の判断と、[#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) の Apple Silicon の Mac での確認
-
-## [2026-12-26 14:38] filing-back | hidden_properties の修正 PR に、数値の書き方の違いへの対応を足した
-
-- [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（未 merge）のレビューの指摘を反映し、[[mutation-testing-api-admin-viewer-2026-12-25]] に記録した
-- 次：[#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) の CI を見て、merge するかを決める
-
-## [2026-12-26 14:27] filing-back | 削除済みの extraction.categories を早めに止める PR を出した
-
-- [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346)（未 merge）。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：[#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) の CI とレビューの指摘を見て、merge するかを決める
-
-## [2026-12-26 14:20] filing-back | hidden_properties を「本文だけを隠す」設定と決め、修正 PR を出した
-
-- [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) に決定を記録し、[#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) の修正 PR [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)（未 merge）を出した。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：設定の名前を実態に合わせて変えるかを、v5.0 までに決める
-
-## [2026-12-26 14:16] filing-back | 次のリリースノートの下書きに、v4.2.1 より後の変更をまとめた
-
-- 本体の main `b17b1b13` までの PR を、更新時の注意・新しくできること・直した不具合に分けて書いた（非公開の下書き、版は未定）。v4.2.1 に入っている変更と、テスト・CI は除いた
-- 次：版を決めたら、タグ名・タイトル・変更一覧のリンクを直す。`b17b1b13` より後に入った変更も足す
