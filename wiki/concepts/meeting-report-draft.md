@@ -41,6 +41,8 @@ sources:
   - 手作業で束を組み替える案では、架空の窓口の意見3枚をKozanebaに渡し、表札つきの2枚と単独の1枚を読み込めることを確認した。広聴AIからの自動出力は未実装。
 - **CLI で Claude を使う（[#1415](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1415)、[#1042](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1042) の最初の PR、2026-12-29、未 merge）**：抽出・ラベル・要約を Claude で行い、埋め込みは手元で計算する。管理画面からは選べない。設定が足りなければ、料金がかかる前に止まる。実際の Anthropic の API では未確認で、[#1414](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1414) で確認をお願いしている
 - **争点を探す CLI の試作（2026-12-29、試作扱い、draft PR [#1419](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1419)）**：分析結果から、参加者の賛否が割れる点を探す。立場の分かっている 60 人では最大の対立を見つけ、賛否の取り違えは 0 人。実際の投票がある英語データでは、争点 6 件のうち 3 件が見かけの対立だった。両立する意見が多い争点を外す確認も試したが、別の 17 会話では外した 20 件中 18 件が本物の対立だったので、既定では外さず、ぶつかる意見の組を根拠として見せる形にした。同じ 17 会話では、争点 52 件中 47 件が投票でも逆向きだった。analysis-core には入れず、いったん試作として draft のまま置く（nishio の判断）。[[crux-upper-groups-prototype-2026-12-29]]、[[crux-pair-check-2026-12-29]]
+- **意見検索で一致した文言を強調する（[#1421](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1421)、PR [#1430](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1430)、2027-01-03、未 merge）**：リストでは背景色、散布図の吹き出しでは太字で、検索語と一致した箇所を示す。一致の規則は絞り込みと同じ。手元の画面で確認済み、CI は成功。CodeRabbit が回数の上限でまだレビューしていないので、通ってから merge する
+- **LLM 直接グルーピングのレポートで「濃い意見」の絞り込みを出さない（[#1427](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1427)、PR [#1431](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1431)、2027-01-03、未 merge）**：Issue の案 B（ビューア側の手当て）。直す前は、10 グループの見本で、件数が少ないほうから 2 つだけが「濃い意見」として残った。作成済みのレポートにも効くのはビューア側の手当てだけなので、案 A（分析の側で密度を計算する）より先に要ると考えた（AI の判断）。結果の見え方が変わるので、人の確認を待つ。次に見ること：出さない形でよいか、値そのものをどうするか
 
 ## 今月済んだこと
 
@@ -53,6 +55,9 @@ sources:
 - **GitHub organization の管理者を絞り、非公開の情報を置く repo を作った（2027-01-01）**：12-19 のセキュリティ点検がきっかけ。二要素認証を必須にし、基本権限を No permission に下げ、Owner を 11 人から 4 人にした。外す人は、この 1 年 GitHub で活動がないことだけで決めた。残りは、Team 作りと外部コラボレーターの見直し。[[github-org-permission-cleanup-2027-01-01]]
 
 - **AI が書く知識ベースの有用性をまとめた（2027-01-02）**：developer-wiki を 7 か月あまり使った経験を、物語 3 本（復帰・ライセンス・輪郭）とまとめ 1 本にした。助かったのは nishio と手元の AI で、ほかの開発者が作業に使った記録は見つからなかった。次に見ること：ほかの人に使ってもらえない理由。[[knowledge-base-usefulness-2026]]
+- **「よくあるご質問」の各項目に直接リンクできるようにした（[#1420](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1420)、PR [#1429](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1429)、2027-01-03 に main 済み）**：`/faq#scatter-axes` のような URL で、その項目が開いた状態で表示される。散布図の下の一行から、軸についての項目へ行ける。main の CI とデプロイは成功
+- **Dependabot のメジャー更新 4 本を調べた（2027-01-03、merge はしていない）**：lefthook 2（[#1411](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1411)）と TypeScript 7（[#1413](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1413)）は、手元で今の main に載せて確かめ、merge してよいと判断した（AI の判断）。jest-environment-jsdom 30（[#1410](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1410)）は、テスト 2 ファイルに `@jest-environment node` を足せば通る。Biome 2（[#1412](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1412)）は、設定の移行と 163 ファイルの変更が要る。CodeRabbit は Dependabot の PR をレビューしない（check が skipped になる）。次に見ること：4 本をどうするか
+- **次の意見募集の案と、問い合わせ先が働いていないこと（2027-01-03、AI の案）**：公開ビューアの「お問い合わせ」が案内する Slack のチャンネルには、開設以来、利用者の質問が 1 件も来ていなかった。使う人には、計画への賛否ではなく直近の体験を 5 問で聞く案を書いた。[[next-opinion-call-design-2027-01-03]]
 
 ## これから確かめること
 
@@ -60,7 +65,7 @@ sources:
   - 脆弱性ごとの Issue を、2027-01-01 に作った非公開 repo で始める。書く項目の案は [[security-maintenance]] にあり、採用するかは未定。[[zenn-ubie-security-factory-2026-12-21]]
   - LLM 直接グルーピングで割り当てが欠けた意見を先頭のグループに混ぜない修正 [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399)（未 merge）のレビュー
   - 「投票で確かめたい文」の候補を書き出す CLI [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400)（draft）を、投票で試す場探し。2027 年 3 月末までに投票の予定が立たなければ閉じる。[[common-ground-statement-design-2026-12-29]]
-  - テストの抜けと説明の食い違いの 3 件（[#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)・[#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)・[#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)、未着手）。文書を直すだけの [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418) から始めるのがよい（AI の案）
+  - テストの抜けと説明の食い違いの 3 件（[#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)・[#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)・[#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)、未着手）。[#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416) と [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418) は範囲が小さいので、新しく来る人の最初の仕事の候補として残した（2027-01-03、AI の案。易しい仕事を先に片付けると入口が減る、という nishio の 01-02 の指摘を受けた）。[#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417) は、止めてよいかの材料として、手元にある過去の出力 478 件を調べ、意見 ID の食い違いも重複も 0 件だった（止める検査を入れても、この 478 件は止まらない）
   - 2027-01-01 以降に、Gemini 3.8 Flash の新しい単価が管理画面に出るか（[#1396](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1396)）
   - 一覧を読めない時の 503（[#1391](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1391)）：実際の Azure での動作と、503 の間もキャッシュ済みの公開ページが残ること。上書き前の版を残す設定、新旧の API が重なる間の上書き防止と合わせて [#1398](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1398) にまとめた（[#973](https://github.com/digitaldemocracy2030/kouchou-ai/issues/973) は close）
   - 検証のお願いへの返事：Azure の `make azure-fix-admin`（[#1383](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1383)）、1Password からのキーの受け渡し（[#1387](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1387)）
@@ -77,6 +82,7 @@ sources:
 
 ## 相談の候補
 
+- **公開ビューアの「お問い合わせ」の行き先（2027-01-03、AI の提案）**：いまは Slack の「6_ホストユーザー相談」を案内しているが、使われていない。候補は、GitHub の Issue、コミュニティへの参加の案内と「開発_広聴AI」、その両方。「迅速にサポート」の約束も、守れる文面に直す。[[next-opinion-call-design-2027-01-03]]
 - **OpenRouter 経由の 3 モデルを選べなくするか（2027-01-01、期限は 1 月 14 日）**：1 つは既に無く、1 つは OpenAI の終了と同時に使えなくなりそう。管理画面の初期値と接続確認の既定も含む。[#1304](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1304)、[[model-deprecation-check-2027-01-01]]
 - **12 月の調査と修正から残った判断**
   - 使ってよい AI プロバイダをサーバー側で制限する設定を作るか。[[fork-adoption-review-2026-12-29]]

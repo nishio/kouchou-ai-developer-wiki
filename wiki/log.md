@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-03 03:48] filing-back | 次の意見募集でだれに何を聞くかの案と、問い合わせ先が働いていないことを書いた
+
+- 公開ビューアの「お問い合わせ」が案内するチャンネルには、開設以来、利用者の質問が 0 件だった。聞く前に入口を直す
+- 新規: [[next-opinion-call-design-2027-01-03]]。更新: [[meeting-report-draft]]（PR 3 本、Dependabot の 4 本、残した Issue）
+- 次：「お問い合わせ」の行き先と、意見募集の目的の 1 文を決める
+
 ## [2027-01-02 15:41] filing-back | Kami が頼まれても Issue を作らなかった原因と、決まりの直し方を書いた
 
 - 止める文が 3 か所にあった。許可の一覧は 1 か所に置き、登録した指示には写しを書かない
@@ -748,29 +754,3 @@
 
 - [[bend2rattle-survey-2026-12-27]] を追加。導入は勧めず、LLM の周りの判定に法則を書く、変異ごとに捕まえるべき検査を指定する、未確認を決まった欄に残す、の 3 点を提案。手元では動かしていない
 - 次：法則の候補のうち、既存のテストが確かめているものを調べる
-
-## [2026-12-27 01:58] filing-back | hidden_properties を改名する PR を出した
-
-- 新しい名前は `hide_original_comments_where`。[#1347](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1347)（未 merge）が入ると [#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) が閉じる。[[v5-stable-release-readiness-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：CI とレビューの指摘を見て、merge するかを決める
-
-## [2026-12-27 01:53] filing-back | DD2030 の月ごとの主な動きを、根拠の週次レポートつきでまとめた
-
-- 公式サイトの年表の [website PR #247](https://github.com/digitaldemocracy2030/website/pull/247)（未 merge）に付けた月ごとの一行要約 14 か月分と根拠を [[dd2030-monthly-activity-2025-03-2026-04]] に残した。いどばたの項目は v2.0.0 に差し替えた。[[website-kouchou-ai-case-live-2026-06-30]]・[[meeting-report-draft]] を更新
-- 次：年表と一行要約の話題の選び方を人が確かめ、merge 後に英語版へ進む
-
-## [2026-12-27 01:53] filing-back | リリースノートの下書きの扱い方と、PyPI 版に hidden_properties の修正が無いことを記録した
-
-- [[versioning-strategy]] に、変更点の数え方と下書きを更新する時の注意を足した
-- [[mutation-testing-api-admin-viewer-2026-12-25]] に、PyPI の analysis-core 0.4.0 は [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)・[#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) より前の版だと足した
-- 次：analysis-core の次の版をいつ出すかを決める
-
-## [2026-12-27 01:00] filing-back | 次のリリースノートの下書きに、hidden_properties と extraction.categories の修正を足した
-
-- [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345)・[#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を「直した不具合」に書き、[#1343](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1343) の「エラーで止まることがある」という説明を消した。下書きは本体の main `a128a77a` までを含む（非公開、版は未定）
-- 次：`a128a77a` より後に入った変更を足す。版を決めたら、タグ名・タイトル・変更一覧のリンクを直す
-
-## [2026-12-27 00:59] filing-back | hidden_properties と extraction.categories の修正が main に入った
-
-- [#1345](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1345) と [#1346](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1346) を merge。[[meeting-report-draft]]・[[mutation-testing-api-admin-viewer-2026-12-25]]・[[v5-stable-release-readiness-2026-12-25]] を main 済みに更新
-- 次：[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) の改名の判断と、[#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) の Apple Silicon の Mac での確認
