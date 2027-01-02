@@ -3,6 +3,17 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 14:14] filing-back | 依存の alert 11 件の対応と、override の説明の誤りを記録した
+
+- override を範囲の指定にしても、Dependabot は間接の依存を上げられない（12-04 の結論のとおり）。本体の PR に書いた逆の説明を訂正した。[[security-maintenance]]
+- 手で lockfile を作る時に公開直後の版を避ける手順と、管理画面のテストの時間切れを [[gotchas]] に足した
+- 次に見ること：非公開 repo に移した対策の担当
+
+## [2027-01-02 14:14] filing-back | 脆弱性ごとの Issue に書く項目の案と、公開直後の版を避ける設定の着手順を残した
+
+- 項目の案は [[security-maintenance]]、着手順は [[zenn-ubie-security-factory-2026-12-21]] に書いた。どちらも AI の案で、採用は未定
+- 次：項目の案を採用するか、`requirements.lock` の `--exclude-newer` から始めるかを決める
+
 ## [2027-01-02 14:13] filing-back | 「重なる輪郭」の解釈を本人に確かめ、lint と引用の注意を AGENTS.md に足した
 
 - 採用した方式が当時の二人の言い分を両方満たす、という見方は、nishio も合っていると確認した。[[overlapping-outlines-story-2026-11-25]]
@@ -767,8 +778,3 @@
 
 - 本体の main `b17b1b13` までの PR を、更新時の注意・新しくできること・直した不具合に分けて書いた（非公開の下書き、版は未定）。v4.2.1 に入っている変更と、テスト・CI は除いた
 - 次：版を決めたら、タグ名・タイトル・変更一覧のリンクを直す。`b17b1b13` より後に入った変更も足す
-
-## [2026-12-26 14:13] filing-back | hidden_properties の不具合を Issue にし、aarch64 の件に確認の手順を書いた
-
-- [#1344](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1344) を作り、[#898](https://github.com/digitaldemocracy2030/kouchou-ai/issues/898) に Linux での確認結果と Mac での手順をコメントした。[[mutation-testing-api-admin-viewer-2026-12-25]]・[[meeting-report-draft]] を更新
-- 次：[#1180](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1180) で、本文だけを隠すか、意見ごと隠すかを決める

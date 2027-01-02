@@ -77,3 +77,4 @@ Ubie は、AI で侵入テストをするシステムと、見つかった脆弱
 ## Updates
 
 - 2027-01-01: 非公開 repo ができた。脆弱性ごとの Issue は、これから始める。[[github-org-permission-cleanup-2027-01-01]]
+- 2027-01-02: 脆弱性ごとの Issue に書く項目の案を [[security-maintenance]] に置いた。Open Questions の 3 つは、どれも未着手。本体の main `a0937078`（2027-01-01）でも pnpm は 9.15.4 のままで、`requirements.lock` を作るコマンドに `--exclude-newer` は付いていない。着手するなら `requirements.lock` からがよい（AI の案）。CI と docs 用の requirements ですでに使っている方法で、pnpm の版を上げるより変更が小さい

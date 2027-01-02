@@ -44,6 +44,15 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - lockfile / override の PR は admin / public-viewer の単体テストと build で回帰確認してから出す。
 - reviewer request・approval 催促・admin merge のような人間 attention を使う操作は AI が独断で行わず、明示指示がある時のみ進める。merge 手順の詳細は [[contributing]]。
 
+### 脆弱性ごとの Issue に書く項目（AI の案、2027-01-02。未採用）
+
+脆弱性ごとの Issue は、非公開 repo で始めることになっている。書く項目の案は次の 4 つ。
+
+- **影響の有無**：広聴AI の使い方で実際に影響を受けるか。そう判断した根拠
+- **修正版の公開状況**：修正版が registry に実際に出ているか。確かめた日も書く
+- **対応 PR**：公開 repo の PR へのリンク。PR の側からは非公開の Issue の中身に触れない
+- **次に確かめる日**：返事待ち・CI 待ち・上流待ちのまま止まるのを防ぐ。Ubie の仕組みで効いていたフォローアップを、日付 1 つで代える（[[zenn-ubie-security-factory-2026-12-21]]）
+
 ## 公開境界ポリシー（明文化）
 
 **脆弱性の具体詳細は公開 wiki に書かない。** 具体的には、CVE / GHSA ID、CVSS、影響を受ける package 名と version range、再現手順を転記しない。公開 wiki に残すのは次の粒度まで。
@@ -70,6 +79,7 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 
 - Dependabot alerts の確認頻度と担当を、週次の定期確認として固定するか
 - 手作業やエージェントによる lockfile の更新でも、公開直後の版を避ける設定を入れるか。Dependabot の `cooldown` はここには効かない。[[zenn-ubie-security-factory-2026-12-21]]
+  - 設定はまだ無い。2027-01-02 の時点では、手で確かめる手順を [[gotchas]] に置いている
 - CodeQL action runtime（node バージョン等）の deprecation 保守を、誰がいつ見るかの運用化
 - `pnpm.overrides` の完全固定（例 `"follow-redirects": "1.16.1"`）は、次の修正版が出るたびに Dependabot の security update が `security_update_not_possible` で失敗し、人間が手で上げるまで main の Actions に赤が残る（2026-10-23〜11-07 に実際に起きた）。vulnerable range に合わせた範囲 override（[[gotchas]] の定石）に揃えれば Dependabot が自力で lockfile を上げられるのか、を問いにしていた（PR [#1188](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1188)）
   - 決着（2026-12-04）: 範囲 override に揃えても、Dependabot は transitive 依存の security update を出せない（override の形では解決しない）。根拠は下の Updates の 12-04 の 2 つ目
@@ -102,3 +112,8 @@ CodeQL と Dependabot は補完関係にある。CodeQL は **自分たちのコ
 - 2026-12-30: 脆弱性ごとの Issue で対応の経緯を残すやり方は、非公開 repo を作ってから始める（nishio。作るのは 2027-01-01 以降の近いうち）。公開 wiki と公開 repo に書く範囲は変わらない。[[zenn-ubie-security-factory-2026-12-21]]
 - 2027-01-01: 二要素認証を必須にし、organization の基本権限と Owner を絞ったうえで、非公開 repo を作った。脆弱性ごとの Issue は、これからここで始める。[[github-org-permission-cleanup-2027-01-01]]
 - 2026-12-31（2026-10 の作業から補足）: **alert を見張るだけでは、公開直後の勧告を拾えない**。2026-10-22 に公開された、公開ビューアの直接依存の勧告は、10-24 の時点で Dependabot の alert にも自動 PR にも出ていなかった。GitHub Advisory Database と npm の版を直接照らして気づき、[#1127](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1127) で上げた。外に公開しているアプリの直接依存は、alert が 0 件でも Advisory Database を見る。「上流の修正待ち」と書く前に、修正版が出ていないかも確かめる（この時は、修正版があるのに上流待ちに分類されていた）
+- 2027-01-02: 脆弱性ごとの Issue に書く項目の案（AI の案、未採用）を「対応の粒度と進め方」に足した
+- 2027-01-02: 2026-12-30 以降に出た npm の alert 11 件を、[#1425](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1425) と [#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426) で塞いだ（2027-01-01 に open 0 件を確認）。[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426) で上げた 3 つは jest 経由でだけ使われ、本番用の依存には出てこなかった。home issue は立てずに済ませた
+  - **1 本目の merge の直後に、別の 7 件が開いた。** 1 本目が原因ではなく、公開済みの勧告が、lockfile の読み直しの時に alert になったもの。「塞いだ」と言う前に、merge 後の open の件数をもう一度見る。main の「Dependabot Updates」の失敗も、この新しい alert への自動更新が通らなかったもので、デプロイやテストの失敗とは別だった
+  - **訂正：[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426) の「範囲の指定に変えたので、次から Dependabot が自分で上げられる」という説明は誤り。** 上の 12-04 の結論のとおり、override の形を変えても、Dependabot は transitive 依存を上げられない。今回の失敗の実行ログでも、版を付けた `pnpm update <pkg>@<版>` を走らせて、版が変わらずに終わっていた。[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426) の override は `^` の形で残っているが、害は無く、修正版が出たら人（かエージェント）が上げる点はこれまでと同じ
+  - 誤った理由：作業したエージェントが、このページと [[gotchas]] を読まずに、失敗のログの「上げられる最新の版」だけから原因を推測した。依存の alert を触る前に、この 2 ページを読む

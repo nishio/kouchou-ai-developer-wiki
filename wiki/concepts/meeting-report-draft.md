@@ -48,6 +48,7 @@ sources:
 2026-12 までの分は [[meeting-report-2026-12]] に移した。
 
 - **見た目のための可視化を 2 つ試作（2027-01-02、個人 repo で公開）**。LLM が付けた短い言葉を並べる「言葉の雲」と、ボロノイツリーマップ。押すと意見に降りられ、画像として保存できる。本体に入れるかは未判断。次に見ること：本体の散布図などに画像保存ボタンを付けるか。[[team-mirai-2025-open-dataset]]
+- **依存ライブラリの alert 11 件を塞いだ（[#1425](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1425)・[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426)、2027-01-01 に main 済み）**：open は 0 件になった。修正版が出るたびに手で上げる形は変わらない。セキュリティ点検で残った対策の一覧は、非公開 repo に移した。次に見ること：担当の決まっていない対策を、誰が引き受けるか。[[security-maintenance]]
 - **GitHub organization の管理者を絞り、非公開の情報を置く repo を作った（2027-01-01）**：12-19 のセキュリティ点検がきっかけ。二要素認証を必須にし、基本権限を No permission に下げ、Owner を 11 人から 4 人にした。外す人は、この 1 年 GitHub で活動がないことだけで決めた。残りは、Team 作りと外部コラボレーターの見直し。[[github-org-permission-cleanup-2027-01-01]]
 
 - **AI が書く知識ベースの有用性をまとめた（2027-01-02）**：developer-wiki を 7 か月あまり使った経験を、物語 3 本（復帰・ライセンス・輪郭）とまとめ 1 本にした。助かったのは nishio と手元の AI で、ほかの開発者が作業に使った記録は見つからなかった。次に見ること：ほかの人に使ってもらえない理由。[[knowledge-base-usefulness-2026]]
@@ -55,7 +56,7 @@ sources:
 ## これから確かめること
 
 - **本体**
-  - 脆弱性ごとの Issue を、2027-01-01 に作った非公開 repo で始める。[[zenn-ubie-security-factory-2026-12-21]]
+  - 脆弱性ごとの Issue を、2027-01-01 に作った非公開 repo で始める。書く項目の案は [[security-maintenance]] にあり、採用するかは未定。[[zenn-ubie-security-factory-2026-12-21]]
   - LLM 直接グルーピングで割り当てが欠けた意見を先頭のグループに混ぜない修正 [#1399](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1399)（未 merge）のレビュー
   - 「投票で確かめたい文」の候補を書き出す CLI [#1400](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1400)（draft）を、投票で試す場探し。2027 年 3 月末までに投票の予定が立たなければ閉じる。[[common-ground-statement-design-2026-12-29]]
   - テストの抜けと説明の食い違いの 3 件（[#1416](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1416)・[#1417](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1417)・[#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418)、未着手）。文書を直すだけの [#1418](https://github.com/digitaldemocracy2030/kouchou-ai/issues/1418) から始めるのがよい（AI の案）
