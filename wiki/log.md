@@ -3,9 +3,14 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 14:15] filing-back | モデルの提供終了の確認と、「未分類」の画面の確認を書いた
+
+- 新規: [[model-deprecation-check-2027-01-01]]、[[llm-grouping-unassigned-view-check-2027-01-01]]。2027-01-01 の merge 6 本を [[meeting-report-draft]] などに反映した
+- 次：OpenRouter 経由の 3 モデルの扱いを、1 月 14 日までに決める
+
 ## [2027-01-02 14:14] filing-back | 依存の alert 11 件の対応と、override の説明の誤りを記録した
 
-- override を範囲の指定にしても、Dependabot は間接の依存を上げられない（12-04 の結論のとおり）。本体の PR に書いた逆の説明を訂正した。[[security-maintenance]]
+- override を範囲の指定にしても、Dependabot は間接の依存を上げられない（12-04 の結論のとおり）。#1426 の説明は逆に書いていて、誤りだった。[[security-maintenance]]
 - 手で lockfile を作る時に公開直後の版を避ける手順と、管理画面のテストの時間切れを [[gotchas]] に足した
 - 次に見ること：非公開 repo に移した対策の担当
 

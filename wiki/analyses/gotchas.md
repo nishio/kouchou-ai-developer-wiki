@@ -386,6 +386,21 @@ root `package.json` の `pnpm.overrides` で `"follow-redirects": "1.16.1"` の�
 
 `pnpm.overrides` の完全固定（`"minimatch": "10.2.5"`）は、宣言が `^3` や `^5` の依存元（jest の glob 7.2.3、test-exclude、readdir-glob）にもその版を強制している。minimatch 10 までは `Minimatch.set` の要素が `_glob` 付きの RegExp で glob 7 と互換だったが、11 で `Matcher` に変わり、完全固定のまま 11.0.1 に上げると magic を含む pattern で `Cannot read properties of undefined (reading 'charAt')` になる（2026-11-07、PR [#1189](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1189) の作業中に再現）。alert の範囲に合わせた範囲 override（`minimatch@>=7.0.0 <11.0.1` → 11.0.1）に変えると glob 7 には宣言どおりの minimatch 3 が戻るが、今度は brace-expansion の完全固定（5.0.12）が minimatch 3 / 5 に強制され、`expand is not a function` で壊れる（minimatch 3 / 5 は brace-expansion を関数として require し、5 系は named export）。brace-expansion も範囲形式 3 本に変えて解決した。確かめ方: (1) `node_modules/.pnpm/<依存元>/node_modules/<pkg>/package.json` で依存元ごとの解決先を見る、(2) 壊れそうな組み合わせは scratch で `npm i` + npm の `overrides` で強制して小さな pattern を叩く、(3) 新しく入る版は `gh api "/advisories?ecosystem=npm&affects=<pkg>@<ver>"` で advisory 0 件を確認する、(4) jest・build・実際の経路（archiver の zip 作成など）を回す。lockfile を surgical に保つには、`pnpm install --lockfile-only` の結果と main の lockfile を行単位で difflib 比較し、対象パッケージとその依存に触れない変更（next / playwright の再解決）だけ元に戻してから `pnpm install --frozen-lockfile` で整合を確認する。
 
+### 手で lockfile を作り直す時は、間接に入る版の公開日も見る
+
+公開から 3 日待つ設定は Dependabot の更新にしか効かない。`pnpm install --lockfile-only` は、範囲の中で一番新しい版を選ぶので、狙ったパッケージが古くても、その子の依存に公開直後の版が入る。[#1425](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1425) では 1 つ、[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426) では 3 つが 3 日未満だった（2027-01-01）。
+
+1. main の lockfile と比べて、新しく入った版を全部並べ、npm のレジストリの `time` で公開時刻を見る。3 日は、日付でなく UTC の時刻で数える
+2. 3 日未満のものがあれば、`pnpm.overrides` に一時的に 1 つ前の版を書いて lockfile を作る
+3. 一時的な指定だけを消し、もう一度 `pnpm install --lockfile-only` を走らせる。lockfile に残った版が宣言の範囲に合っていれば、そのまま保たれる
+4. もう一度 1 を見て、`pnpm install --frozen-lockfile` が通ることを確かめる
+
+1 つ前の版に alert が出ていないかも見る。修正版そのものが 3 日未満の時は、待つか急ぐかを人が決める。
+
+### 管理画面のテストは、負荷が高いと 5 秒の時間切れで落ちる
+
+`ReportCard.test.tsx` は、単独でも 1 ファイルに 13 秒ほどかかる。`--coverage` を付けて public-viewer のテストと同時に走らせたら、5 件が `Exceeded timeout of 5000 ms` で落ちた（2027-01-01、8 コアの機械、[#1426](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1426) の作業中）。そのファイルだけなら `--coverage` の有無によらず通り、`--shard=1/2` と `--shard=2/2` を 2 worker ずつ並べると、全 717 件が約 1 分で通った。時間切れだけで落ちた時は、変更のせいと決める前に、そのファイルを単独で走らせる。
+
 ### override でメジャー版をまたぐときは、使っている道具の出力を比べて確かめる
 
 修正版が新しいメジャー版にしか無く、依存元の最新版も古いメジャー版を要求している場合は、override でメジャー版を上げるしかない。2026-10-29 の zod（3 系に修正版がなく、`@chakra-ui/cli` の最新版も zod 3 に依存）では、zod 4 に上げたうえで、この repo が使う `typegen` の出力を zod 3 のときと `diff -r` で比べて同一と確かめ、使っていないコマンド（`snippet`・`blocks`）も動くことを見た（PR [#1153](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1153)）。どの workspace のどの道具経由か（`pnpm why -r <pkg>`）を先に見ると、確かめる範囲が決まる。本番の依存経由なら、その経路の動作も見る（qs は static-site-builder の express 経由だったので、クエリと body の解析を確かめた。PR [#1157](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1157)）。
